@@ -41,10 +41,9 @@ Principi, Verifica, Evidenze e Governance**
 - [◉ Quadro  Didattico: l'ecosistema dell'AI e la specificità degli LLM](#quadro-didattico)
 - [⛶ Guida di Lettura per Ruoli](#guida-per-ruoli)
 
-### [PARTE I — Fondamenti epistemici e decisionali](#parte-1)
+### [PARTE I — Fondamenti metodologici e decisionali](#parte-1)
 
-- [✰ Guida ai 5 concetti fondamentali dell'Assurance](#guida-ai-5-concetti)
-
+0. [Guida ai 5 concetti fondamentali dell'Assurance](#guida-ai-5-concetti)
 1. [Problem Definition — definizione rigorosa del problema e dell'obiettivo](#step-1-problem-definition)
 2. [Risk Classification — classificazione e analisi del rischio](#step-2-risk-classification)
 3. [Authority & Responsibility — autorità, responsabilità e competenza decisionale](#step-3-authority-responsibility)
@@ -107,7 +106,7 @@ Principi, Verifica, Evidenze e Governance**
 - [⊙ Elementi di Logica e Specifica Formale](#appendice-logica)
 - [◈ Alloy e SAT per il Controllo delle Specifiche nel Software Assistito da LLM](#appendice-alloy)
 - [✧ Prompt Master per lo studio dei singoli step](#prompt-master)
-- [⚖ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa)
+- [◫ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa)
 - [❖ GLOSSARIO](#glossario-manuale)
 - [▤ Bibliografia essenziale](#bibliografia-essenziale-man)
 
@@ -1014,7 +1013,7 @@ Non è necessario conoscere in dettaglio il codice Python o C++ presente nel man
 
 > [!TIP]
 > ☞ **Mappatura diretta per Compliance Officer, Lead Auditor e CISO**  
-> Se devi dimostrare a un organismo notificato o a un comitato di conformità come i controlli del manuale soddisfano requisiti specifici di **EU AI Act**, **ISO/IEC 42001**, **NIST AI RMF** o **ISO/IEC 27001**, consulta direttamente l'**[⚖ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa)**, dove troverai la corrispondenza puntuale articolo-per-step e gli artefatti probatori richiesti.
+> Se devi dimostrare a un organismo notificato o a un comitato di conformità come i controlli del manuale soddisfano requisiti specifici di **EU AI Act**, **ISO/IEC 42001**, **NIST AI RMF** o **ISO/IEC 27001**, consulta direttamente l'**[◫ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa)**, dove troverai la corrispondenza puntuale articolo-per-step e gli artefatti probatori richiesti.
 
 ---
 
@@ -1111,7 +1110,7 @@ Ogni lettore può quindi partire dalle sezioni più vicine alle proprie responsa
 
 **① ⛓ Assurance del Software Assistito da LLM**<!-- @style: size=20px; color=#3b8503; background=#ffce3b -->
 
-# PARTE I — Fondamenti epistemici e decisionali
+# PARTE I — Fondamenti metodologici e decisionali
 
 ---
 
@@ -1119,7 +1118,7 @@ Ogni lettore può quindi partire dalle sezioni più vicine alle proprie responsa
 
 <a name="guida-ai-5-concetti"></a>
 
-## ✰ Guida ai 5 concetti fondamentali dell'Assurance
+## CAPITOLO 0 - Guida ai 5 concetti fondamentali dell'Assurance
 
 ---
 
@@ -1356,7 +1355,7 @@ Questi concetti non sono cinque argomenti isolati: formano la base comune con cu
 8. **Controesempi e Fallacie Logiche**
 9. **Errori Comuni e Anti-Pattern**
 10. **False Assurance nell'Uso di LLM**
-11. **Evidenze e indipendenza epistemica nella definizione del problema**
+11. **Evidenze e indipendenza delle prove nella definizione del problema**
 12. **Ruolo e Limiti degli LLM nello STEP 1**
 13. **Assunzioni, Unknown e Stati Decisionali**
 14. **Rischio e Proporzionalità**
@@ -1941,7 +1940,7 @@ L'*automation bias* è la tendenza psicologica umana a delegare il giudizio crit
 
 ---
 
-### 11. Evidenze e indipendenza epistemica nella definizione del problema
+### 11. Evidenze e indipendenza delle prove nella definizione del problema
 
 #### 11.1 Tassonomia dell'Indipendenza
 L'indipendenza di un'evidenza nell'assurance del software non è una proprietà binaria, ma si articola su quattro livelli gerarchici:
@@ -1949,7 +1948,7 @@ L'indipendenza di un'evidenza nell'assurance del software non è una proprietà 
 1. **Separazione Fisica**: Utilizzo di strumenti, processi o repository fisicamente separati. (Non garantisce indipendenza logica).
 2. **Separazione Procedurale**: Coinvolgimento di team differenti o prompt separati per la generazione e la verifica. (Non impedisce la condivisione delle stesse assunzioni scorrette).
 3. **Separazione Metodologica**: Adozione di tecniche analitiche radicalmente diverse (ad esempio, modellazione formale logica unita a sperimentazione empirica sul campo).
-4. **Indipendenza Epistemica**: La fonte di verità utilizzata per convalidare il problema non condivide alcuna assunzione, canale causale o dataset con la fonte che lo ha generato.
+4. **indipendenza delle prove**: La fonte di verità utilizzata per convalidare il problema non condivide alcuna assunzione, canale causale o dataset con la fonte che lo ha generato.
 
 #### 11.2 Evidenze Epistemicamente Valide per la Definizione del Problema
 Nello STEP 1, un output dell'LLM non costituisce mai un'evidenza epistemica indipendente. Le uniche evidenze valide per certificare la qualità della definizione del problema sono:
@@ -2150,7 +2149,7 @@ Tutti e tre i modelli confermano che la formula di calcolo della volatilità pro
 L'ingegnere archivia la revisione come "Verifica Indipendente Superata con Triplo Consenso".
 
 *Domande diagnostiche*:
-- Spiega perché la procedura seguita non garantisce alcuna indipendenza epistemica.
+- Spiega perché la procedura seguita non garantisce alcuna indipendenza delle prove.
 - Quale condizione dell'ambiente finanziario reale potrebbe invalidare la conclusione concorde dei modelli?
 
 ---
@@ -2201,8 +2200,8 @@ La decisione del team di assegnare lo stato PASS è **metodologicamente scorrett
 
 #### Soluzione dell'Esercizio 3
 
-##### 1. Mancanza di Indipendenza Epistemica
-La procedura non possiede indipendenza epistemica per tre ragioni strutturali:
+##### 1. Mancanza di indipendenza delle prove
+La procedura non possiede indipendenza delle prove per tre ragioni strutturali:
 - **Origine Condivisa dei Dati**: LLM-Alpha, Beta e Gamma sono stati addestrati su insiemi massicci di letteratura finanziaria accademica e documentazione disponibile sul Web, che storicamente adotta modelli di calcolo standardizzati (come la distribuzione gaussiana dei rendimenti). Condividono gli stessi bias teorici.
 - **Assenza di Contatto con la Dinamica Reale dei Mercati**: I modelli valutano unicamente la consistenza formale della formula rispetto alla teoria ortodossa; non hanno capacità di verificare se le assunzioni della formula descrivano fedelmente i mercati finanziari durante uno shock di liquidità reale.
 - **Sycophancy Strutturale**: Se il prompt dell'ingegnere è formulato in modo suggestivo (es. presentare la formula come valida), i modelli tendono statisticamente ad assecondare la tesi di fondo.
@@ -2241,7 +2240,7 @@ La **Definizione Rigorosa del Problema e dell'Obiettivo** (*STEP 1*) non è una 
 
 I cinque principi inderogabili dello STEP 1:
 
-1. **Primato dell'Ambiente sul Software**: La Macchina esiste esclusivamente per produrre un effetto desiderato nel Mondo reale. Se non comprendiamo il Mondo (`W`), la conformità della Macchina (`M |= S`) è priva di valore epistemico.
+1. **Primato dell'Ambiente sul Software**: La Macchina esiste esclusivamente per produrre un effetto desiderato nel Mondo reale. Se non comprendiamo il Mondo (`W`), la conformità della Macchina (`M |= S`) è priva di valore probatorio.
 2. **Separazione Assoluta tra Problema e Soluzione**: Descrivere *cosa* deve essere risolto nel dominio applicativo, mai *come* la tecnologia software intende risolverlo.
 3. **Sorveglianza Epistemica Costante**: Tracciare esplicitamente fatti, assunzioni e incognite. L'assenza di evidenza di un problema non costituisce evidenza dell'assenza del problema (*Unknown != False*).
 4. **Rigetto della Plausibilità Linguistica**: La fluidità espositiva e la sintassi ineccepibile prodotte dagli LLM sono indicatori statistici, non prove di correttezza concettuale. Non delegare mai la validazione del problema a modelli linguistici autoreferenziali.
@@ -2284,7 +2283,7 @@ I cinque principi inderogabili dello STEP 1:
 
 ### 1. INTRODUZIONE E OBIETTIVO DEL CAPITOLO
 
-> Vedi: [⚖ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa) per la classificazione del rischio (`AL-0..3`) alle categorie di rischio formali dell'EU AI Act (Sistemi ad Alto Rischio ex Art. 6) e della ISO/IEC 42001 (Clausola 6.1).
+> Vedi: [◫ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa) per la classificazione del rischio (`AL-0..3`) alle categorie di rischio formali dell'EU AI Act (Sistemi ad Alto Rischio ex Art. 6) e della ISO/IEC 42001 (Clausola 6.1).
 
 #### 1.1 Il Ruolo della Classificazione del Rischio nell'Assurance
 Nello STEP 1 abbiamo definito la discrepanza del Mondo reale (W) che il sistema deve colmare, fissando i confini operativi e catalogando le assunzioni ambientali. Tuttavia, i sistemi software non presentano tutti la medesima capacità di arrecare danno: un errore in uno script che genera report interni aggregati non ha lo stesso peso di un errore in un controllore di dosaggio farmacologico o in un motore di riconciliazione contabile interbancaria.
@@ -2510,7 +2509,7 @@ La classificazione in un livello AL stabilisce i vincoli di processo, architettu
 
 | LIVELLO | ARCHITETTURA IMPOSTA | RIGORE DELLA VERIFICA | INDIPENDENZA EVIDENZE |
 | :--- | :--- | :--- | :--- |
-| **AL-3** | Deterministic Guardrail Hardware/Formal Bypass. LLM NON autorizzato a compiere azioni dirette | Verifica formale, Property testing esaustivo. Oracoli matematici indipendenti dall'LLM | Indipendenza Epistemica Assoluta. Revisione da esperti terzi umani. Vietata delega a LLM. |
+| **AL-3** | Deterministic Guardrail Hardware/Formal Bypass. LLM NON autorizzato a compiere azioni dirette | Verifica formale, Property testing esaustivo. Oracoli matematici indipendenti dall'LLM | indipendenza delle prove Assoluta. Revisione da esperti terzi umani. Vietata delega a LLM. |
 | **AL-2** | Sandboxing rigido, Circuit breakers con vincoli transazionali, Fallback deterministico | Property-based testing, Analisi statica profonda, Oracoli basati su specifiche contrattuali | Separazione Metodologica e Procedurale. LLM ammessi solo come coadiuvanti. |
 | **AL-1** | Rate limiting, log immutabili, controlli di congruenza runtime | Test di integrazione, Test a campione con oracoli sintetici | Separazione Procedurale. Review tra pari o LLM indipendenti. |
 | **AL-0** | Monitoraggio standard e gestione eccezioni ordinarie | Unit testing standard, Smoke testing | Autocertificazione dello sviluppatore/LLM consentita. |
@@ -2838,7 +2837,7 @@ Per considerare valida la classificazione del rischio di un sistema, le evidenze
 1. **Separazione Fisica**: Documenti di analisi del rischio memorizzati in repository distinti da quelli del codice sorgente. (Non assicura alcuna indipendenza logica).
 2. **Separazione Procedurale**: L'analisi del rischio è svolta da un team di sicurezza funzionale differente dal team che sviluppa l'applicazione o configura i prompt. (Necessaria, ma non sufficiente se il team di sicurezza assume per buone le descrizioni fornite dagli sviluppatori).
 3. **Separazione Metodologica**: Utilizzo di metodologie di analisi del pericolo eterogenee (es. STAMP/STPA unito ad alberi di guasto FTA e analisi FMEA).
-4. **Indipendenza Epistemica Assoluta**: L'identificazione dei pericoli e la stima della severità sono condotte partendo dalle **leggi fisiche, biologiche, finanziarie e normative del dominio**, senza attingere ai claim o alle assunzioni del modello o dei suoi sviluppatori.
+4. **indipendenza delle prove Assoluta**: L'identificazione dei pericoli e la stima della severità sono condotte partendo dalle **leggi fisiche, biologiche, finanziarie e normative del dominio**, senza attingere ai claim o alle assunzioni del modello o dei suoi sviluppatori.
 
 #### 11.2 Evidenze Valide per Supportare la Riduzione del Rischio
 Una riduzione del rischio o un declassamento controllato di AL possono essere giustificati solo in presenza delle seguenti evidenze formali:
@@ -2892,7 +2891,7 @@ La classificazione del rischio nello STEP 2 guida direttamente l'investimento di
 AL-3   [========================================] 100% Rigore
        - Verifica formale obbligatoria (TLA+, Coq, Model Checking)
        - Oracoli deterministici indipendenti (Nessuna AI nell'oracolo)
-       - Zero tolleranza UNKNOWN; Indipendenza Epistemica Terza
+       - Zero tolleranza UNKNOWN; indipendenza delle prove Terza
 
 AL-2   [============================] 70% Rigore
        - Property-based testing su milioni di combinazioni
@@ -2970,7 +2969,7 @@ Se lo STEP 2 stabilisce erroneamente una classificazione AL-1 per un componente 
    - Danno: Compromissione totale dell'infrastruttura cloud, esfiltrazione massiva dei dati di tutti i clienti.
    - Severità: Catastrofica. Reversibilità: Irreversibile.
 4. **Classificazione**: **AL-3**.
-5. **Vincolo Architetturale Emergente**: La presenza di molteplici agenti che si controllano a vicenda non costituisce indipendenza epistemica (condividono vulnerabilità e dinamiche di consenso degenerativo). È obbligatorio un *Air-Gap architetturale*: il deployment in produzione NON deve essere un tool accessibile all'Agente E; deve richiedere una firma crittografica generata da una pipeline CI/CD deterministica esterna e autorizzata da una review umana indipendente.
+5. **Vincolo Architetturale Emergente**: La presenza di molteplici agenti che si controllano a vicenda non costituisce indipendenza delle prove (condividono vulnerabilità e dinamiche di consenso degenerativo). È obbligatorio un *Air-Gap architetturale*: il deployment in produzione NON deve essere un tool accessibile all'Agente E; deve richiedere una firma crittografica generata da una pipeline CI/CD deterministica esterna e autorizzata da una review umana indipendente.
 
 > [!NOTE]
 > ✎ **Chiarimento terminologico: Air-Gap e HSM**  
@@ -3071,8 +3070,8 @@ La tesi del team è una manifestazione dell'**Illusione dello Human-in-the-Loop*
 
 #### Soluzione dell'Esercizio 3
 
-##### 1. Violazione dell'Indipendenza Epistemica
-La pipeline impiega tre modelli linguistici differenti (GPT-4, Claude, Llama). Sebbene vi sia separazione del software e del fornitore, non vi è **Indipendenza Epistemica**:
+##### 1. Violazione dell'indipendenza delle prove
+La pipeline impiega tre modelli linguistici differenti (GPT-4, Claude, Llama). Sebbene vi sia separazione del software e del fornitore, non vi è **indipendenza delle prove**:
 - Tutti e tre i modelli si basano sull'architettura Transformer.
 - I modelli sono stati addestrati su distribuzioni di testi legali ampiamente sovrapposte (contrattualistica open-source, giurisprudenza pubblica americana ed europea).
 - Nessun modello ha capacità di verificare la solvibilità finanziaria effettiva dell'azienda o le intenzioni contrattuali reali delle parti nel Mondo W.
@@ -3440,7 +3439,7 @@ Un revisore che dichiara: *"Conosco bene il framework di prompt engineering util
 Un'asserzione è una proposizione non supportata: *"Il generatore di codice rispetta le linee guida MISRA"*. L'evidenza è il report di un analista statico indipendente che certifica l'assenza di violazioni. L'approvatore che firma sulla base di mere asserzioni commette negligenza metodologica.
 
 #### 6.5 Test vs Evidence
-L'esecuzione di uno script di test non genera automaticamente un'evidenza valida. Se il test confronta l'output con un oracolo generato dallo stesso LLM che ha scritto il codice, il test è privo di valore epistemico: esegue un confronto circolare. L'evidenza richiede un oracolo indipendente.
+L'esecuzione di uno script di test non genera automaticamente un'evidenza valida. Se il test confronta l'output con un oracolo generato dallo stesso LLM che ha scritto il codice, il test è privo di valore probatorio: esegue un confronto circolare. L'evidenza richiede un oracolo indipendente.
 
 #### 6.6 Independent Verification vs Second Opinion
 Chiedere una revisione a un collega del medesimo gruppo di lavoro costituisce una *Second Opinion*: il collega condivide gli stessi vincoli di tempo e le stesse pressioni sui rilasci. L'*Independent Verification* esige una separazione gerarchica ed economica formale.
@@ -3741,15 +3740,15 @@ L'architettura organizzativa dell'assurance deve poggiare su una tensione dialet
 
 Se il Verificatore risponde gerarchicamente all'Autore, o se la sua valutazione economica dipende dal rispetto delle scadenze di rilascio, l'indipendenza procedurale viene compromessa e la qualità probatoria decade.
 
-#### 12.2 Indipendenza Epistemica tra Sviluppo, AI e Governance
+#### 12.2 indipendenza delle prove tra Sviluppo, AI e Governance
 L'indipendenza non è un attributo puramente nominale o burocratico. Nel contesto dei sistemi assistiti da intelligenza artificiale, essa deve essere analizzata su quattro livelli progressivi:
 
 1. **Separazione Fisica**: Documentazione di verifica e registri di sign-off memorizzati su infrastrutture separate da quelle di sviluppo. (Misura igienica minima, ma insufficiente sul piano epistemico);
 2. **Separazione Procedurale**: Team distinti incaricati dello sviluppo e del controllo, con repository di test segregati e regole di approvazione vincolanti;
 3. **Separazione Metodologica**: Adozione di paradigmi probatori eterogenei (es. specifica formale e model checking per la verifica, a fronte di prompt engineering e codice generato via LLM per l'implementazione);
-4. **Indipendenza Epistemica Assoluta**: La fonte di verità utilizzata dal Verificatore per convalidare l'artefatto non condivide alcuna assunzione, canale causale, dataset di addestramento o modello linguistico con l'entità che ha generato l'artefatto stesso.
+4. **indipendenza delle prove Assoluta**: La fonte di verità utilizzata dal Verificatore per convalidare l'artefatto non condivide alcuna assunzione, canale causale, dataset di addestramento o modello linguistico con l'entità che ha generato l'artefatto stesso.
 
-*Criticità epistemica nei sistemi multi-LLM*: Far revisionare il codice prodotto dal "Modello X" a un'istanza del "Modello Y" addestrata sulla medesima distribuzione statistica del web non realizza alcuna indipendenza epistemica. Si tratta di una *Second Opinion statistica correlata*, inidonea a garantire l'assenza di bias concettuali condivisi.
+*Criticità epistemica nei sistemi multi-LLM*: Far revisionare il codice prodotto dal "Modello X" a un'istanza del "Modello Y" addestrata sulla medesima distribuzione statistica del web non realizza alcuna indipendenza delle prove. Si tratta di una *Second Opinion statistica correlata*, inidonea a garantire l'assenza di bias concettuali condivisi.
 
 ---
 
@@ -3787,7 +3786,7 @@ L'assegnazione dell'AL non determina automaticamente titoli aziendali rigidi o o
 
 | LIVELLO | REQUISITI SVILUPPO [R] | REQUISITI VERIFICA [V] | MANDATO APPROVAZIONE [A] |
 | :--- | :--- | :--- | :--- |
-| **AL-3** | Ingegneri senior con competenza certificata di dominio; uso LLM limitato a compiti di supporto tracciati. | Ente Terzo Indipendente (Organismo Notificato o ISA esterno). Indipendenza epistemica e contrattuale assoluta. No LLM per [V]. | Vertice esecutivo con formale responsabilità legale e civile verso l'esterno. Vietata delega a intermediari. |
+| **AL-3** | Ingegneri senior con competenza certificata di dominio; uso LLM limitato a compiti di supporto tracciati. | Ente Terzo Indipendente (Organismo Notificato o ISA esterno). indipendenza delle prove e contrattuale assoluta. No LLM per [V]. | Vertice esecutivo con formale responsabilità legale e civile verso l'esterno. Vietata delega a intermediari. |
 | **AL-2** | Personale qualificato; tracciamento completo di prompt, contesti e output generati dai modelli. | Unità QA/Safety interna separata gerarchicamente dalla linea produttiva. Separazione procedurale. | Direzione Tecnica o Head of Engineering con mandato di bilancio e veto. |
 | **AL-1** | Sviluppatori abilitati all'uso di assistenti di programmazione AI. | Peer review indipendente interna al dipartimento, supportata da checklist. | Engineering Manager / Product Owner con titolarità di prodotto. |
 | **AL-0** | Sviluppatore ordinario o pipeline automatizzata con vincoli di base. | Revisione tra pari o test automatizzati di regressione supervisionati. | Lead Developer di riferimento per il componente. |
@@ -3871,7 +3870,7 @@ STEP 23-25+: Gates, Approvazione Formale e Deployment
 #### 15.2 L'Impatto di un Errore di Governance sugli STEP Tecnici
 
 Se l'allocazione di autorità e responsabilità nello STEP 3 risulta ambigua, incompleta o affetta da conflitti di interesse:
-- Negli STEP 6 e 11, la selezione degli oracoli di test e delle proprietà invarianti sarà demandata alla discrezionalità di chi sviluppa, con conseguente perdita di indipendenza epistemica;
+- Negli STEP 6 e 11, la selezione degli oracoli di test e delle proprietà invarianti sarà demandata alla discrezionalità di chi sviluppa, con conseguente perdita di indipendenza delle prove;
 - I test generati con il concorso di LLM verranno considerati validi senza una revisione critica qualificata (STEP 24);
 - L'intero fascicolo probatorio risulterà legalmente e metodologicamente inconsistente in sede di audit regolatorio o di accertamento peritale post-incidente.
 
@@ -4580,7 +4579,7 @@ Esito: **100% PASS**.
 
 ##### Analisi della Fallacia
 La specifica è stata derivata per estrazione acritica dall'implementazione, anziché essere dedotta dai **Requisiti nel Mondo (`R`)** e dalle **Leggi di Gravitazione (`W`)**. 
-Questo crea una **Specifica Circolare Tautologica**: la specifica valida il codice perché è stata copiata dagli errori del codice. Non vi è alcuna indipendenza epistemica.
+Questo crea una **Specifica Circolare Tautologica**: la specifica valida il codice perché è stata copiata dagli errori del codice. Non vi è alcuna indipendenza delle prove.
 
 #### 8.2 L'Allucinazione del Caso Incompleto (*The Undefined Edge*)
 
@@ -4726,7 +4725,7 @@ L'indipendenza non deve essere intesa come separazione assoluta tra specifica e 
 
 Quando una specifica viene ricostruita a partire dall'implementazione, tale provenienza deve essere esplicitata come assunzione o evidenza di tipo particolare e sottoposta a validazione rispetto all'obiettivo del sistema.
 
-L'indipendenza epistemica può essere perseguita attraverso più meccanismi:  
+L'indipendenza delle prove può essere perseguita attraverso più meccanismi:  
 
 1. **Separazione delle sorgenti**  
    La specifica dovrebbe essere derivata, quando possibile, da obiettivi, requisiti, vincoli di dominio, contratti, normative, decisioni autorizzate e altre fonti pertinenti, anziché essere semplicemente dedotta dal codice esistente.
@@ -4822,7 +4821,7 @@ L'indipendenza deve essere valutata rispetto alla domanda epistemica specifica:
 
 > "Quale affermazione sulla specifica stiamo cercando di giustificare e quali modalità di errore potrebbero essere condivise dalla fonte, dalla specifica e dall'evidenza utilizzata per valutarla?"
 
-Questa domanda impedisce di confondere la semplice separazione organizzativa o tecnologica con l'indipendenza epistemica.
+Questa domanda impedisce di confondere la semplice separazione organizzativa o tecnologica con l'indipendenza delle prove.
 
 ---
 
@@ -5060,7 +5059,7 @@ L'approvazione della specifica costituisce un fallimento catastrofico di governa
 
 ##### 2. Violazione dell'Indipendenza delle Evidenze
 La fonte di verità della specifica doveva essere il **Requisito di Business originario (`R`)**, non l'implementazione software legacy (`M`). 
-Non vi è alcuna indipendenza epistemica: l'oracolo di test, la specifica e il codice condividono la medesima radice d'errore.
+Non vi è alcuna indipendenza delle prove: l'oracolo di test, la specifica e il codice condividono la medesima radice d'errore.
 
 ##### 3. Conseguenze nel Mondo Reale
 - Nel Mondo reale, per mutui di importo elevato (es. capitale residuo di 300.000 EUR, singola rata mensile di 1.500 EUR), il tetto massimo della penale viene calcolato al 10% della rata (150 EUR) anziché al 10% del capitale residuo (30.000 EUR);
@@ -5163,7 +5162,7 @@ I cinque principi inderogabili della specifica per il software assistito da LLM:
 10. **Errori Comuni e Anti-pattern Epistemici**                         
 11. **False Assurance: La Generazione di Certezza Illusoria**           
 12. **Ruolo, potenzialità e Limiti degli LLM nella Gestione delle Assunzioni**
-13. **Indipendenza Epistemica delle Evidenze**                          
+13. **indipendenza delle prove delle Evidenze**                          
 14. **Relazioni di Tracciabilita con gli Altri STEP**                   
 15. **Casi Limite e Condizioni di Bordo**                               
 16. **Esercizi e Scenari di Comprensione**                              
@@ -5656,7 +5655,7 @@ Un riflesso comune consiste nell'impiegare un'architettura multi-agente:
 *   *Modello B:* Scrive i test.
 *   *Modello C:* Esegue la code review.
 
-Questo approccio offre una separazione procedurale, ma **non garantisce in alcun modo l'indipendenza epistemica**. I motivi scientifici sono stringenti:
+Questo approccio offre una separazione procedurale, ma **non garantisce in alcun modo l'indipendenza delle prove**. I motivi scientifici sono stringenti:
 1.  **Correlazione dei Dati di Addestramento:** I modelli di punta (GPT-4, Claude, Gemini, Llama) condividono porzioni sterminate del loro corpus di training (Common Crawl, GitHub, StackOverflow, Wikipedia). Se un'assunzione errata e ampiamente diffusa nel codice pubblico su GitHub, tutti i modelli tendono a replicarla statisticamente.
 2.  **Sycophancy (Sicofania):** Se il Modello B riceve in input il codice del Modello A accompagnato dal prompt *"Verifica questo codice che implementa l'algoritmo X"*, il modello B e statisticamente condizionato a confermare la correttezza del contesto offerto anziche demolirne criticamente le premesse strutturali.
 3.  **Condivisione del Contesto Fallato:** Se il contesto del prompt contiene un'assunzione difettosa, tutti i modelli vincolati a quel contesto opereranno all'interno della medesima distorsione interpretativa.
@@ -5711,7 +5710,7 @@ Questo approccio sposta la capacità probabilistica dell'LLM dal completamento a
 
 ---
 
-### 13. Indipendenza Epistemica delle Evidenze
+### 13. indipendenza delle prove delle Evidenze
 
 Quando si valutano le assunzioni a supporto di un'asserzione di conformita, la validita dell'evidenza e funzione diretta della sua indipendenza. La nozione di indipendenza e articolata su quattro livelli qualitativi:
 
@@ -5727,7 +5726,7 @@ Quando si valutano le assunzioni a supporto di un'asserzione di conformita, la v
    +---> 3. Separazione Metodologica
    |     (Metodi diversi: es. property-based testing vs unit testing tradizionale)
    |
-   +---> 4. Indipendenza Epistemica (Il livello necessario)
+   +---> 4. indipendenza delle prove (Il livello necessario)
          (Sorgenti di verita non correlate, assenze di bias e assunzioni comuni)
 ```
 
@@ -5736,7 +5735,7 @@ Quando si valutano le assunzioni a supporto di un'asserzione di conformita, la v
 1.  **Separazione Fisica:** Banale dislocazione materiale. Avere `src/service.py` e `tests/test_service.py` non garantisce alcuna indipendenza logica se il secondo e derivato per copia-incolla concettuale dal primo.
 2.  **Separazione Procedurale:** Processi distinti. L'ingegnere A scrive la funzione; l'ingegnere B scrive i test. Tuttavia, se l'ingegnere B per scrivere i test legge unicamente il codice dell'ingegnere A (anziche la specifica dei requisiti formali di dominio), l'indipendenza evapora per contaminazione cognitiva.
 3.  **Separazione Metodologica:** Diversificazione delle tecniche analitiche (es. combinare test di mutazione con analisi statica del flusso dei dati). Migliora la capacità di intercettare bug implementativi, ma puo ancora condividere le assunzioni di dominio a monte.
-4.  **Indipendenza Epistemica:** Condizione in cui due o più evidenze a supporto di una proprietà derivano da fonti di informazione non correlate, con modelli di fallimento indipendenti, prive di assunzioni sottostanti comuni e non suscettibili alla medesima distorsione. 
+4.  **indipendenza delle prove:** Condizione in cui due o più evidenze a supporto di una proprietà derivano da fonti di informazione non correlate, con modelli di fallimento indipendenti, prive di assunzioni sottostanti comuni e non suscettibili alla medesima distorsione. 
 
 Se due evidenze si basano sulla medesima assunzione silente `A_0`, il fallimento di `A_0` le distrugge entrambe contemporaneamente. La correlazione epistemica rende nulla l'accumulazione di evidenze apparentemente molteplici.
 
@@ -6020,7 +6019,7 @@ Abbiamo stabilito che:
 1.  Un'asserzione di assurance e un costrutto logico deduttivo: se le sue premesse (le assunzioni) non sono corrette, il superamento positivo di migliaia di test dimostra soltanto la coerenza del codice con un mondo immaginario, ma dice zero sulla sua tenuta nel mondo reale.
 2.  I concetti di Fatto, Assunzione, Ipotesi, Raccomandazione e Sconosciuto devono essere mantenuti rigidamente separati. L'assenza di un difetto noto non equivale all'inesistenza del difetto (*Unknown != False*); l'eloquenza linguistica di un modello non costituisce prova sperimentale (*Confidence != Evidence*).
 3.  Gli LLM sono strumenti probabilistici di completamento: tendono a colmare i vuoti informativi iniettando assunzioni silenti conformi al codice pubblico medio, trascurando invariabilmente vincoli di concorrenza, monotonicita temporale, idempotenza e sicurezza di dominio specifico.
-4.  L'indipendenza delle evidenze non e garantita dalla mera moltiplicazione degli agenti artificiali o dalla separazione dei file di codice, ma richiede una reale indipendenza epistemica: oracoli basati su diverse sorgenti di verita e privi di assunzioni sottostanti comuni.
+4.  L'indipendenza delle evidenze non e garantita dalla mera moltiplicazione degli agenti artificiali o dalla separazione dei file di codice, ma richiede una reale indipendenza delle prove: oracoli basati su diverse sorgenti di verita e privi di assunzioni sottostanti comuni.
 5.  Le assunzioni situate nella zona ad alto impatto di rottura devono imporre lo stato bloccante di **NO-GO**, impedendo il rilascio del software finche non vengono verificate empiricamente o finche il loro raggio di distruzione potenziale non viene isolato tramite perimetri difensivi invalicabili.
 
 Senza l'esecuzione sistematica e intransigente dello STEP 5, i successivi passi di definizione delle proprietà critiche, tracciabilita e test formale rischiano di costruire un apparato di controllo imponente ma privo di significato, destinato a crollare al primo contatto con l'ambiente operativo reale.
@@ -6048,7 +6047,7 @@ Senza l'esecuzione sistematica e intransigente dello STEP 5, i successivi passi 
 - **9. Errori Comuni e Anti-Pattern**
 - **10. False Assurance nella Formalizzazione con LLM**
 - **11. Ruolo e Limiti degli LLM nella Definizione delle Proprietà**
-- **12. Indipendenza Epistemica delle Evidenze di Proprietà**
+- **12. indipendenza delle prove delle Evidenze di Proprietà**
 - **13. Relazioni di Tracciabilità con gli Altri STEP**
 - **14. Casi Limite e Condizioni di Bordo**
 - **15. Esercizi e Scenari di Comprensione**
@@ -6592,9 +6591,9 @@ Nel governo delle proprietà critiche, gli LLM possono essere impiegati esclusiv
 
 ---
 
-### 12. Indipendenza Epistemica delle Evidenze di Proprietà
+### 12. indipendenza delle prove delle Evidenze di Proprietà
 
-Un'evidenza di conformità di una proprietà critica possiede valore di assurance solo se sussiste **Indipendenza Epistemica** tra l'oracolo che valida la proprietà e l'oggetto sotto esame:
+Un'evidenza di conformità di una proprietà critica possiede valore di assurance solo se sussiste **indipendenza delle prove** tra l'oracolo che valida la proprietà e l'oggetto sotto esame:
 
 | Livello di Separazione | Grado di Correlazione | Validità Epistemica |
 |:---|:---|:---|
@@ -6603,7 +6602,7 @@ Un'evidenza di conformità di una proprietà critica possiede valore di assuranc
 | **Metodologica** (PBT vs Unit) | → Media (Stesse assunzioni) | → Accettabile |
 | **Epistemica Completa** | → Minima (Sorgente di verità indipendente e formale) | → ROBUSTA |
 
-La vera indipendenza epistemica esige che:
+La vera indipendenza delle prove esige che:
 * La proprietà derivi direttamente dalle leggi fisiche, dai vincoli matematici o dagli standard regolatori del dominio (Ground Truth), e non dal modo in cui il programmatore o l'LLM ha deciso di scrivere il programma.
 * L'oracolo di controllo operi su uno stack tecnologico indipendente rispetto a quello del sistema sotto esame, ove possibile.
 
@@ -6796,7 +6795,7 @@ Lo **STEP 6: Critical Properties & Invariants** stabilisce il fondamento matemat
 1. Il software assistito da LLM è particolarmente incline a generare soluzioni fragili: soddisfa i requisiti nominali ma collassa sugli stati limite. I test tradizionali basati su singoli esempi sono epistemicamente ciechi verso l'immensità dello spazio degli stati.
 2. Le **Proprietà di Safety** presidiano l'integrità del sistema garantendo che nessuno stato invalido possa essere raggiunto; le **Proprietà di Liveness** assicurano la terminazione e il progresso utile.
 3. Gli **Invarianti Induttivi** consentono di dimostrare la correttezza del software analizzando unicamente lo stato iniziale e la capacità di ogni singola transizione di preservare la proprietà, senza dover tracciare l'infinita storia passata del sistema.
-4. Gli LLM non possono certificare autonomamente la completezza o la validità delle proprietà che essi stessi propongono; l'oracolo di conformità deve essere disaccoppiato dall'implementazione per preservare l'indipendenza epistemica dell'evidenza.
+4. Gli LLM non possono certificare autonomamente la completezza o la validità delle proprietà che essi stessi propongono; l'oracolo di conformità deve essere disaccoppiato dall'implementazione per preservare l'indipendenza delle prove dell'evidenza.
 5. Senza proprietà critiche formalizzate, l'ingegneria del software assistita da intelligenza artificiale resta un esercizio puramente empirico ed empiricamente ingannevole, dominato da un'incontrollata *False Assurance*.
 
 ---
@@ -7321,7 +7320,7 @@ Per prevenire derive epistemologiche, il ruolo dell'intelligenza artificiale nei
 
 ### 12. Indipendenza delle Evidenze e Tracciabilità
 
-Affinché la catena di tracciabilità possieda valore probatorio, deve essere dimostrata l'**Indipendenza Epistemica** tra la costruzione della catena e la sua verifica.
+Affinché la catena di tracciabilità possieda valore probatorio, deve essere dimostrata l'**indipendenza delle prove** tra la costruzione della catena e la sua verifica.
 
 ```text
 [SPECIFICA & CODICE]               [CATENA DI TRACCIABILITA]
@@ -7998,7 +7997,7 @@ Un team istituisce una pipeline completamente automatizzata per accelerare il ri
 ```
 
 ##### Perché la catena crolla:
-Questa configurazione annulla completamente l'indipendenza epistemica (trattata negli Step 5, 6 e 7):
+Questa configurazione annulla completamente l'indipendenza delle prove (trattata negli Step 5, 6 e 7):
 * I modelli A, B e C condividono i medesimi dati di addestramento e le medesime euristiche statistiche.
 * Se un'invariante di sistema viene ignorato dal Modello A (es. presupporre che l'ordine delle chiavi JSON sia invariante durante l'hashing), il Modello C tenderà sistematicamente a confermare la scelta, condividendo la medesima fallacia interpretativa (*Correlated Hallucination*).
 * Il sistema crea un simulacro di governance: i log registrano una "revisione formale eseguita", ma il processo è avvenuto all'interno di un perimetro autoreferenziale a **competenza zero**, privo di qualsiasi ancoraggio al mondo fisico e di qualsiasi agente responsabile delle conseguenze.
@@ -8071,7 +8070,7 @@ Gli LLM possono essere integrati nel ciclo di revisione per mitigare il deficit 
 
 ### 12. Indipendenza delle Evidenze e Qualificazione del Valutatore
 
-Per garantire che il nodo `REVIEW` abbia valore epistemico reale, l'organizzazione deve definire criteri stringenti di **Qualificazione e Indipendenza del Valutatore**:
+Per garantire che il nodo `REVIEW` abbia valore probatorio reale, l'organizzazione deve definire criteri stringenti di **Qualificazione e Indipendenza del Valutatore**:
 
 ```text
                REQUISITI DEL VALUTATORE DI ASSURANCE
@@ -8200,7 +8199,7 @@ Elena si rifiuta. Il CEO firma personalmente l'approvazione del software come "R
 Il 94% di line coverage dimostra unicamente che i test generati dall'LLM hanno percorso i cammini d'esecuzione nominali su una rete locale perfetta priva di partizionamenti (*Hollow Tests* - Step 7). Nei sistemi distribuiti, i bug di consenso risiedono nei percorsi di interleaving asincrono e partizionamento intermittente (Split-Brain scenarios), che non possono essere campionati casualmente da unit test statici.
 
 ##### 3. Stato Decisionale: **NO-GO**
-L'approvazione concessa da Marco è priva di valore epistemico. Il software deve essere retrocesso da `MERGED/APPROVED` allo stato bloccante di **NO-GO**. È obbligatorio un audit indipendente condotto da uno specialista di sistemi distribuiti dotato di un framework di model checking formale o chaos testing.
+L'approvazione concessa da Marco è priva di valore probatorio. Il software deve essere retrocesso da `MERGED/APPROVED` allo stato bloccante di **NO-GO**. È obbligatorio un audit indipendente condotto da uno specialista di sistemi distribuiti dotato di un framework di model checking formale o chaos testing.
 
 ---
 
@@ -8804,7 +8803,7 @@ L'impiego di modelli linguistici nell'attività di validazione deve essere atten
 
 ### 12. Indipendenza delle Evidenze nella Convalida della Specifica
 
-La validazione della specifica ha valore epistemico solo se è preservata l'**Indipendenza Epistemica dei Valutatori**:
+La validazione della specifica ha valore probatorio solo se è preservata l'**indipendenza delle prove dei Valutatori**:
 
 ```text
 [SPECIFICA PROPOSTA]
@@ -9097,7 +9096,7 @@ Lo **STEP 9: Specification Validity** rappresenta l'atto di verifica preventiva 
 3. **Concetti fondamentali**
 4. **Terminologia**
 5. **Teoria completa: la determinazione del livello di assurance**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione del modello di allocazione**
 8. **Esempi concreti**
 9. **Controesempi didattici**
@@ -9148,7 +9147,7 @@ L'Assurance Level (Livello di Assurance) è un indice categorico ordinato che st
 * *Significato tecnico:* L'AL impone vincoli normativi sul processo di ingegneria:
   1. Il tipo e la granularità degli oracoli di test (euristici, esatti, indipendenti, formali).
   2. Il grado di copertura strutturale e semantica (statement, branch, MC/DC, property space coverage).
-  3. Il livello di indipendenza epistemica richiesto per chi (o cosa) verifica rispetto a chi (o cosa) ha implementato.
+  3. Il livello di indipendenza delle prove richiesto per chi (o cosa) verifica rispetto a chi (o cosa) ha implementato.
   4. La natura della revisione umana e la soglia di tolleranza all'incertezza.
 
 #### 3.2 Il principio di proporzionalità
@@ -9168,7 +9167,7 @@ Quando il codice è scritto da un programmatore umano esperto, la sua struttura 
 - **Evidence Strength — Forza dell'evidenza:** Misura del potere epistemico di un elemento probatorio nel falsificare un'ipotesi di non conformità. Varia da un'asserzione soggettiva non documentata (forza minima o nulla) a una prova matematica formale convalidata da un proof assistant (forza massima).
 - **Blast Radius — Raggio d'impatto:** Ampiezza dell'estensione del danno generato da un guasto all'interno e all'esterno del sistema (danni a dati, isolamento ad altri processi, sistemi terzi, persone fisiche o asset economici).
 - **Reversibility — Reversibilità:** Capacità di ripristinare integralmente lo stato del sistema e dell'ambiente circostante a seguito di un'operazione errata o di un malfunzionamento, senza perdite permanenti o effetti collaterali non annullabili.
-- **Epistemic Independence — Indipendenza epistemica:** Condizione in cui due entità (processi, strumenti, agenti umani o LLM) non condividono le stesse sorgenti di errore sistematico, gli stessi bias cognitivi, i medesimi modelli statistici o gli stessi oracoli informativi.
+- **Epistemic Independence — indipendenza delle prove:** Condizione in cui due entità (processi, strumenti, agenti umani o LLM) non condividono le stesse sorgenti di errore sistematico, gli stessi bias cognitivi, i medesimi modelli statistici o gli stessi oracoli informativi.
 - **Integrity Level Target — Bersaglio del livello di integrità:** Obiettivo formale assegnato a una proprietà specifica (es. confidenzialità dei dati, assenza di deadlock, correttezza del bilancio contabile) che deve essere garantita con una data confidenza.
 - **Correlated Error — Errore correlato:** Evento in cui due componenti distinti o due processi di verifica falliscono simultaneamente o commettono il medesimo errore a causa di una causa radice comune (es. training data sovrapposti, assunzione implicita errata nella specifica, prompt identico o derivato).
 
@@ -9229,7 +9228,7 @@ Questo manuale adotta una classificazione a quattro livelli discreti (da AL-0 ad
   
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 La confusione concettuale nell'assegnazione dell'assurance genera decisioni errate mascherate da rigore procedurale. Le seguenti distinzioni devono essere rigorosamente mantenute:
 
@@ -9422,7 +9421,7 @@ Per tradurre la classificazione numerica in vincoli ingegneristici concreti per 
 | **AL-0** | **Triviale / Sperimentale**<br />Nessun danno esterno credibile; reversibilità immediata; blast radius zero. | **Uso libero.** Codice e test sintetizzabili direttamente da prompt informali senza vincoli formali. | Plausibilità empirica locale; ammessi oracoli euristici informali generati dallo stesso modello. | Esecuzione locale standard. Nessuna barriera bloccante vincolante richiesta. |
 | **AL-1** | **Basso Impatto / Standard**<br />Disservizi operativi minori e circoscritti; danni economici trascurabili e recuperabili. | **Ammesso con supervisione.** L'LLM può coadiuvare implementazione e generazione dei test di unità. | Oracoli eseguiti determininisticamente in CI su runtime reale; vietate asserzioni tautologiche vuote. | Pipeline CI automatica bloccante; Statement coverage documentata; peer review interna. |
 | **AL-2** | **Rischioso / Business-Critical**<br />Perdite finanziarie rilevanti, violazioni legali (es. GDPR), de-sincronizzazione dati persistenti. | **Vincolato da contratti rigidi (SDG).** L'LLM genera solo il corpo interno di funzioni pure isolate (*Step 13*). | **Separazione metodologica obbligatoria.** Oracoli basati su proprietà (PBT) ed esecuzione differenziale. | Branch coverage documentata; SAST con tolleranza zero; revisione umana esperta di dominio obbligatoria. |
-| **AL-3** | **Massimo Rigore / Safety-Critical**<br />Incolumità fisica, collasso infrastrutturale sistemico, perdite contabili irreversibili. | **Uso diretto interdetto.** Ammesso solo come bozza esplorativa sottoposta a dimostrazione matematica. | **Indipendenza epistemica totale.** Oracoli formali matematici terzi (Step 11); model checking; verifica Clean-Room. | Copertura MC/DC; Fuzzing avversariale esaustivo; divieto assoluto di override; approvazione a doppia firma (*TPI*). |
+| **AL-3** | **Massimo Rigore / Safety-Critical**<br />Incolumità fisica, collasso infrastrutturale sistemico, perdite contabili irreversibili. | **Uso diretto interdetto.** Ammesso solo come bozza esplorativa sottoposta a dimostrazione matematica. | **indipendenza delle prove totale.** Oracoli formali matematici terzi (Step 11); model checking; verifica Clean-Room. | Copertura MC/DC; Fuzzing avversariale esaustivo; divieto assoluto di override; approvazione a doppia firma (*TPI*). |
 
 #### 7.5 Profilo di Evidenza e Controlli Richiesti (Controls(AL))
 L'allocazione dell'Assurance Level non produce una cifra fine a se stessa, ma seleziona tassativamente il pacchetto di evidenze che deve essere soddisfatto:
@@ -9446,7 +9445,7 @@ Controls(AL-2) = {
 }
 
 Controls(AL-3) = {
-    Indipendenza epistemica totale (team e strumenti isolati),
+    indipendenza delle prove totale (team e strumenti isolati),
     Specifiche formali ed esecuzione contro oracoli matematici (Step 11),
     Copertura esaustiva (MC/DC) e fuzzing avversariale rigoroso (Step 18),
     Divieto di uso diretto di codice LLM non provato formalmente,
@@ -9722,7 +9721,7 @@ Dobbiamo distinguere quattro livelli di isolamento:
 1. **Separazione Fisica:** Il codice e il test si trovano in file diversi o sono eseguiti su macchine diverse. (Questa separazione non garantisce alcuna indipendenza concettuale).
 2. **Separazione Procedurale:** Una persona o un processo genera il codice, e una persona diversa o un processo diverso genera il test.
 3. **Separazione Metodologica:** I test non sono derivati dalla lettura del codice sorgente, ma rigorosamente derivati da una specifica formale o da proprietà matematiche dichiarate prima dell'implementazione, utilizzando paradigmi differenti (es. implementazione imperativa, specifica dichiarativa con property-based testing).
-4. **Indipendenza Epistemica:** Chi o cosa produce la verifica non condivide con il generatore del codice né i modelli cognitivi, né i prompt, né la famiglia di LLM (pesi, architettura, dataset di training), né le assunzioni non verificate sul dominio.
+4. **indipendenza delle prove:** Chi o cosa produce la verifica non condivide con il generatore del codice né i modelli cognitivi, né i prompt, né la famiglia di LLM (pesi, architettura, dataset di training), né le assunzioni non verificate sul dominio.
 
 ```text
 +-------------------------------------------------------------------------+
@@ -9737,7 +9736,7 @@ Dobbiamo distinguere quattro livelli di isolamento:
 |       codice implementato. Vietata la generazione incrociata circolare  |
 |       tra lo stesso modello/prompt.                                     |
 |                                                                         |
-| AL-3: Indipendenza epistemica totale. Oracoli formali matematici        |
+| AL-3: indipendenza delle prove totale. Oracoli formali matematici        |
 |       o implementazioni diversificate hardware/software disaccoppiate.  |
 |       Verifica umana da parte di ingegneri non coinvolti nella sintesi. |
 +-------------------------------------------------------------------------+
@@ -9908,7 +9907,7 @@ L'**Assurance Level (AL)** è la bussola metodologica dell'ingegneria del softwa
 
 Determinare l'Assurance Level significa stabilire prima di scrivere l'implementazione:
 * quanta evidenza dovremo raccogliere;
-* quale grado di indipendenza epistemica pretenderemo dai nostri strumenti e dai nostri revisori;
+* quale grado di indipendenza delle prove pretenderemo dai nostri strumenti e dai nostri revisori;
 * quanto saremo disposti a tollerare l'incertezza generata dall'uso di modelli probabilistici e non deterministici come gli LLM.
 
 Chi ignora questo STEP opera alla cieca: scambia la sintassi gradevole per correttezza semantica e prepara incidenti sistemici che nessuna successiva sessione di prompt engineering potrà mai scongiurare.
@@ -9930,9 +9929,9 @@ Chi ignora questo STEP opera alla cieca: scambia la sintassi gradevole per corre
 3. **Concetti fondamentali**
 4. **Terminologia**
 5. **Teoria completa: La natura dell'oracolo e il problema dell'evidenza**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Tassonomia rigorosa degli oracoli di test**
-8. **Formalizzazione dell'oracolo e dell'indipendenza epistemica (ASCII puro)**
+8. **Formalizzazione dell'oracolo e dell'indipendenza delle prove (ASCII puro)**
 9. **Esempi concreti**
 10. **Controesempi didattici**
 11. **Errori comuni e anti-pattern**
@@ -9956,12 +9955,12 @@ Nello STEP 10 abbiamo stabilito come calcolare l'**Assurance Level (AL)** necess
 Nel software tradizionale, eseguire un test consiste nell'inviare un input x a una funzione, osservare l'output y e confrontarlo con un'aspettativa. Il meccanismo che stabilisce se y è accettabile è denominato **oracolo di test** (*test oracle*).  
 Nello sviluppo assistito da modelli linguistici (LLM), l'automazione della generazione del codice ha reso la scrittura dei test apparentemente immediata: basta chiedere all'LLM di scrivere "il codice e la relativa suite di unit test".
 
-Questa prassi nasconde tuttavia una trappola sistemica devastante: **il collasso dell'indipendenza epistemica**.  
+Questa prassi nasconde tuttavia una trappola sistemica devastante: **il collasso dell'indipendenza delle prove**.  
 Se l'LLM genera sia il codice che il test, oppure se genera l'oracolo basandosi su un'interpretazione errata o allucinata della specifica, la suite di test passerà con successo (`PASS`), registrando una copertura strutturale del 100%, pur essendo totalmente incapace di rilevare il difetto. L'evidenza raccolta in questo modo è un'illusione: è circolare, autoreferenziale e priva di valore probatorio.
 
 L'obiettivo dello STEP 11 è insegnare a:
 1. Riconoscere, progettare e formalizzare oracoli di verifica validi per le proprietà critiche.
-2. Definire e misurare il grado di **indipendenza epistemica** dell'evidenza raccolta.
+2. Definire e misurare il grado di **indipendenza delle prove** dell'evidenza raccolta.
 3. Prevenire la falsa sicurezza derivante da suite di test generate da modelli linguistici correlati o autoreferenziali.
 
 ---
@@ -10005,7 +10004,7 @@ Un'evidenza è un artefatto oggettivo, tracciabile e riproducibile che documenta
 * **Differential Oracle — Oracolo differenziale:** Procedura che confronta il comportamento dell'implementazione sotto esame con quello di un'implementazione indipendente di riferimento (es. una versione legacy accertata, una libreria formalmente verificata o un algoritmo semplificato ma fidato).
 * **Crash Oracle (or Implicit Oracle) — Oracolo implicito di terminazione:** L'oracolo minimale che verifica unicamente se il programma termina l'esecuzione senza sollevare eccezioni non gestite, deadlock o violazioni di memoria.
 * **Correlated Failure — Guasto correlato:** Evento in cui due componenti (nel nostro caso, l'implementazione e l'oracolo di test) falliscono contemporaneamente sullo stesso caso limite a causa di una causa radice comune (bias di training, fallacia concettuale identica, prompt ambiguo).
-* **Epistemic Independence — Indipendenza epistemica:** Grado di disaccoppiamento concettuale, metodologico, informativo e strumentale tra la sorgente che realizza il software e la sorgente che ne certifica la correttezza.
+* **Epistemic Independence — indipendenza delle prove:** Grado di disaccoppiamento concettuale, metodologico, informativo e strumentale tra la sorgente che realizza il software e la sorgente che ne certifica la correttezza.
 
 > *(Per un elenco alfabetico dei termini utilizzati nel manuale, vedi: [❖&nbsp;GLOSSARIO](#glossario-manuale))*
 
@@ -10087,7 +10086,7 @@ Ogni procedura di verifica empirica si compone di elementi rigorosamente disacco
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 La validita' di un processo di assurance dipende dalla precisione concettuale con cui si interpretano le evidenze. Confondere i seguenti termini produce gravi errori di valutazione:
 
@@ -10178,15 +10177,15 @@ In letteratura e nell'industria non esiste un'unica classificazione universale d
    
 ---
 
-### 8. Formalizzazione dell'oracolo e dell'indipendenza epistemica
+### 8. Formalizzazione dell'oracolo e dell'indipendenza delle prove
 
 Un grave errore comune nell'assurance del software assistito da LLM consiste nel ridurre l'indipendenza alla formula semplicistica:
 "Il modello A è diverso dal modello B, dunque l'evidenza è indipendente".
 
 Tale assunzione è metodologicamente infondata. L'indipendenza deve essere valutata rispetto a uno spazio multidimensionale di fattori di accoppiamento.
 
-#### 8.1 Il Vettore di Indipendenza Epistemica
-Siano I il componente implementato e Omega l'oracolo di test. Definiamo il grado di indipendenza epistemica tra I e Omega attraverso un vettore di disaccoppiamento su dieci dimensioni cardinali:
+#### 8.1 Il Vettore di indipendenza delle prove
+Siano I il componente implementato e Omega l'oracolo di test. Definiamo il grado di indipendenza delle prove tra I e Omega attraverso un vettore di disaccoppiamento su dieci dimensioni cardinali:
 ```text
 Indep_Vector(I, Omega) = (D, A, S, M, P, O, N, G, C, R)
 ```
@@ -10219,13 +10218,13 @@ Separazione Procedurale
    !=
 Separazione Metodologica
    !=
-Indipendenza Epistemica
+indipendenza delle prove
 ```
 
 - **Separazione Fisica:** File sorgente diversi, macchine virtuali separate o repository distinti. Non fornisce alcun valore di indipendenza concettuale.
 - **Separazione Procedurale:** Due agenti o ruoli distinti (ad esempio agente software A genera il codice, agente software B genera i test), ma B opera sul contesto fornito da A. Valore di indipendenza molto basso.
 - **Separazione Metodologica:** L'oracolo è costruito prima del codice e ricavato da paradigmi disgiunti (ad esempio specifica dichiarativa basata su proprietà rispetto a codice procedurale generato da LLM). Valore medio-alto.
-- **Indipendenza Epistemica:** Assenza dimostrabile di sorgenti comuni di errore concettuale, statistico e normativo tra I e Omega. Valore massimo.
+- **indipendenza delle prove:** Assenza dimostrabile di sorgenti comuni di errore concettuale, statistico e normativo tra I e Omega. Valore massimo.
 
 #### 8.3 Modello Matematico del Fallimento Correlato
 Siano:
@@ -10244,7 +10243,7 @@ P(E_Omega | E_I) = P(E_Omega) + rho * (1 - P(E_Omega))
 
 Analizziamo i casi limite:
 
-**Caso 1:** Indipendenza Epistemica Ideale (`rho = 0`)
+**Caso 1:** indipendenza delle prove Ideale (`rho = 0`)
 Quando non vi è accoppiamento:
 `P(E_Omega | E_I) = P(E_Omega)`
 
@@ -10345,7 +10344,7 @@ Se il coefficiente di accoppiamento rho è prossimo a 1, la suite di test ha un'
   * Modello B (es. GPT-4) riceve il codice di Modello A con il prompt: *"Esamina questo codice e scrivi una suite di test rigorosa per verificare che gestisca tutti i rischi di sicurezza crittografica."*
 * **Il disastro:** Entrambi i modelli linguistici sono stati addestrati prevalentemente su codice open source reperito dal web, dove abbondano implementazioni vulnerabili che non verificano rigorosamente il parametro `alg: "none"` nei token JWT o accettano chiavi HMAC simmetriche quando il server attende chiavi asimmetriche RSA.  
   Il Modello B genera test che verificano la scadenza del token e la presenza dei campi utente, ma omette completamente di testare la signature validation bypass. Entrambi i modelli condividono la stessa cecità statistica. Il test passa (`PASS`), ma il sistema viene bucato 48 ore dopo il rilascio tramite forzatura dell'algoritmo nullo.
-* **Fallacia epistemica:** Scambiare l'indipendenza fisica (due modelli diversi eseguiti su server diversi) per **indipendenza epistemica**. Due LLM non sono indipendenti se la loro conoscenza deriva dalla medesima distribuzione statistica di codice vulnerabile e se il secondo modello è stato condizionato dal codice del primo (*anchoring bias* indotto nel contesto).
+* **Fallacia epistemica:** Scambiare l'indipendenza fisica (due modelli diversi eseguiti su server diversi) per **indipendenza delle prove**. Due LLM non sono indipendenti se la loro conoscenza deriva dalla medesima distribuzione statistica di codice vulnerabile e se il secondo modello è stato condizionato dal codice del primo (*anchoring bias* indotto nel contesto).
 
 > *(Per comprendere i livelli di diversità tecnica reale tra OpenAI, Anthropic, Google, Meta e DeepSeek, vedi l'appendice: [✦&nbsp;Valutazione della Diversità tra Modelli Linguistici e Protocolli di Audit](#appendice-diversita-llm))*
 
@@ -10458,13 +10457,13 @@ Per determinare se un'evidenza sia valida per il livello di assurance stabilito 
 | **LIVELLO 1: Separazione Fisica** | File diversi, repository diversi, macchine diverse. | **NULLO** |
 | **LIVELLO 2: Separazione Procedurale** | Processi di CI diversi, sviluppatore A scrive il codice, sviluppatore B scrive i test (ma leggendo il codice di A). | **BASSO**<br />(contaminazione cognitiva) |
 | **LIVELLO 3: Separazione Metodologica**<br />(Black-Box / Double-Blind) | L'oracolo è ricavato dalla specifica formale PRIMA che il codice sia implementato. Il tester ignora l'implementazione. | **MEDIO-ALTO** |
-| **LIVELLO 4: Indipendenza Epistemica Totale** | Specifica formale matematica, linguaggi di paradigma diverso, oracoli differenziali eseguiti su stack isolati, proof assistants o modelli con dataset e architetture disaccoppiate. | **MASSIMO** |
+| **LIVELLO 4: indipendenza delle prove Totale** | Specifica formale matematica, linguaggi di paradigma diverso, oracoli differenziali eseguiti su stack isolati, proof assistants o modelli con dataset e architetture disaccoppiate. | **MASSIMO** |
 
 #### Mappatura con gli Assurance Level dello STEP 10:
 * **AL-0:** Separazione Livello 1 ammessa.
 * **AL-1:** Separazione Livello 2 minima richiesta.
 * **AL-2:** Separazione Livello 3 (Metodologica) obbligatoria. È categoricamente vietato generare codice e test dallo stesso LLM o generare test avendo visibilità del codice generato.
-* **AL-3:** Separazione Livello 4 (Indipendenza Epistemica) obbligatoria. Oracoli basati su proprietà formali o oracoli differenziali rigorosi con dual sign-off indipendente.
+* **AL-3:** Separazione Livello 4 (indipendenza delle prove) obbligatoria. Oracoli basati su proprietà formali o oracoli differenziali rigorosi con dual sign-off indipendente.
 
 ---
 
@@ -10492,7 +10491,7 @@ Un componente generato da un LLM riceve tassi di cambio in tempo reale e convert
 Il team di sviluppo propone la seguente suite di test:  
 L'LLM che ha scritto il codice ha generato 100 test unitari che controllano le conversioni tra Dollaro, Euro e Yen utilizzando costanti cablate (*hardcoded*) generate dallo stesso prompt. La copertura dei rami (*branch coverage*) è del 98%.  
 *Domande:*
-1. Qual è il livello di indipendenza epistemica di questa evidenza?
+1. Qual è il livello di indipendenza delle prove di questa evidenza?
 2. Questa suite è sufficiente a garantire un rilascio per AL-2?
 3. Quale tipologia di oracolo indipendente andrebbe progettata per questo componente?
 
@@ -10517,7 +10516,7 @@ Per testare il sistema, il team raccoglie un benchmark pubblico di 500 script co
 ### 17. Soluzioni e spiegazioni dettagliate
 
 #### Soluzione dello Scenario 16.1
-1. **Livello di indipendenza:** Il livello di indipendenza epistemica è **nullo (Livello 1: pura separazione fisica)**. I test sono stati generati dallo stesso modello che ha implementato il codice, utilizzando le medesime assunzioni stocastiche. Se l'LLM ha calcolato un tasso di cambio inverso errato nel codice, ha utilizzato lo stesso tasso inverso errato come costante nell'asserzione del test.
+1. **Livello di indipendenza:** Il livello di indipendenza delle prove è **nullo (Livello 1: pura separazione fisica)**. I test sono stati generati dallo stesso modello che ha implementato il codice, utilizzando le medesime assunzioni stocastiche. Se l'LLM ha calcolato un tasso di cambio inverso errato nel codice, ha utilizzato lo stesso tasso inverso errato come costante nell'asserzione del test.
 2. **Sufficienza per AL-2:** Assolutamente **insufficiente**. Per AL-2 (sistemi finanziari con impatto economico rilevante), il manuale vieta esplicitamente oracoli circolari. La copertura del 98% è un dato puramente sintattico che non attesta in alcun modo la correttezza del calcolo finanziario.
 3. **Oracolo indipendente raccomandato:**
    * **Oracolo Metamorfico di Inversione (Round-Trip):** Per qualsiasi importo V e coppia di valute (A, B), convertire da A a B e immediatamente riconvertire da B ad A deve restituire l'importo iniziale decurtato esclusivamente dello spread teorico dichiarato:
@@ -10605,7 +10604,7 @@ Il lettore padroneggia pienamente lo STEP 11 se dimostra empiricamente le seguen
 
 1. **Riconoscimento dell'oracolo tautologico:** Sa identificare all'istante all'interno di una suite di test quando un'asserzione è semplicemente la ripetizione circolare della logica implementata nel codice generato dall'LLM.
 2. **Progettazione di oracoli metamorfici:** Posto di fronte a un problema complesso privo di un oracolo esatto a priori (es. algoritmi di ottimizzazione, motori di ricerca, machine learning), sa formulare almeno due relazioni metamorfiche non banali capaci di falsificare l'implementazione.
-3. **Valutazione dell'indipendenza epistemica:** Sa analizzare la catena di produzione di un'evidenza e classificarla secondo i quattro livelli di separazione (Fisica, Procedurale, Metodologica, Epistemica), motivando perché una soluzione multi-LLM non supervisionata non raggiunge l'indipendenza metodologica.
+3. **Valutazione dell'indipendenza delle prove:** Sa analizzare la catena di produzione di un'evidenza e classificarla secondo i quattro livelli di separazione (Fisica, Procedurale, Metodologica, Epistemica), motivando perché una soluzione multi-LLM non supervisionata non raggiunge l'indipendenza metodologica.
 4. **Gestione degli stati decisionali:** Distingue rigorosamente tra `FAIL` (difetto accertato) e `UNKNOWN` (incapacità di verificare dovuta a timeout, dati mancanti o oracoli ambigui), rifiutando categoricamente di far transitare un `UNKNOWN` come `PASS` all'interno di un decision gate critico.
 5. **Formalizzazione di invarianti come oracoli:** Sa tradurre un'invariante di business (es. bilancio a somma zero, idempotenza, conservazione di insiemi) in un predicato di controllo per property-based testing deterministico.
 6. **Immunità all'Automation Bias:** Rifiuta di approvare report di test basati unicamente su alte percentuali di code coverage o su pareri verbali rassicuranti generati da LLM privi di evidenze riproducibili e tracciabili.
@@ -10621,7 +10620,7 @@ Nello sviluppo assistito da Large Language Models, il costo marginale di produzi
 La costruzione di un'assurance robusta esige:
 * **Oracoli non circolari:** disaccoppiati dalla logica generativa del codice;
 * **Metodi di falsificazione avanzati:** test metamorfici, invarianti di dominio e verifica differenziale;
-* **Indipendenza epistemica documentata:** proporzionata all'Assurance Level richiesto dal profilo di rischio.
+* **indipendenza delle prove documentata:** proporzionata all'Assurance Level richiesto dal profilo di rischio.
 
 Solo quando un'evidenza ha superato il vaglio di un oracolo autenticamente indipendente e ostile al fallimento, la nostra confidenza nell'affidabilità del software cessa di essere una speranza psicologica e diviene una giustificazione ingegneristica razionale.
 
@@ -10642,7 +10641,7 @@ Solo quando un'evidenza ha superato il vaglio di un oracolo autenticamente indip
 3. **Concetti fondamentali**
 4. **Terminologia**
 5. **Teoria completa: La verifica epistemica delle assunzioni**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione della correttezza condizionale**
 8. **Tassonomia delle assunzioni critiche nel software assistito da LLM**
 9. **Le tre strategie di trattamento delle assunzioni**
@@ -10777,7 +10776,7 @@ La maggior parte delle assunzioni fatali non è documentata nelle specifiche: ri
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 La solidità dell'assurance crolla quando si confondono le premesse con le conclusioni o l'assenza di fallimento con la verifica positiva. Le seguenti distinzioni devono essere rigorosamente mantenute:
 
@@ -11302,7 +11301,7 @@ Solo quando le premesse del sistema sono state verificate o confinate con lo ste
 
 > [!NOTE]
 > ✎ **Che cosa abbiamo acquisito e cosa ci attende nella Parte II**  
-> Con la conclusione dello Step 12 si chiude formalmente la **Parte I (Fondamenti epistemici e decisionali)**. Prima di passare alla scrittura del software, l'ingegnere dell'assurance deve fermarsi e verificare di aver consolidato le fondamenta probatorie dell'iniziativa.
+> Con la conclusione dello Step 12 si chiude formalmente la **Parte I (Fondamenti metodologici e decisionali)**. Prima di passare alla scrittura del software, l'ingegnere dell'assurance deve fermarsi e verificare di aver consolidato le fondamenta probatorie dell'iniziativa.
 
 #### IL BILANCIO DI ASSURANCE DELLA PARTE I
 
@@ -11357,7 +11356,7 @@ Non si scrive codice per vedere se funziona; si progetta la struttura affinché 
 4. **Concetti fondamentali — Decomposizione modulare, contratti, isolamento, osservabilità e testabilità delle proprietà critiche**
 5. **Terminologia — Glossario tecnico ed epistemico bilingue**
 6. **Teoria completa della progettazione per l'assurance — Architettura come abilitatore di verificabilità**
-7. **Distinzioni concettuali ed epistemiche critiche — Separare design, plausibilità, verificabilità e correttezza**
+7. **Distinzioni concettuali critiche — Separare design, plausibilità, verificabilità e correttezza**
 8. **Formalizzazione — Contratti di modulo, triple di Hoare e proprietà di osservabilità e controllabilità**
 9. **Esempi didattici — Progettazione a confronto: monolite opaco vs architettura orientata all'evidenza**
 10. **Controesempi — Quando il design apparente nasconde l'inverificabilità**
@@ -11623,7 +11622,7 @@ Una progettazione eccellente può ospitare al suo interno una funzione generata 
 
 ---
 
-### 7. Distinzioni Concettuali ed Epistemiche Critiche
+### 7. Distinzioni concettuali critiche
 
 Per valutare criticamente la progettazione dell'implementazione, è necessario discriminare con nettezza le seguenti coppie concettuali:
 
@@ -12081,7 +12080,7 @@ La progettazione dell'implementazione è il fattore abilitante primario per il p
 
 > **L'architettura può facilitare l'indipendenza dell'evidenza, ma non può garantirla da sola.**
 
-#### Separazione Fisica vs Indipendenza Epistemica
+#### Separazione Fisica vs indipendenza delle prove
 
 Immaginiamo uno scenario in cui l'Implementation Design separi impeccabilmente il sistema:
 - File `billing_core.py` (Functional Core contenente la logica di calcolo delle fatture).
@@ -12110,7 +12109,7 @@ Modulo di Calcolo         Oracolo di Test
 (FALSA EVIDENZA DA ERRORE CORRELATO)
 ```
 
-Se l'oracolo di test viene generato dallo stesso LLM basandosi sulla stessa interpretazione scorretta della specifica (o se il test deduce il comportamento atteso leggendo il codice appena generato), **non esiste indipendenza epistemica**. L'errore concettuale presente nella funzione di calcolo sarà replicato specularmente nell'asserzione del test. Il test produrrà un esito `PASS` che costituisce un perfetto esempio di falsa confidenza.
+Se l'oracolo di test viene generato dallo stesso LLM basandosi sulla stessa interpretazione scorretta della specifica (o se il test deduce il comportamento atteso leggendo il codice appena generato), **non esiste indipendenza delle prove**. L'errore concettuale presente nella funzione di calcolo sarà replicato specularmente nell'asserzione del test. Il test produrrà un esito `PASS` che costituisce un perfetto esempio di falsa confidenza.
 
 #### Il Ruolo Effettivo del Design:
 L'Implementation Design ha il compito insostituibile di creare i **punti di aggancio (seams)** che rendono *possibile* l'innesto di un oracolo indipendente:
@@ -12389,7 +12388,7 @@ L'Implementation Design costituisce la **diga di protezione ingegneristica** con
 3. **Prerequisiti teorici e concettuali**
 4. **Terminologia fondamentale**
 5. **Teoria completa: Autorità, Contenimento e Blast Radius**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione dell'autorità e del contenimento**
 8. **Pattern architetturali di contenimento**
 9. **Esempi pratici svolti**
@@ -12597,7 +12596,7 @@ Il contenimento impone la neutralizzazione dell'autorità ambientale: l'applicaz
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 Per evitare errori metodologici nell'impostazione dell'assurance, è indispensabile padroneggiare le seguenti distinzioni strutturali:
 
@@ -13220,7 +13219,7 @@ Lo STEP 14 (Containment & Least Authority) costituisce la linea difensiva fondam
 3. **Prerequisiti teorici e tecnici**
 4. **Terminologia fondamentale**
 5. **Teoria completa: La generazione assistita come trasformazione condizionata**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione dell'implementazione assistita**
 8. **Metodologia operativa: Il ciclo Specification-Driven Generation**
 9. **Esempi pratici svolti**
@@ -13360,7 +13359,7 @@ Da questo fatto epistemico derivano tre implicazioni dirette:
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 Il fallimento dell'assurance nello sviluppo assistito deriva sistematicamente dalla confusione tra concetti superficialmente simili ma logicamente divergenti. Questa sezione stabilisce le distinzioni obbligatorie:
 
@@ -14155,7 +14154,7 @@ Lo STEP 15 (LLM-Assisted Implementation) ridefinisce la sintesi del codice come 
 3. **Prerequisiti teorici e tecnici**
 4. **Terminologia fondamentale**
 5. **Teoria completa: L'Oracolo di Test e la Trappola Circolare**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione del testing automatizzato**
 8. **Metodologia operativa: Riduzione della Correlazione tra Implementazione e Test e Mutation Testing**
 9. **Esempi pratici svolti**
@@ -14352,7 +14351,7 @@ La copertura del codice è una misura di **esclusione del non-testato** (se una 
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 Nello STEP 16 è obbligatorio padroneggiare le seguenti distinzioni fondamentali:
 
@@ -14818,12 +14817,12 @@ Per valutare criticamente il ruolo del modello linguistico, distinguiamo tre con
 
 **SCENARIO A: LLM genera codice  →  LLM genera test**
   - Massima correlazione di errore.
-  - Zero indipendenza epistemica.
+  - Zero indipendenza delle prove.
   - Rischio massimo di test tautologici. Evidenza considerata NULLA o UNKNOWN.
 
 **SCENARIO B: LLM genera codice  →  Altro processo (o altro modello LLM) genera test**
   - Esiste separazione procedurale.
-  - Ma l'indipendenza epistemica NON è garantita: se il prompt o la specifica
+  - Ma l'indipendenza delle prove NON è garantita: se il prompt o la specifica
     hanno ambiguità comuni, entrambi i modelli erediteranno lo stesso bias.
 
 **SCENARIO C: Implementazione esistente  →  Test progettati da fonte indipendente**
@@ -14857,7 +14856,7 @@ In conformità con lo **STEP 8 (Competence Gaps)**, stabiliamo due principi di d
 L'indipendenza dell'evidenza di testing non può essere ridotta alla mera separazione fisica o procedurale.
 
 ```text
-SEPARAZIONE FISICA O PROCEDURALE  !=  INDIPENDENZA EPISTEMICA
+SEPARAZIONE FISICA O PROCEDURALE  !=  indipendenza delle prove
 ```
 
 Avere il test in una cartella diversa, eseguito in un container separato o scritto da una persona differente non costituisce automaticamente evidenza indipendente. L'indipendenza deve essere valutata analizzando i seguenti fattori di correlazione:
@@ -14916,7 +14915,7 @@ Lo STEP 16 si inserisce nella catena unificante di tracciabilità dell'assurance
           |  Identifica le proprietà critiche e gli invarianti di integrità.
           v
   [STEP 11: Independent Evidence & Oracles]
-          |  Stabilisce i requisiti di indipendenza epistemica degli oracoli.
+          |  Stabilisce i requisiti di indipendenza delle prove degli oracoli.
           v
   [STEP 13: Implementation Design] & [STEP 14: Containment]
           |  Definiscono la modularità e i confini di sicurezza per i Negative Tests.
@@ -14952,7 +14951,7 @@ Uno sviluppatore fa generare a un LLM una funzione per validare codici identific
 L'LLM produce 15 casi di test. Tutti i 15 test passano con esito verde in 0.02 secondi. La copertura del codice segna il 100%.
 
 *Domande per lo Scenario A*:
-1. Qual è il livello di indipendenza epistemica di questa evidenza?
+1. Qual è il livello di indipendenza delle prove di questa evidenza?
 2. Quale rischio metodologico incombe sull'oracolo dei 15 casi di test?
 3. Quale stato decisionale di assurance deve essere assegnato allo STEP 16 per questo modulo (PASS / PARTIAL / UNKNOWN / FAIL / NO-GO)?
 
@@ -15043,7 +15042,7 @@ Lo STEP 16 (Automated Testing) trasforma la verifica del codice da atto di fede 
 4. **Concetti fondamentali e tassonomia**: distinzione funzionale tra Analisi Statica/Linting, SAST, SCA e Secret Scanning come discipline indipendenti.
 5. **Terminologia tecnica essenziale**: glossario bilingue rigoroso e disambiguazione delle convenzioni d'uso.
 6. **Teoria completa**: dai fondamenti sintattici (AST, CFG, DFG) al SAST, limiti da indecidibilità (Rice), gestione della filiera (SCA, SBOM, Slopsquatting) e Secret Scanning.
-7. **Distinzioni concettuali ed epistemiche critiche**: demarcazioni obbligatorie per prevenire fallacie di giudizio.
+7. **Distinzioni concettuali critiche**: demarcazioni obbligatorie per prevenire fallacie di giudizio.
 8. **Formalizzazione logico-matematica**: flusso informativo, astrazione, approssimazioni, precision e recall.
 9. **Esempi pratici e didattici**: casi concreti di propagazione del taint, anomalia di pacchetto e rilevazione credenziali.
 10. **Controesempi diagnostici**: scenari in cui la conformità apparente maschera vulnerabilità critiche.
@@ -15353,7 +15352,7 @@ Pertanto, un esito di scansione "CLEAN" attesta unicamente che nessun pattern no
 
 ---
 
-### 7. Distinzioni concettuali ed epistemiche critiche
+### 7. Distinzioni concettuali critiche
 
 Per evitare conclusioni non giustificate sulla sicurezza del sistema, è necessario mantenere rigorosamente separate le seguenti nozioni:
 
@@ -16085,7 +16084,7 @@ Lo Step 17 garantisce che il codice generato dall'LLM non venga ammesso alle fas
 | **2. SAST & Taint Flow Modeling** | • Modella i cammini orientati tra Source esterne e Sink critici.<br />• Rifiuta sanitizzatori cosmetici; richiede barriere architetturali.<br />• Gestisce il compromesso teorico tra Soundness e Completeness. |
 | **3. Software Composition Analysis (SCA) & SBOM** | • Mappa l'albero completo delle dipendenze dirette e transitive.<br />• Neutralizza Package Hallucination e Slopsquatting verificando i metadati storici sui registri prima di concedere l'autorizzazione.<br />• Incrocia l'inventario con i database di advisory (CVE / CVSS / EPSS). |
 | **4. Secret Scanning & Storia Forense VCS** | • Rileva credenziali esposte tramite pattern matching ed entropia.<br />• Scansiona l'intero archivio degli oggetti Git, non solo il branch vivo.<br />• Impone la regola deontologica: **CREDENZIALE COMMITTATA = COMPROMESSA**. |
-| **5. Indipendenza Epistemica ed Evidenze** | • Gli oracoli di sicurezza devono essere disaccoppiati e terzi rispetto all'LLM che ha generato il codice, riducendo l'errore correlato.<br />• Un report pulito attesta **UNKNOWN** per le proprietà non modellate; non certifica la perfezione ontologica dell'applicazione. |
+| **5. indipendenza delle prove ed Evidenze** | • Gli oracoli di sicurezza devono essere disaccoppiati e terzi rispetto all'LLM che ha generato il codice, riducendo l'errore correlato.<br />• Un report pulito attesta **UNKNOWN** per le proprietà non modellate; non certifica la perfezione ontologica dell'applicazione. |
 
 ---
 
@@ -16104,7 +16103,7 @@ Lo Step 17 garantisce che il codice generato dall'LLM non venga ammesso alle fas
 3. **Prerequisiti**
 4. **Terminologia essenziale**
 5. **Concetti fondamentali e teoria completa**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione matematica e logica**
 8. **Esempi pratici e implementativi**
 9. **Controesempi didattici**
@@ -16338,7 +16337,7 @@ Nel contesto dell'assurance del software sviluppato o assistito da LLM, il testi
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 Per costruire evidenze valide ed evitare illusioni di sicurezza, è obbligatorio padroneggiare le seguenti distinzioni epistemiche:
 
@@ -16816,7 +16815,7 @@ Quando si sviluppa software con Large Language Models, il PBT e il Fuzzing sono 
 +-----------------------------------------------------------------------------+
 ```
 
-L'indipendenza epistemica non si misura dal numero di test eseguiti, ma dalla **separazione tra la fonte di autorità della specifica e l'agente che genera l'implementazione**.
+L'indipendenza delle prove non si misura dal numero di test eseguiti, ma dalla **separazione tra la fonte di autorità della specifica e l'agente che genera l'implementazione**.
 
 ---
 
@@ -17048,7 +17047,7 @@ Il Property-Based Testing, il Fuzzing guidato da copertura e il Testing Avversar
 3. **Prerequisiti**
 4. **Terminologia essenziale**
 5. **Concetti fondamentali e teoria completa**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione logico-strutturale**
 8. **Esempi pratici e implementativi**
 9. **Controesempi didattici**
@@ -17241,7 +17240,7 @@ Il Red Teaming moderno opera sotto l'assunzione di **Assume Breach**:
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 Per evitare conclusioni fallaci sull'assurance della sicurezza, è indispensabile padroneggiare le seguenti distinzioni:
 
@@ -17736,7 +17735,7 @@ Il Threat Modeling e il Red Teaming costituiscono il contrappeso razionale all'o
 3. **Prerequisiti**
 4. **Terminologia essenziale**
 5. **Concetti fondamentali e teoria completa**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione logico-matematica**
 8. **Esempi pratici e implementativi**
 9. **Controesempi didattici**
@@ -17917,7 +17916,7 @@ Per guidare razionalmente il valutatore di fronte agli esiti di un audit multi-m
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 L'audit multi-modello richiede il presidio delle seguenti non-equivalenze logiche:
 
@@ -17962,7 +17961,7 @@ A = PASS, B = PASS, C = PASS (Consenso unanime sul codice viziato)
 #### 3. Second Opinion `!=` Verifica Indipendente
 Una *second opinion* consiste nell'interrogare un secondo valutatore appartenente al medesimo paradigma epistemico (un altro LLM basato su previsione statistica di token). Una *verifica indipendente* richiede l'uso di un oracolo strutturalmente disaccoppiato (es. esecuzione dinamica di test PBT dello Step 18, analisi statica SAST dello Step 17, o dimostrazione matematica).
 
-#### 4. Vendor Diversity `!=` Indipendenza Epistemica
+#### 4. Vendor Diversity `!=` indipendenza delle prove
 Acquistare servizi da fornitori commerciali differenti realizza una separazione societaria e infrastrutturale, ma non garantisce l'ortogonalità delle evidenze prodotte.
 
 ---
@@ -18220,7 +18219,7 @@ Confermi che l'analisi di A è corretta?"
 
 > *(Per il protocollo operativo di Blind Code Review e la tecnica di Interrogazione Cieca e Neutrale (De-Biased Blind Querying), vedi l'appendice: [⌨ Prompt Engineering Contrattuale e Difensivo — Sez. 4, Pattern P3 e Sez. 7, Template 4](#appendice-prompt-eng))*
 
-##### Perché questa evidenza è priva di valore epistemico?
+##### Perché questa evidenza è priva di valore probatorio?
 1. **Inquinamento del Contesto**: Il Modello B è stato vincolato a valutare la plausibilità della spiegazione di A, non il codice sorgente.
 2. **Sycophancy Indotta**: I modelli tendono ad assecondare l'ipotesi suggerita nella domanda, salvo errori matematici grossolani.
 3. Il Modello B risponderà quasi certamente: *"Sì, confermo l'analisi del Modello A: il lock isola la sezione critica"*, nascondendo il fatto che il lock non viene rilasciato in caso di eccezione non gestita (Deadlock latente).
@@ -18460,7 +18459,7 @@ Il lettore ha acquisito la piena padronanza dello STEP 20 se è in grado di:
 
 ### 20. Sintesi finale
 
-L'audit multi-modello rappresenta uno strumento diagnostico di grande valore euristico, a condizione di non scambiare l'omogeneità statistica per indipendenza epistemica.
+L'audit multi-modello rappresenta uno strumento diagnostico di grande valore euristico, a condizione di non scambiare l'omogeneità statistica per indipendenza delle prove.
 
 - L'N-Version Programming ha dimostrato storicamente che valutatori distinti posti di fronte a problemi complessi commettono errori coincidenti; gli LLM, addestrati su distribuzioni di conoscenza sovrapposte, ereditano e amplificano questa correlazione.
 - L'accordo unanime tra più modelli non dimostra la correttezza del software: certifica unicamente che il codice rispetta i canoni della plausibilità linguistica comune.
@@ -18483,14 +18482,14 @@ L'audit multi-modello rappresenta uno strumento diagnostico di grande valore eur
 3. **Prerequisiti**
 4. **Terminologia essenziale**
 5. **Concetti fondamentali e teoria completa**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione logico-strutturale**
 8. **Esempi pratici e implementativi**
 9. **Controesempi didattici**
 10. **Errori comuni e anti-pattern**
 11. **Meccanismi di False Assurance nello sviluppo assistito da LLM**
 12. **Ruolo e limiti degli LLM nello STEP**
-13. **L'Albero dell'Indipendenza Epistemica**
+13. **L'Albero dell'indipendenza delle prove**
 14. **Assunzioni, Unknown, limiti residui e condizioni di validità**
 15. **Relazioni con gli altri STEP della catena di Assurance**
 16. **Esercizi e scenari di comprensione**
@@ -18545,7 +18544,7 @@ a seconda di:
 
 Inoltre, lo STEP 21 formalizza il passaggio essenziale rispetto allo STEP 20:
 > **Aggiungere modelli non è la stessa cosa che introdurre un verificatore indipendente.**
-Nello Step 20 abbiamo visto come l'accordo tra più LLM fornisca un segnale diagnostico stocastico utile per far emergere discrepanze, ma non garantisca indipendenza epistemica. Lo Step 21 introduce un'**autorità di verifica qualificata, autonoma e metodologicamente disaccoppiata**, responsabile dell'accertamento formale delle proprietà.
+Nello Step 20 abbiamo visto come l'accordo tra più LLM fornisca un segnale diagnostico stocastico utile per far emergere discrepanze, ma non garantisca indipendenza delle prove. Lo Step 21 introduce un'**autorità di verifica qualificata, autonoma e metodologicamente disaccoppiata**, responsabile dell'accertamento formale delle proprietà.
 
 ---
 
@@ -18610,7 +18609,7 @@ Adottiamo la seguente tassonomia didattica ed operativa del manuale, che estende
 - **Organizational / Managerial Independence (Indipendenza Manageriale)**: Linea di comando e percorsi di reporting disgiunti: chi verifica non risponde a chi ha la responsabilità dei tempi di consegna e dei costi di sviluppo.
 - **Financial Independence (Indipendenza Finanziaria)**: Struttura di budget disaccoppiata da quella dello sviluppo, tale da ridurre incentivi economici o pressioni che potrebbero condizionare il giudizio di conformità.
 - **Technical Independence (Indipendenza Tecnica)**: Utilizzo di strumenti, oracoli, metodi di prova, ambienti di esecuzione o competenze tecniche separati e non ereditati dallo sviluppatore.
-- **Epistemic Independence (Indipendenza Epistemica)**: Disaccoppiamento sistematico rispetto alle assunzioni implicite, ai modelli mentali, alle interpretazioni della specifica e alle allucinazioni probabilistiche del costruttore.
+- **Epistemic Independence (indipendenza delle prove)**: Disaccoppiamento sistematico rispetto alle assunzioni implicite, ai modelli mentali, alle interpretazioni della specifica e alle allucinazioni probabilistiche del costruttore.
 
 #### 3. Framework e Standard Settoriali di Riferimento
 Gli standard internazionali come **IEEE 1012** (Standard for System, Software, and Hardware Verification and Validation), **DO-178C** (Software Considerations in Airborne Systems and Equipment Certification) e **ISO 26262** (Road vehicles — Functional safety) rappresentano quadri metodologici consolidati per specifici domini ad alta integrità. Essi forniscono schemi e pattern di riferimento, ma **non costituiscono una definizione universale identicamente applicabile a qualsiasi tipologia di software**. Il livello di indipendenza deve essere sempre proporzionato al profilo di rischio reale del sistema (Step 2).
@@ -18626,9 +18625,9 @@ Nel contesto dello sviluppo assistito da intelligenza artificiale, l'errore più
 
 Dobbiamo stabilire con rigore che:
 
-**SEPARAZIONE** (Fisica, Organizzativa o di Fornitore) **`!=` INDIPENDENZA EPISTEMICA**
+**SEPARAZIONE** (Fisica, Organizzativa o di Fornitore) **`!=` indipendenza delle prove**
 
-Un verificatore esterno (es. una società di consulenza o un auditor terzo) può godere di piena indipendenza manageriale e finanziaria, ma avere **zero indipendenza epistemica** se:
+Un verificatore esterno (es. una società di consulenza o un auditor terzo) può godere di piena indipendenza manageriale e finanziaria, ma avere **zero indipendenza delle prove** se:
 - Riceve dallo sviluppatore il codice sorgente insieme alle sue spiegazioni discorsive;
 - Riceve i casi di test già pronti e si limita a rieseguirli;
 - Interroga un LLM utilizzando gli stessi prompt e lo stesso inquadramento concettuale impiegato dall'autore;
@@ -18682,7 +18681,7 @@ Questo approccio annulla l'**effetto ancoraggio**: il verificatore non adatta le
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 Per costruire evidenze dotate di effettivo valore probatorio, è obbligatorio discriminare i seguenti concetti:
 
@@ -18950,7 +18949,7 @@ Uno degli errori epistemici più ricorrenti tra chi sviluppa con LLM consiste ne
 
 ---
 
-### 13. L'Albero dell'Indipendenza Epistemica
+### 13. L'Albero dell'indipendenza delle prove
 
 Mentre lo Step 11 definisce l'indipendenza tecnica dell'oracolo matematico/software, lo Step 21 modella l'indipendenza dell'**autorità umana e dell'organizzazione** che conduce l'ispezione. Il verificatore deve quindi documentare e giustificare la propria indipendenza lungo le seguenti dimensioni:
 
@@ -19118,7 +19117,7 @@ La Verifica Indipendente costituisce il presidio metodologico che impedisce all'
 3. **Prerequisiti**
 4. **Terminologia essenziale**
 5. **Concetti fondamentali e teoria completa**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione logico-strutturale**
 8. **Esempi pratici e implementativi**
 9. **Controesempi didattici**
@@ -19429,15 +19428,17 @@ Se al termine del terzo tentativo il codice continua a violare la specifica, fal
 3. **Formalizzazione nel Record di Discrepanza (Step 22):** Si registra l'esito formale:
    ```text
    Disposition: REJECT_IMPLEMENTATION_CANDIDATE
-   Motivazione: Raggiungimento della soglia di rottura (3-Strike limit). Il modello converge su euristiche degenerate.
-   Azione successiva: Ritorno a Step 13 (Riprogettazione dell'interfaccia) o scrittura manuale dell'algoritmo da parte di uno sviluppatore competente.
+   Motivazione: Raggiungimento della soglia di rottura (3-Strike limit).
+                Il modello converge su euristiche degenerate.
+   Azione successiva: Ritorno a Step 13 (Riprogettazione dell'interfaccia)
+     o scrittura manuale dell'algoritmo da parte di uno sviluppatore competente.
    ```
 
 Adottare la *3-Strike Rule* protegge l'organizzazione dall'illusione di produttività: impedisce di sprecare ore a rincorrere le allucinazioni di un generatore probabilistico su un'architettura nata difettosa, garantendo che nei Decision Gates (Step 23) arrivino unicamente artefatti puliti, tracciabili e solidamente giustificati.
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 L'analisi delle discrepanze esige una disciplina concettuale rigorosa:
 
@@ -19762,7 +19763,7 @@ Nell'esaminare e chiudere un'anomalia, l'indipendenza non riguarda solo la stesu
 | **4. EVIDENZA DI REGRESSIONE:**<br />Chi o cosa ha accertato che la proprietà sia intatta senza danni. |
 | **5. EVIDENZA DI CHIUSURA:**<br />L'autorità qualificata che autorizza formalmente la disposition. |
 
-Se un unico attore (la stessa persona o la medesima sessione di chat di un LLM) genera il codice, scrive il test, interpreta il fallimento, propone la causa, applica la patch, modifica il test e dichiara la chiusura, **l'indipendenza epistemica è nulla**.
+Se un unico attore (la stessa persona o la medesima sessione di chat di un LLM) genera il codice, scrive il test, interpreta il fallimento, propone la causa, applica la patch, modifica il test e dichiara la chiusura, **l'indipendenza delle prove è nulla**.
 L'indipendenza deve essere proporzionata al rischio (Step 2): nei sistemi a medio e alto rischio, la diagnosi causale e la verifica di regressione devono coinvolgere revisori o verificatori disaccoppiati (Step 21).
 
 ---
@@ -19924,7 +19925,7 @@ L'analisi e la classificazione delle discrepanze costituisce il banco di prova d
 3. **Prerequisiti**: Collegamenti con la definizione degli invarianti (Step 6), i livelli di assurance (Step 10), gli oracoli indipendenti (Step 11, 21) e il catalogo delle discrepanze (Step 22).
 4. **Concetti Fondamentali e Terminologia**: Il flusso concettuale corretto (`EVIDENCE -> EVIDENCE ASSESSMENT -> ASSURANCE STATE -> DECISION GATE -> ADMIT / BLOCK / HOLD / ESCALATE`), le disuguaglianze epistemiche e la terminologia operativa.
 5. **Teoria Completa dei Decision Gates**: Il modello degli stati decisionali, la gestione dell'incertezza, la propagazione del dubbio probatorio e la distinzione tra stati di verifica e verdetti d'azione.
-6. **Distinzioni Concettuali ed Epistemiche Critiche**: Test superato vs Proprietà dimostrata; Pipeline verde vs Evidenza sufficiente; Volume probatorio vs Sufficienza probatoria.
+6. **Distinzioni concettuali critiche**: Test superato vs Proprietà dimostrata; Pipeline verde vs Evidenza sufficiente; Volume probatorio vs Sufficienza probatoria.
 7. **Modello logico di valutazione delle evidenze**: Riuso del modello concettuale dello Step 21 (`A_ach(E, I(E)) < A_req(R) -> NO-GO`), principio di non-compensazione e modello didattico vettoriale.
 8. **Tracciabilità nel Decision Gate**: Il costrutto didattico della tracciabilità tridimensionale (Requisito-Evidenza-Discrepanza).
 9. **Esempio Pratico e Didattica del Codice**: Implementazione di un motore di gate deterministico con spiegazione concettuale per non programmatori.
@@ -19965,11 +19966,11 @@ L'obiettivo dello Step 23 è formalizzare e costruire **Evidence-Based Decision 
 
 Un Decision Gate Basato sull'Evidenza non è un semplice script che arresta il build su un'eccezione di runtime. È una **barriera decisionale, probatoria e architetturale** che impedisce la transizione di un componente software verso ambienti ad autorità, rischio o blast radius superiore a meno che non venga esibito un *Dossier di Evidenze* conforme a criteri predeterminati di:
 1. Completezza rispetto alle proprietà critiche e agli invarianti (Step 6 e 10);
-2. Indipendenza epistemica degli oracoli di verifica (Step 11 e 21);
+2. indipendenza delle prove degli oracoli di verifica (Step 11 e 21);
 3. Esaurimento controllato del Discrepancy Budget (Step 22);
 4. Rilevazione e gestione esplicita degli stati di incertezza informativa (`UNKNOWN`).
 
-> Vedi: [⚖ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa) per verificare come il dossier probatorio del Gate (`validate_evidence.py`) costituisca la base tecnica per la documentazione tecnica obbligatoria dell'Art. 11 dell'EU AI Act e del controllo B.6 della ISO 42001.
+> Vedi: [◫ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa) per verificare come il dossier probatorio del Gate (`validate_evidence.py`) costituisca la base tecnica per la documentazione tecnica obbligatoria dell'Art. 11 dell'EU AI Act e del controllo B.6 della ISO 42001.
 
 ---
 
@@ -20150,7 +20151,7 @@ Dalla combinazione degli stati scaturiscono quattro azioni operative:
 
 ---
 
-### 6. Distinzioni Concettuali ed Epistemiche Critiche
+### 6. Distinzioni concettuali critiche
 
 Per evitare errori interpretativi sistematici, il valutatore del gate deve padroneggiare queste distinzioni:
 
@@ -20172,7 +20173,7 @@ Per formalizzare la decisione senza ricorrere a soglie arbitrarie, riutilizziamo
 
 Definiamo:
 - A_req(R): Livello di assurance qualitativa formalmente richiesto dal profilo di rischio R del componente (Step 2 e Step 10).
-- A_ach(E, I(E)): Livello di assurance effettivamente raggiunto dal corpo di evidenze E, ponderato in base all'indice di indipendenza epistemica I(E).
+- A_ach(E, I(E)): Livello di assurance effettivamente raggiunto dal corpo di evidenze E, ponderato in base all'indice di indipendenza delle prove I(E).
 
 La regola di arresto categorico del Decision Gate è:
 
@@ -20338,7 +20339,7 @@ class EvidenceGateEngine:
             self.log_record(f"ARRESTO NO-GO: Evidenza per {claim_id} non riferita al commit in esame!")
             return "NO-GO"
 
-        # 2. Verifica dell'Indipendenza Epistemica dell'Oracolo
+        # 2. Verifica dell'indipendenza delle prove dell'Oracolo
         # Se il test è stato generato dallo stesso LLM che ha scritto il codice, il punteggio è basso.
         ind_score = evidence.get("oracle_independence_score", 0.0)
         min_ind = rule.get("min_independence", 1.0)
@@ -20934,7 +20935,7 @@ I punti fermi da ricordare sono:
 3. **Prerequisiti**: Il verdetto favorevole del Decision Gate (Step 23), la disponibilità del Review Dossier e la gestione formale delle discrepanze rilevanti (Step 22) secondo le policy di assurance.
 4. **Concetti Fondamentali e Terminologia**: La catena epistemica centrale, le disuguaglianze vincolanti, l'Approvazione Formale, la Responsabilità Epistemica, il Fascicolo di Revisione (*Review Dossier*), il Principio dei Quattro Occhi (*Two-Person Integrity*) e la Capacità di Ispezione Cognitiva.
 5. **Teoria Completa della Revisione Umana di Codice Assistito da LLM**:
-6. **Distinzioni Concettuali ed Epistemiche Critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione Logico-Epistemica dell'Atto di Approvazione**: Modello qualitativo dell'atto di approvazione. La catena di distinzioni: `COMPETENCE != AUTHORITY`, `AUTHORITY != INDEPENDENCE`, `INDEPENDENCE != CORRECTNESS`, `APPROVAL != PROOF`. Principio di non-delega della responsabilità decisionale.
 8. **Tracciabilità Verificabile nell'Approvazione**: Collegamento verificabile tra identità del revisore, versione esaminata, evidenze del gate e decisione finale.
 9. **Esempio Pratico e Didattica del Processo**
@@ -21160,7 +21161,7 @@ L'approvazione formale non è una dichiarazione di infallibilità scientifica. �
 
 ---
 
-### 6. Distinzioni Concettuali ed Epistemiche Critiche
+### 6. Distinzioni concettuali critiche
 
 La mancata comprensione delle seguenti distinzioni degrada la revisione umana a un rituale inefficace:
 
@@ -21793,7 +21794,7 @@ L'approvazione dello Step 24 non autorizza la fiducia cieca: autorizza esclusiva
 3. **Prerequisiti e Condizioni di Applicabilità**: Il verdetto favorevole del Decision Gate (Step 23), l'approvazione formale (Step 24) e il principio di proporzionalità nell'adozione di Staging, Canary e Feature Flag.
 4. **Concetti Fondamentali e Catena Epistemica**: La sequenza concettuale dell'esercizio controllato, i criteri di validità dell'osservazione operativa, le sette disuguaglianze dell'in-vivo testing, l'ambiente di Staging, la Canary Release, i Feature Flag e il Blast Radius.
 5. **Teoria Completa dell'Esercizio Controllato**
-6. **Distinzioni Concettuali ed Epistemiche Critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione Logico-Epistemica del Rilascio Progressivo**: Modello qualitativo del raggio d'impatto e predicato di promozione del Canary.
 8. **Tracciabilità delle Configurazioni di Rilascio**: Collegamento verificabile tra versione del codice, manifesti di configurazione, popolazioni target, finestre temporali e criteri di stop.
 9. **Esempi Pratici e Didattica del Codice per Non Programmatori**
@@ -21980,7 +21981,7 @@ Il superamento dei test in Staging costituisce un'evidenza necessaria per dimost
 
 Un errore comune nell'adozione delle canary release consiste nel quantificare l'esposizione unicamente come una percentuale di traffico di rete (es. "impostiamo il canary al 2%").
 
-Il valore epistemico e la sicurezza di un Canary non dipendono da un singolo parametro numerico, ma da un **vettore di dimensionamento**:
+Il valore probatorio e la sicurezza di un Canary non dipendono da un singolo parametro numerico, ma da un **vettore di dimensionamento**:
 
 ```text
 Dimensionamento Canary = [ Popolazione, Rappresentativita', Durata, Proprieta' Sollecitate, Frequenza Eventi ]
@@ -22062,7 +22063,7 @@ La gestione di questo limite impone la separazione rigorosa delle migrazioni tra
 
 ---
 
-### 6. Distinzioni Concettuali ed Epistemiche Critiche
+### 6. Distinzioni concettuali critiche
 
 Confondere questi concetti genera una falsa percezione di controllo durante la fase di rilascio:
 
@@ -22470,7 +22471,7 @@ EVIDENZA PRE-RILASCIO (Step 16-21)            EVIDENZA TELEMETRICA (Step 25-26)
 - Forte rischio di bias correlato con l'LLM   - Complementare rispetto ai test
                                                        |
                                                        v
-                   VALUTAZIONE DELL'INDIPENDENZA EPISTEMICA:
+                   VALUTAZIONE DELL'indipendenza delle prove:
     La telemetria è realmente indipendente solo se gli strumenti di monitoraggio,
     le sonde e gli invarianti NON condividono le medesime librerie, filtri o 
     assunzioni cieche introdotte nel codice generato dall'LLM.
@@ -22667,7 +22668,7 @@ L'ingresso del software assistito da Large Language Models nell'ambiente operati
 3. **Prerequisiti**: Il collegamento con gli Invarianti Critici (Step 6), i Livelli di Assurance (Step 10), i Criteri del Decision Gate (Step 23) e la topologia di rilascio controllato (Step 25).
 4. **Concetti Fondamentali e Terminologia**
 5. **Teoria Completa dell'Osservabilità nel Software Assistito da LLM**
-6. **Distinzioni Concettuali ed Epistemiche Critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione Logico-Epistemica dell'Osservabilità**
 8. **La Catena della Trasformazione Telemetrica e Tracciabilità**: Dal sistema alla decisione di assurance: `SYSTEM -> INSTRUMENTATION -> TELEMETRY -> OBSERVATION -> INTERPRETATION -> EVIDENCE -> ASSURANCE DECISION`. Tracciabilità bidirezionale dei segnali.
 9. **Esempio Pratico e Didattica del Codice per Non Programmatori**
@@ -22899,7 +22900,7 @@ La telemetria non deve dipendere dall'accuratezza del codice osservato: deve ess
 
 ---
 
-### 6. Distinzioni Concettuali ed Epistemiche Critiche
+### 6. Distinzioni concettuali critiche
 
 Per evitare trappole di interpretazione durante l'esercizio operativo, il valutatore deve governare queste distinzioni:
 
@@ -23632,7 +23633,7 @@ Un principio cardine del manuale impone di non confondere la separazione fisica 
 
 | STRUMENTAZIONE SEPARATA != EVIDENZA INDIPENDENTE |
 | :--- |
-| Collocare una sonda telemetrica all'esterno del codice (es. in un middleware, in un sidecar o in un proxy) è una condizione necessaria, ma NON SUFFICIENTE a garantire l'indipendenza epistemica dell'evidenza. |
+| Collocare una sonda telemetrica all'esterno del codice (es. in un middleware, in un sidecar o in un proxy) è una condizione necessaria, ma NON SUFFICIENTE a garantire l'indipendenza delle prove dell'evidenza. |
 
 La telemetria di una sonda non è indipendente se:
 - La sonda adotta la medesima espressione regolare malformata o la stessa specifica errata fornita all'LLM che ha generato il codice;
@@ -23838,7 +23839,7 @@ L'osservabilità non è un'attività accessoria da delegare passivamente all'inf
 - **4. Concetti fondamentali: dal dato grezzo all'azione umana**
 - **5. Terminologia tecnica e definizioni operative**
 - **6. Teoria completa: architettura del sistema di allarme e dei runbook**
-- **7. Distinzioni concettuali ed epistemiche critiche**
+- **7. Distinzioni concettuali critiche**
 - **8. Formalizzazione (Modello matematico didattico)**
 - **9. Esempi pratici: regole di allarme e runbook verificabili**
 - **10. Controesempi: il rumore operativo, l'under-alerting e le procedure distruttive**
@@ -24024,7 +24025,7 @@ Se un runbook omette anche solo una di queste dimensioni (ad esempio, omette i p
 
 ---
 
-### 7. Distinzioni concettuali ed epistemiche critiche
+### 7. Distinzioni concettuali critiche
 
 La comprensione dell'esercizio controllato richiede l'interiorizzazione di una serie di disuguaglianze assiomatiche. Confondere questi termini genera gravi errori di giudizio e porta ad attribuire una falsa sicurezza all'infrastruttura di monitoraggio.
 
@@ -24747,7 +24748,7 @@ Dispositivo logico distribuito che intercetta le comunicazioni verso una risorsa
 - **4. Concetti fondamentali: la gestione attiva della degradazione e del fallimento**
 - **5. Terminologia tecnica e definizioni operative**
 - **6. Teoria completa: tassonomia dei meccanismi di contenimento e ripristino**
-- **7. Distinzioni concettuali ed epistemiche critiche**
+- **7. Distinzioni concettuali critiche**
 - **8. Formalizzazione (Modello matematico didattico)**
 - **9. Esempi pratici: architetture resilienti e verificabili**
 - **10. Controesempi: il falso ripristino e il collasso indotto**
@@ -25006,7 +25007,7 @@ Per comprendere come un Circuit Breaker ben progettato rientri in esercizio senz
 
 ---
 
-### 7. Distinzioni concettuali ed epistemiche critiche
+### 7. Distinzioni concettuali critiche
 
 L'ingegneria del recupero richiede il superamento delle illusioni cognitive in cui l'esistenza di un automatismo viene scambiata per la risoluzione effettiva del rischio.
 
@@ -25888,7 +25889,7 @@ L'esercizio controllato ha dimostrato che il sistema sa sopravvivere al guasto c
 3. **Prerequisiti**
 4. **Concetti fondamentali e glossario terminologico**
 5. **Teoria dell'analisi post-deployment: la realtà operativa come fonte di evidenza**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione multidimensionale: deviazioni, severità, blast radius e rilevabilità**
 8. **Metodologia operativa: Blameless Post-Mortem e responsabilità sistemica**
 9. **Conservazione dell'evidenza: immutabilità, integrità semantica e completezza dell'audit trail**
@@ -26086,7 +26087,7 @@ ASSURANCE UPDATE (Aggiornamento di proprietà, test e modelli di rischio)
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 Per evitare inferenze errate durante l'analisi post-deployment, è necessario mantenere rigorosamente separate le seguenti nozioni:
 
@@ -26280,7 +26281,7 @@ DOCUMENTO DI POST-MORTEM DI ASSURANCE
 
 ### 9. Conservazione dell'evidenza: immutabilità, integrità semantica e completezza dell'audit trail
 
-Un'analisi post-deployment è rigorosa solo nella misura in cui poggia su evidenze certe e verificabili. Una manipolazione, perdita o distorsione dei dati telemetrici distrugge il valore epistemico di qualsiasi deduzione successiva.
+Un'analisi post-deployment è rigorosa solo nella misura in cui poggia su evidenze certe e verificabili. Una manipolazione, perdita o distorsione dei dati telemetrici distrugge il valore probatorio di qualsiasi deduzione successiva.
 
 #### DIMENSIONI DELLA QUALITÀ DELL'EVIDENZA FORENSE
 
@@ -26631,7 +26632,7 @@ L'evidenza post-deployment non è automaticamente indipendente solo perché prov
 
 #### LIVELLI DI CORRELAZIONE DELL'EVIDENZA TELEMETRICA
 
-| Configurazione telemetrica | Descrizione architetturale | Grado di Indipendenza Epistemica |
+| Configurazione telemetrica | Descrizione architetturale | Grado di indipendenza delle prove |
 | :--- | :--- | :--- |
 | **Correlazione Massima**<br />(Intra-Process) | La telemetria applicativa (es. logger) condivide lo stesso thread, memoria e stack del codice generato dall'LLM. | **NULLA (Correlazione totale)**<br />Se il runtime entra in deadlock o esaurisce la memoria, il logger non scriverà nulla. |
 | **Correlazione Parziale**<br />(Sidecar / Host-Level) | La telemetria viene raccolta da un agent separato sullo stesso nodo host (es. daemon che legge da socket o file su disco locale). | **DEBOLE / MEDIA**<br />Isola i blocchi a livello di processo, ma soffre della saturazione di I/O o CPU dell'host. |
@@ -26932,7 +26933,7 @@ Cosa accade se lo STEP 29 viene omesso o condotto superficialmente:
 3. **Prerequisiti**
 4. **Concetti fondamentali e glossario terminologico**
 5. **Teoria del Risk Register e della Knowledge Base nell'Assurance**
-6. **Distinzioni concettuali ed epistemiche critiche**
+6. **Distinzioni concettuali critiche**
 7. **Formalizzazione: modellazione parametrica del rischio, efficacia delle mitigazioni e limiti dei modelli**
 8. **Metodologia operativa: il ciclo vitale del rischio e della conoscenza**
 9. **Schemi strutturati di Risk Item e Knowledge Entry**
@@ -27111,7 +27112,7 @@ Il rischio transita allo stato di "governato" unicamente quando la catena causal
 
 ---
 
-### 6. Distinzioni concettuali ed epistemiche critiche
+### 6. Distinzioni concettuali critiche
 
 Per evitare confusioni di governance, l'analisi del rischio esige una chiara demarcazione tra categorie troppo spesso sovrapposte:
 
@@ -27750,7 +27751,7 @@ Anti-Pattern                   Descrizione operativa                          Co
 
 ### 15. Criteri di indipendenza e proporzionalità nella validazione delle voci di rischio
 
-La convalida delle voci di rischio e delle relative mitigazioni deve rispettare i principi di indipendenza epistemica (STEP 11 e STEP 13), modulandoli secondo il principio di proporzionalità al rischio (STEP 27).
+La convalida delle voci di rischio e delle relative mitigazioni deve rispettare i principi di indipendenza delle prove (STEP 11 e STEP 13), modulandoli secondo il principio di proporzionalità al rischio (STEP 27).
 
 #### 15.1 Proporzionalità dell'indipendenza richiesta
 
@@ -28138,7 +28139,7 @@ Il flusso operativo dell'assurance trasforma l'evidenza sul campo in protezione 
 4. **Concetti fondamentali e catena concettuale centrale**
 5. **Terminologia tecnica essenziale**
 6. **Teoria completa dell'analisi di impatto**
-7. **Distinzioni concettuali ed epistemiche critiche**
+7. **Distinzioni concettuali critiche**
 8. **Formalizzazione dell'impatto e del raggio di propagazione**
 9. **Esempi pratici: modifica apparentemente locale e propagazione semantica**
 10. **Controesempi: quando una modifica apparentemente sicura può rendere non più applicabile parte dell'assurance**
@@ -28346,7 +28347,7 @@ Questa è la dimensione in cui si valuta il perimetro probatorio:
 
 ---
 
-### 7. Distinzioni concettuali ed epistemiche critiche
+### 7. Distinzioni concettuali critiche
 
 L'esecuzione rigorosa della Change Impact Analysis impone di non confondere coppie di concetti superficialmente simili. Confondere questi concetti produce falle di sicurezza, regressioni silenti e falsa fiducia nel sistema:
 
@@ -28993,7 +28994,7 @@ Un'analisi di impatto rigorosa non si accontenta di verificare se il codice modi
 4. **Concetti fondamentali e catena concettuale della Periodic Review**
 5. **Terminologia tecnica essenziale**
 6. **Teoria completa della revisione periodica e dell'audit di assurance**
-7. **Distinzioni concettuali ed epistemiche critiche**
+7. **Distinzioni concettuali critiche**
 8. **Formalizzazione della divergenza di contesto e dell'adeguatezza delle evidenze**
 9. **Esempi pratici: divergenza contestuale e audit di conformità vs assurance tecnica**
 10. **Controesempi: quando il sistema non cambia ma il contesto invalida l'evidenza**
@@ -29031,7 +29032,7 @@ La **Periodic Review (Revisione periodica e audit)** è il processo sistematico,
 
 L'obiettivo didattico di questo capitolo è insegnare al lettore a progettare, eseguire e valutare audit periodici e revisioni di assurance, sottraendosi alla falsa sicurezza del "cruscotto verde" e istituendo un controllo retrospettivo capace di intercettare la divergenza contestuale prima che si trasformi in incidente operativo, danno economico o violazione normativa.
 
-> Vedi: [⚖ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa) per le verifiche di adeguatezza periodica e il monitoraggio post-commercializzazione (*Post-Market Monitoring* prescritto dall'Art. 72 dell'EU AI Act e dalla Clausola 9 di ISO 42001).
+> Vedi: [◫ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa) per le verifiche di adeguatezza periodica e il monitoraggio post-commercializzazione (*Post-Market Monitoring* prescritto dall'Art. 72 dell'EU AI Act e dalla Clausola 9 di ISO 42001).
 
 ---
 
@@ -29185,7 +29186,7 @@ Un audit efficace deve integrare entrambi gli aspetti: la conformità documental
 
 ---
 
-### 7. Distinzioni concettuali ed epistemiche critiche
+### 7. Distinzioni concettuali critiche
 
 La conduzione rigorosa di una Periodic Review impone di padroneggiare le seguenti distinzioni concettuali ed epistemiche:
 
@@ -29482,7 +29483,7 @@ L'impiego degli LLM durante l'audit è ammissibile unicamente come supporto oper
 #### Cosa un LLM NON PUÒ fare (Limiti invalicabili)
 
 - **Generazione del report != Esecuzione dell'audit:** Redigere un testo articolato che descrive lo stato del sistema non equivale ad aver verificato empiricamente gli invarianti di quel sistema.
-- **Audit di se stesso o di modelli correlati:** Un LLM non possiede indipendenza epistemica per giudicare la correttezza o l'assenza di allucinazioni di output generati da se stesso o da modelli analoghi privi di oracolo deterministico.
+- **Audit di se stesso o di modelli correlati:** Un LLM non possiede indipendenza delle prove per giudicare la correttezza o l'assenza di allucinazioni di output generati da se stesso o da modelli analoghi privi di oracolo deterministico.
 - **Accertamento dello stato di fatto:** Un LLM non può verificare se le procedure fisiche di sicurezza siano rispettate dal personale o se l'infrastruttura di rete reale corrisponda a quella descritta nella documentazione.
 
 ---
@@ -29520,7 +29521,7 @@ Affinché un'evidenza di audit possieda autentico valore probatorio, deve essere
    L'audit impiega strumenti, ambienti di test e golden dataset isolati dalla pipeline CI.
                  |
                  v
-   [ 4. Indipendenza Epistemica ]
+   [ 4. indipendenza delle prove ]
    Gli oracoli derivano direttamente da fonti primarie e invarianti di dominio,
    mai dalle descrizioni comportamentali o spiegazioni fornite dai creatori del sistema.
 ```
@@ -29528,7 +29529,7 @@ Affinché un'evidenza di audit possieda autentico valore probatorio, deve essere
 - **Indipendenza Organizzativa:** L'auditor non deve subire pressioni legate alla velocità di rilascio, alla redditività immediata del prodotto o alla valutazione gerarchica da parte dei responsabili di progetto.
 - **Indipendenza Procedurale:** I criteri di superamento dell'audit devono essere prefissati e vincolanti; non possono essere rinegoziati a posteriori per accomodare anomalie emerse durante l'ispezione.
 - **Indipendenza Tecnica:** L'auditor non deve eseguire i test riutilizzando gli script o i mock configurati dagli sviluppatori; deve utilizzare ambienti di verifica segregati e test harness indipendenti.
-- **Indipendenza Epistemica:** L'accertamento della verità di una proprietà deve poggiare su oracoli autorevoli esterni (leggi, standard fisici, dimostrazioni formali), rifiutando la circolarità basata sulle dichiarazioni di intenti del team o sulle spiegazioni degli LLM.
+- **indipendenza delle prove:** L'accertamento della verità di una proprietà deve poggiare su oracoli autorevoli esterni (leggi, standard fisici, dimostrazioni formali), rifiutando la circolarità basata sulle dichiarazioni di intenti del team o sulle spiegazioni degli LLM.
 
 ---
 
@@ -29683,7 +29684,7 @@ Lo stato decisionale è tassativamente **`NO-GO`** per l'elaborazione autonoma, 
 
 **1. Fallacie, vizi di indipendenza e anti-pattern:**
 - **Audit Cerimoniale e Report Compiacente:** L'ingegnere ha delegato l'audit a un LLM, scambiando un testo ben formattato per una verifica empirica (`LLM-GENERATED REPORT != AUDIT EVIDENCE`).
-- **Assenza di Indipendenza Epistemica e Tecnica:** Il modello linguistico è stato interrogato con un prompt orientato alla conferma (*sycophancy*), senza impiegare test di mutazione, verifiche formali o oracoli indipendenti.
+- **Assenza di indipendenza delle prove e Tecnica:** Il modello linguistico è stato interrogato con un prompt orientato alla conferma (*sycophancy*), senza impiegare test di mutazione, verifiche formali o oracoli indipendenti.
 - **Grave Debito Cognitivo:** L'ingegnere responsabile non comprende il funzionamento del codice di gestione delle autorizzazioni (`GENERATION != COMPREHENSION`). L'organizzazione ha perso il controllo epistemico sulle proprietà di accesso ai propri dati.
 
 **2. Stato epistemico del rischio di revoca privilegi:**
@@ -29759,7 +29760,7 @@ L'audit periodico non è un atto burocratico di conformità formale, ma l'eserci
 4. **Concetti fondamentali e catena concettuale della chiusura**
 5. **Terminologia tecnica essenziale**
 6. **Teoria completa della chiusura, archiviazione e capitalizzazione**
-7. **Distinzioni concettuali ed epistemiche critiche**
+7. **Distinzioni concettuali critiche**
 8. **La struttura dell'Assurance Closure Package e la formalizzazione dell'integrità**
 9. **Esempi pratici: costruzione del manifesto crittografico di chiusura**
 10. **Controesempi: il progetto chiuso per abbandono e l'amnesia epistemica**
@@ -29941,7 +29942,7 @@ Le lezioni apprese non sono "leggi universali immutabili", ma **ipotesi empirich
 
 ---
 
-### 7. Distinzioni concettuali ed epistemiche critiche
+### 7. Distinzioni concettuali critiche
 
 La chiusura dell'assurance richiede il rigoroso rispetto delle seguenti tredici distinzioni concettuali:
 
@@ -30322,7 +30323,7 @@ Lo STEP 33 chiude formalmente l'anello dell'intero manuale di assurance:
 ```text
                      IL CICLO COMPLETO DI ASSURANCE DEL SOFTWARE
                      
-   [ PARTE I: Fondamenti Epistemici e Decisionali (Step 1 - 12) ]
+   [ PARTE I: Fondamenti metodologici e decisionali (Step 1 - 12) ]
    (Definizione del problema, classificazione rischi, requisiti, invarianti, tracciabilita')
                                 |
                                 v
@@ -32688,7 +32689,7 @@ def archivia(nome_file, contenuto):
 
 > [!TIP]
 > ☞ Per ogni riga, l'esito ammesso è uno di tre. **CHIARO**: so spiegare con parole mie che cosa fa e perché è sicura. **UNKNOWN**: non so. **NO-GO**, in due varianti che non vanno confuse: *per difetto accertato* (ho trovato l'errore: si risolve correggendo) oppure *per rischio non verificato* (una riga che tocca il mondo esterno è rimasta UNKNOWN: si risolve con una prova). Il primo è un fatto, il secondo una mancanza di prove; entrambi bloccano il via libera. Dichiarare «non capisco questa riga, quindi non la approvo» non è ignoranza: è rigore ingegneristico. Ciò che non si comprende non si firma.  
-> Vedi la **Tassonomia Epistemica a 5 Stati** dello Step 5 e il valore di **`UNKNOWN` come virtù di assurance** (Step 1, Step 8, Step 24).
+> Vedi la **Tassonomia delle Assunzioni nel Software Assistito da LLM** dello Step 5 e il valore di **`UNKNOWN` come virtù di assurance** (Step 1, Step 8, Step 24).
 
 ---
 
@@ -32708,7 +32709,7 @@ Non è un linguaggio e le quattro colonne non valgono: vedi la Sezione 8.
 
 **Come riconoscere ciò che il computer ignora (i commenti).**  
 Un **commento** è una parte di testo che il computer salta del tutto durante l'esecuzione, come se non esistesse. Ricordalo per due motivi: una frase rassicurante scritta in un commento non prova nulla e non esegue alcun controllo, mentre una riga di sicurezza con il simbolo di commento davanti (per esempio `# verifica_permessi()`) è una guardia **spenta**, anche se continui a leggerla sullo schermo. Fuori dalle virgolette del testo (come in `"https://..."`), i simboli cambiano da un linguaggio all'altro:
-- **Python:** tutto ciò che segue `#` fino a fine riga; inoltre i blocchi descrittivi isolati tra `"""..."""` (spesso all'inizio di file o funzioni).
+- **Python:** tutto ciò che segue `#` fino a fine riga; inoltre i blocchi descrittivi tra `"""..."""` (spesso all'inizio di file o funzioni), **ma solo se compaiono isolati** (se invece seguono `=` come in `query = """..."""`, oppure stanno tra parentesi come in `invia("""...""")`, sono testo reale usato dal programma, non commenti).
 - **JavaScript:** tutto ciò che segue `//` fino a fine riga, oppure tutto ciò che è racchiuso tra `/*` e `*/` su una o più righe.
 - **Bash:** tutto ciò che segue `#` fino a fine riga (unica eccezione: la prima riga `#!/bin/bash`, che indica quale interprete usare).
 - **PowerShell:** tutto ciò che segue `#` fino a fine riga, oppure tutto ciò che è racchiuso tra `<#` e `#>` su più righe.
@@ -32717,29 +32718,29 @@ Un **commento** è una parte di testo che il computer salta del tutto durante l'
 
 **① INGRESSO (Source)**: ciò che entra, dati e codice altrui  
 
-| Costrutto | Python | JavaScript / Node.js | Bash (POSIX Shell) | PowerShell |
+| Costrutto | Python | JavaScript / Node.js | Bash | PowerShell |
 |---|---|---|---|---|
 | **Funzione e argomenti** (blocco di istruzioni con un nome, che riceve dati dall'esterno; definirla non la esegue finché non viene richiamata) | `def totale(prezzo, qta):` Il corpo è rientrato (indentato) | `function totale(prezzo, qta) {` oppure `const totale = (prezzo, qta) => {` Corpo tra graffe | `totale() {` Gli argomenti non hanno nome: sono `$1`, `$2`… | `function Totale { param($Prezzo, $Qta)` I parametri possono avere tipo e vincoli |
 | **Valore assente o vuoto** (il «niente»: quando un dato manca) | `None`. Anche `""` e `0` contano come «falsi» in un `if`: `if not x` non distingue lo zero dall'assenza | `null` e `undefined` sono due «niente» diversi. `dato \|\| 10` scarta anche uno `0` legittimo | Il «niente» non esiste: senza `set -u`, una variabile non impostata vale testo vuoto. `${VAR:-0}` la sostituisce in silenzio | `$null`. Anche `""` e `0` sono «falsi» in `if ($x)`, quindi il controllo non distingue assenza e zero |
-| **Conversione di tipo** (*casting*: forzare un dato da un tipo all'altro, ad esempio da testo a numero) | `int("abc")` solleva un errore; `int(3.7)` dà `3`, scartando i decimali senza avviso | Conversioni *implicite*: `"5" * 2` dà `10`, `"5" + 2` dà `"52"`. `Number("abc")` dà `NaN`; `parseInt("12abc")` dà `12` | Tutto è testo. Dentro `$(( ))` una parola non numerica può valere 0 senza errore | `[int]"abc"` solleva un errore; `[int]3.7` dà `4`: arrotonda (sui casi a metà, al numero pari: `[int]2.5` dà `2`) invece di scartare i decimali come fa Python. Decide il termine di sinistra: `"5" + 2` dà `"52"`, `2 + "5"` dà `7` |
+| **Conversione di tipo** (*casting*: forzare un dato da un tipo all'altro, ad esempio da testo a numero) | `int("abc")` solleva un errore; `int(3.7)` dà `3`, scartando i decimali senza avviso | Conversioni *implicite*: `"5" * 2` dà `10`, `"5" + 2` dà `"52"`. `Number("abc")` dà `NaN` (*Not a Number*, «non-numero»: segnala che il risultato non è un numero valido); `parseInt("12abc")` dà `12` | Tutto è testo. Dentro `$(( ))` una parola non numerica può valere 0 senza errore | `[int]"abc"` solleva un errore; `[int]3.7` dà `4`: arrotonda (sui casi a metà, al numero pari: `[int]2.5` dà `2`) invece di scartare i decimali come fa Python. Decide il termine di sinistra: `"5" + 2` dà `"52"`, `2 + "5"` dà `7` |
 | **Importazione di librerie** (insiemi di funzioni scritte da altri, che il programma incorpora) | `import requests`, `from x import y` | `require("express")`, `import ... from "..."` | `source file`, e programmi esterni (`curl`, `jq`) che si presume installati | `Import-Module X`, e `. .\script.ps1` (carica un altro script) |
 
 **② TRASFORMAZIONE e flusso di controllo** (in memoria)
 
-| Costrutto | Python | JavaScript / Node.js | Bash (POSIX Shell) | PowerShell |
+| Costrutto | Python | JavaScript / Node.js | Bash | PowerShell |
 |---|---|---|---|---|
-| **Numeri e denaro** | `float` è impreciso: `0.1 + 0.2` dà `0.30000000000000004`. Sicuro: `Decimal("0.10")` | Ogni numero è un `Number` binario: `0.1 + 0.2 !== 0.3`. Sicuro: interi in centesimi | Solo interi: `$((10/3))` dà `3`, il resto sparisce senza avviso. I decimali passano da programmi esterni che trattano testo | `1.5` è un `[double]` (binario, impreciso). Sicuro: `[decimal]` o suffisso `d`, come `0.10d` |
+| **Numeri e denaro** | `float` (numero decimale binario approssimato) è impreciso: `0.1 + 0.2` dà `0.30000000000000004`. Sicuro: `Decimal("0.10")` | Ogni numero è un `Number` binario: `0.1 + 0.2 !== 0.3`. Sicuro: interi in centesimi | Solo interi: `$((10/3))` dà `3`, il resto sparisce senza avviso. I decimali passano da programmi esterni che trattano testo | `1.5` è un `[double]` (binario, impreciso). Sicuro: `[decimal]` o suffisso `d`, come `0.10d` |
 | **Condizioni** (`if / else`: «se… altrimenti…», il programma sceglie una strada) | `if x > 0:` poi `elif`, `else:` | `if (x > 0) { } else { }`. Attenzione: `==` converte i tipi prima di confrontare (`"5" == 5` è vero), `===` no | `if [ "$x" -gt 0 ]; then … fi` Spazi e virgolette sono obbligatori: se mancano, il test cambia significato o si rompe. Si chiude con `fi` | `if ($x -gt 0) { } else { }` Operatori col trattino: `-gt` (maggiore), `-eq` (uguale), `-lt` (minore) |
 | **Cicli e ripetizioni** (eseguire le stesse istruzioni per ogni elemento o finché vale una condizione) | `for x in lista:` e `while condizione:`. Attenzione a `while True:`: senza un'uscita sicura (`break`, `return`) gira all'infinito | `for (const x of lista) { }`, `lista.forEach(...)`, `while (...) { }`. Un ciclo senza uscita sicura o con chiamate esterne non limitate può bloccare o saturare il servizio | `for f in ...; do ... done` e `while ...; do ... done`. Se dentro il ciclo mancano le virgolette su `"$f"`, un nome con spazi spezza il comando | `foreach ($x in $lista) { }`, `while (...) { }`, o a catena con `| ForEach-Object { }`. Ripetizioni su file o rete vanno protette con limiti e gestione degli errori |
-| **Cattura degli errori** (la «botola») | `try:` … `except Exception:` | `try { }` `catch (e) { }` | Non esiste `try`: si legge l'esito `$?` o si usa `set -e`, che riduce gli errori ignorati ma ha eccezioni (non scatta, per esempio, dentro la condizione di un `if` o in catene con `&&` e `\|\|`). Botole tipiche: `2>/dev/null`, `\|\| true` | `try { } catch { }`, ma gli errori «non terminanti» sfuggono se manca `-ErrorAction Stop`. Botola: `SilentlyContinue` |
+| **Cattura degli errori** (la «botola») | `try:` … `except Exception:` | `try { }` `catch (e) { }` | Non esiste `try`: si legge l'esito `$?` o si usa `set -e`, che riduce gli errori ignorati ma ha eccezioni (non scatta, per esempio, dentro la condizione di un `if` o in catene con `&&` e `\|\|`). Botole tipiche: `2>/dev/null`, `\|\| true` | `try { } catch { }`, ma gli errori «non terminanti» (avvisi dopo i quali lo script prosegue senza entrare nel `catch`) sfuggono se manca `-ErrorAction Stop`. Botola: `SilentlyContinue` |
 | **Concatenazione pericolosa** (qui si annidano le iniezioni) | `"... '" + nome + "'"` oppure `f"... {nome}"` | `"..." + nome` oppure *template literal* (testo con dati incorporati) con `${nome}` | `"... $input"`, percorsi senza virgolette, `eval "... $x"` | `"... $nome"` passato a `Invoke-Expression` |
 
 **③ PUNTO DI IMPATTO (Sink)**: ciò che tocca il mondo
 
-| Costrutto | Python | JavaScript / Node.js | Bash (POSIX Shell) | PowerShell |
+| Costrutto | Python | JavaScript / Node.js | Bash | PowerShell |
 |---|---|---|---|---|
 | **Lettura e scrittura di file** (dati che restano sul disco; sovrascrivere o cancellare di norma non ha «annulla») | `open("f", "w")` azzera il file esistente, `"a"` aggiunge in coda. Cancellare: `os.remove`, `shutil.rmtree` (intera cartella) | `fs.writeFile` sostituisce il contenuto, `fs.appendFile` aggiunge. Cancellare: `fs.rm(..., { recursive: true })` | `>` sovrascrive in silenzio, `>>` aggiunge in coda. Cancellare: `rm`, `rm -rf` | `Set-Content` e `Out-File` sostituiscono, `Add-Content` aggiunge. Cancellare: `Remove-Item -Recurse -Force` |
-| **Comandi di sistema** (lanciati sul computer ospite) | `subprocess.run([...])`, `os.system("...")` | `child_process.exec("...")`, `execSync` | Il comando *è* il linguaggio. Varianti pericolose: `eval`, `bash -c`, backtick, `$(...)` | `& comando`, `Start-Process`, `Invoke-Expression` (alias `iex`) |
+| **Comandi di sistema** (lanciati sul computer ospite) | `subprocess.run([...])` (con `shell=True` diventa interprete di comandi come il terminale), `os.system("...")` | `child_process.exec("...")`, `execSync` | Il comando *è* il linguaggio. Varianti pericolose: `eval`, `bash -c`, backtick (apice inverso `` `...` ``), `$(...)` | `& comando`, `Start-Process`, `Invoke-Expression` (alias `iex`) |
 
 **Come leggere queste tabelle.** Non devi capire ogni cella, e non devi ricordare la sintassi. Leggi **per riga**: ogni riga è un'idea sola, scritta in quattro modi. Il testo in `carattere a spaziatura fissa` è come l'idea appare nel codice; il testo normale spiega perché conta. Le espressioni «senza avviso», «in silenzio», «scarta» segnalano le trappole: sono le celle più importanti. Le tre fasce (INGRESSO, TRASFORMAZIONE, PUNTO DI IMPATTO) richiamano la triade della Sezione 1: se in una fascia non sai da dove cominciare, parti dall'ultima, quella che tocca il mondo.
 
@@ -32760,13 +32761,13 @@ In 60 secondi, anche su un file di 500 righe, la ricerca testuale (Ctrl+F su Win
 |---|---|---|
 | **A. Botole** (nascondono i guasti) | Python: `except`, `pass`. JavaScript: `catch`, `.catch(`. Bash: `2>/dev/null`, `set +e`. PowerShell: `SilentlyContinue`, `-ErrorAction` | Che cosa c'è dentro? Il guasto viene registrato, segnalato o ri-lanciato, oppure sparisce e il programma prosegue come se nulla fosse? |
 | **B. Rete senza freni** | `http`, `https`, `fetch`, `request`, `requests.`, `curl`, `Invoke-WebRequest`, `Invoke-RestMethod`, `axios` | Vicino a ogni chiamata c'è un limite di attesa (`timeout`, `--max-time`, `-TimeoutSec`, `AbortSignal`)? Si controlla l'esito prima di usare la risposta? |
-| **C. Porte aperte** | `eval`, `exec`, `system`, `Invoke-Expression`, `iex`, `bash -c`, `sh -c`, `shell=True`, `child_process` | Dentro il comando c'è un dato proveniente dall'esterno, incollato con `+`, `${}`, `$`? Chi ne garantisce il contenuto? |
-| **D. Trappole numeriche** | `float`, `double`, `Number(`, `parseFloat`, `[double]`, `round(` | Il numero rappresenta denaro, quantità contabili, percentuali fiscali? Allora serve un tipo esatto (`Decimal`, `[decimal]`, interi in centesimi) |
+| **C. Porte aperte** | `eval`, `exec`, `system`, `subprocess`, `.query(`, `SELECT`, `Invoke-Expression`, `iex`, `bash -c`, `sh -c`, `shell=True`, `child_process` | Dentro il comando c'è un dato proveniente dall'esterno, incollato con `+`, `${}`, `$`? Chi ne garantisce il contenuto? |
+| **D. Trappole numeriche** | `float`, `double`, `Number(`, `parseFloat`, `[double]`, `round(` | Il numero rappresenta denaro, quantità contabili, percentuali fiscali? Allora serve un tipo esatto (`Decimal`, `[decimal]`, interi in centesimi). **Nota:** in Python e JavaScript un numero scritto col punto (come `0.10`) è già un `float`/`Number` anche senza la parola chiave |
 | **E. Distruzione** | `rm`, `-rf`, `Remove-Item`, `-Force`, `-Recurse`, `DROP`, `TRUNCATE`, `DELETE`, `UPDATE`, `unlink` | Qual è il perimetro? Il percorso è controllato (o, in SQL, esiste un filtro `WHERE` preciso)? Esiste un backup *verificato* prima di modificare o cancellare? |
 | **F. Segreti e dati sensibili** | `password`, `passwd`, `token`, `api_key`, `secret`, `Bearer`; e ciò che va a `print`, `console.log`, `echo`, `Write-Host`, `logging` | C'è una credenziale scritta nel codice (*hard-coded*: incisa nel testo del programma, leggibile da chiunque lo apra)? Un segreto o un dato personale finisce in un registro (*log*) o in una richiesta di rete? |
-| **G. «Scarica ed esegui» e privilegi** | `curl ... \| sh`, `wget ... \| bash`, `Invoke-Expression` (`iex`) applicato a un download, `sudo`, `chmod 777`, `Set-ExecutionPolicy`, `-Verb RunAs` | Il codice esegue qualcosa che ha appena scaricato, senza che nessuno lo abbia letto? Chiede privilegi di amministratore o apre i permessi a tutti? Perché ne ha bisogno? |
-| **H. Dipendenze** | `import`, `from ... import`, `require(`, `source`, `Import-Module` | Ogni nome è codice di altri che nessuno ha letto: esiste davvero, è quello giusto, chi lo ha scelto? |
-| **I. Accessi** | `auth`, `login`, `session`, `role`, `admin`, `permission`, `Authorization`, `cors` | Prima di eseguire l'azione, il codice verifica *chi* chiama (autenticazione) e *se può* farlo su quel dato (autorizzazione)? Oppure ogni chiamante riceve lo stesso trattamento? |
+| **G. «Scarica ed esegui» e privilegi** | \| `sh`, \| `bash` (cerca anche `curl` e `wget` della famiglia B), `Invoke-Expression` (`iex`) vicino a un download, `sudo`, `chmod 777`, `Set-ExecutionPolicy`, `-Verb RunAs` | Il codice esegue qualcosa che ha appena scaricato, senza che nessuno lo abbia letto? Chiede privilegi di amministratore o apre i permessi a tutti? Perché ne ha bisogno? |
+| **H. Dipendenze** | `import` (trova anche `from ... import`), `require(`, `source`, `Import-Module` | Ogni nome è codice di altri che nessuno ha letto: esiste davvero, è quello giusto, chi lo ha scelto? |
+| **I. Accessi** | `auth`, `login`, `session`, `role`, `admin`, `permission`, `Authorization`, `cors` | Prima di eseguire l'azione, il codice verifica *chi* chiama (autenticazione) e *se può* farlo su quel dato (autorizzazione)? Oppure ogni chiamante riceve lo stesso trattamento? (Nota: `cors` regola quali siti esterni possono chiamare il servizio dal browser: un valore `*` apre a tutti) |
 | **J. Segnaposto e codice finto** | `TODO`, `FIXME`, `placeholder`, `mock`, `stub`, `dummy`, `fake` | È lavoro incompleto o simulato lasciato dall'LLM al posto della logica reale? Il codice restituisce un «sì» fisso (`return True`, `return true`) o usa dati inventati? Controlla anche eventuali controlli disattivati con `#` o `//` davanti |
 
 > - *Famiglia F: vedi lo **Step 17 (Secret Scanning)**.*  
@@ -32787,7 +32788,7 @@ Bash ha anche l'idioma `|| true` («se il comando fallisce, fingi di niente»): 
 5. Il risultato è una lista di righe da interrogare, non un giudizio.
 
 > [!TIP]
-> ☞ Attiva l'opzione «parola intera» del campo di ricerca quando cerchi parole molto corte come `sh` o `rm` (`sh` da solo compare in decine di parole innocue come *should* o *hash*); disattivala invece per le voci che contengono simboli come `Number(`, `requests.` o `.catch(`. Attiva anche «maiuscole/minuscole» quando cerchi parole di PowerShell.
+> ☞ Attiva l'opzione «parola intera» del campo di ricerca quando cerchi parole molto corte come `sh` o `rm` (`sh` da solo compare in decine di parole innocue come *should* o *hash*); disattivala invece per le voci che contengono o iniziano con simboli, inclusi i trattini, come `Number(`, `requests.`, `.catch(`, `-rf`, `-Force` o `2>/dev/null`. Attiva anche «maiuscole/minuscole» quando cerchi parole di PowerShell.
 
 > [!WARNING]
 > **⚠** La ricerca testuale è uno **screening**, non una prova. Un comando può essere costruito a pezzi o richiamato con un nome diverso, e una parola trovata non è necessariamente un difetto. Il suo valore è dirti *dove guardare per primo*.
@@ -32798,7 +32799,7 @@ Quattro famiglie (E, F, G e I) meritano qualche riga in più, perché la domanda
 
 **Backup: tre livelli (famiglia E).** «Abbiamo fatto il backup» può voler dire tre cose molto diverse. *Creato*: il file esiste. *Verificato*: è integro e completo (ad esempio si confronta la sua impronta digitale, o *checksum*, con quella dell'originale, oppure lo si apre e si contano i contenuti). *Ripristinabile*: qualcuno ha provato davvero a rimetterlo al suo posto, in un ambiente di prova, e i dati sono tornati utilizzabili. Un codice che prima di una cancellazione si ferma al livello 1 non ha un backup: ha un'ipotesi. Chiedi sempre a quale livello si ferma lo script e quando è stato eseguito l'ultimo ripristino di prova.
 
-**Comandi SQL e file `.sql` (famiglia E).** Quando trovi istruzioni per un database (dentro uno script o in un file `.sql`), leggi prima il verbo iniziale: **`SELECT`** legge, **`INSERT`** aggiunge, **`UPDATE`** modifica, mentre **`DELETE`**, **`TRUNCATE`** e **`DROP`** cancellano righe o intere tabelle. Il guasto più grave e frequente è un `DELETE` o un `UPDATE` **senza la clausola `WHERE`** (il filtro che dice *quali* righe toccare): senza `WHERE`, il comando modifica o cancella **l'intera tabella** in un colpo solo. Prima di approvare uno script che altera dati esistenti, verifica tre cose: che ogni `UPDATE` e `DELETE` abbia un `WHERE` chiaro (meglio se provato prima con un `SELECT` equivalente per vedere quante righe colpisce), che le modifiche siano racchiuse in una **transazione** (`BEGIN` ... `COMMIT`, o `START TRANSACTION`, che annulla tutto se qualcosa fallisce a metà) e che esista un backup verificato.
+**Comandi SQL e file `.sql` (famiglia E).** Quando trovi istruzioni per un database (dentro uno script o in un file `.sql`), leggi prima il verbo iniziale: **`SELECT`** legge, **`INSERT`** aggiunge, **`UPDATE`** modifica (`UPDATE tabella SET ... WHERE ...`), mentre **`DELETE`** (`DELETE FROM tabella WHERE ...`), **`TRUNCATE`** e **`DROP`** cancellano righe o intere tabelle. A differenza di `UPDATE` e `DELETE`, **`TRUNCATE` e `DROP` non ammettono alcun `WHERE`**: per struttura colpiscono sempre l'intera tabella. Il guasto più grave e frequente è un `DELETE` o un `UPDATE` **senza la clausola `WHERE`** (il filtro che dice *quali* righe toccare) — attenzione anche ai commenti SQL (`--` fino a fine riga, oppure `/* ... */`): un filtro scritto come `-- WHERE ...` appare sullo schermo, ma è spento. Senza un `WHERE` attivo, il comando modifica o cancella **l'intera tabella** in un colpo solo. Prima di approvare uno script che altera dati esistenti, verifica tre cose: che ogni `UPDATE` e `DELETE` abbia un `WHERE` chiaro e non commentato (meglio se provato prima con un `SELECT` equivalente per vedere quante righe colpisce), che le modifiche siano racchiuse in una **transazione** (`BEGIN` ... `COMMIT`, o `START TRANSACTION`, con `ROLLBACK` per annullare tutto se qualcosa fallisce a metà) e che esista un backup verificato.
 
 **Segreti: dove vive una credenziale (famiglia F).** Esistono tre luoghi, in ordine crescente di sicurezza. (1) *Scritta nel codice* (*hard-coded*), o in un file di configurazione in chiaro che viaggia con esso: è il caso peggiore, perché finisce in ogni copia, archivio e anteprima del programma; è un NO-GO per difetto. (2) *Variabile d'ambiente* (impostazione esterna al programma, letta all'avvio): meglio, ma resta visibile ad altri processi e talvolta nei registri di diagnostica; accettabile se si sa chi la imposta e il codice non la stampa. (3) *Sistema dedicato di gestione dei segreti* (*secret manager*: una cassaforte con accessi tracciati e sostituzione periodica delle chiavi): nulla da obiettare sul punto, ma resta da controllare che il segreto non venga poi scritto in un registro. Un segreto finito anche una sola volta in un archivio di codice condiviso va considerato compromesso, anche se cancellato subito dopo.
 
@@ -32857,7 +32858,7 @@ try { Copy-Item .\fattura.pdf D:\Archivio -ErrorAction Stop }
 catch { Write-Error $_; throw }
 ```
 
-**Correzione di principio.** Intercettare solo errori *nominati e previsti*, registrarli, e poi segnalarli o ri-lanciarli. In Bash, `set -euo pipefail` riduce gli errori ignorati: in molti casi ferma lo script davanti a un comando fallito, a una variabile non definita e a un guasto dentro una pipeline (catena di comandi collegati da `|`). **Non è una garanzia.** `set -e` ha eccezioni importanti: non scatta, per esempio, nella condizione di un `if`, nelle liste con `&&` e `||`, o dentro comandi richiamati in certi contesti. Non sostituisce il controllo esplicito dell'esito dei comandi critici, che resta compito del codice.
+**Correzione di principio.** Intercettare solo errori *nominati e previsti*, registrarli, e poi segnalarli o ri-lanciarli (nell'esempio Bash, `>&2` invia il messaggio sul canale degli errori, lo stesso `2` di `2>/dev/null`). `set -euo pipefail` riduce gli errori ignorati (in Bash; `pipefail` non esiste in `sh` puro): in molti casi ferma lo script davanti a un comando fallito, a una variabile non definita e a un guasto dentro una pipeline (catena di comandi collegati da `|`). **Non è una garanzia.** `set -e` ha eccezioni importanti: non scatta, per esempio, nella condizione di un `if`, nelle liste con `&&` e `||`, o dentro comandi richiamati in certi contesti. Non sostituisce il controllo esplicito dell'esito dei comandi critici, che resta compito del codice.
 
 #### 4.2 L'Iniezione Cieca di Stringhe
 
@@ -32891,7 +32892,7 @@ Invoke-Expression "ping $Server"
 Test-Connection -ComputerName $Server -Count 1
 ```
 
-**Correzione di principio.** Mai costruire un comando incollando testo esterno: si usano interrogazioni *parametrizzate* (il simbolo segnaposto varia col driver: `?`, `$1`, `%s`), liste di argomenti separati, e la validazione dell'ingresso contro ciò che è ammesso.
+**Correzione di principio.** Mai costruire un comando incollando testo esterno: si usano interrogazioni *parametrizzate* — dove la struttura del comando e i dati viaggiano separati tramite un segnaposto, così il dato non diventa mai istruzione (il simbolo del segnaposto varia col *driver*, cioè il componente che collega il codice al database: `?`, `$1`, `%s`) — liste di argomenti separati, e la validazione dell'ingresso contro ciò che è ammesso.
 
 > [!WARNING]
 > **⚠ Il perimetro dei percorsi.** Un nome di file o di cartella che arriva dall'esterno può contenere `..` (risalita di cartella) o barre che escono dalla zona prevista: è il **path traversal** («attraversamento dei percorsi»). Controllare il *testo* del nome aiuta, ma non basta: un **collegamento simbolico** (*symlink*: un segnaposto che sembra una cartella ma rimanda altrove; su Windows, una *giunzione*) dentro la cartella consentita può puntare fuori. Tre domande per ogni lettura o cancellazione:
@@ -33015,7 +33016,7 @@ PREZZO=${PREZZO:-0}
 
 Chiedere all'LLM «questo codice va bene?» è l'errore più comune. La risposta tende a essere rassicurante e plausibile: «Sì, con qualche piccolo miglioramento». Non è una verifica, è una cortesia. Usa invece l'LLM come uno **strumento di radiografia**: gli chiedi di *estrarre* fatti dal codice, in formato tabellare, con i numeri di riga, che tu potrai controllare con l'occhio e con la ricerca testuale. **L'LLM propone l'evidenza, l'ispettore decide.**
 
-Le regole d'ingaggio valgono per ogni prompt: nessun giudizio di qualità; ogni affermazione cita il numero di riga; dove non sa deve scrivere UNKNOWN; nessuna correzione proposta. Incolla il codice con i numeri di riga dell'editor, oppure chiedi di numerarlo da 1 senza alterarlo e ricontrolla a campione.
+Le regole d'ingaggio valgono per ogni prompt: nessun giudizio di qualità; ogni affermazione cita il numero di riga; dove non sa deve scrivere UNKNOWN; nessuna correzione proposta. Incolla il codice già accompagnato dai numeri di riga dell'editor; se il programma con cui lo apri non li mostra e chiedi al modello di numerarlo da 1 senza alterarlo, tieni conto che gli LLM sfasano spesso i numeri di riga, rendendo indispensabile il controllo a campione spiegato sotto.
 
 **Prompt 1 — Estrazione del Flusso Dati**
 
@@ -33247,7 +33248,7 @@ Il verbale è il prodotto finale dell'ispezione: una riga per ogni NO-GO e per o
 | 1 | 7 (Lab. 2) | 2: Sink | `rm -rf` su un percorso senza virgolette né controllo del perimetro | Lettura della riga; ricerca di `rm` | NO-GO (difetto) |
 | 2 | 9–10 (Lab. 1) | 4: guasto silenzioso | `except Exception:` seguito da `return 0` | Lettura delle righe; nessun registro (*log*) nel file | NO-GO (difetto) |
 | 3 | 23 (Lab. 4) | 2: Sink | `Remove-Item` dopo un controllo minimo dell'archivio; ripristino mai provato | Lettura della riga; nessuna prova di ripristino agli atti | NO-GO (non verificato) |
-| 4 | 16 (Lab. 4) | 5: riga che non so spiegare | Comportamento di `Compress-Archive` se l'archivio esiste già | Lettura; il comportamento non è visibile nel codice | UNKNOWN |
+| 4 | 16 (Lab. 4) | 5: riga che non so spiegare | Sink: comportamento di `Compress-Archive` se l'archivio esiste già | Lettura; il comportamento non è visibile nel codice | NO-GO (non verificato) |
 
 Nella colonna Esito si distinguono i due NO-GO: «difetto» (accertato dalla lettura) e «non verificato» (manca una prova). La colonna «Come lo so» è la più importante: un esito senza il modo in cui lo si è stabilito non è verificabile da un terzo. In testa al verbale vanno l'identificativo e la data della versione ispezionata: vale per *quel* testo, non per un altro. Se il comportamento dipende da un file di configurazione, lo stesso vale per quel file: cambiare un valore equivale a cambiare il codice, e l'approvazione non lo copre. In coda, ciò che **non** è stato ispezionato (librerie importate, file di configurazione, servizi esterni) e chi firma.
 
@@ -33288,7 +33289,7 @@ Una nota di metodo: un file dati *non esegue nulla da solo*. Il rischio sta in t
 
 #### 8.2 Lo stesso dato in cinque formati
 
-Quattro informazioni: un testo (`cliente`), un numero (`giorni`), un vero/falso (`attivo`), una lista (`cartelle`).
+Cinque informazioni: un testo (`cliente`), un numero (`giorni`), un vero/falso (`attivo`), una lista (`cartelle`) e una nota assente (`note`).
 
 *JSON*
 ```json
@@ -33331,8 +33332,8 @@ cartelle = ["tmp", "logs"]
 
 *CSV*
 ```csv
-cliente,giorni,attivo,cartelle
-acme,30,true,tmp;logs
+cliente,giorni,attivo,cartelle,note
+acme,30,true,tmp;logs,
 ```
 
 | | JSON | YAML | TOML | XML | CSV |
@@ -33356,9 +33357,9 @@ Le affermazioni marcate «(verificato)» sono state provate eseguendo il caso in
 
 | Trappola | Formato | Come appare | Domanda da porre |
 |---|---|---|---|
-| **Tipi indovinati** | YAML | In YAML 1.1 (PyYAML, verificato) `paese: NO` e `attivo: off` diventano **falso**; `codice: 010` diventa **8** (ottale); `ora: 12:30` diventa **750**; `versione: 3.10` diventa **3.1**; `data: 2026-11-23` diventa una data. Secondo lo standard YAML 1.2, invece, `no` è semplice testo, `010` vale 10 e `12:30` è testo (`3.10` diventa 3.1 anche lì). Il risultato dipende quindi da tre livelli: lo **standard**, il **parser** (con lo schema che applica) e il **codice** che usa il valore: il testo `"no"` è *vero* per molti linguaggi | Quale parser e quale versione di YAML? I valori che *devono* restare testo (codici, versioni, sigle) sono tra virgolette? |
+| **Tipi indovinati** | YAML | In YAML 1.1 (PyYAML, verificato) `paese: NO` e `attivo: off` diventano **falso**; `codice: 010` diventa **8** (ottale, cioè numerazione in base 8); `ora: 12:30` diventa **750**; `versione: 3.10` diventa **3.1**; `data: 2026-11-23` diventa una data. Secondo lo standard YAML 1.2, invece, `no` è semplice testo, `010` vale 10 e `12:30` è testo (`3.10` diventa 3.1 anche lì). Il risultato dipende quindi da tre livelli: lo **standard**, il **parser** (con lo schema che applica) e il **codice** che usa il valore: il testo `"no"` è *vero* per molti linguaggi | Quale parser e quale versione di YAML? I valori che *devono* restare testo (codici, versioni, sigle) sono tra virgolette? |
 | **Il «niente» in quattro forme** | Tutti | Chiave assente, `null`, `""` e `0` sono quattro cose diverse (vedi la tabella del §8.2). Il codice può trattarle allo stesso modo (`\|\|`, `.get(chiave, 0)`: vedi §4.6) o in modo opposto | Il codice distingue «non indicato» da «zero»? Che cosa succede quando la chiave manca? |
-| **Numeri grandi e decimali** | JSON | Lo standard non fissa la precisione: JavaScript e molti altri parser usano numeri binari a 64 bit (IEEE 754 *binary64*). Gli interi oltre 2⁵³ perdono precisione (verificato in Node: `9007199254740993` diventa `9007199254740992`) e molti decimali non sono esatti (verificato in Python: `0.1` vale 0,1000000000000000055…, `19.99` vale 19,98999999999999843…). Alcuni valori lo sono (`1250.5` è esatto), ma non ci si può affidare al caso: per il denaro vale quanto detto nella Sezione 2 | Importi e identificativi sono interi (centesimi) o testo, non numeri con la virgola? |
+| **Numeri grandi e decimali** | JSON | Lo standard non fissa la precisione: JavaScript e molti altri parser usano numeri binari a 64 bit (IEEE 754 *binary64*). Gli interi oltre 2⁵³ perdono precisione (verificato in Node: `9007199254740993` diventa `9007199254740992`) e molti decimali non sono esatti (verificato in Python leggendo il valore interno esatto del `float`: `0.1` vale 0,1000000000000000055…, `19.99` vale 19,98999999999999843…; a schermo Python lo abbrevia in `0.1`, ma l'imprecisione emerge nei calcoli, come visto per `0.1 + 0.2`). Alcuni valori lo sono (`1250.5` è esatto), ma non ci si può affidare al caso: per il denaro vale quanto detto nella Sezione 2 | Importi e identificativi sono interi (centesimi) o testo, non numeri con la virgola? |
 | **Chiavi duplicate** | JSON, YAML, TOML | `{"a":1,"a":2}` vale **2** in Python e in Node (verificato), ma lo standard JSON lascia libero il parser. Lo standard YAML richiede chiavi uniche, eppure PyYAML tiene l'ultima in silenzio (verificato). TOML la rifiuta (verificato con `tomllib`). Chi legge il file a occhio vede la prima, il programma usa l'ultima | Compare due volte la stessa chiave? (Ctrl+F sul nome.) Quale parser, e che cosa fa? |
 | **Sintassi fragile** | JSON, YAML | JSON non ammette virgola finale né commenti (verificato: errore); YAML dipende dai rientri: un rientro sbagliato sposta una chiave in un'altra sezione, e non sempre dà errore | Il file viene letto davvero senza errori? Ogni chiave è nella sezione in cui la vedo? |
 | **Dialetto CSV** | CSV | Il CSV non ha una regola unica: delimitatore, virgolette, carattere di escape, a-capo e codifica *cambiano* da un programma all'altro. In italiano di norma si esporta con `;` e con la virgola decimale: letta con il delimitatore predefinito `,`, la riga `1250,50;acme` si spezza male (verificato: `['1250', '50;acme']`). Un campo tra virgolette può contenere delimitatori, virgolette (raddoppiate: `""`) e **a-capo**: leggere a mano con `split(",")`, `cut -d` o `awk -F` rompe il record (verificato: `splitlines` spezza `a,"b\nc",d` in due righe, `csv.reader` no) | Quale dialetto si aspetta il codice? Il file è letto con un vero lettore CSV o a mano, con `split`, `cut`, `awk`? |
@@ -33371,7 +33372,7 @@ Le affermazioni marcate «(verificato)» sono state provate eseguendo il caso in
 |---|---|---|---|
 | **Guardie spente dalla configurazione** | Tutti | Interruttori come `"verifica": false`, `verify_tls: no`, `cancella_tmp: yes`. In YAML, TOML, XML una riga di sicurezza con `#` (o dentro `<!-- -->`) davanti è **spenta**. In JSON, che non ha commenti, le note finiscono in chiavi finte come `"_nota"`, che il parser accetta come dati e il codice ignora | Chi legge questa chiave? Il valore predefinito, se manca, è quello sicuro? |
 | **Segreti, percorsi, URL, comandi** | Tutti | `password:`, `token:` in chiaro (famiglia F); percorsi con `..` o `*` (§4.2, che tratta anche i collegamenti simbolici); indirizzi verso l'esterno (famiglia B): se l'URL può essere scelto da chi non è fidato, può puntare anche a `localhost` (il computer stesso su cui gira il programma), a reti interne o a servizi di metadati del cloud (**SSRF**, *Server-Side Request Forgery*: richieste forzate verso l'interno); campi `command:`, `script:`, `run:` che contengono comandi veri (famiglia C) | Un campo che contiene un comando è **codice**: leggilo con le Sezioni 2–4. Dove vanno percorsi e URL? Chi può scegliere l'URL, e c'è un elenco di host ammessi? Il segreto è in chiaro? |
-| **Caricamento non sicuro e documenti patologici** | YAML, XML | `yaml.load(…)` con un caricatore generico o `UnsafeLoader` può costruire oggetti ed **eseguire codice** dal file: si vuole `yaml.safe_load`. In XML, `<!DOCTYPE` con `<!ENTITY … SYSTEM …>` può spingere il parser a leggere file locali o a fare richieste di rete (XXE, *XML External Entity*); anche `xi:include` e i fogli `xsl` fanno caricare risorse esterne. Python `ElementTree` non risolve le entità esterne (verificato: errore), ma altre librerie e impostazioni sì. Un caricatore *sicuro* non è anche *limitato*: alias YAML o entità XML annidati possono dichiarare contenuti enormi (verificato in PyYAML: 9 livelli di alias si caricano in pochi millisecondi ma valgono 3,5 miliardi di elementi, e il costo arriva quando qualcuno li attraversa o li serializza), e un annidamento molto profondo dà errore (verificato: `RecursionError` in Python, per JSON e per YAML). Dipende dall'implementazione e da ciò che si fa dopo | Come viene caricato il file? Arriva dall'esterno? Ci sono limiti di dimensione e di profondità? Se l'XML contiene un `<!DOCTYPE`, perché? Se non si vede nel codice, UNKNOWN |
+| **Caricamento non sicuro e documenti patologici** | YAML, XML | `yaml.load(…)` con un caricatore generico o `UnsafeLoader` può costruire oggetti ed **eseguire codice** dal file: si vuole `yaml.safe_load`. In XML, `<!DOCTYPE` con `<!ENTITY … SYSTEM …>` può spingere il parser a leggere file locali o a fare richieste di rete (XXE, *XML External Entity*); anche `xi:include` e i fogli `xsl` fanno caricare risorse esterne. Python `ElementTree` non risolve le entità esterne (verificato: errore), ma altre librerie e impostazioni sì. Un caricatore *sicuro* non è anche *limitato*: riferimenti interni annidati — chiamati *alias* in YAML (segnaposto che richiamano e moltiplicano lo stesso blocco di dati) o *entità* in XML — possono dichiarare contenuti enormi (verificato in PyYAML: 9 livelli di alias si caricano in pochi millisecondi ma valgono 3,5 miliardi di elementi, e il costo arriva quando qualcuno li attraversa o li *serializza*, cioè li ritrasforma in testo), e un annidamento molto profondo dà errore (verificato: `RecursionError` in Python, per JSON e per YAML). Dipende dall'implementazione e da ciò che si fa dopo | Come viene caricato il file? Arriva dall'esterno? Ci sono limiti di dimensione e di profondità? Se l'XML contiene un `<!DOCTYPE`, perché? Se non si vede nel codice, UNKNOWN |
 | **`eval` al posto di un parser** | JSON | Leggere un JSON con `eval(` (famiglia C) lo trasforma in codice eseguito. `JSON.parse`, `json.load` e `json.loads` invece non eseguono nulla | Compare `eval`, `exec` o `new Function` vicino a un dato letto? |
 | **Formule nelle celle** | CSV | Una cella che inizia con `=`, `+`, `-` o `@` (o con tabulazione o ritorno a capo) viene letta come **formula** da molti fogli di calcolo: dipende dal programma che apre il file. Se contiene testo scritto da un utente esterno, chi apre il file esegue la sua formula | Il codice che *scrive* il CSV neutralizza questi caratteri iniziali nei testi che arrivano dall'esterno? (`-5` è un numero legittimo: il filtro riguarda i testi) |
 
@@ -33386,7 +33387,7 @@ Le affermazioni marcate «(verificato)» sono state provate eseguendo il caso in
 
 | Famiglia | Parole-ancora da cercare | Domanda da porre a ogni occorrenza |
 |---|---|---|
-| **K. Dati che comandano** | `yaml.load(`, `yaml.safe_load`, `json.loads`, `JSON.parse`, `csv.reader`, `DictReader`, `ElementTree`, `eval(`, `<!DOCTYPE`, `<!ENTITY`, `xi:include`; lettura a mano: `split(","`, `cut -d`, `awk -F`; nomi di file `.json`, `.yaml`, `.yml`, `.toml`, `.xml`, `.csv` | Il file è nostro o arriva dall'esterno? Con quale caricatore (sicuro o generico) viene letto, e con quali limiti? Dopo la lettura, quali controlli verificano i valori? È letto con un vero lettore o a mano? |
+| **K. Dati che comandano** | `yaml.load(`, `yaml.safe_load`, `json.loads`, `JSON.parse`, `tomllib`, `csv.reader`, `DictReader`, `ElementTree`, `ConvertFrom-Json`, `Import-Csv`, `[xml]`, `eval(`, `<!DOCTYPE`, `<!ENTITY`, `xi:include`; lettura a mano: `split(","`, `cut -d`, `awk -F`; nomi di file `.json`, `.yaml`, `.yml`, `.toml`, `.xml`, `.csv` | Il file è nostro o arriva dall'esterno? Con quale caricatore (sicuro o generico) viene letto, e con quali limiti? Dopo la lettura, quali controlli verificano i valori? È letto con un vero lettore o a mano? |
 
 E, come al solito, **cerca il silenzio**, ricordando che è un indizio e non una prova: se il file viene letto e usato subito, senza nessuna parola come `schema`, `validate`, `jsonschema`, `pydantic`, `zod`, non si *vede* alcun controllo. Ma i controlli possono essere scritti a mano (`if`, `isinstance`, `typeof`, `raise`, `throw`): se non li trovi nemmeno così, il punto resta UNKNOWN finché non hai cercato anche quelli.
 
@@ -36613,7 +36614,7 @@ jobs:
       # ---------------------------------------------------------
       # PROVA 4: Test Basati su Proprietà (PBT) + Statistiche Reali Iterazioni
       # ---------------------------------------------------------
-      - name: "4. Esecuzione Test PBT e Calcolo Indipendenza Epistemica"
+      - name: "4. Esecuzione Test PBT e Calcolo indipendenza delle prove"
         run: |
           python3 - << 'EOF'
           import json
@@ -44180,7 +44181,7 @@ La regola fondamentale è:
 
 <a name="appendice-normativa"></a>
 
-## ⚖ Matrice di Raccordo Normativo e Standard Industriali
+## ◫ Matrice di Raccordo Normativo e Standard Industriali
 
 **Mappatura di Corrispondenza tra il metodo di Assurance (33 Capitoli e Appendici) e la normativa europea, gli standard internazionali e i framework di riferimento**
 
@@ -44238,7 +44239,7 @@ La regola fondamentale è:
 | **ISO/IEC 27001:2022**<br />*Allegato A – Controllo 8.31*<br />(Separation of development, test and production environments) | **Separazione degli Ambienti di Sviluppo, Test e Produzione:** Separare e mettere in sicurezza gli ambienti di sviluppo, test e produzione per proteggere i dati e i servizi operativi. | • **Capitolo 14** (Containment & Least Authority)<br />• **Capitolo 25** (Staging & Canary)<br />• **Appendice ▣** (Sandbox ed Esecuzione Isolata) | • Isolamento a 5 assi (namespaces, cgroups v2, seccomp, netns, mount).<br />• Dockerfile effimero non privilegiato (`UID 10001:10001`) con filesystem read-only.<br />• Riconciliazione dello Staging Fidelity Gap prima dell'esposizione canary. |
 | **NIST AI RMF 1.0**<br />*GOVERN*<br />(NIST AI 100-1) | **Struttura di Governo e Responsabilità:** Istituire processi organizzativi, ruoli chiari, responsabilità e presidi per gestire i rischi associati ai sistemi AI. | • **Capitolo 3** (Authority & Responsibility)<br />• **Capitolo 8** (Competence Gaps)<br />• **Capitolo 10** (Assurance Level)<br />• **Capitolo 24** (Human Review & Approval) | • Matrice ARCI-V: identificazione del singolo soggetto Accountable.<br />• Matrice delle Competenze di Assurance (ACM) contro il rubber-stamping.<br />• Allocazione formale del rigore probatorio proporzionata al rischio.<br />• Verbale di approvazione non delegabile con firma crittografica. |
 | **NIST AI RMF 1.0**<br />*MAP*<br />(NIST AI 100-1) | **Contestualizzazione e Comprensione del Rischio:** Mappare il contesto d'uso, le assunzioni sul mondo reale, i potenziali impatti e i vincoli di sistema. | • **Capitolo 1** (Problem Definition)<br />• **Capitolo 2** (Risk Classification)<br />• **Capitolo 5** (Assumptions & Unknowns)<br />• **Capitolo 19** (Threat Modeling) | • Modello Mondo-Macchina `W AND S ⊨ R` (Jackson & Zave).<br />• Mappatura della severità del danno nel mondo reale W (Harm vs Hazard).<br />• Registro `ASSUMPTIONS.md` e catalogazione delle incognite (`UNKNOWN`).<br />• Modellazione dei confini di fiducia (Trust Boundaries) e STRIDE. |
-| **NIST AI RMF 1.0**<br />*MEASURE*<br />(NIST AI 100-1) | **Misurazione e Valutazione Quantitativa/Qualitativa:** Valutare e verificare affidabilità, robustezza, sicurezza e aderenza ai requisiti tramite metriche quantitative, qualitative o miste e attività di valutazione TEVV (*Test, Evaluation, Verification, and Validation*). | • **Capitolo 11** (Independent Evidence)<br />• **Capitolo 16** (Automated Testing)<br />• **Capitolo 17** (Static Analysis & SAST)<br />• **Capitolo 18** (PBT, Fuzzing & Adversarial)<br />• **Capitolo 20** (Multi-Model Audit)<br />• **Capitolo 23** (Evidence-Based Decision Gates) | • Vettore di indipendenza epistemica dell'oracolo `Indep_Vector`.<br />• Copertura strutturale + Mutation Testing (potere discriminante).<br />• Scansione AST, Taint Analysis e Secret Scanning su cronologia Git.<br />• Generatori Property-Based (Hypothesis) con shrinking del controesempio.<br />• Matrice delle discrepanze tra modelli ciechi (Inter-Model Agreement).<br />• Motore deterministico di Gate `validate_evidence.py` fail-closed. |
+| **NIST AI RMF 1.0**<br />*MEASURE*<br />(NIST AI 100-1) | **Misurazione e Valutazione Quantitativa/Qualitativa:** Valutare e verificare affidabilità, robustezza, sicurezza e aderenza ai requisiti tramite metriche quantitative, qualitative o miste e attività di valutazione TEVV (*Test, Evaluation, Verification, and Validation*). | • **Capitolo 11** (Independent Evidence)<br />• **Capitolo 16** (Automated Testing)<br />• **Capitolo 17** (Static Analysis & SAST)<br />• **Capitolo 18** (PBT, Fuzzing & Adversarial)<br />• **Capitolo 20** (Multi-Model Audit)<br />• **Capitolo 23** (Evidence-Based Decision Gates) | • Vettore di indipendenza delle prove dell'oracolo `Indep_Vector`.<br />• Copertura strutturale + Mutation Testing (potere discriminante).<br />• Scansione AST, Taint Analysis e Secret Scanning su cronologia Git.<br />• Generatori Property-Based (Hypothesis) con shrinking del controesempio.<br />• Matrice delle discrepanze tra modelli ciechi (Inter-Model Agreement).<br />• Motore deterministico di Gate `validate_evidence.py` fail-closed. |
 | **NIST AI RMF 1.0**<br />*MANAGE*<br />(NIST AI 100-1) | **Gestione Operativa e Trattamento del Rischio:** Allocare risorse di mitigazione, attuare il contenimento e gestire le risposte a incidenti e derive. | • **Capitolo 14** (Containment & Least Authority)<br />• **Capitolo 25** (Staging & Canary)<br />• **Capitolo 27** (Alerting & Runbooks)<br />• **Capitolo 28** (Rollback & Circuit Breakers)<br />• **Capitolo 30** (Risk Register & KB)<br />• **Capitolo 32** (Periodic Review) | • Applicazione sistematica di POLA: filesystem read-only, cgroups v2, no-egress.<br />• Confinamento del raggio d'impatto tramite calcolo qualitativo `BR(t)`.<br />• Allarmi multi-finestra concorrenti e mitigazioni rapide tracciate.<br />• Pattern architetturale Expand/Contract per la reversibilità del dato.<br />• Chiusura ciclica della conoscenza: incidente -> KB -> vincolo CI/CD. |
 | **NIST AI RMF – GenAI Profile**<br />*(NIST AI 600-1)* | **Gestione dei Rischi Specifici dell'AI Generativa:** Estendere GOVERN, MAP, MEASURE e MANAGE ai rischi propri o aggravati dall'AI generativa (confabulazioni/allucinazioni, sicurezza delle informazioni e prompt injection, integrazione della catena del valore, data poisoning, omogeneizzazione/bias). | *[Copertura parziale]*<br />• **Capitolo 14** (Containment)<br />• **Capitolo 15** (LLM-Assisted Impl.)<br />• **Capitolo 17** (SAST/SCA/Secret Scan)<br />• **Capitolo 18** (PBT, Fuzzing & Adversarial)<br />• **Capitolo 19** (Threat Modeling & Red Team)<br />• **Capitolo 20** (Multi-Model Audit)<br />• **Capitolo 32** (Periodic Review)<br />• **Appendice ⌨** (Prompt Engineering) | • Confinamento sandbox e `SECURITY_AI.md`.<br />• Invariant Embedding e Type-Driven Design.<br />• Scansione filiera anti-slopsquatting (`check_dependencies.py`).<br />• Red Teaming empirico contro Indirect Prompt Injection e Tool Abuse.<br />• Matrice delle discrepanze tra modelli ciechi (Inter-Model Agreement).<br />• Audit periodico su golden calibration set contro il model drift.<br />• Etichettatura epistemica (`P5`) e Pattern difensivo `P6`. |
 | **NIST SSDF v1.1 & GenAI Profile**<br />*PO (Prepare the Organization)*<br />(NIST SP 800-218 & SP 800-218A) | **Preparazione dell'Organizzazione:** Definire ruoli, competenze, criteri di sicurezza e policy operative per lo sviluppo sicuro di software e sistemi con modelli generativi/foundation. | *[Copertura parziale]*<br />• **Capitolo 3** (Authority & Responsibility)<br />• **Capitolo 8** (Competence Gaps)<br />• **Capitolo 14** (Containment)<br />• **Capitolo 23** (Decision Gates) | • Matrice nominativa ARCI-V.<br />• Matrice delle Competenze di Assurance (ACM).<br />• Direttive vincolanti `SECURITY_AI.md`.<br />• Policy dichiarativa `assurance-gate-policy.yaml` in CI/CD. |
@@ -44485,7 +44486,7 @@ Ciascuna voce del Glossario include l'indicazione esplicita del capitolo o dello
 - [Incident (Incidente)](#incident-incidente)
 - [Independent Verification (Verifica Indipendente / IV&V)](#independent-verification-verifica-indipendente--ivv)
 - [Independent Verification Report (IVR)](#independent-verification-report-ivr)
-- [Indipendenza Epistemica (Epistemic Independence)](#indipendenza-epistemica-epistemic-independence)
+- [indipendenza delle prove (Epistemic Independence)](#indipendenza-epistemica-epistemic-independence)
 - [Indirect Prompt Injection (Iniezione Indiretta di Prompt)](#indirect-prompt-injection-iniezione-indiretta-di-prompt)
 - [Inherent Risk (Rischio Inerente)](#inherent-risk-rischio-inerente)
 - [Insurance (Copertura Assicurativa)](#insurance-copertura-assicurativa)
@@ -45385,7 +45386,7 @@ Ciascuna voce del Glossario include l'indicazione esplicita del capitolo o dello
 **Categoria:** Termine tecnico e di governance consolidato
 **Definizione:** Dispositivo metodologico, architetturale o automatizzato posto a presidio della transizione di un componente o artefatto software tra due fasi successive del ciclo di vita (es. da sviluppo locale a repository, da integrazione a staging, da verifica a esercizio). Nel manuale si distinguono due accezioni cardine:
 1. *Quality Gate (o Stage Gate)*: punto di controllo (frequentemente implementato in forma interamente automatizzata nelle pipeline CI/CD, ma applicabile anche a livello procedurale) che subordina l'avanzamento al soddisfacimento di criteri qualitativi minimi prefissati (es. superamento dei test, soglie di copertura, assenza di vulnerabilità note). Il superamento dei criteri qualitativi costituisce un riscontro oggettivo di conformità tecnica e non coincide automaticamente con la decisione autorizzativa formale di rilascio.
-2. *Decision Gate (Evidence-Based Decision Gate)*: formalizzazione algoritmica, deterministica e non-compensativa definita dal modello decisionale del manuale (Step 23), in cui un motore di policy valuta un dossier probatorio immutabile rispetto a requisiti di completezza dei claim critici, indipendenza epistemica degli oracoli e rispetto del budget di discrepanza. Emette verdetti categorici (`PASS`, `PARTIAL`, `UNKNOWN`, `FAIL`, `NOT APPLICABLE` e lo stato bloccante `NO-GO`), i quali costituiscono stati convenzionali interni del modello del manuale e non standard normativi universali *de jure*.
+2. *Decision Gate (Evidence-Based Decision Gate)*: formalizzazione algoritmica, deterministica e non-compensativa definita dal modello decisionale del manuale (Step 23), in cui un motore di policy valuta un dossier probatorio immutabile rispetto a requisiti di completezza dei claim critici, indipendenza delle prove degli oracoli e rispetto del budget di discrepanza. Emette verdetti categorici (`PASS`, `PARTIAL`, `UNKNOWN`, `FAIL`, `NOT APPLICABLE` e lo stato bloccante `NO-GO`), i quali costituiscono stati convenzionali interni del modello del manuale e non standard normativi universali *de jure*.
 *Non va confuso con:* le porte logiche booleane hardware (gate AND/OR), né con la mera esecuzione con codice di uscita zero (`exit code 0`) di uno script di build che non valuti l'indipendenza delle evidenze.
 *<u>Approfondimento nel manuale</u>: vedi Capitolo 3 (Authority & Responsibility, Sez. 14.2), Capitolo 10 (Assurance Level, Sez. 7.6), Capitolo 23 (Evidence-Based Decision Gates, Sez. 4.3, 5 e 7) e Capitolo 24 (Human Review & Formal Approval, Sez. 7.2).*
 
@@ -45485,7 +45486,7 @@ Ciascuna voce del Glossario include l'indicazione esplicita del capitolo o dello
 **Definizione:** Relazione tecnica strutturata e firmata emessa dall'autorità di verifica indipendente, che attesta formalmente le discrepanze rilevate, il profilo di indipendenza applicato e l'idoneità dell'evidenza per i gate decisionali.  
 *<u>Approfondimento nel manuale</u>: formalizzato in Capitolo 21 (Independent Verification), Sezione 4.1 e Sezione 8.2.*
 
-#### Indipendenza Epistemica (Epistemic Independence)
+#### indipendenza delle prove (Epistemic Independence)
 **Categoria:** Costrutto concettuale cardine del manuale  
 **Definizione:** Condizione in cui due processi di valutazione, oracoli o modelli non condividono la medesima catena causale di errore, le stesse assunzioni non verificate, lo stesso inquadramento di prompt o le medesime distorsioni di addestramento statistico.  
 *<u>Approfondimento nel manuale</u>: vedi Capitolo 1 (Sez. 11.1), Capitolo 11 (Sez. 4 e 8) e Capitolo 21 (Sez. 4.2 e 13).*
@@ -46174,7 +46175,7 @@ Ciascuna voce del Glossario include l'indicazione esplicita del capitolo o dello
 
 #### Stack Tecnologico (Technology Stack)
 **Categoria:** Termine tecnico consolidato (architettura del software)  
-**Definizione:** L'insieme strutturato e stratificato delle tecnologie, linguaggi di programmazione, runtime di esecuzione, framework, librerie, database e componenti infrastrutturali impiegati per sviluppare, eseguire e manutenere un'applicazione o un sistema software. Ciascun elemento opera a un livello specifico (dall'interfaccia utente fino al kernel e all'hardware). Nel quadro della software assurance, lo stack tecnologico non descrive soltanto l'ambiente operativo necessario al funzionamento, ma delimita la superficie d'attacco, l'albero delle dipendenze e i confini di confino architetturale; inoltre, l'adozione di stack tecnologici eterogenei e disaccoppiati costituisce un requisito fondamentale per garantire l'indipendenza epistemica degli oracoli di verifica ed evitare guasti correlati.  
+**Definizione:** L'insieme strutturato e stratificato delle tecnologie, linguaggi di programmazione, runtime di esecuzione, framework, librerie, database e componenti infrastrutturali impiegati per sviluppare, eseguire e manutenere un'applicazione o un sistema software. Ciascun elemento opera a un livello specifico (dall'interfaccia utente fino al kernel e all'hardware). Nel quadro della software assurance, lo stack tecnologico non descrive soltanto l'ambiente operativo necessario al funzionamento, ma delimita la superficie d'attacco, l'albero delle dipendenze e i confini di confino architetturale; inoltre, l'adozione di stack tecnologici eterogenei e disaccoppiati costituisce un requisito fondamentale per garantire l'indipendenza delle prove degli oracoli di verifica ed evitare guasti correlati.  
 *<u>Approfondimento nel manuale</u>: vedi Capitolo 6 (Critical Properties & Invariants, Sez. 12), Capitolo 14 (Containment & Least Authority, Sez. 4), Capitolo 15 (LLM-Assisted Implementation, Sez. 21), Capitolo 21 (Independent Verification, Sez. 4.2) e Appendice ♖.*
 
 #### Staging Environment (Ambiente di Staging)
