@@ -28,20 +28,19 @@
 **⛓ Assurance del Software Assistito da LLM  
 Principi, Verifica, Evidenze e Governance**
 
-## **Indice generale**
+**Indice generale**
 
-- Informazioni sul documento  
-  
-### PREMESSE
+- *Informazioni sul documento*
+
+**PREMESSE**
 
 - ➠ Nota terminologica
-- ◉ Quadro Didattico: l'ecosistema dell'AI e la specificità degli LLM
+- ◉ Quadro  Didattico: l'ecosistema dell'AI e la specificità degli LLM
 - ⛶ Guida di Lettura per Ruoli
 
-### PARTE I — Fondamenti epistemici e decisionali
+**PARTE I — Fondamenti metodologici e decisionali**
 
-- ✰ Guida ai 5 concetti fondamentali dell'Assurance
-
+0. Guida ai 5 concetti fondamentali dell'Assurance
 1. Problem Definition — definizione rigorosa del problema e dell'obiettivo
 2. Risk Classification — classificazione e analisi del rischio
 3. Authority & Responsibility — autorità, responsabilità e competenza decisionale
@@ -56,7 +55,7 @@ Principi, Verifica, Evidenze e Governance**
 12. Assumption Verification — verifica delle assunzioni critiche
 - ⓘ Punto di Controllo I — Dalla comprensione del problema all'atto costruttivo
 
-### PARTE II — Implementazione e verifica
+**PARTE II — Implementazione e verifica**
 
 13. Implementation Design — progettazione dell'implementazione
 14. Containment & Least Authority — contenimento e minima autorità
@@ -72,7 +71,7 @@ Principi, Verifica, Evidenze e Governance**
 24. Human Review & Formal Approval — revisione umana e approvazione formale
 - ⓘ Punto di Controllo II — Dal laboratorio di verifica all'esercizio reale
 
-### PARTE III — Esercizio controllato
+**PARTE III — Esercizio controllato**
 
 25. Staging, Canary & Feature Flags — ambienti di staging, canary release e feature flag
 26. Observability — osservabilità
@@ -80,7 +79,7 @@ Principi, Verifica, Evidenze e Governance**
 28. Rollback, Fallback & Circuit Breakers — ripristino, percorsi alternativi e interruttori di circuito
 - ⓘ Punto di Controllo III — Dalla risposta all'incidente alla memoria istituzionale
 
-### PARTE IV — Evoluzione e mantenimento dell'assurance
+**PARTE IV — Evoluzione e mantenimento dell'assurance**
 
 29. Post-Deployment Analysis — analisi post-deployment e incidenti
 30. Risk Register & Knowledge Base — registro dei rischi e knowledge base
@@ -89,7 +88,7 @@ Principi, Verifica, Evidenze e Governance**
 33. Closure & Lessons Learned — chiusura, archiviazione e lezioni apprese
 - ⓘ Punto di Controllo IV — Dal ciclo di vita alla custodia dell'assurance
 
-### APPENDICI
+**APPENDICI**
 
 - ※ Concetti di Psicologia Cognitiva e Fattori Umani
 - ✦ Valutazione della Diversità tra Modelli Linguistici e Protocolli di Audit
@@ -104,13 +103,15 @@ Principi, Verifica, Evidenze e Governance**
 - ⊙ Elementi di Logica e Specifica Formale
 - ◈ Alloy e SAT per il Controllo delle Specifiche nel Software Assistito da LLM
 - ✧ Prompt Master per lo studio dei singoli step
-- ⚖ Matrice di Raccordo Normativo e Standard Industriali
+- ◫ Matrice di Raccordo Normativo e Standard Industriali
 - ❖ GLOSSARIO
 - ▤ Bibliografia essenziale
+&nbsp;  
+&nbsp;  
+- *Nota di trasparenza e genesi del testo*
+- *GNU Free Documentation License*
 
-&nbsp;
-- Nota di trasparenza e genesi del testo  
-- GNU Free Documentation License
+---
 
 </details>
 
