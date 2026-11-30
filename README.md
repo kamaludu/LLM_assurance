@@ -105,7 +105,8 @@ Principi, Verifica, Evidenze e Governance**
 - ✧ Prompt Master per lo studio dei singoli step
 - ◫ Matrice di Raccordo Normativo e Standard Industriali
 - ❖ GLOSSARIO
-- ▤ Bibliografia essenziale
+- ▤ INDICE ANALITICO
+- ❏ Bibliografia essenziale
 &nbsp;  
 &nbsp;  
 - *Nota di trasparenza e genesi del testo*
