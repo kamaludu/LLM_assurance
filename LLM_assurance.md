@@ -108,7 +108,8 @@ Principi, Verifica, Evidenze e Governance**
 - [✧ Prompt Master per lo studio dei singoli step](#prompt-master)
 - [◫ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa)
 - [❖ GLOSSARIO](#glossario-manuale)
-- [▤ Bibliografia essenziale](#bibliografia-essenziale-man)
+- [▤ INDICE ANALITICO](#indice-analitico)
+- [❏ Bibliografia essenziale](#bibliografia-essenziale-man)
 
 ---
 
@@ -224,7 +225,7 @@ Per sostenere questa promessa, gli ingegneri costruiscono un vero e proprio **do
 
 Ecco perché l'Assurance non coincide mai con una singola attività di controllo. Un test automatico, un'analisi del codice alla ricerca di errori, una verifica di sicurezza informatica o il parere di un esperto producono **singoli indizi o prove** (*evidence*). Ma una singola prova, presa fuori contesto e senza chiarire presupposti, limiti e margini di incertezza, non basta a dimostrare che il sistema sia affidabile nel suo complesso.
 
-> *(Per i riferimenti editoriali e normativi completi della famiglia ISO/IEC/IEEE 15026, vedi l'appendice: [▤ Bibliografia essenziale](#bibliografia-essenziale-man))*
+> *(Per i riferimenti editoriali e normativi completi della famiglia ISO/IEC/IEEE 15026, vedi l'appendice: [❏ Bibliografia essenziale](#bibliografia-essenziale-man))*
 
 ---
 
@@ -268,7 +269,7 @@ Per restare allineati alla terminologia internazionale dell'ingegneria e della s
 
 *(Nota normativa: lungo tutto il manuale lo standard di riferimento vigente è **ISO/IEC/IEEE 15026-1:2025**, che ha ritirato e sostituito la precedente edizione del 2019).*
 
-> *(Per i riferimenti editoriali e normativi completi della famiglia ISO/IEC/IEEE 15026, vedi l'appendice: [▤ Bibliografia essenziale](#bibliografia-essenziale-man))*
+> *(Per i riferimenti editoriali e normativi completi della famiglia ISO/IEC/IEEE 15026, vedi l'appendice: [❏ Bibliografia essenziale](#bibliografia-essenziale-man))*
 
 #### 4.2 Uso descrittivo di «Garanzia del Software»
 
@@ -1098,9 +1099,11 @@ Controllo nel tempo
 
 Ogni lettore può quindi partire dalle sezioni più vicine alle proprie responsabilita' e successivamente approfondire le altre, mantenendo sempre presente la catena completa delle evidenze e delle decisioni.
 
-> *(Per consultare le istruzioni metodologiche, i vincoli epistemici e il prompt di sistema utilizzato per strutturare l'analisi di ciascuno step, vedi l'appendice: [✧ Prompt Master per lo studio dei singoli step](#prompt-master))*
-
-> *(L'inquadramento delle fonti scientifiche e degli standard normativi richiamati nei vari capitoli è disponibile nell'appendice: [▤ Bibliografia essenziale](#bibliografia-essenziale-man))*
+> *Per consultare le istruzioni metodologiche, i vincoli epistemici e il prompt di sistema utilizzato per strutturare l'analisi di ciascuno step, vedi l'appendice: [✧ Prompt Master per lo studio dei singoli step](#prompt-master)*
+> 
+> *Per ricerche e consultazione rapida, vedere anche: [▤ INDICE ANALITICO](#indice-analitico)*
+> 
+> *L'inquadramento delle fonti scientifiche e degli standard normativi richiamati nei vari capitoli è disponibile nell'appendice: [❏ Bibliografia essenziale](#bibliografia-essenziale-man)*
 
 ---
 
@@ -30525,7 +30528,8 @@ Terminata la sequenza dei capitoli metodologici, il manuale mette a disposizione
 - I fondamenti formali di teoria dei grafi (Appendice: [⊹ Elementi di Teoria dei Grafi](#appendice-grafi)) e logica del primo ordine (Appendice: [⊙ Elementi di Logica e Specifica Formale](#appendice-logica));
 - L'uso pratico di Alloy 6 e dei solver SAT come filtro neurosimbolico delle specifiche (Appendice: [◈ Alloy e SAT per il Controllo delle Specifiche nel Software Assistito da LLM](#appendice-alloy));
 - Il Prompt Master metodologico utilizzato per governare la genesi dell'opera (Appendice: [✧ Prompt Master per lo studio dei singoli step](#prompt-master));
-- Il Glossario unificato (Appendice: [❖ GLOSSARIO](#glossario-manuale)) e la Bibliografia essenziale (Appendice: [▤ Bibliografia essenziale](#bibliografia-essenziale-man)).
+- Il Glossario unificato (Appendice: [❖ GLOSSARIO](#glossario-manuale)) e la Bibliografia essenziale (Appendice: [❏ Bibliografia essenziale](#bibliografia-essenziale-man)).
+- L'Indice analitico del manuale (Appendice: [▤ INDICE ANALITICO](#indice-analitico))
 
 ---
 
@@ -44322,6 +44326,8 @@ Ciascuna voce riporta esplicitamente il proprio inquadramento:
 #### Navigazione incrociata e raccordo con i capitoli
 Ciascuna voce del Glossario include l'indicazione esplicita del capitolo o dello Step metodologico in cui il concetto è stato formalizzato e contestualizzato per la prima volta. Si raccomanda al lettore di utilizzare il glossario non solo per consultazione rapida, ma come porta di accesso per risalire alle trattazioni teoriche, agli esempi applicativi e ai controesempi operativi sviluppati nei capitoli corrispondenti.
 
+Per la mappa di tutte le occorrenze, vedere: [▤ INDICE ANALITICO](#indice-analitico)
+
 ---
 
 <a name="indice-glossario"></a>
@@ -46390,11 +46396,2874 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 
 <div class="pagebreak"></div>
 
+<a name="indice-analitico"></a>
+
+[​▵Torna all'Indice](#indice-generale)
+
+## ▤ INDICE ANALITICO
+
+[A](#ia-lettera-a) | [B](#ia-lettera-b) | [C](#ia-lettera-c) | [D](#ia-lettera-d) | [E](#ia-lettera-e) | [F](#ia-lettera-f) | [G](#ia-lettera-g) | [H](#ia-lettera-h) | [I](#ia-lettera-i) | [J](#ia-lettera-j) | [K](#ia-lettera-k) | [L](#ia-lettera-l) | [M](#ia-lettera-m) | [N](#ia-lettera-n) | [O](#ia-lettera-o) | [P](#ia-lettera-p) | [Q](#ia-lettera-q) | [R](#ia-lettera-r) | [S](#ia-lettera-s) | [T](#ia-lettera-t) | [U](#ia-lettera-u) | [V](#ia-lettera-v) | [W](#ia-lettera-w) | [X](#ia-lettera-x) | [Y](#ia-lettera-y) | [Z](#ia-lettera-z)
+
+---
+
+<a name="ia-lettera-a"></a>
+
+### [↑ A](#indice-analitico)
+
+#### Accoppiamento (Coupling)
+- [Cap. 13 - Sez. 5](#step-13-implementation-design)
+- [Cap. 31 - Sez. 5](#step-31-change-impact)
+  - accoppiamento di controllo e di dati: [Cap. 31 - Sez. 6](#step-31-change-impact)
+  - accoppiamento nascosto (*Hidden Coupling*): [Cap. 31 - Sez. 5](#step-31-change-impact)
+  - accoppiamento temporale: [Cap. 31 - Sez. 6](#step-31-change-impact), [Sez. 21](#step-31-change-impact)
+
+#### Actionability (Azionabilità dell'allarme)
+- [Cap. 27 - Sez. 5](#step-27-alerting-runbooks)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - indice di azionabilità (Precisione): [Cap. 27 - Sez. 8.1](#step-27-alerting-runbooks)
+
+#### Adeguatezza (Adequacy)
+- [Cap. 1 - Sez. 3.2](#step-1-problem-definition)
+- [Cap. 4 - Sez. 5.2](#step-4-specification-costruzione)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - adeguatezza vs correttezza: [Cap. 1 - Sez. 3.2](#step-1-problem-definition)
+  - [Cap. 4 - Sez. 6.3](#step-4-specification-costruzione)
+  - teorema di adeguatezza della specifica: [Cap. 4 - Sez. 5.2](#step-4-specification-costruzione)
+
+#### Adversarial Testing (Test avversariali)
+- [Cap. 18 - Sez. 1](#step-18-property-based), [Sez. 5.3](#step-18-property-based)
+- [Cap. 19 - Sez. 1](#step-19-threat-modeling)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - per software ibridi e pipeline guardrail: [Cap. 18 - Sez. 5.3](#step-18-property-based), [Sez. 8.3](#step-18-property-based)
+  - vulnerabilità algoritmiche e ReDoS: [Cap. 18 - Sez. 5.3](#step-18-property-based)
+  - [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### AFL++
+- [Cap. 10 - Sez. 7.1](#step-10-assurance-level)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 3](#appendice-sw)
+
+#### Agent (Agente software / AI Agent)
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Cap. 1 - Sez. 16.2](#step-1-problem-definition)
+- [Cap. 2 - Sez. 16.1](#step-2-risk-classification)
+- [Cap. 7 - Sez. 14.1](#step-7-traceability-evidence)
+- [Cap. 9 - Sez. 14.1](#step-9-specification-validity)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - Attacchi a toolchain e confused deputy: [Cap. 19 - Sez. 5.2](#step-19-threat-modeling)
+  - [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.6](#appendice-prompt-eng)
+  - Confinamento e allowlist comandi: [Cap. 15 - Sez. 8.1](#step-15-llm-assisted)
+  - [Appendice «Cookbook di Assurance» - Sez. 2.4](#appendice-cookbook)
+- Agenti ad alta velocità e Human-in-Command: [Cap. 3 - Sez. 16.1](#step-3-authority-responsibility)
+
+#### AI Probabilistica e Reti Bayesiane
+- [Premessa «Quadro Didattico» - Sez. 2.2](#quadro-didattico), [Sez. 2.5](#quadro-didattico)
+
+#### Air-Gapping
+- [Cap. 2 - Sez. 16.1](#step-2-risk-classification)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 1.2](#appendice-moltiplicatore-personale)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Alerting (Sistemi di allarme)
+- [Cap. 27 - Sez. 1](#step-27-alerting-runbooks), [Sez. 6.1](#step-27-alerting-runbooks)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - allarmi sintomatici vs causa-dipendenti: [Cap. 27 - Sez. 6.1](#step-27-alerting-runbooks), [Sez. 9.1](#step-27-alerting-runbooks), [Sez. 10.1](#step-27-alerting-runbooks)
+  - anatomia della regola di allarme: [Cap. 27 - Sez. 6.2](#step-27-alerting-runbooks)
+  - inibizione gerarchica degli allarmi (*Alert Inhibition*): [Cap. 27 - Sez. 17.1](#step-27-alerting-runbooks)
+  - oscillazione (*Flapping*) e isteresi: [Cap. 27 - Sez. 5](#step-27-alerting-runbooks), [Sez. 6.2](#step-27-alerting-runbooks)
+
+#### Alert Fatigue (Affaticamento da allarmi)
+- [Cap. 23 - Sez. 12](#step-23-evidence-decision)
+- [Cap. 26 - Sez. 12](#step-26-observability)
+- [Cap. 27 - Sez. 5](#step-27-alerting-runbooks), [Sez. 8.1](#step-27-alerting-runbooks), [Sez. 10.1](#step-27-alerting-runbooks)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Alert Starvation (Cecità da allarmi / Sotto-allarme)
+- [Cap. 27 - Sez. 5](#step-27-alerting-runbooks), [Sez. 10.2](#step-27-alerting-runbooks), [Sez. 11](#step-27-alerting-runbooks)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Algoritmi Evolutivi e Ottimizzazione Euristica
+- [Premessa «Quadro Didattico» - Sez. 2.3](#quadro-didattico), [Sez. 2.5](#quadro-didattico)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Alloy 6
+- [Premessa «Quadro Didattico» - Sez. 2.2](#quadro-didattico)
+- [Cap. 9 - Sez. 17](#step-9-specification-validity)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche»](#appendice-alloy)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 5](#appendice-sw)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - atomi, insiemi e relazioni: [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 1.1](#appendice-alloy)
+  - chiusura transitiva (`^`) e riflessivo-transitiva (`*`): [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 1.3.4](#appendice-alloy)
+  - comandi `run` e `check`: [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 1.5](#appendice-alloy), [Sez. 3.2](#appendice-alloy)
+  - dinamica temporale (LTL) e costrutti `var`, `'`: [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 1.6](#appendice-alloy)
+  - join relazionale (`.`): [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 1.3.1](#appendice-alloy)
+  - molteplicità (`one`, `lone`, `some`, `set`): [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 1.2](#appendice-alloy)
+  - protocollo di verifica duale (Safety vs Witness): [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 3.2](#appendice-alloy)
+  - riparazione del modello e UNSAT Core: [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.3](#appendice-alloy), [Sez. 3.4](#appendice-alloy)
+  - Small Scope Hypothesis: [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.2](#appendice-alloy)
+
+#### Ambient Authority (Autorità ambientale)
+- [Cap. 14 - Sez. 4](#step-14-containment-least), [Sez. 5](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 4.1](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3](#appendice-os)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Amnesia epistemica (Epistemic Amnesia)
+- [Cap. 30 - Sez. 1](#step-30-risk-register)
+- [Cap. 33 - Sez. 1.1](#step-33-closure-lessons), [Sez. 5](#step-33-closure-lessons), [Sez. 10.2](#step-33-closure-lessons)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Analisi Statica
+- [Cap. 17 - Sez. 1](#step-17-static-analysis), [Sez. 6.1](#step-17-static-analysis)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1](#appendice-sw)
+  - limiti teorici e Teorema di Rice: [Cap. 17 - Sez. 6.3](#step-17-static-analysis)
+  - sintattica (AST), di flusso di controllo (CFG) e di flusso dati (DFG): [Cap. 17 - Sez. 3](#step-17-static-analysis), [Sez. 6.1](#step-17-static-analysis)
+
+#### Anchoring Effect (Effetto ancoraggio)
+- [Cap. 21 - Sez. 5.2](#step-21-independent-verification)
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 4](#appendice-psico)
+
+#### Anomaly (Anomalia)
+- [Cap. 22 - Sez. 4](#step-22-discrepancy-analysis)
+- [Cap. 29 - Sez. 4](#step-29-post-deployment)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Anti-Pattern
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - *Alert Carpet Bombing*: [Cap. 27 - Sez. 11](#step-27-alerting-runbooks)
+  - *Alert Starvation by Omission*: [Cap. 27 - Sez. 11](#step-27-alerting-runbooks)
+  - *Assumption Mocking*: [Cap. 12 - Sez. 12.1](#step-12-assumption-verification)
+  - [Cap. 16 - Sez. 10.1](#step-16-automated-testing)
+  - *Authority Inversion*: [Cap. 3 - Sez. 4](#step-3-authority-responsibility), [Sez. 9.3](#step-3-authority-responsibility)
+  - *Authority Mismatch*: [Cap. 24 - Sez. 11.3](#step-24-human-review)
+  - *Blame Shifting*: [Cap. 24 - Sez. 11.4](#step-24-human-review)
+  - *Blind Resolution Assumption*: [Cap. 27 - Sez. 11](#step-27-alerting-runbooks)
+  - *Cardinality Blindness*: [Cap. 26 - Sez. 11.3](#step-26-observability)
+  - *Circular Runbook Dependency*: [Cap. 27 - Sez. 11](#step-27-alerting-runbooks)
+  - *Compliance Theater*: [Cap. 30 - Sez. 1](#step-30-risk-register), [Sez. 7.3](#step-30-risk-register), [Sez. 11](#step-30-risk-register)
+  - *Coverage Gaming*: [Cap. 16 - Sez. 11](#step-16-automated-testing)
+  - *Dashboard Myopia*: [Cap. 26 - Sez. 11.1](#step-26-observability)
+  - *Diff Drowning*: [Cap. 24 - Sez. 11.2](#step-24-human-review), [Sez. 16](#step-24-human-review)
+  - *Diff Tunnel Vision*: [Cap. 31 - Sez. 11](#step-31-change-impact)
+  - *Downstream Blindness*: [Cap. 19 - Sez. 10](#step-19-threat-modeling)
+  - *Echo Chamber Gate*: [Cap. 23 - Sez. 10.1](#step-23-evidence-decision)
+  - *Epistemic Laundering*: [Cap. 5 - Sez. 4](#step-5-assumptions-unknowns), [Sez. 10](#step-5-assumptions-unknowns)
+  - *Explanation Satiation*: [Cap. 24 - Sez. 11.5](#step-24-human-review)
+  - *Flag Debt Explosion*: [Cap. 25 - Sez. 11.3](#step-25-staging-canary)
+  - *Gate Theater*: [Cap. 23 - Sez. 11.2](#step-23-evidence-decision)
+  - *Ghost Code Acceptance*: [Cap. 15 - Sez. 11](#step-15-llm-assisted)
+  - *Green Board Fallacy*: [Cap. 23 - Sez. 11.1](#step-23-evidence-decision)
+  - [Cap. 27 - Sez. 12.2](#step-27-alerting-runbooks)
+  - *Lethal Schema Drift*: [Cap. 25 - Sez. 11.4](#step-25-staging-canary)
+  - *LGTM Syndrome*: [Cap. 24 - Sez. 11.1](#step-24-human-review)
+  - *LLM Patch-and-Pray*: [Cap. 22 - Sez. 1](#step-22-discrepancy-analysis), [Sez. 5.4](#step-22-discrepancy-analysis), [Sez. 10](#step-22-discrepancy-analysis)
+  - *Mock Freeze Forever*: [Cap. 32 - Sez. 11](#step-32-periodic-review)
+  - *Multi-Agent Echo Chamber*: [Cap. 20 - Sez. 11](#step-20-multi-model)
+  - *Oracle Dilution*: [Cap. 22 - Sez. 5.4](#step-22-discrepancy-analysis), [Sez. 9](#step-22-discrepancy-analysis)
+  - *Phantom Flag*: [Cap. 25 - Sez. 10.2](#step-25-staging-canary)
+  - *Poison Fallback*: [Cap. 28 - Sez. 5](#step-28-rollback-fallback), [Sez. 10.3](#step-28-rollback-fallback)
+  - *Post-Hoc Metric Invention*: [Cap. 26 - Sez. 11.4](#step-26-observability)
+  - *Premature Solutioning*: [Cap. 1 - Sez. 3.1](#step-1-problem-definition), [Sez. 4](#step-1-problem-definition), [Sez. 9.1](#step-1-problem-definition)
+  - *Prompt Amnesia*: [Cap. 30 - Sez. 11](#step-30-risk-register)
+  - *Prompt CIA Amnesia*: [Cap. 31 - Sez. 11](#step-31-change-impact)
+  - *Rubber-Stamping*: [Cap. 3 - Sez. 4](#step-3-authority-responsibility), [Sez. 8.2](#step-3-authority-responsibility)
+  - [Cap. 8 - Sez. 3.3](#step-8-competence-gaps)
+  - [Cap. 24 - Sez. 1](#step-24-human-review)
+  - *Self-Masking Instrumentation*: [Cap. 26 - Sez. 11.2](#step-26-observability)
+  - *Silent Canary*: [Cap. 25 - Sez. 10.1](#step-25-staging-canary)
+  - *Spec-Fitting*: [Cap. 22 - Sez. 10](#step-22-discrepancy-analysis)
+  - *Staging Parity Mirage*: [Cap. 25 - Sez. 11.1](#step-25-staging-canary)
+  - *Tautological Logger*: [Cap. 26 - Sez. 10.1](#step-26-observability)
+  - *The Hallucinated CLI*: [Cap. 27 - Sez. 11](#step-27-alerting-runbooks)
+  - *Threshold Tampering*: [Cap. 23 - Sez. 11.3](#step-23-evidence-decision)
+  - *Vibe Coding*: [Cap. 15 - Sez. 4](#step-15-llm-assisted), [Sez. 8](#step-15-llm-assisted)
+
+#### AppArmor
+- [Cap. 14 - Sez. 14](#step-14-containment-least)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.3](#appendice-os), [Sez. 5.1](#appendice-os)
+
+#### Apple Silicon (Unified Memory Architecture)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 6.1](#appendice-moltiplicatore-personale), [Sez. 6.5](#appendice-moltiplicatore-personale)
+
+#### Approval (Approvazione formale)
+- [Cap. 3 - Sez. 3.4](#step-3-authority-responsibility)
+- [Cap. 7 - Sez. 3.1](#step-7-traceability-evidence)
+- [Cap. 24 - Sez. 1](#step-24-human-review), [Sez. 4.3](#step-24-human-review)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - atto di approvazione non delegabile: [Cap. 24 - Sez. 7.3](#step-24-human-review)
+  - condizioni logiche di approvazione: [Cap. 24 - Sez. 7.2](#step-24-human-review)
+  - verbale di approvazione formale: [Cap. 24 - Sez. 8](#step-24-human-review), [Sez. 9.4](#step-24-human-review)
+
+#### ARCI-V (Matrice di responsabilità)
+- [Cap. 3 - Sez. 5.2](#step-3-authority-responsibility)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - applicazione proporzionata all'AL: [Cap. 3 - Sez. 14.1](#step-3-authority-responsibility)
+  - ruoli (Accountable, Responsible, Consulted, Informed, Verified): [Cap. 3 - Sez. 5.2](#step-3-authority-responsibility)
+
+#### Asserzione (Assertion)
+- [Cap. 5 - Sez. 4](#step-5-assumptions-unknowns), [Sez. 6.5](#step-5-assumptions-unknowns)
+- [Cap. 6 - Sez. 6](#step-6-critical-properties)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - asserzione vs evidenza: [Cap. 3 - Sez. 6.4](#step-3-authority-responsibility)
+  - [Cap. 5 - Sez. 6.5](#step-5-assumptions-unknowns)
+  - [Cap. 6 - Sez. 6](#step-6-critical-properties)
+  - [Cap. 10 - Sez. 6.9](#step-10-assurance-level)
+
+#### Assume Breach
+- [Cap. 19 - Sez. 5.3](#step-19-threat-modeling)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - principio di contenimento correlato: [Cap. 14 - Sez. 1](#step-14-containment-least), [Sez. 5](#step-14-containment-least)
+
+#### Assumption (Assunzione)
+- [Cap. 0 - Sez. 3](#guida-ai-5-concetti)
+- [Cap. 1 - Sez. 3.3](#step-1-problem-definition), [Sez. 6.2](#step-1-problem-definition)
+- [Cap. 5 - Sez. 3.1](#step-5-assumptions-unknowns), [Sez. 4](#step-5-assumptions-unknowns)
+- [Cap. 12 - Sez. 3.1](#step-12-assumption-verification)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - assunzioni ambientali e di dominio: [Cap. 1 - Sez. 2.2](#step-1-problem-definition), [Sez. 4](#step-1-problem-definition)
+  - [Cap. 5 - Sez. 7.1](#step-5-assumptions-unknowns)
+  - assunzioni nelle precondizioni: [Cap. 4 - Sez. 6.8](#step-4-specification-costruzione), [Sez. 9.3](#step-4-specification-costruzione)
+  - assunzioni silenti (*Silent Assumptions*): [Cap. 1 - Sez. 9.4](#step-1-problem-definition)
+  - [Cap. 5 - Sez. 4](#step-5-assumptions-unknowns), [Sez. 8](#step-5-assumptions-unknowns)
+  - assunzione vs fatto (*Fact*): [Cap. 1 - Sez. 6.2](#step-1-problem-definition)
+  - [Cap. 2 - Sez. 6.3](#step-2-risk-classification)
+  - [Cap. 5 - Sez. 6.1](#step-5-assumptions-unknowns)
+  - assunzione vs requisito (*Requirement*): [Cap. 12 - Sez. 6.5](#step-12-assumption-verification)
+  - condizioni sentinella di invalidazione: [Cap. 1 - Sez. 5.1](#step-1-problem-definition), [Sez. 13.2](#step-1-problem-definition)
+  - deriva delle assunzioni (*Assumption Drift*): [Cap. 5 - Sez. 15.2](#step-5-assumptions-unknowns)
+  - [Cap. 12 - Sez. 4](#step-12-assumption-verification), [Sez. 16](#step-12-assumption-verification)
+  - tassonomia delle assunzioni negli LLM: [Cap. 5 - Sez. 7](#step-5-assumptions-unknowns)
+  - [Cap. 12 - Sez. 8](#step-12-assumption-verification)
+  - trattamento delle assunzioni (Verify, Eliminate, Contain/Accept): [Cap. 12 - Sez. 9](#step-12-assumption-verification)
+
+#### Assurance
+- [Premessa «Nota Terminologica: ASSURANCE» - Sez. 1-6](#nota-terminologica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - assurance vs assicurazione (*Insurance*): [Premessa «Nota Terminologica: ASSURANCE» - Sez. 2](#nota-terminologica)
+  - assurance vs attestazione / conformità / certificazione: [Premessa «Nota Terminologica: ASSURANCE» - Sez. 3](#nota-terminologica), [Sez. 5](#nota-terminologica)
+  - assurance vs garanzia commerciale (*Warranty*): [Premessa «Nota Terminologica: ASSURANCE» - Sez. 2](#nota-terminologica)
+  - definizione normativa ISO/IEC/IEEE 15026-1:2025: [Premessa «Nota Terminologica: ASSURANCE» - Sez. 1](#nota-terminologica)
+  - le quattro illusioni da evitare: [Premessa «Nota Terminologica: ASSURANCE» - Sez. 6](#nota-terminologica)
+
+#### Assurance Case
+- [Premessa «Nota Terminologica: ASSURANCE» - Sez. 1](#nota-terminologica)
+- [Cap. 0 - Sez. 1](#guida-ai-5-concetti)
+- [Cap. 5 - Sez. 5.1](#step-5-assumptions-unknowns)
+- [Cap. 30 - Sez. 4](#step-30-risk-register)
+- [Cap. 33 - Sez. 5](#step-33-closure-lessons)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Assurance Closure Package (ACP)
+- [Cap. 33 - Sez. 1.2](#step-33-closure-lessons), [Sez. 5](#step-33-closure-lessons), [Sez. 8](#step-33-closure-lessons)
+- [Appendice «Cookbook di Assurance» - Sez. 6.2](#appendice-cookbook)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - manifesto crittografico e root assurance hash: [Cap. 33 - Sez. 8.2](#step-33-closure-lessons), [Sez. 9](#step-33-closure-lessons)
+  - quindici elementi costitutivi: [Cap. 33 - Sez. 8.1](#step-33-closure-lessons)
+
+#### Assurance Level (AL / AIL)
+- [Premessa «Quadro Didattico» - Sez. 5](#quadro-didattico)
+- [Cap. 2 - Sez. 4](#step-2-risk-classification), [Sez. 5.2](#step-2-risk-classification)
+- [Cap. 10 - Sez. 1](#step-10-assurance-level), [Sez. 3.1](#step-10-assurance-level), [Sez. 5.2](#step-10-assurance-level)
+- [Appendice «Cookbook di Assurance» - Sez. 7.1](#appendice-cookbook)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - AL-0 (Triviale / Sperimentale): [Cap. 2 - Sez. 5.2](#step-2-risk-classification)
+  - [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
+  - AL-1 (Basso Impatto / Standard): [Cap. 2 - Sez. 5.2](#step-2-risk-classification)
+  - [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
+  - AL-2 (Business-Critical / Rischio Elevato): [Cap. 2 - Sez. 5.2](#step-2-risk-classification)
+  - [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
+  - AL-3 (Safety-Critical / Mission-Critical): [Cap. 2 - Sez. 5.2](#step-2-risk-classification)
+  - [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
+  - formula dell'Indice di Rischio Sintetico (`IR`): [Cap. 10 - Sez. 7.2](#step-10-assurance-level)
+  - regola di override (*Safety-First*): [Cap. 10 - Sez. 7.4](#step-10-assurance-level)
+  - vettore di rischio `(S, E, A, R, D, C, gamma)`: [Cap. 10 - Sez. 7.1](#step-10-assurance-level)
+
+#### AST (Abstract Syntax Tree)
+- [Cap. 17 - Sez. 3](#step-17-static-analysis), [Sez. 5](#step-17-static-analysis), [Sez. 6.1](#step-17-static-analysis)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1.1](#appendice-sw)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - parsing ed estrazione interfacce API: [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1.1](#appendice-sw)
+
+#### Atheris
+- [Cap. 18 - Sez. 8.2](#step-18-property-based)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 3](#appendice-sw)
+
+#### Audit
+- [Cap. 20 - Sez. 1](#step-20-multi-model)
+- [Cap. 21 - Sez. 4.1](#step-21-independent-verification)
+- [Cap. 32 - Sez. 1](#step-32-periodic-review), [Sez. 5](#step-32-periodic-review)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - audit cerimoniale: [Cap. 32 - Sez. 12](#step-32-periodic-review)
+  - audit trail immutabile: [Cap. 3 - Sez. 3.4](#step-3-authority-responsibility), [Sez. 5.1](#step-3-authority-responsibility)
+  - [Cap. 29 - Sez. 4](#step-29-post-deployment), [Sez. 9](#step-29-post-deployment)
+  - audit vs compliance vs testing: [Cap. 32 - Sez. 6](#step-32-periodic-review), [Sez. 7](#step-32-periodic-review)
+
+#### Authority (Autorità decisionale)
+- [Cap. 3 - Sez. 1.1](#step-3-authority-responsibility), [Sez. 3.1](#step-3-authority-responsibility), [Sez. 4](#step-3-authority-responsibility)
+- [Cap. 14 - Sez. 4](#step-14-containment-least), [Sez. 7.1](#step-14-containment-least)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - autorità effettiva e composizione multilivello: [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 4.1](#appendice-os)
+  - autorità formale vs competenza epistemica: [Cap. 3 - Sez. 3.2](#step-3-authority-responsibility), [Sez. 5.5](#step-3-authority-responsibility)
+  - delega dell'esecuzione vs delega del giudizio: [Cap. 3 - Sez. 3.3](#step-3-authority-responsibility)
+  - principio di conservazione della responsabilità decisionale: [Cap. 3 - Sez. 1.2](#step-3-authority-responsibility)
+  - [Cap. 24 - Sez. 7.3](#step-24-human-review)
+
+#### Automation Bias
+- [Cap. 1 - Sez. 10.4](#step-1-problem-definition)
+- [Cap. 2 - Sez. 8.2](#step-2-risk-classification)
+- [Cap. 3 - Sez. 10.4](#step-3-authority-responsibility)
+- [Cap. 8 - Sez. 4](#step-8-competence-gaps), [Sez. 5.2](#step-8-competence-gaps)
+- [Cap. 24 - Sez. 4.3](#step-24-human-review)
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 1](#appendice-psico)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - errori di commissione e omissione: [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 1](#appendice-psico)
+
+#### Automation Complacency
+- [Cap. 2 - Sez. 4](#step-2-risk-classification), [Sez. 8.2](#step-2-risk-classification)
+- [Cap. 3 - Sez. 18](#step-3-authority-responsibility)
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 2](#appendice-psico)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - correlazione con il carico concorrente (*multi-task load*): [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 2](#appendice-psico)
+
+---
+
+<a name="ia-lettera-b"></a>
+
+### [↑ B](#indice-analitico)
+
+#### Backward Traceability
+- [Cap. 7 - Sez. 3.2](#step-7-traceability-evidence), [Sez. 4](#step-7-traceability-evidence)
+- [Cap. 15 - Sez. 15](#step-15-llm-assisted)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Bandit
+- [Cap. 17 - Sez. 11](#step-17-static-analysis)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1](#appendice-sw)
+- [Appendice «Cookbook di Assurance» - Sez. 2.7](#appendice-cookbook)
+
+#### Bash
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 2](#appendice-ispezione-codice), [Sez. 6 (Lab. 2)](#appendice-ispezione-codice)
+  - insidie e `set -euo pipefail`: [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 4.1](#appendice-ispezione-codice), [Sez. 6](#appendice-ispezione-codice)
+  - word splitting e percorsi non protetti: [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 6 (Lab. 2)](#appendice-ispezione-codice)
+
+#### Baseline
+- [Cap. 25 - Sez. 4.3](#step-25-staging-canary)
+- [Cap. 26 - Sez. 7.2](#step-26-observability)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Bats-core
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
+
+#### Bidi Guard (Trojan Source / CVE-2021-42574)
+- [Appendice «Cookbook di Assurance» - Sez. 2.5](#appendice-cookbook), [Sez. 3.4.4](#appendice-cookbook)
+
+#### Bilancio Economico-Epistemico (ROI di Verifica e Discard Threshold)
+- [Cap. 10 - Sez. 7.7](#step-10-assurance-level)
+  - formula del costo di verifica vs riscrittura pulita: [Cap. 10 - Sez. 7.7.1](#step-10-assurance-level)
+  - soglia di scarto del candidato (Discard Threshold): [Cap. 10 - Sez. 7.7.2](#step-10-assurance-level)
+
+#### Blameless Post-Mortem
+- [Cap. 29 - Sez. 4](#step-29-post-deployment), [Sez. 8](#step-29-post-deployment)
+- [Cap. 33 - Sez. 5](#step-33-closure-lessons)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - assenza di colpa vs responsabilità sistemica: [Cap. 29 - Sez. 8](#step-29-post-deployment)
+  - struttura canonica del documento: [Cap. 29 - Sez. 8](#step-29-post-deployment)
+
+#### Blast Radius (Raggio d'impatto)
+- [Cap. 1 - Sez. 4](#step-1-problem-definition), [Sez. 14.1](#step-1-problem-definition)
+- [Cap. 2 - Sez. 3.3](#step-2-risk-classification), [Sez. 4](#step-2-risk-classification)
+- [Cap. 14 - Sez. 4](#step-14-containment-least), [Sez. 5](#step-14-containment-least)
+- [Cap. 25 - Sez. 4.3](#step-25-staging-canary), [Sez. 7.1](#step-25-staging-canary)
+- [Cap. 31 - Sez. 4](#step-31-change-impact), [Sez. 5](#step-31-change-impact), [Sez. 8](#step-31-change-impact)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - calcolo qualitativo dinamico `BR(t)`: [Cap. 25 - Sez. 7.1](#step-25-staging-canary)
+  - chiusura transitiva del blast radius: [Cap. 31 - Sez. 8](#step-31-change-impact)
+  - formalizzazione insiemistica: [Cap. 14 - Sez. 7.3](#step-14-containment-least)
+  - matrice Blast Radius vs Reversibilità: [Cap. 1 - Sez. 14.1](#step-1-problem-definition)
+
+#### Blind Review (Revisione cieca)
+- [Cap. 20 - Sez. 4](#step-20-multi-model), [Sez. 8.1](#step-20-multi-model)
+- [Cap. 21 - Sez. 5.2](#step-21-independent-verification)
+- [Appendice «Valutazione della Diversità tra Modelli» - Sez. 6](#appendice-diversita-llm)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4 (Pattern P3)](#appendice-prompt-eng), [Sez. 7 (Template 4)](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Bounded Verification
+- [Cap. 9 - Sez. 17](#step-9-specification-validity)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.2](#appendice-alloy)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Brittleness (Fragilità al contesto)
+- [Premessa «Quadro Didattico» - Sez. 2.2](#quadro-didattico), [Sez. 4.2](#quadro-didattico)
+- [Cap. 15 - Sez. 5](#step-15-llm-assisted)
+
+#### Buffer Overflow
+- [Cap. 4 - Sez. 9.3](#step-4-specification-costruzione)
+- [Cap. 14 - Sez. 9](#step-14-containment-least)
+- [Cap. 17 - Sez. 10](#step-17-static-analysis)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 4.2](#appendice-ispezione-codice)
+
+#### Burn Rate
+- [Cap. 27 - Sez. 5](#step-27-alerting-runbooks), [Sez. 8.2](#step-27-alerting-runbooks)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - calcolo su finestra temporale: [Cap. 27 - Sez. 8.2](#step-27-alerting-runbooks)
+  - regole di allarme multi-window multi-burn-rate: [Cap. 27 - Sez. 8.2](#step-27-alerting-runbooks), [Sez. 9.1](#step-27-alerting-runbooks)
+
+---
+
+<a name="ia-lettera-c"></a>
+
+### [↑ C](#indice-analitico)
+
+#### Canary Release (Rilascio Canary)
+- [Cap. 25 - Sez. 1](#step-25-staging-canary), [Sez. 4.3](#step-25-staging-canary), [Sez. 5.2](#step-25-staging-canary)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - predicato logico di avanzamento (`CanaryAdvance`): [Cap. 25 - Sez. 7.2](#step-25-staging-canary)
+  - vettore di dimensionamento multidimensionale: [Cap. 25 - Sez. 5.2](#step-25-staging-canary)
+
+#### Capability
+- [Cap. 14 - Sez. 4](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 4](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.4](#appendice-os)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - capability-based security vs ACL: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 4.1](#appendice-sandbox)
+  - [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.1](#appendice-os)
+  - file descriptor come capability: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 4.2](#appendice-sandbox)
+  - [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 4.3](#appendice-os)
+  - Linux capabilities POSIX (`cap-drop ALL`): [Cap. 14 - Sez. 9](#step-14-containment-least)
+  - [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 7.3](#appendice-sandbox)
+  - object-capability vs token di rete: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 4.4](#appendice-sandbox)
+
+#### CAP Theorem (Teorema di Brewer)
+- [Cap. 6 - Sez. 14.2](#step-6-critical-properties)
+
+#### CBMC
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 5](#appendice-sw)
+
+#### CFG
+- vedi: Control Flow Graph
+
+#### cgroups (Control Groups v2)
+- [Cap. 14 - Sez. 2](#step-14-containment-least), [Sez. 7.4](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2](#appendice-sandbox), [Sez. 7.3](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.5](#appendice-os)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - controller risorse (`cpu.max`, `memory.max`, `pids.max`, `io.max`): [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2](#appendice-sandbox)
+
+#### Change Impact Analysis (CIA)
+- [Cap. 31 - Sez. 1](#step-31-change-impact), [Sez. 4](#step-31-change-impact), [Sez. 5](#step-31-change-impact)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - catena concettuale centrale: [Cap. 31 - Sez. 4](#step-31-change-impact)
+  - quattro dimensioni (Sintattica, Semantica, Architetturale, Probatoria): [Cap. 31 - Sez. 6](#step-31-change-impact)
+  - ricalibrazione dell'evidenza e invalidazione: [Cap. 31 - Sez. 8](#step-31-change-impact)
+
+#### Chaos Engineering / Fault Injection
+- [Cap. 5 - Sez. 17](#step-5-assumptions-unknowns)
+- [Cap. 27 - Sez. 15.2](#step-27-alerting-runbooks)
+- [Cap. 28 - Sez. 15](#step-28-rollback-fallback)
+
+#### chroot
+- [Cap. 14 - Sez. 8](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia A)](#appendice-sandbox)
+  - inefficacia come barriera di sicurezza ed evasioni: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia A)](#appendice-sandbox)
+
+#### Cinque Concetti Fondamentali dell'Assurance
+- [Cap. 0 - Guida ai 5 concetti fondamentali dell'Assurance](#guida-ai-5-concetti)
+  1. Triangolo Fondativo (Claim, Argument, Evidence);
+  2. Modello Mondo-Macchina (`W AND S |= R`);
+  3. Classificazione a 5 stati (Fact, Assumption, Hypothesis, Recommendation, Unknown);
+  4. Invariante di sistema;
+  5. Distinzione fondamentale: Plausibilità linguistica `!=` Correttezza.
+
+#### Circuit Breaker
+- [Cap. 25 - Sez. 7.2](#step-25-staging-canary)
+- [Cap. 28 - Sez. 4.1](#step-28-rollback-fallback), [Sez. 5](#step-28-rollback-fallback), [Sez. 6.3](#step-28-rollback-fallback)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - desincronizzazione stocastica tramite jitter: [Cap. 28 - Sez. 6.3](#step-28-rollback-fallback), [Sez. 10.2](#step-28-rollback-fallback)
+  - modello a tre stati (Closed, Open, Half-Open): [Cap. 28 - Sez. 6.3](#step-28-rollback-fallback)
+  - modello matematico analitico: [Cap. 28 - Sez. 8.1](#step-28-rollback-fallback)
+  - thundering herd in rientro: [Cap. 28 - Sez. 6.3](#step-28-rollback-fallback), [Sez. 10.2](#step-28-rollback-fallback)
+
+#### Clean-Room Protocol
+- [Cap. 3 - Sez. 5.2](#step-3-authority-responsibility)
+- [Cap. 16 - Sez. 8.1](#step-16-automated-testing)
+- [Cap. 21 - Sez. 5.2](#step-21-independent-verification), [Sez. 8.1](#step-21-independent-verification)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Closure (Chiusura del ciclo di vita)
+- [Cap. 33 - Sez. 1.2](#step-33-closure-lessons), [Sez. 5](#step-33-closure-lessons)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - i quattro pilastri della chiusura: [Cap. 33 - Sez. 6.1](#step-33-closure-lessons)
+  - memoria negativa: [Cap. 33 - Sez. 5](#step-33-closure-lessons), [Sez. 16](#step-33-closure-lessons)
+  - safe decommissioning: [Cap. 33 - Sez. 5](#step-33-closure-lessons), [Sez. 6.2](#step-33-closure-lessons), [Sez. 17.1](#step-33-closure-lessons)
+
+#### CNN (Convolutional Neural Networks)
+- [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico), [Sez. 2.3](#quadro-didattico), [Sez. 6](#quadro-didattico)
+
+#### CODEOWNERS
+- [Cap. 3 - Sez. 9.4](#step-3-authority-responsibility)
+- [Appendice «Cookbook di Assurance» - Sez. 2.2](#appendice-cookbook)
+
+#### Codice fantasma (Ghost Code)
+- [Cap. 15 - Sez. 4](#step-15-llm-assisted), [Sez. 7.2](#step-15-llm-assisted), [Sez. 15](#step-15-llm-assisted)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Codice orfano (Orphan Code)
+- [Cap. 7 - Sez. 3.3](#step-7-traceability-evidence), [Sez. 4](#step-7-traceability-evidence), [Sez. 5.2](#step-7-traceability-evidence), [Sez. 15.2](#step-7-traceability-evidence)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Cognitive Miser (Modello dell'avaro cognitivo)
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 5](#appendice-psico)
+
+#### Cognitive Offloading
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 6](#appendice-psico)
+
+#### Common Cause Failure (Guasto per causa comune)
+- [Cap. 2 - Sez. 4](#step-2-risk-classification), [Sez. 9.4](#step-2-risk-classification)
+- [Cap. 20 - Sez. 5.2](#step-20-multi-model)
+- [Cap. 27 - Sez. 15.1](#step-27-alerting-runbooks)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Competence Gap
+- [Cap. 8 - Sez. 1](#step-8-competence-gaps), [Sez. 3.1](#step-8-competence-gaps), [Sez. 4](#step-8-competence-gaps)
+- [Cap. 21 - Sez. 2](#step-21-independent-verification)
+- [Cap. 23 - Sez. 2](#step-23-evidence-decision)
+- [Cap. 24 - Sez. 2](#step-24-human-review)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - asimmetria generazione-verifica: [Cap. 8 - Sez. 3.2](#step-8-competence-gaps)
+  - Matrice delle Competenze di Assurance (ACM): [Cap. 8 - Sez. 17](#step-8-competence-gaps)
+  - triade dei gap (Comprensione, Verifica, Autorità): [Cap. 8 - Sez. 3.1](#step-8-competence-gaps)
+
+#### Completeness (Completezza)
+- [Cap. 4 - Sez. 3.2](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 3.2](#step-9-specification-validity)
+- [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.3](#step-17-static-analysis)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 9.3](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - completeness vs soundness: [Cap. 17 - Sez. 6.3](#step-17-static-analysis), [Sez. 8.2](#step-17-static-analysis)
+
+#### Compound AI Systems (Sistemi AI composti)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 1.3](#appendice-moltiplicatore-personale)
+
+#### Computer Vision
+- [Premessa «Quadro Didattico» - Sez. 2.4](#quadro-didattico)
+
+#### Condizione necessaria e sufficiente
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 4.3](#appendice-logica)
+  - fallacia dell'affermazione del conseguente: [Appendice «Elementi di Logica e Specifica Formale» - Sez. 4.3](#appendice-logica)
+  - fallacia della negazione dell'antecedente: [Appendice «Elementi di Logica e Specifica Formale» - Sez. 4.3](#appendice-logica)
+
+#### Confirmation Bias
+- [Cap. 18 - Sez. 1](#step-18-property-based)
+- [Cap. 29 - Sez. 11](#step-29-post-deployment)
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 3](#appendice-psico)
+
+#### Confused Deputy
+- [Cap. 14 - Sez. 2](#step-14-containment-least)
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.1](#appendice-prompt-eng), [Sez. 8.6](#appendice-prompt-eng)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 4.2](#appendice-os)
+
+#### Consenso Fragile vs Consenso Robusto
+- [Cap. 20 - Sez. 4](#step-20-multi-model), [Sez. 14](#step-20-multi-model), [Sez. 17](#step-20-multi-model)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Conseguenza semantica (`|=`)
+- [Cap. 0 - Sez. 2](#guida-ai-5-concetti)
+- [Cap. 1 - Sez. 2.2](#step-1-problem-definition)
+- [Cap. 4 - Sez. 5.2](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 5.1](#step-9-specification-validity)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 2.8](#appendice-logica), [Sez. 9.1](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - conseguenza semantica (`|=`) vs derivabilità sintattica (`|-`): [Appendice «Elementi di Logica e Specifica Formale» - Sez. 9.3](#appendice-logica)
+
+#### Containment (Contenimento)
+- [Cap. 14 - Sez. 1](#step-14-containment-least), [Sez. 4](#step-14-containment-least), [Sez. 5](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata»](#appendice-sandbox)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - assi operativi dell'isolamento: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2](#appendice-sandbox)
+  - containment vs prevention: [Cap. 14 - Sez. 5](#step-14-containment-least), [Sez. 6](#step-14-containment-least)
+  - famiglie architetturali di confinamento: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3](#appendice-sandbox)
+  - pattern architetturali di contenimento: [Cap. 14 - Sez. 8](#step-14-containment-least)
+
+#### Controesempio
+- [Cap. 1 - Sez. 8](#step-1-problem-definition)
+- [Cap. 2 - Sez. 8](#step-2-risk-classification)
+- [Cap. 6 - Sez. 8](#step-6-critical-properties)
+- [Cap. 18 - Sez. 5.1](#step-18-property-based), [Sez. 6](#step-18-property-based)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 11.3](#appendice-logica)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.4](#appendice-alloy)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - anatomia e triage del controesempio in Alloy (Categorie A-D): [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.4](#appendice-alloy)
+
+#### Control Flow Graph (CFG)
+- [Cap. 17 - Sez. 3](#step-17-static-analysis), [Sez. 5](#step-17-static-analysis)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Controllability (Controllabilità)
+- [Cap. 2 - Sez. 3.2](#step-2-risk-classification), [Sez. 4](#step-2-risk-classification)
+- [Cap. 13 - Sez. 5](#step-13-implementation-design), [Sez. 8.2](#step-13-implementation-design)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Cookbook di Assurance
+- [Cap. 0 - Sez. 3](#guida-per-ruoli)
+- [Appendice «Cookbook di Assurance»](#appendice-cookbook)
+
+#### Correctness (Correttezza)
+- [Cap. 0 - Sez. 5](#guida-ai-5-concetti)
+- [Cap. 1 - Sez. 3.2](#step-1-problem-definition), [Sez. 6.4](#step-1-problem-definition)
+- [Cap. 4 - Sez. 6.5](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 3.1](#step-9-specification-validity)
+- [Cap. 10 - Sez. 6.8](#step-10-assurance-level)
+- [Cap. 13 - Sez. 7](#step-13-implementation-design)
+- [Cap. 15 - Sez. 6](#step-15-llm-assisted)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - correttezza condizionale: [Cap. 0 - Sez. 2](#guida-ai-5-concetti)
+  - [Cap. 12 - Sez. 3.2](#step-12-assumption-verification), [Sez. 4](#step-12-assumption-verification), [Sez. 7](#step-12-assumption-verification)
+  - correttezza vs plausibilità: [Cap. 0 - Sez. 5](#guida-ai-5-concetti)
+  - [Cap. 1 - Sez. 6.4](#step-1-problem-definition)
+  - [Cap. 4 - Sez. 6.5](#step-4-specification-costruzione)
+  - [Cap. 6 - Sez. 6](#step-6-critical-properties)
+  - [Cap. 10 - Sez. 6.8](#step-10-assurance-level)
+  - [Cap. 13 - Sez. 7](#step-13-implementation-design)
+  - [Cap. 15 - Sez. 6](#step-15-llm-assisted)
+
+#### Coverage (Copertura dei test)
+- [Cap. 16 - Sez. 3](#step-16-automated-testing), [Sez. 5.3](#step-16-automated-testing)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - Branch/Decision Coverage: [Cap. 16 - Sez. 3](#step-16-automated-testing), [Sez. 5.3](#step-16-automated-testing)
+  - code coverage vs assurance coverage: [Cap. 16 - Sez. 6](#step-16-automated-testing)
+  - MC/DC (Modified Condition/Decision Coverage): [Cap. 10 - Sez. 7.4](#step-10-assurance-level), [Sez. 7.5](#step-10-assurance-level)
+  - Statement Coverage: [Cap. 16 - Sez. 3](#step-16-automated-testing), [Sez. 5.3](#step-16-automated-testing)
+
+#### Coverage.py
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
+
+#### CPython
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.2](#appendice-os)
+
+#### Critical Properties (Proprietà critiche)
+- [Cap. 6 - Sez. 1](#step-6-critical-properties), [Sez. 3.2](#step-6-critical-properties), [Sez. 4](#step-6-critical-properties)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### CVE (Common Vulnerabilities and Exposures)
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Cap. 17 - Sez. 4](#step-17-static-analysis), [Sez. 5](#step-17-static-analysis), [Sez. 6.4](#step-17-static-analysis)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### CVSS (Common Vulnerability Scoring System)
+- [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.4](#step-17-static-analysis)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### CWE (Common Weakness Enumeration)
+- [Cap. 17 - Sez. 2](#step-17-static-analysis), [Sez. 5](#step-17-static-analysis)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - CWE-22 (Path Traversal): [Cap. 17 - Sez. 19](#step-17-static-analysis)
+  - CWE-78 (Command Injection): [Cap. 17 - Sez. 10](#step-17-static-analysis)
+  - CWE-89 (SQL Injection): [Cap. 17 - Sez. 9](#step-17-static-analysis)
+  - CWE-120 (Buffer Overflow): [Cap. 17 - Sez. 10](#step-17-static-analysis)
+  - CWE-208 (Timing Attack): [Cap. 8 - Sez. 8.1](#step-8-competence-gaps)
+  - [Cap. 20 - Sez. 8.2](#step-20-multi-model)
+  - CWE-798 (Hard-coded Credentials): [Cap. 17 - Sez. 9](#step-17-static-analysis)
+  - CWE-1333 (ReDoS): [Cap. 18 - Sez. 5.3](#step-18-property-based)
+  - [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Cyber Resilience Act (CRA - Reg. UE 2024/2847)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### CycloneDX (vedi SBOM)
+- [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.4](#step-17-static-analysis)
+
+---
+
+<a name="ia-lettera-d"></a>
+
+### [↑ D](#indice-analitico)
+
+#### DACL (Discretionary Access Control List - Windows)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.2](#appendice-os), [Sez. 5.1](#appendice-os)
+  - ordine canonico delle ACE: [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.2](#appendice-os)
+
+#### DAG (Directed Acyclic Graph)
+- [Cap. 7 - Sez. 3.1](#step-7-traceability-evidence), [Sez. 5.1](#step-7-traceability-evidence)
+- [Appendice «Elementi di Teoria dei Grafi» - Sez. 4](#appendice-grafi)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 1.3.5](#appendice-alloy), [Sez. 4.4](#appendice-alloy)
+  - conseguenze della proprietà aciclica: [Appendice «Elementi di Teoria dei Grafi» - Sez. 4.2](#appendice-grafi)
+
+#### Dafny
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 5](#appendice-sw)
+
+#### Data Drift
+- [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico)
+- [Cap. 32 - Sez. 5](#step-32-periodic-review), [Sez. 17](#step-32-periodic-review)
+
+#### Data Flow Graph (DFG)
+- [Cap. 17 - Sez. 3](#step-17-static-analysis), [Sez. 6.1](#step-17-static-analysis)
+
+#### Deadlock
+- [Cap. 6 - Sez. 3.4](#step-6-critical-properties)
+- [Cap. 10 - Sez. 9](#step-10-assurance-level)
+- [Cap. 22 - Sez. 16](#step-22-discrepancy-analysis)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 4](#appendice-alloy)
+
+#### Dead Man's Snitch / Heartbeat Monitoring
+- [Cap. 27 - Sez. 17.2](#step-27-alerting-runbooks)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Debito cognitivo (Cognitive Debt)
+- [Cap. 32 - Sez. 5](#step-32-periodic-review), [Sez. 14](#step-32-periodic-review)
+- [Cap. 33 - Sez. 17.3](#step-33-closure-lessons)
+
+#### Debito epistemico (Epistemic Debt)
+- [Cap. 5 - Sez. 3.2](#step-5-assumptions-unknowns), [Sez. 18](#step-5-assumptions-unknowns)
+- [Cap. 23 - Sez. 15.2](#step-23-evidence-decision)
+
+#### Decodifica vincolata (Constrained Decoding / Structured Outputs)
+- [Cap. 12 - Sez. 19](#step-12-assumption-verification)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 6](#appendice-sw)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 5.3](#appendice-prompt-eng)
+
+#### Deep Learning
+- [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico), [Sez. 6](#quadro-didattico)
+
+#### DeepSeek (DeepSeek-V3, DeepSeek-R1)
+- [Appendice «Valutazione della Diversità tra Modelli» - Sez. 3](#appendice-diversita-llm), [Sez. 4 (Cluster 5)](#appendice-diversita-llm)
+  - architettura MoE e GRPO: [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico)
+  - [Appendice «Valutazione della Diversità tra Modelli» - Sez. 4 (Cluster 5)](#appendice-diversita-llm)
+
+#### Default Deny
+- [Cap. 14 - Sez. 4](#step-14-containment-least), [Sez. 8](#step-14-containment-least)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Deno
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os), [Sez. 5.1](#appendice-os)
+  - modello permessi (`--allow-read`, `--allow-net`): [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os)
+
+#### Derivabilità sintattica (`|-`)
+- [Cap. 1 - Sez. 2.2](#step-1-problem-definition)
+- [Cap. 9 - Sez. 5.1](#step-9-specification-validity)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 2.8](#appendice-logica), [Sez. 9.3](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Design by Contract (DbC)
+- [Cap. 4 - Sez. 2.2](#step-4-specification-costruzione)
+- [Cap. 13 - Sez. 4.3](#step-13-implementation-design)
+- [Cap. 15 - Sez. 3](#step-15-llm-assisted)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### DFG
+- vedi: Data Flow Graph
+
+#### Diff Drowning
+- [Cap. 15 - Sez. 8.1](#step-15-llm-assisted)
+- [Cap. 24 - Sez. 11.2](#step-24-human-review), [Sez. 16](#step-24-human-review)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Differential Oracle (Oracolo differenziale)
+- [Cap. 11 - Sez. 4](#step-11-independent-evidence), [Sez. 7](#step-11-independent-evidence), [Sez. 9.1](#step-11-independent-evidence)
+- [Cap. 18 - Sez. 13](#step-18-property-based)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Diffusion Models
+- [Premessa «Quadro Didattico» - Sez. 2.3](#quadro-didattico)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 3.2](#appendice-moltiplicatore-personale)
+
+#### Dijkstra, Edsger W. (Aforisma sul testing)
+- [Cap. 16 - Sez. 1](#step-16-automated-testing)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 11.3](#appendice-logica)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Direttiva Prodotti Difettosi (PLD - Dir. UE 2024/2853)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Discrepancy (Discrepanza)
+- [Cap. 22 - Sez. 4](#step-22-discrepancy-analysis), [Sez. 7.1](#step-22-discrepancy-analysis)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - anomalia vs discrepanza: [Cap. 22 - Sez. 4](#step-22-discrepancy-analysis)
+  - ciclo di vita della discrepanza: [Cap. 22 - Sez. 5.1](#step-22-discrepancy-analysis)
+  - Discrepancy Budget: [Cap. 22 - Sez. 4](#step-22-discrepancy-analysis)
+  - [Cap. 23 - Sez. 4.3](#step-23-evidence-decision), [Sez. 5.2](#step-23-evidence-decision)
+  - Discrepancy Record (schema JSON): [Cap. 22 - Sez. 8.2](#step-22-discrepancy-analysis)
+  - [Appendice «Cookbook di Assurance» - Sez. 3.1.1](#appendice-cookbook)
+  - quattro origini (Codice, Specifica, Oracolo, Ambiente): [Cap. 22 - Sez. 5.2](#step-22-discrepancy-analysis)
+  - risoluzione formale (*Disposition*): [Cap. 22 - Sez. 4](#step-22-discrepancy-analysis), [Sez. 5.1](#step-22-discrepancy-analysis)
+
+#### Discrepancy Matrix (Matrice delle discrepanze)
+- [Cap. 20 - Sez. 4](#step-20-multi-model), [Sez. 8.1](#step-20-multi-model)
+- [Cap. 22 - Sez. 5.2](#step-22-discrepancy-analysis)
+
+#### Disponibilità apparente con Fallback
+- [Cap. 28 - Sez. 8.2](#step-28-rollback-fallback)
+
+#### Docker
+- [Cap. 14 - Sez. 7](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia C)](#appendice-sandbox)
+  - container rootful vs rootless: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia C)](#appendice-sandbox)
+  - docker.sock e privilege escalation: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 6.2](#appendice-sandbox)
+  - [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 4.3](#appendice-os)
+  - flag `--privileged` e rischi: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 6.1](#appendice-sandbox)
+  - sandbox effimera (`Dockerfile.ephemeral-runner`): [Appendice «Cookbook di Assurance» - Sez. 6.2](#appendice-cookbook)
+
+#### DO-178C (ED-12C)
+- [Premessa «Quadro Didattico» - Sez. 5](#quadro-didattico)
+- [Cap. 2 - Sez. 5.2](#step-2-risk-classification)
+- [Cap. 21 - Sez. 4.3](#step-21-independent-verification)
+- [Cap. 33 - Sez. 21.1](#step-33-closure-lessons)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+---
+
+<a name="ia-lettera-e"></a>
+
+### [↑ E](#indice-analitico)
+
+#### EARS (Easy Approach to Requirements Syntax)
+- [Cap. 4 - Sez. 11.1](#step-4-specification-costruzione)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Echo Chamber Gate
+- [Cap. 23 - Sez. 10.1](#step-23-evidence-decision)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- vedi: Multi-Agent Echo Chamber
+- vedi anche **Anti-Pattern**
+
+#### Egress Network Filtering
+- [Cap. 14 - Sez. 8](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2 (Asse 4)](#appendice-sandbox), [Sez. 7.4](#appendice-sandbox)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 1.2](#appendice-moltiplicatore-personale), [Sez. 7.3](#appendice-moltiplicatore-personale)
+
+#### Embedding
+- [Premessa «Quadro Didattico» - Sez. 2.3](#quadro-didattico)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 5.2](#appendice-moltiplicatore-personale)
+
+#### EN 18286:2026 (Sistema di Gestione della Qualità per l'AI Act)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Entailment logico
+- vedi: Conseguenza semantica (`|=`)
+
+#### Entropia di Shannon
+- [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.6](#step-17-static-analysis)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - formula per una stringa: [Cap. 17 - Sez. 6.6](#step-17-static-analysis)
+  - soglie per secret scanning: [Cap. 17 - Sez. 6.6](#step-17-static-analysis), [Sez. 9](#step-17-static-analysis)
+
+#### EPSS (Exploit Prediction Scoring System)
+- [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.4](#step-17-static-analysis)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Error Budget (Budget di errore)
+- [Cap. 27 - Sez. 5](#step-27-alerting-runbooks), [Sez. 8.2](#step-27-alerting-runbooks)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### ESLint
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1](#appendice-sw)
+
+#### EU AI Act (Regolamento UE 2024/1689)
+- [Premessa «Guida di Lettura per Ruoli»](#guida-per-ruoli)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+  - Art. 9 (Gestione dei rischi): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+  - Art. 10 (Dati e governance dei dati): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+  - Art. 11 e Allegato IV (Documentazione tecnica): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+  - Art. 12 (Conservazione dei log): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+  - Art. 13 (Trasparenza verso i deployer): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+  - Art. 14 (Sorveglianza umana): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+  - Art. 15 (Accuratezza, robustezza e cibersicurezza): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+  - Art. 17 (Sistema di gestione della qualità): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+  - Art. 72 (Monitoraggio post-commercializzazione): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+
+#### Evidence (Evidenza di assurance)
+- [Premessa «Nota Terminologica: ASSURANCE» - Sez. 1](#nota-terminologica)
+- [Cap. 0 - Sez. 1](#guida-ai-5-concetti)
+- [Cap. 1 - Sez. 11](#step-1-problem-definition)
+- [Cap. 11 - Sez. 3.2](#step-11-independent-evidence), [Sez. 5.2](#step-11-independent-evidence)
+- [Cap. 16 - Sez. 6](#step-16-automated-testing)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - evidenza vs asserzione: [Cap. 3 - Sez. 6.4](#step-3-authority-responsibility)
+  - [Cap. 5 - Sez. 6.5](#step-5-assumptions-unknowns)
+  - [Cap. 10 - Sez. 6.9](#step-10-assurance-level)
+  - evidenza vs confidenza: [Cap. 2 - Sez. 6.5](#step-2-risk-classification)
+  - [Cap. 5 - Sez. 6.3](#step-5-assumptions-unknowns)
+  - evidenza vs prova (*Proof*): [Cap. 5 - Sez. 6](#step-5-assumptions-unknowns)
+  - [Cap. 23 - Sez. 4.2](#step-23-evidence-decision)
+  - [Cap. 24 - Sez. 4.2](#step-24-human-review)
+  - evidenza vs spiegazione LLM: [Cap. 1 - Sez. 11.2](#step-1-problem-definition)
+  - [Cap. 29 - Sez. 10](#step-29-post-deployment)
+  - [Cap. 33 - Sez. 7](#step-33-closure-lessons)
+  - gerarchia dell'indipendenza: [Cap. 1 - Sez. 11.1](#step-1-problem-definition)
+  - [Cap. 11 - Sez. 8.2](#step-11-independent-evidence), [Sez. 14](#step-11-independent-evidence)
+  - Evidence Dossier (schema JSON): [Cap. 23 - Sez. 4.3](#step-23-evidence-decision), [Sez. 5.1](#step-23-evidence-decision)
+  - [Appendice «Cookbook di Assurance» - Sez. 3.1.3](#appendice-cookbook)
+
+#### Excessive Agency
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.1](#appendice-prompt-eng), [Sez. 8.6](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Ex Falso Quodlibet (Principio di esplosione)
+- [Cap. 5 - Sez. 5.1](#step-5-assumptions-unknowns)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 10.4](#appendice-logica)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.3](#appendice-alloy)
+
+#### Expand/Contract Pattern
+- [Premessa «Guida di Lettura per Ruoli» - Sez. 0](#guida-per-ruoli)
+- [Cap. 25 - Sez. 5.4](#step-25-staging-canary), [Sez. 17.2](#step-25-staging-canary), [Sez. 20](#step-25-staging-canary)
+- [Cap. 28 - Sez. 5](#step-28-rollback-fallback), [Sez. 9.2](#step-28-rollback-fallback)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Explanation Satiation
+- [Cap. 24 - Sez. 11.5](#step-24-human-review)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+---
+
+<a name="ia-lettera-f"></a>
+
+### [↑ F](#indice-analitico)
+
+#### FACT (Fatto accertato)
+- [Cap. 0 - Sez. 3](#guida-ai-5-concetti)
+- [Cap. 1 - Sez. 3.3](#step-1-problem-definition), [Sez. 6.2](#step-1-problem-definition)
+- [Cap. 5 - Sez. 3.1](#step-5-assumptions-unknowns), [Sez. 4](#step-5-assumptions-unknowns)
+- [Cap. 29 - Sez. 16](#step-29-post-deployment)
+- [Cap. 30 - Sez. 16](#step-30-risk-register)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### FAIL
+- [Cap. 1 - Sez. 13.1](#step-1-problem-definition)
+- [Cap. 2 - Sez. 13.1](#step-2-risk-classification)
+- [Cap. 23 - Sez. 5.2](#step-23-evidence-decision)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Fail-Closed vs Fail-Open
+- [Cap. 12 - Sez. 19](#step-12-assumption-verification)
+- [Cap. 28 - Sez. 6.2](#step-28-rollback-fallback), [Sez. 20](#step-28-rollback-fallback)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Fail-Safe
+- [Cap. 1 - Sez. 5.2](#step-1-problem-definition)
+- [Cap. 4 - Sez. 7.1](#step-4-specification-costruzione)
+- [Cap. 25 - Sez. 5.3](#step-25-staging-canary), [Sez. 9.1](#step-25-staging-canary)
+- [Cap. 28 - Sez. 6.2](#step-28-rollback-fallback)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Fallback
+- [Cap. 28 - Sez. 4.1](#step-28-rollback-fallback), [Sez. 5](#step-28-rollback-fallback), [Sez. 6.2](#step-28-rollback-fallback)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - degradazione controllata e matrice di fedeltà: [Cap. 28 - Sez. 6.2](#step-28-rollback-fallback), [Sez. 8.2](#step-28-rollback-fallback)
+  - marcatura epistemica della risposta degradata: [Cap. 28 - Sez. 6.2](#step-28-rollback-fallback), [Sez. 9.1](#step-28-rollback-fallback)
+  - Poison Fallback: [Cap. 28 - Sez. 5](#step-28-rollback-fallback), [Sez. 10.3](#step-28-rollback-fallback)
+  - [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 2.4](#appendice-prompt-eng), [Sez. 4 (Pattern P6)](#appendice-prompt-eng)
+
+#### Falsificabilità popperiana
+- [Cap. 1 - Sez. 2.3](#step-1-problem-definition)
+- [Cap. 5 - Sez. 4](#step-5-assumptions-unknowns)
+- [Cap. 9 - Sez. 3.2](#step-9-specification-validity), [Sez. 5.1](#step-9-specification-validity)
+- [Cap. 18 - Sez. 1](#step-18-property-based)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 11.3](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Fault Injection
+- vedi: Chaos Engineering
+
+#### Feature Flag (Feature Toggle)
+- [Cap. 25 - Sez. 1](#step-25-staging-canary), [Sez. 4.3](#step-25-staging-canary), [Sez. 5.3](#step-25-staging-canary)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+  - disaccoppiamento deployment vs release: [Cap. 25 - Sez. 5.3](#step-25-staging-canary)
+  - fail-safe default del flag provider: [Cap. 25 - Sez. 5.3](#step-25-staging-canary), [Sez. 9.1](#step-25-staging-canary), [Sez. 20](#step-25-staging-canary)
+  - Phantom Flag: [Cap. 25 - Sez. 10.2](#step-25-staging-canary)
+
+#### File Descriptor (FD)
+- [Cap. 14 - Sez. 3](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2 (Asse 5)](#appendice-sandbox), [Sez. 4.2](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 4.3](#appendice-os)
+  - `O_CLOEXEC` e semantica fork/exec: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2](#appendice-sandbox), [Sez. 4.3](#appendice-sandbox)
+  - [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 4.3](#appendice-os)
+  - persistenza dei descrittori aperti: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2](#appendice-sandbox)
+
+#### Finestra di contesto (Context Window)
+- [Premessa «Quadro Didattico» - Sez. 4.2](#quadro-didattico)
+- [Cap. 2 - Sez. 10.2](#step-2-risk-classification)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 6.3](#appendice-moltiplicatore-personale)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Firecracker
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia E)](#appendice-sandbox), [Sez. 5.1](#appendice-sandbox)
+
+#### Flaky Test
+- [Cap. 16 - Sez. 4](#step-16-automated-testing), [Sez. 17](#step-16-automated-testing)
+- [Cap. 23 - Sez. 10.2](#step-23-evidence-decision)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Fluency Bias
+- vedi Processing Fluency
+
+#### Frama-C
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 5](#appendice-sw)
+
+#### FreeBSD Jails & Capsicum
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia B)](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.5](#appendice-os), [Sez. 5.1](#appendice-os)
+
+#### Functional Core, Imperative Shell
+- [Cap. 13 - Sez. 4.2](#step-13-implementation-design), [Sez. 5](#step-13-implementation-design), [Sez. 9](#step-13-implementation-design)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 4](#appendice-moltiplicatore-personale)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Fuzzing (Fuzz Testing)
+- [Cap. 18 - Sez. 4](#step-18-property-based), [Sez. 5.2](#step-18-property-based)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 3](#appendice-sw)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - Black-Box vs White-Box vs Coverage-Guided Grey-Box: [Cap. 18 - Sez. 5.2](#step-18-property-based)
+  - harness di fuzzing con Atheris: [Cap. 18 - Sez. 8.2](#step-18-property-based)
+
+---
+
+<a name="ia-lettera-g"></a>
+
+### [↑ G](#indice-analitico)
+
+#### GameDay
+- [Cap. 27 - Sez. 5](#step-27-alerting-runbooks), [Sez. 15.2](#step-27-alerting-runbooks)
+- [Cap. 28 - Sez. 15](#step-28-rollback-fallback)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### GAN (Generative Adversarial Networks)
+- [Premessa «Quadro Didattico» - Sez. 2.3](#quadro-didattico), [Sez. 6](#quadro-didattico)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Garak
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 6](#appendice-sw)
+
+#### GDPR (Regolamento UE 2016/679)
+- [Cap. 10 - Sez. 7.1](#step-10-assurance-level), [Sez. 16.3](#step-10-assurance-level)
+- [Cap. 17 - Sez. 17](#step-17-static-analysis)
+- [Cap. 26 - Sez. 17](#step-26-observability)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+  - Art. 25 (Data Protection by Design & by Default): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+  - Art. 32 (Sicurezza del trattamento): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+  - Art. 35 (DPIA): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+
+#### Generazione autoregressiva (Next-Token Prediction)
+- [Premessa «Quadro Didattico» - Sez. 4.1](#quadro-didattico)
+- [Cap. 1 - Sez. 1.2](#step-1-problem-definition)
+- [Cap. 15 - Sez. 5](#step-15-llm-assisted)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 1.1](#appendice-prompt-eng), [Sez. 5.1](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Ghost Code (Codice fantasma)
+- [Cap. 15 - Sez. 4](#step-15-llm-assisted), [Sez. 7.2](#step-15-llm-assisted), [Sez. 15](#step-15-llm-assisted)
+- [Cap. 16 - Sez. 8.1](#step-16-automated-testing)
+- [Appendice «Cookbook di Assurance» - Sez. 2.7](#appendice-cookbook)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Gitleaks
+- [Cap. 17 - Sez. 9](#step-17-static-analysis)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 4](#appendice-sw)
+- [Appendice «Cookbook di Assurance» - Sez. 2.5](#appendice-cookbook), [Sez. 4.2](#appendice-cookbook)
+
+#### GNN (Graph Neural Networks)
+- [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico), [Sez. 6](#quadro-didattico)
+
+#### Golden Calibration Set
+- [Cap. 32 - Sez. 5](#step-32-periodic-review), [Sez. 9](#step-32-periodic-review)
+- [Appendice «Cookbook di Assurance» - Sez. 6.2](#appendice-cookbook)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### GoogleTest
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
+
+#### Grafo di giustificazione
+- vedi: Traceability
+
+#### GRPO (Group Relative Policy Optimization)
+- [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico)
+- [Appendice «Valutazione della Diversità tra Modelli» - Sez. 4 (Cluster 5)](#appendice-diversita-llm)
+
+#### gVisor (runsc)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia D)](#appendice-sandbox), [Sez. 5.1](#appendice-sandbox)
+  - architettura Sentry e Gofer: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia D)](#appendice-sandbox)
+
+---
+
+<a name="ia-lettera-h"></a>
+
+### [↑ H](#indice-analitico)
+
+#### Hadolint
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1](#appendice-sw)
+
+#### Half-Open (Stato del Circuit Breaker)
+- vedi: Circuit Breaker
+
+#### Hazard (Pericolo)
+- [Cap. 2 - Sez. 3.1](#step-2-risk-classification), [Sez. 4](#step-2-risk-classification)
+- [Cap. 30 - Sez. 4](#step-30-risk-register)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- hazard vs harm (pericolo vs danno): [Cap. 2 - Sez. 3.1](#step-2-risk-classification), [Sez. 6](#step-2-risk-classification)
+
+#### Heisenbug (Bug fantasma da effetto sonda)
+- [Cap. 26 - Sez. 16](#step-26-observability)
+
+#### Hindsight Bias (Senno di poi)
+- [Cap. 29 - Sez. 11](#step-29-post-deployment)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Hoare, C.A.R. (Triple di Hoare)
+- [Cap. 4 - Sez. 2.2](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 5.4](#step-6-critical-properties)
+- [Cap. 13 - Sez. 8.1](#step-13-implementation-design)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 12.3](#appendice-logica)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Hollow Test (Test cavo)
+- [Cap. 7 - Sez. 3.3](#step-7-traceability-evidence), [Sez. 4](#step-7-traceability-evidence), [Sez. 8](#step-7-traceability-evidence)
+- [Cap. 16 - Sez. 8.1](#step-16-automated-testing)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 7 (Template 3-bis)](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Human-in-the-Loop (HITL)
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Cap. 2 - Sez. 8.2](#step-2-risk-classification)
+- [Cap. 3 - Sez. 2.3](#step-3-authority-responsibility), [Sez. 5.4](#step-3-authority-responsibility)
+- [Cap. 10 - Sez. 10.3](#step-10-assurance-level)
+- [Cap. 24 - Sez. 1](#step-24-human-review)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 7.3](#appendice-moltiplicatore-personale), [Sez. 9.2](#appendice-moltiplicatore-personale)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- human-in-the-loop vs human-on-the-loop vs human-in-command: [Cap. 3 - Sez. 2.3](#step-3-authority-responsibility)
+- illusione del controllo umano (rubber-stamping decorativo): [Cap. 2 - Sez. 8.2](#step-2-risk-classification); [Cap. 8 - Sez. 3.3](#step-8-competence-gaps)
+
+#### Human Review (Revisione umana)
+- [Cap. 24 - Sez. 1](#step-24-human-review), [Sez. 5](#step-24-human-review)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- caccia alle omissioni (*Hunter Mode*): [Cap. 24 - Sez. 5.3](#step-24-human-review)
+- ispezione inversa (*Reverse Inspection Protocol*): [Cap. 24 - Sez. 5.3](#step-24-human-review), [Sez. 9.3](#step-24-human-review)
+- verbale di revisione formale: [Cap. 24 - Sez. 8](#step-24-human-review), [Sez. 9.4](#step-24-human-review)
+
+#### HYPOTHESIS (Ipotesi)
+- [Cap. 0 - Sez. 3](#guida-ai-5-concetti)
+- [Cap. 1 - Sez. 3.3](#step-1-problem-definition)
+- [Cap. 5 - Sez. 3.1](#step-5-assumptions-unknowns), [Sez. 4](#step-5-assumptions-unknowns)
+- [Cap. 22 - Sez. 7.2](#step-22-discrepancy-analysis)
+- [Cap. 29 - Sez. 16](#step-29-post-deployment)
+- [Cap. 30 - Sez. 16](#step-30-risk-register)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Hypothesis (Framework Python PBT)
+- [Cap. 18 - Sez. 8.1](#step-18-property-based)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
+- [Appendice «Cookbook di Assurance» - Sez. 3.2.3](#appendice-cookbook)
+
+---
+
+<a name="ia-lettera-i"></a>
+
+### [↑ I](#indice-analitico)
+
+#### Idempotence (Idempotenza)
+- [Cap. 4 - Sez. 7.2](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 5.5](#step-6-critical-properties)
+- [Cap. 12 - Sez. 19](#step-12-assumption-verification)
+- [Cap. 13 - Sez. 9](#step-13-implementation-design)
+
+#### IEEE 754 (Virgola mobile e rischi finanziari)
+- [Cap. 1 - Sez. 7.2](#step-1-problem-definition)
+- [Cap. 5 - Sez. 8](#step-5-assumptions-unknowns)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 2](#appendice-ispezione-codice)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### IEEE Std 1012 (IV&V)
+- [Cap. 21 - Sez. 4.3](#step-21-independent-verification)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### IEEE Std 1044 (Anomalie software)
+- [Cap. 22 - Sez. 4](#step-22-discrepancy-analysis)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Illusione della profondità esplicativa (IOED)
+- [Cap. 24 - Sez. 5.2](#step-24-human-review)
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 9](#appendice-psico)
+
+#### Implementation Design
+- [Cap. 13 - Sez. 1](#step-13-implementation-design), [Sez. 4](#step-13-implementation-design), [Sez. 6](#step-13-implementation-design)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- design for assurance (DfA): [Cap. 13 - Sez. 1](#step-13-implementation-design), [Sez. 5](#step-13-implementation-design), [Sez. 6](#step-13-implementation-design)
+- design verificabile vs design plausibile: [Cap. 13 - Sez. 7](#step-13-implementation-design)
+
+#### Implicazione logica (`->`)
+- [Cap. 0 - Sez. 2](#guida-ai-5-concetti)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 2.1](#appendice-logica), [Sez. 4.1](#appendice-logica)
+- differenza notazionale tra `->` e `=>`: [Appendice «Elementi di Logica e Specifica Formale» - Sez. 2.1.1](#appendice-logica); [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 1.3.2](#appendice-alloy)
+
+#### Incertezza Aleatoria vs Incertezza Epistemica
+- [Cap. 2 - Sez. 3.4](#step-2-risk-classification)
+- [Cap. 5 - Sez. 3.1](#step-5-assumptions-unknowns)
+
+#### Incident (Incidente)
+- [Cap. 27 - Sez. 7](#step-27-alerting-runbooks)
+- [Cap. 29 - Sez. 4](#step-29-post-deployment), [Sez. 6](#step-29-post-deployment), [Sez. 7](#step-29-post-deployment)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- impatto cumulativo del disservizio (modello analitico): [Cap. 27 - Sez. 8.3](#step-27-alerting-runbooks)
+- notifica incidenti gravi (EU AI Act / NIS 2 / CRA): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+
+#### Indipendenza delle evidenze
+- [Premessa «Nota Terminologica: ASSURANCE» - Sez. 1](#nota-terminologica)
+- [Premessa «Quadro Didattico» - Sez. 5](#quadro-didattico)
+- [Cap. 1 - Sez. 11](#step-1-problem-definition)
+- [Cap. 2 - Sez. 11](#step-2-risk-classification)
+- [Cap. 3 - Sez. 12](#step-3-authority-responsibility)
+- [Cap. 4 - Sez. 12](#step-4-specification-costruzione)
+- [Cap. 5 - Sez. 13](#step-5-assumptions-unknowns)
+- [Cap. 6 - Sez. 12](#step-6-critical-properties)
+- [Cap. 11 - Sez. 3.2](#step-11-independent-evidence), [Sez. 8](#step-11-independent-evidence), [Sez. 14](#step-11-independent-evidence)
+- [Cap. 13 - Sez. 15](#step-13-implementation-design)
+- [Cap. 14 - Sez. 15](#step-14-containment-least)
+- [Cap. 16 - Sez. 15](#step-16-automated-testing)
+- [Cap. 17 - Sez. 15](#step-17-static-analysis)
+- [Cap. 18 - Sez. 13](#step-18-property-based)
+- [Cap. 19 - Sez. 13](#step-19-threat-modeling)
+- [Cap. 20 - Sez. 13](#step-20-multi-model)
+- [Cap. 21 - Sez. 1](#step-21-independent-verification), [Sez. 5](#step-21-independent-verification), [Sez. 13](#step-21-independent-verification)
+- [Cap. 22 - Sez. 13](#step-22-discrepancy-analysis)
+- [Cap. 23 - Sez. 14](#step-23-evidence-decision)
+- [Cap. 24 - Sez. 14](#step-24-human-review)
+- [Cap. 25 - Sez. 15](#step-25-staging-canary)
+- [Cap. 26 - Sez. 15](#step-26-observability)
+- [Cap. 27 - Sez. 15](#step-27-alerting-runbooks)
+- [Cap. 28 - Sez. 15](#step-28-rollback-fallback)
+- [Cap. 29 - Sez. 15](#step-29-post-deployment)
+- [Cap. 30 - Sez. 15](#step-30-risk-register)
+- [Cap. 31 - Sez. 15](#step-31-change-impact)
+- [Cap. 32 - Sez. 15](#step-32-periodic-review)
+- [Cap. 33 - Sez. 15](#step-33-closure-lessons)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- albero dell'indipendenza epistemica (10 dimensioni): [Cap. 21 - Sez. 13](#step-21-independent-verification)
+- quattro livelli di separazione (Fisica, Procedurale, Metodologica, Epistemica): [Cap. 1 - Sez. 11.1](#step-1-problem-definition); [Cap. 5 - Sez. 13](#step-5-assumptions-unknowns); [Cap. 11 - Sez. 8.2](#step-11-independent-evidence), [Sez. 14](#step-11-independent-evidence); [Cap. 16 - Sez. 15](#step-16-automated-testing)
+- vettore di indipendenza epistemica (`Indep_Vector`): [Cap. 11 - Sez. 8.1](#step-11-independent-evidence); [Cap. 19 - Sez. 13](#step-19-threat-modeling); [Cap. 20 - Sez. 13](#step-20-multi-model); [Cap. 21 - Sez. 13](#step-21-independent-verification); [Cap. 23 - Sez. 14](#step-23-evidence-decision); [Appendice «Cookbook di Assurance» - Sez. 3.2.3](#appendice-cookbook)
+
+#### Independent Verification (Verifica indipendente)
+- [Cap. 21 - Sez. 1](#step-21-independent-verification), [Sez. 4.1](#step-21-independent-verification), [Sez. 5](#step-21-independent-verification)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- Independent Verification Report (IVR): [Cap. 21 - Sez. 4.1](#step-21-independent-verification), [Sez. 8.2](#step-21-independent-verification)
+- protocollo Clean-Room: [Cap. 21 - Sez. 5.2](#step-21-independent-verification), [Sez. 8.1](#step-21-independent-verification)
+- verifica indipendente vs second opinion: [Cap. 2 - Sez. 6.6](#step-2-risk-classification); [Cap. 3 - Sez. 6.6](#step-3-authority-responsibility); [Cap. 21 - Sez. 6](#step-21-independent-verification)
+
+#### Inspect AI
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 6](#appendice-sw)
+
+#### Invariante (Invariant)
+- [Cap. 0 - Sez. 4](#guida-ai-5-concetti)
+- [Cap. 4 - Sez. 2.2](#step-4-specification-costruzione), [Sez. 5.1](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 1](#step-6-critical-properties), [Sez. 3.3](#step-6-critical-properties), [Sez. 5.2](#step-6-critical-properties)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 12.2](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- embedding difensivo di invarianti nel codice: [Cap. 15 - Sez. 4](#step-15-llm-assisted), [Sez. 7.3](#step-15-llm-assisted), [Sez. 9](#step-15-llm-assisted)
+- invariante di sistema vs valore di stato: [Cap. 0 - Sez. 4](#guida-ai-5-concetti); [Cap. 6 - Sez. 3.3](#step-6-critical-properties)
+- invariante di stato, transizione, sistema: [Cap. 6 - Sez. 3.3](#step-6-critical-properties)
+- invariante induttivo (base, passo induttivo, safety entailment): [Cap. 6 - Sez. 4](#step-6-critical-properties), [Sez. 5.3](#step-6-critical-properties)
+- sonde di invariante a runtime: [Cap. 26 - Sez. 4.3](#step-26-observability), [Sez. 5.2](#step-26-observability), [Sez. 9.1](#step-26-observability)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4 (Pattern P6) e Sez. 7](#appendice-prompt-eng)
+
+#### ISO 26262
+- [Cap. 1 - Sez. 11.2](#step-1-problem-definition)
+- [Cap. 2 - Sez. 5.2](#step-2-risk-classification)
+- [Cap. 3 - Sez. 11.1](#step-3-authority-responsibility)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### ISO/IEC 27001:2022
+- [Premessa «Guida di Lettura per Ruoli»](#guida-per-ruoli)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### ISO/IEC 42001:2023
+- [Premessa «Guida di Lettura per Ruoli»](#guida-per-ruoli)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### ISO/IEC/IEEE 15026
+- [Premessa «Nota Terminologica: ASSURANCE» - Sez. 1](#nota-terminologica), [Sez. 4.1](#nota-terminologica), [Sez. 4.3](#nota-terminologica)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+- Parte 1 (Vocabolario e concetti - 15026-1:2025): [Premessa «Nota Terminologica: ASSURANCE» - Sez. 1](#nota-terminologica); [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+- Parte 2 (Assurance Case - 15026-2:2022): [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+- Parte 4 (Assurance nel ciclo di vita - 15026-4:2021): [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Ispezione visiva del codice (per non programmatori)
+- [Premessa «Guida di Lettura per Ruoli» - Sez. 0](#guida-per-ruoli)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice per Non Programmatori»](#appendice-ispezione-codice)
+- caccia alle parole-ancora con Ctrl+F (Famiglie A-K): [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 3](#appendice-ispezione-codice), [Sez. 8.4](#appendice-ispezione-codice)
+- checklist di falsificazione in 5 domande: [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 7](#appendice-ispezione-codice)
+- decodifica formati dati (JSON, YAML, TOML, XML, CSV): [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 8](#appendice-ispezione-codice)
+- laboratori pratici guidati: [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 6](#appendice-ispezione-codice)
+- modello Source-Trasformazione-Sink: [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 1](#appendice-ispezione-codice)
+- red flags dell'AI (i 6 difetti ricorrenti): [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 4](#appendice-ispezione-codice)
+- stele di Rosetta comparativa a 4 colonne: [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 2](#appendice-ispezione-codice)
+
+---
+
+<a name="ia-lettera-j"></a>
+
+### [↑ J](#indice-analitico)
+
+#### Jackson, Daniel (Alloy e Small Scope Hypothesis)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.2](#appendice-alloy), [Sez. 5.4](#appendice-alloy)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Jackson, Michael (Modello Mondo-Macchina)
+- vedi: Modello Mondo-Macchina
+
+#### Jailbreaking
+- [Cap. 2 - Sez. 10.2](#step-2-risk-classification)
+- [Cap. 19 - Sez. 9](#step-19-threat-modeling)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.1](#appendice-prompt-eng), [Sez. 8.3](#appendice-prompt-eng)
+- competing objectives e mismatched generalization: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.3](#appendice-prompt-eng)
+- jailbreaking vs prompt injection (sovrapposizioni e differenze): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.1](#appendice-prompt-eng)
+- tecniche (Persona Switching, False Authority, Obfuscation, Multi-turn): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.3](#appendice-prompt-eng)
+
+#### Jails
+- vedi: FreeBSD Jails
+
+#### Jitter (Desincronizzazione temporale stocastica)
+- [Cap. 28 - Sez. 6.3](#step-28-rollback-fallback), [Sez. 10.2](#step-28-rollback-fallback)
+
+#### JSON Schema (Draft 2020-12)
+- [Cap. 4 - Sez. 5.4](#step-4-specification-costruzione)
+- [Appendice «Cookbook di Assurance» - Sez. 3.1](#appendice-cookbook)
+
+---
+
+<a name="ia-lettera-k"></a>
+
+### [↑ K](#indice-analitico)
+
+#### Kalman, Rudolf E. (Teoria dell'osservabilità)
+- [Cap. 26 - Sez. 4.1](#step-26-observability)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Kani
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 5](#appendice-sw)
+
+#### Kata Containers
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia E)](#appendice-sandbox), [Sez. 5.1](#appendice-sandbox)
+
+#### Kcov
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
+
+#### Kernel Linux
+- [Cap. 14 - Sez. 1](#step-14-containment-least), [Sez. 3](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2](#appendice-os)
+
+#### Knight & Leveson (Studio del 1986 sull'indipendenza)
+- [Cap. 20 - Sez. 5.1](#step-20-multi-model)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Knowledge Base di Assurance
+- [Cap. 30 - Sez. 1](#step-30-risk-register), [Sez. 4](#step-30-risk-register), [Sez. 5](#step-30-risk-register)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- ciclo di vita della Knowledge Entry: [Cap. 30 - Sez. 8](#step-30-risk-register)
+- schema JSON di Knowledge Entry: [Cap. 30 - Sez. 9.2](#step-30-risk-register)
+
+#### Kodkod
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.1](#appendice-alloy), [Sez. 5.3](#appendice-alloy)
+
+---
+
+<a name="ia-lettera-l"></a>
+
+### [↑ L](#indice-analitico)
+
+#### Landlock LSM
+- [Cap. 14 - Sez. 8](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2 (Asse 5)](#appendice-sandbox), [Sez. 8](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.4](#appendice-os), [Sez. 5.1](#appendice-os)
+
+#### Lean 4
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 5](#appendice-sw)
+
+#### Least Authority (POLA - Principio della minima autorità)
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Cap. 14 - Sez. 1](#step-14-containment-least), [Sez. 4](#step-14-containment-least), [Sez. 7.2](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 1](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 1](#appendice-os)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- formalizzazione dell'eccesso di autorità: [Cap. 14 - Sez. 7.2](#step-14-containment-least)
+- POLA vs PoLP (Least Authority vs Least Privilege): [Cap. 14 - Sez. 4](#step-14-containment-least), [Sez. 6](#step-14-containment-least)
+
+#### Least Privilege (PoLP - Minimo privilegio)
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Cap. 14 - Sez. 4](#step-14-containment-least), [Sez. 6](#step-14-containment-least)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Lessons Learned (Lezioni apprese)
+- [Cap. 33 - Sez. 1.2](#step-33-closure-lessons), [Sez. 4](#step-33-closure-lessons), [Sez. 6.4](#step-33-closure-lessons)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Leveson, Nancy (Modello STAMP)
+- [Cap. 2 - Sez. 2.3](#step-2-risk-classification)
+- [Cap. 20 - Sez. 5.1](#step-20-multi-model)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Liveness Property (Proprietà di vivacità)
+- [Cap. 4 - Sez. 2.3](#step-4-specification-costruzione), [Sez. 4](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 3.4](#step-6-critical-properties)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- bounded liveness (trasformazione in proprietà temporizzata): [Cap. 4 - Sez. 2.3](#step-4-specification-costruzione)
+- liveness vs safety (Alpern & Schneider): [Cap. 4 - Sez. 2.3](#step-4-specification-costruzione); [Cap. 6 - Sez. 3.4](#step-6-critical-properties)
+
+#### Llama (Llama 3, Llama 4)
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Appendice «Valutazione della Diversità tra Modelli» - Sez. 3](#appendice-diversita-llm), [Sez. 4 (Cluster 7)](#appendice-diversita-llm)
+
+#### LLM (Large Language Models)
+- [Premessa «Quadro Didattico» - Sez. 4](#quadro-didattico)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- allucinazione statistica: [Premessa «Quadro Didattico» - Sez. 4.2](#quadro-didattico); [Cap. 1 - Sez. 1.2](#step-1-problem-definition)
+- compiacenza (*Sycophancy*): [Premessa «Quadro Didattico» - Sez. 4.2](#quadro-didattico); [Cap. 1 - Sez. 10.1](#step-1-problem-definition); [Cap. 3 - Sez. 10.2](#step-3-authority-responsibility); [Cap. 20 - Sez. 5.2](#step-20-multi-model)
+- fine-tuning (SFT) vs Reinforcement Learning (RLHF, RLAIF, GRPO): [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico)
+- finestra di contesto e *Lost in the Middle*: [Premessa «Quadro Didattico» - Sez. 4.2](#quadro-didattico); [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 6.3](#appendice-moltiplicatore-personale)
+- non determinismo stocastico e temperatura: [Premessa «Quadro Didattico» - Sez. 4.1](#quadro-didattico); [Cap. 12 - Sez. 12.2](#step-12-assumption-verification)
+- predizione del token successivo (generazione autoregressiva): [Premessa «Quadro Didattico» - Sez. 4.1](#quadro-didattico); [Cap. 15 - Sez. 5](#step-15-llm-assisted)
+
+#### LLM-as-a-Judge
+- [Cap. 8 - Sez. 3.4](#step-8-competence-gaps)
+- [Cap. 11 - Sez. 11.1](#step-11-independent-evidence), [Sez. 13.2](#step-11-independent-evidence)
+- [Cap. 20 - Sez. 1](#step-20-multi-model), [Sez. 5](#step-20-multi-model)
+- [Cap. 23 - Sez. 11.4](#step-23-evidence-decision)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### LLM-Assisted Implementation
+- [Cap. 15 - Sez. 1](#step-15-llm-assisted), [Sez. 4](#step-15-llm-assisted), [Sez. 5](#step-15-llm-assisted)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- candidate implementation: [Cap. 15 - Sez. 4](#step-15-llm-assisted), [Sez. 7.1](#step-15-llm-assisted)
+- protocollo per coding agent (allowlist, diff confinati, 3-strike stop): [Cap. 15 - Sez. 8.1](#step-15-llm-assisted)
+- scoped prompting: [Cap. 15 - Sez. 8](#step-15-llm-assisted)
+- Specification-Driven Generation (SDG): [Cap. 15 - Sez. 4](#step-15-llm-assisted), [Sez. 8](#step-15-llm-assisted)
+
+#### Locus of Enforcement
+- [Cap. 13 - Sez. 4.4](#step-13-implementation-design), [Sez. 5](#step-13-implementation-design), [Sez. 10](#step-13-implementation-design)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Logica del Primo Ordine
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 1](#appendice-logica), [Sez. 3](#appendice-logica)
+- connettivi e tavole di verità: [Appendice «Elementi di Logica e Specifica Formale» - Sez. 2.1](#appendice-logica), [Sez. 4.1](#appendice-logica)
+- formule aperte vs enunciati chiusi: [Appendice «Elementi di Logica e Specifica Formale» - Sez. 3.6](#appendice-logica)
+- quantificatori (`forall`, `exists`, `exists!`): [Appendice «Elementi di Logica e Specifica Formale» - Sez. 2.2](#appendice-logica), [Sez. 5](#appendice-logica)
+- regole di inferenza (Modus Ponens e Modus Tollens): [Appendice «Elementi di Logica e Specifica Formale» - Sez. 9.4](#appendice-logica)
+
+---
+
+<a name="ia-lettera-m"></a>
+
+### [↑ M](#indice-analitico)
+
+#### Machine Learning classico
+- [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico), [Sez. 2.5](#quadro-didattico)
+- supervisionato, non supervisionato, semi-supervisionato, auto-supervisionato: [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico)
+
+#### Matrice di Raccordo Normativo
+- [Premessa «Guida di Lettura per Ruoli»](#guida-per-ruoli)
+- [Cap. 2 - Sez. 1](#step-2-risk-classification)
+- [Appendice «Matrice di Raccordo Normativo e Standard Industriali»](#appendice-normativa)
+
+#### MCP (Model Context Protocol)
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.6](#appendice-prompt-eng)
+- [Appendice «Cookbook di Assurance» - Sez. 2.6](#appendice-cookbook)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 2](#appendice-moltiplicatore-personale), [Sez. 7.4](#appendice-moltiplicatore-personale)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- configurazione sicura e 5 regole di hardening: [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 7.4](#appendice-moltiplicatore-personale)
+- template `.mcp.json` confinato: [Appendice «Cookbook di Assurance» - Sez. 2.6](#appendice-cookbook)
+- tool poisoning: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.6](#appendice-prompt-eng)
+
+#### Meaningful Human Control (Controllo umano significativo)
+- [Cap. 3 - Sez. 4](#step-3-authority-responsibility), [Sez. 5.4](#step-3-authority-responsibility)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 4](#appendice-moltiplicatore-personale), [Sez. 9.2](#appendice-moltiplicatore-personale)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- sostenibilità cognitiva, finestra temporale, potere di intervento: [Cap. 3 - Sez. 5.4](#step-3-authority-responsibility)
+
+#### MELT (Metrics, Events, Logs, Traces)
+- [Cap. 26 - Sez. 4.2](#step-26-observability)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Metamorphic Testing (Testing metamorfico)
+- [Premessa «Quadro Didattico» - Sez. 2.4](#quadro-didattico)
+- [Cap. 6 - Sez. 5.5](#step-6-critical-properties)
+- [Cap. 11 - Sez. 7](#step-11-independent-evidence), [Sez. 9.2](#step-11-independent-evidence)
+- [Cap. 18 - Sez. 4](#step-18-property-based), [Sez. 13](#step-18-property-based)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### MicroVM (Firecracker)
+- [Cap. 14 - Sez. 8](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia E)](#appendice-sandbox), [Sez. 5.1](#appendice-sandbox)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### MITRE ATLAS
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling), [Sez. 5.1](#step-19-threat-modeling)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.1](#appendice-prompt-eng), [Sez. 9.1](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Mock / Mocking
+- [Cap. 11 - Sez. 7](#step-11-independent-evidence)
+- [Cap. 12 - Sez. 11.1](#step-12-assumption-verification), [Sez. 12.1](#step-12-assumption-verification)
+- [Cap. 13 - Sez. 10](#step-13-implementation-design)
+- [Cap. 16 - Sez. 3](#step-16-automated-testing), [Sez. 10.1](#step-16-automated-testing)
+- [Cap. 31 - Sez. 10](#step-31-change-impact)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- test doubles (stub, mock, fake, spy): [Cap. 16 - Sez. 3](#step-16-automated-testing); [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 3](#appendice-ispezione-codice)
+
+#### Model Context Protocol
+- vedi: MCP
+
+#### Model Drift (Deriva del modello)
+- [Cap. 29 - Sez. 20](#step-29-post-deployment)
+- [Cap. 32 - Sez. 5](#step-32-periodic-review), [Sez. 8](#step-32-periodic-review), [Sez. 9](#step-32-periodic-review), [Sez. 17](#step-32-periodic-review)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 1.2](#appendice-moltiplicatore-personale)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Modello Mondo-Macchina (Jackson & Zave)
+- [Cap. 0 - Sez. 2](#guida-ai-5-concetti)
+- [Cap. 1 - Sez. 2.2](#step-1-problem-definition)
+- [Cap. 2 - Sez. 2.1](#step-2-risk-classification)
+- [Cap. 4 - Sez. 2.1](#step-4-specification-costruzione)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 1](#appendice-ispezione-codice)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- formula `W AND S |= R`: [Cap. 0 - Sez. 2](#guida-ai-5-concetti); [Cap. 1 - Sez. 2.2](#step-1-problem-definition); [Cap. 4 - Sez. 2.1](#step-4-specification-costruzione)
+- metafora del passaggio a livello: [Cap. 1 - Sez. 2.2](#step-1-problem-definition)
+
+#### Modus Ponens & Modus Tollens
+- [Cap. 5 - Sez. 2](#step-5-assumptions-unknowns)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 9.4](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Molteplicità (Alloy 6)
+- vedi: Alloy 6
+
+#### Multi-Agent Echo Chamber
+- [Cap. 20 - Sez. 11](#step-20-multi-model)
+- Applicazione AI Decision Gates: [Cap. 23 - Sez. 10.1](#step-23-evidence-decision)
+- vedi: Echo Chamber Gate
+- vedi anche **Anti-Pattern**
+
+#### Multi-Model Audit
+- [Cap. 20 - Sez. 1](#step-20-multi-model), [Sez. 4](#step-20-multi-model), [Sez. 5](#step-20-multi-model)
+- [Appendice «Valutazione della Diversità tra Modelli Linguistici e Protocolli di Audit»](#appendice-diversita-llm)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- accordo non implica correttezza (`AGREEMENT != CORRECTNESS`): [Cap. 20 - Sez. 6](#step-20-multi-model)
+- consenso fragile vs consenso robusto: [Cap. 20 - Sez. 4](#step-20-multi-model), [Sez. 14](#step-20-multi-model)
+- disaccordo come segnale diagnostico: [Cap. 20 - Sez. 5.3](#step-20-multi-model)
+- fallacia del voto a maggioranza (*Majority Voting Fallacy*): [Cap. 20 - Sez. 10](#step-20-multi-model), [Sez. 16](#step-20-multi-model)
+- matrice delle discrepanze: [Cap. 20 - Sez. 4](#step-20-multi-model), [Sez. 8.1](#step-20-multi-model)
+- matrice 11x11 di diversità tra modelli: [Appendice «Valutazione della Diversità tra Modelli» - Sez. 3](#appendice-diversita-llm)
+
+#### Mutation Testing
+- [Cap. 16 - Sez. 3](#step-16-automated-testing), [Sez. 4](#step-16-automated-testing), [Sez. 8](#step-16-automated-testing)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+- mutanti equivalenti: [Cap. 16 - Sez. 4](#step-16-automated-testing), [Sez. 8.1](#step-16-automated-testing)
+- Mutation Score: [Cap. 16 - Sez. 4](#step-16-automated-testing), [Sez. 8.2](#step-16-automated-testing)
+- triage dei mutanti sopravvissuti: [Cap. 16 - Sez. 8.1](#step-16-automated-testing); [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 7](#appendice-prompt-eng)
+
+#### mutmut
+- [Cap. 16 - Sez. 8.2](#step-16-automated-testing)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
+- [Appendice «Cookbook di Assurance» - Sez. 2.7](#appendice-cookbook), [Sez. 4.2](#appendice-cookbook)
+
+#### Mypy
+- [Cap. 17 - Sez. 6.1](#step-17-static-analysis)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1](#appendice-sw)
+- [Appendice «Cookbook di Assurance» - Sez. 2.7](#appendice-cookbook)
+
+---
+
+<a name="ia-lettera-n"></a>
+
+### [↑ N](#indice-analitico)
+
+#### Namespaces Linux
+- [Cap. 14 - Sez. 3](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2 (Asse 1)](#appendice-sandbox), [Sez. 3 (Famiglia B)](#appendice-sandbox), [Sez. 8](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.5](#appendice-os)
+- user namespace e mappatura UID: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia C)](#appendice-sandbox)
+
+#### Near Miss (Quasi-incidente)
+- [Cap. 29 - Sez. 4](#step-29-post-deployment), [Sez. 12 (Scenario B)](#step-29-post-deployment)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Negative Memory (Memoria negativa)
+- [Cap. 33 - Sez. 1.2](#step-33-closure-lessons), [Sez. 5](#step-33-closure-lessons), [Sez. 16](#step-33-closure-lessons)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- le nove dimensioni della memoria negativa: [Cap. 33 - Sez. 16.1](#step-33-closure-lessons)
+
+#### Negative Testing
+- [Cap. 14 - Sez. 2](#step-14-containment-least), [Sez. 7.4](#step-14-containment-least)
+- [Cap. 16 - Sez. 4](#step-16-automated-testing), [Sez. 9.1](#step-16-automated-testing)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 7.4](#appendice-sandbox)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### NeMo Guardrails
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 6](#appendice-sw)
+
+#### Neuro-Symbolic AI
+- [Premessa «Quadro Didattico» - Sez. 2.2](#quadro-didattico)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 0.2](#appendice-alloy), [Sez. 3.1](#appendice-alloy)
+
+#### NIS 2 (Direttiva UE 2022/2555)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### NIST AI RMF 1.0 (NIST AI 100-1)
+- [Premessa «Guida di Lettura per Ruoli»](#guida-per-ruoli)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+- funzioni Govern, Map, Measure, Manage: [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- GenAI Profile (NIST AI 600-1): [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa); [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 9.1](#appendice-prompt-eng)
+
+#### NIST SSDF (SP 800-218 & SP 800-218A)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Node.js
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os), [Sez. 4.2](#appendice-os), [Sez. 5.1](#appendice-os)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 2](#appendice-ispezione-codice), [Sez. 6 (Lab. 3)](#appendice-ispezione-codice)
+- Permission Model (`--permission`): [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os)
+  - limitazioni e vulnerabilità da addon nativi: [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os), [Sez. 4.2](#appendice-os)
+
+#### NO-GO
+- [Cap. 1 - Sez. 13.1](#step-1-problem-definition), [Sez. 13.2](#step-1-problem-definition)
+- [Cap. 2 - Sez. 13.1](#step-2-risk-classification), [Sez. 13.2](#step-2-risk-classification)
+- [Cap. 3 - Sez. 13.1](#step-3-authority-responsibility), [Sez. 13.2](#step-3-authority-responsibility)
+- [Cap. 4 - Sez. 13.3](#step-4-specification-costruzione)
+- [Cap. 5 - Sez. 18](#step-5-assumptions-unknowns)
+- [Cap. 8 - Sez. 3.1](#step-8-competence-gaps)
+- [Cap. 10 - Sez. 7.6](#step-10-assurance-level)
+- [Cap. 21 - Sez. 14](#step-21-independent-verification)
+- [Cap. 23 - Sez. 5.2](#step-23-evidence-decision), [Sez. 5.3](#step-23-evidence-decision)
+- [Cap. 24 - Sez. 7.2](#step-24-human-review)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### NOT APPLICABLE
+- [Cap. 1 - Sez. 13.1](#step-1-problem-definition)
+- [Cap. 23 - Sez. 5.2](#step-23-evidence-decision)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+---
+
+<a name="ia-lettera-o"></a>
+
+### [↑ O](#indice-analitico)
+
+#### Objective (Obiettivo di sistema)
+- [Cap. 1 - Sez. 3.1](#step-1-problem-definition), [Sez. 4](#step-1-problem-definition), [Sez. 6.1](#step-1-problem-definition)
+- [Cap. 7 - Sez. 3.1](#step-7-traceability-evidence)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- obiettivo vs requisito: [Cap. 1 - Sez. 6.1](#step-1-problem-definition); [Cap. 9 - Sez. 6](#step-9-specification-validity)
+
+#### Observability (Osservabilità)
+- [Cap. 26 - Sez. 1](#step-26-observability), [Sez. 4.1](#step-26-observability), [Sez. 5](#step-26-observability)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+- alta cardinalità e costi di indicizzazione: [Cap. 26 - Sez. 5.3](#step-26-observability)
+- catena della trasformazione telemetrica: [Cap. 26 - Sez. 8.1](#step-26-observability)
+- divergenza telemetrica Baseline vs Canary: [Cap. 26 - Sez. 7.2](#step-26-observability)
+- fallimento semantico silenzioso (*Silent Semantic Failure*): [Cap. 26 - Sez. 1](#step-26-observability), [Sez. 5.1](#step-26-observability)
+- formalizzazione logica dello stato osservabile: [Cap. 26 - Sez. 7.1](#step-26-observability)
+- monitoraggio vs osservabilità: [Cap. 26 - Sez. 4.1](#step-26-observability), [Sez. 6](#step-26-observability)
+- Probe Effect (effetto sonda): [Cap. 26 - Sez. 16](#step-26-observability)
+- sonde di invariante a runtime: [Cap. 26 - Sez. 4.3](#step-26-observability), [Sez. 5.2](#step-26-observability), [Sez. 9.1](#step-26-observability)
+- tassonomia MELT (Metrics, Events, Logs, Traces): [Cap. 26 - Sez. 4.2](#step-26-observability)
+
+#### Off-by-One Error
+- [Cap. 16 - Sez. 2](#step-16-automated-testing)
+- [Cap. 24 - Sez. 10.2](#step-24-human-review)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 7 (Template 4)](#appendice-prompt-eng)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 3](#appendice-ispezione-codice)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Ollama
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 2](#appendice-moltiplicatore-personale), [Sez. 10.1](#appendice-moltiplicatore-personale), [Sez. 10.2](#appendice-moltiplicatore-personale)
+
+#### Open-source vs Open-weight
+- [Cap. 3 - Sez. 16.2](#step-3-authority-responsibility), [Sez. 18](#step-3-authority-responsibility)
+- [Appendice «Valutazione della Diversità tra Modelli» - Sez. 4](#appendice-diversita-llm)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 1.2](#appendice-moltiplicatore-personale)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### openat2 (`RESOLVE_BENEATH`)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 4.3](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 4.2](#appendice-os)
+- [Cap. 14 - Sez. 10](#step-14-containment-least)
+
+#### OpenBSD (`pledge`, `unveil`, `rdomain`)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.1](#appendice-os), [Sez. 2.4](#appendice-os), [Sez. 2.5](#appendice-os), [Sez. 5.1](#appendice-os)
+
+#### Opengrep
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1](#appendice-sw)
+
+#### OpenTelemetry
+- [Cap. 26 - Sez. 2](#step-26-observability), [Sez. 4.3](#step-26-observability), [Sez. 9.1](#step-26-observability)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Open WebUI
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 2](#appendice-moltiplicatore-personale), [Sez. 4](#appendice-moltiplicatore-personale), [Sez. 10.1](#appendice-moltiplicatore-personale), [Sez. 10.2](#appendice-moltiplicatore-personale)
+
+#### Oracle (Oracolo di test)
+- [Premessa «Nota Terminologica: ASSURANCE» - Sez. 1](#nota-terminologica)
+- [Cap. 1 - Sez. 5.2](#step-1-problem-definition)
+- [Cap. 4 - Sez. 6.4](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 6](#step-6-critical-properties)
+- [Cap. 7 - Sez. 3.1](#step-7-traceability-evidence)
+- [Cap. 11 - Sez. 1](#step-11-independent-evidence), [Sez. 3.1](#step-11-independent-evidence), [Sez. 4](#step-11-independent-evidence), [Sez. 5.1](#step-11-independent-evidence)
+- [Cap. 16 - Sez. 5](#step-16-automated-testing), [Sez. 6](#step-16-automated-testing)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+- oracolo differenziale: [Cap. 11 - Sez. 7](#step-11-independent-evidence), [Sez. 9.1](#step-11-independent-evidence); [Cap. 18 - Sez. 13](#step-18-property-based)
+- oracolo metamorfico: [Cap. 11 - Sez. 7](#step-11-independent-evidence), [Sez. 9.2](#step-11-independent-evidence); [Cap. 18 - Sez. 13](#step-18-property-based)
+- oracolo tautologico (*Tautological Oracle / Mirror Test*): [Cap. 4 - Sez. 8.1](#step-4-specification-costruzione); [Cap. 6 - Sez. 8.1](#step-6-critical-properties); [Cap. 11 - Sez. 4](#step-11-independent-evidence), [Sez. 10.1](#step-11-independent-evidence); [Cap. 16 - Sez. 4](#step-16-automated-testing), [Sez. 5](#step-16-automated-testing)
+- problema dell'oracolo (*The Oracle Problem*): [Cap. 11 - Sez. 3.1](#step-11-independent-evidence); [Cap. 16 - Sez. 5](#step-16-automated-testing)
+- tassonomia degli oracoli (9 categorie): [Cap. 11 - Sez. 7](#step-11-independent-evidence)
+- test vs oracolo vs evidenza: [Cap. 3 - Sez. 6.5](#step-3-authority-responsibility); [Cap. 4 - Sez. 6.4](#step-4-specification-costruzione); [Cap. 6 - Sez. 6](#step-6-critical-properties); [Cap. 11 - Sez. 6.1](#step-11-independent-evidence), [Sez. 6.2](#step-11-independent-evidence); [Cap. 16 - Sez. 6](#step-16-automated-testing)
+
+#### Ordinamento topologico
+- [Cap. 7 - Sez. 5.3](#step-7-traceability-evidence)
+- [Appendice «Elementi di Teoria dei Grafi» - Sez. 7](#appendice-grafi)
+
+#### Outlines
+- [Cap. 12 - Sez. 19](#step-12-assumption-verification)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 6](#appendice-sw)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 5.3](#appendice-prompt-eng)
+
+#### Overconfidence Effect
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 8](#appendice-psico)
+
+#### Override (Scavalco manuale del Decision Gate)
+- [Cap. 23 - Sez. 15.1](#step-23-evidence-decision), [Sez. 15.2](#step-23-evidence-decision)
+- le cinque condizioni obbligatorie di override: [Cap. 23 - Sez. 15.2](#step-23-evidence-decision)
+
+#### OWASP Top 10 for LLM Applications
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling), [Sez. 5.1](#step-19-threat-modeling)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.1](#appendice-prompt-eng), [Sez. 9.1](#appendice-prompt-eng)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+---
+
+<a name="ia-lettera-p"></a>
+
+### [↑ P](#indice-analitico)
+
+#### Package Hallucination
+- [Premessa «Quadro Didattico» - Sez. 4.2](#quadro-didattico)
+- [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.5](#step-17-static-analysis)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 2.1](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### PARTIAL
+- [Cap. 1 - Sez. 13.1](#step-1-problem-definition)
+- [Cap. 2 - Sez. 13.1](#step-2-risk-classification)
+- [Cap. 3 - Sez. 13.1](#step-3-authority-responsibility)
+- [Cap. 4 - Sez. 13.3](#step-4-specification-costruzione)
+- [Cap. 23 - Sez. 5.2](#step-23-evidence-decision), [Sez. 5.4](#step-23-evidence-decision)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### PASS
+- [Cap. 1 - Sez. 13.1](#step-1-problem-definition)
+- [Cap. 2 - Sez. 13.1](#step-2-risk-classification)
+- [Cap. 11 - Sez. 5.2](#step-11-independent-evidence)
+- [Cap. 16 - Sez. 7.2](#step-16-automated-testing)
+- [Cap. 23 - Sez. 5.2](#step-23-evidence-decision), [Sez. 5.4](#step-23-evidence-decision)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- PASS `!=` prova di correttezza assoluta: [Cap. 11 - Sez. 5.2](#step-11-independent-evidence); [Cap. 16 - Sez. 6](#step-16-automated-testing), [Sez. 7.2](#step-16-automated-testing); [Cap. 23 - Sez. 4.2](#step-23-evidence-decision)
+
+#### PBT
+- vedi: Property-Based Testing
+
+#### Periodic Review
+- [Cap. 32 - Sez. 1](#step-32-periodic-review), [Sez. 4](#step-32-periodic-review), [Sez. 5](#step-32-periodic-review)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- funzione di divergenza contestuale `D(C_0, C_t)`: [Cap. 32 - Sez. 8](#step-32-periodic-review)
+- quattro categorie di trigger (Time, Event, Risk, Condition): [Cap. 32 - Sez. 6](#step-32-periodic-review)
+- re-baselining: [Cap. 32 - Sez. 5](#step-32-periodic-review)
+- revisione periodica vs audit vs monitoring vs testing: [Cap. 32 - Sez. 7](#step-32-periodic-review)
+
+#### Playwright
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
+
+#### Podman (Container Rootless)
+- [Cap. 14 - Sez. 8](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia C)](#appendice-sandbox), [Sez. 5.1](#appendice-sandbox), [Sez. 7](#appendice-sandbox)
+- baseline di hardening: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 7](#appendice-sandbox)
+
+#### Poison Fallback
+- [Cap. 28 - Sez. 5](#step-28-rollback-fallback), [Sez. 10.3](#step-28-rollback-fallback), [Sez. 20](#step-28-rollback-fallback)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 2.4](#appendice-prompt-eng), [Sez. 4 (Pattern P6)](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### POLA (Principle of Least Authority)
+- vedi: Least Authority
+
+#### PoLP (Principle of Least Privilege)
+- vedi: Least Privilege
+
+#### Popper, Karl (Principio di falsificazione)
+- vedi: Falsificazione popperiana
+
+#### Postcondizione
+- [Cap. 4 - Sez. 2.2](#step-4-specification-costruzione), [Sez. 5.1](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 5.4](#step-6-critical-properties)
+- [Cap. 13 - Sez. 4.3](#step-13-implementation-design), [Sez. 8.1](#step-13-implementation-design)
+- [Cap. 15 - Sez. 7.3](#step-15-llm-assisted)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 12.3](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Post-Deployment Analysis
+- [Cap. 29 - Sez. 1](#step-29-post-deployment), [Sez. 4](#step-29-post-deployment), [Sez. 5](#step-29-post-deployment)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- audit trail e conservazione WORM: [Cap. 29 - Sez. 9](#step-29-post-deployment)
+- assenza di segnale atteso (*Absence of Expected Signal*): [Cap. 29 - Sez. 4](#step-29-post-deployment), [Sez. 18](#step-29-post-deployment)
+- Blameless Post-Mortem: [Cap. 29 - Sez. 4](#step-29-post-deployment), [Sez. 8](#step-29-post-deployment)
+- la produzione non è un oracolo: [Cap. 29 - Sez. 5](#step-29-post-deployment)
+- quasi-incidente (*Near Miss*): [Cap. 29 - Sez. 4](#step-29-post-deployment), [Sez. 12 (Scenario B)](#step-29-post-deployment)
+- tassonomia eventi (Incident, Degradation, Near Miss, Anomaly, Expected, Absence of Signal): [Cap. 29 - Sez. 4](#step-29-post-deployment)
+- vettore multidimensionale d'impatto: [Cap. 29 - Sez. 7.2](#step-29-post-deployment)
+
+#### Precondizione
+- [Cap. 4 - Sez. 2.2](#step-4-specification-costruzione), [Sez. 5.1](#step-4-specification-costruzione), [Sez. 6.8](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 5.4](#step-6-critical-properties)
+- [Cap. 13 - Sez. 4.3](#step-13-implementation-design), [Sez. 8.1](#step-13-implementation-design)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 12.3](#appendice-logica)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 4.5](#appendice-ispezione-codice)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- precondizioni deboli o fragili (anti-pattern): [Cap. 4 - Sez. 9.3](#step-4-specification-costruzione), [Sez. 16](#step-4-specification-costruzione); [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 4.5](#appendice-ispezione-codice)
+
+#### Premature Solutioning
+- [Cap. 1 - Sez. 3.1](#step-1-problem-definition), [Sez. 4](#step-1-problem-definition), [Sez. 9.1](#step-1-problem-definition)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Problem Definition
+- [Cap. 1 - Sez. 1](#step-1-problem-definition), [Sez. 5](#step-1-problem-definition)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- amplificazione dell'ambiguità: [Cap. 1 - Sez. 1.2](#step-1-problem-definition)
+- confini di sistema (*System Boundaries*): [Cap. 1 - Sez. 2.1](#step-1-problem-definition), [Sez. 5.3](#step-1-problem-definition)
+- Problem Space vs Solution Space: [Cap. 1 - Sez. 3.1](#step-1-problem-definition)
+- scheda di definizione del problema: [Cap. 1 - Sez. 5.2](#step-1-problem-definition), [Sez. 7](#step-1-problem-definition)
+- tupla del problema PD: [Cap. 1 - Sez. 5.1](#step-1-problem-definition)
+
+#### Processing Fluency
+- [Cap. 24 - Sez. 5.2](#step-24-human-review), [Sez. 12](#step-24-human-review)
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 10](#appendice-psico)
+
+#### Prompt Engineering Contrattuale e Difensivo
+- [Appendice «Prompt Engineering Contrattuale e Difensivo»](#appendice-prompt-eng)
+- compiacenza algoritmica (*Sycophancy*): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 2.2](#appendice-prompt-eng)
+- de-biased blind querying (Pattern P3): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4](#appendice-prompt-eng)
+- decodifica vincolata vs validazione post-hoc: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 5.3](#appendice-prompt-eng)
+- dissimulazione del guasto: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 2.4](#appendice-prompt-eng)
+- divisione comando/dato e unicità di contesto: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.1](#appendice-prompt-eng)
+- evidence-based prompt refinement: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 6](#appendice-prompt-eng)
+- explicit epistemic abstention (Pattern P4): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4](#appendice-prompt-eng)
+- grounded & closed-context prompting (Pattern P2): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4](#appendice-prompt-eng)
+- i cinque principi del prompting per l'assurance: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 3](#appendice-prompt-eng)
+- jailbreaking (competing objectives, mismatched generalization, tecniche): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.3](#appendice-prompt-eng)
+- modelli direct next-token vs reasoning models: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 5.1](#appendice-prompt-eng), [Sez. 5.2](#appendice-prompt-eng)
+- multi-turn e multimodale (attacchi su più turni e via immagini/OCR): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.7](#appendice-prompt-eng)
+- negative constraints & explicit failure handling (Pattern P6): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4](#appendice-prompt-eng)
+- non-equivalenze logiche: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 1.3](#appendice-prompt-eng)
+- prompt injection (diretta, indiretta nei dati e documenti): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.4](#appendice-prompt-eng), [Sez. 8.5](#appendice-prompt-eng)
+- provenance-based epistemic tagging (Pattern P5): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4](#appendice-prompt-eng)
+- sette pattern difensivi (P1–P7): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4](#appendice-prompt-eng)
+- sistemi agentici, MCP poisoning e Confused Deputy: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.6](#appendice-prompt-eng)
+- slopsquatting: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 2.1](#appendice-prompt-eng)
+- template operativi (Template 1–5): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 7](#appendice-prompt-eng)
+
+#### Prompt Injection
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling), [Sez. 8.2](#step-19-threat-modeling)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8](#appendice-prompt-eng)
+- *Prompt Injection **Diretta** (**Direct Prompt Injection**)*: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.1](#appendice-prompt-eng), [Sez. 8.4](#appendice-prompt-eng)
+- *Prompt Injection **Indiretta** (**Indirect Prompt Injection**)*: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.5](#appendice-prompt-eng)
+
+#### Prompt Master (per lo studio dei singoli step)
+- [Appendice «Prompt Master per lo studio dei singoli step»](#prompt-master)
+
+#### promptfoo
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 6](#appendice-sw)
+
+#### Property-Based Testing (PBT)
+- [Cap. 6 - Sez. 4](#step-6-critical-properties), [Sez. 17](#step-6-critical-properties)
+- [Cap. 18 - Sez. 1](#step-18-property-based), [Sez. 4](#step-18-property-based), [Sez. 5.1](#step-18-property-based)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4 (Pattern P7)](#appendice-prompt-eng), [Sez. 7 (Template 3)](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- assenza di controesempi `!=` dimostrazione di correttezza: [Cap. 18 - Sez. 1](#step-18-property-based), [Sez. 6](#step-18-property-based), [Sez. 7.1](#step-18-property-based)
+- campionamento finito vs quantificazione universale: [Cap. 18 - Sez. 7.1](#step-18-property-based)
+- formalizzazione matematica dello shrinking: [Cap. 18 - Sez. 7.2](#step-18-property-based)
+- generatori tipizzati e strategie: [Cap. 18 - Sez. 5.1](#step-18-property-based), [Sez. 8.1](#step-18-property-based)
+- shrinking del controesempio: [Cap. 18 - Sez. 4](#step-18-property-based), [Sez. 5.1](#step-18-property-based), [Sez. 7.2](#step-18-property-based)
+
+#### Provenance (Provenienza)
+- [Cap. 17 - Sez. 6.4](#step-17-static-analysis)
+- [Cap. 33 - Sez. 5](#step-33-closure-lessons), [Sez. 6.3](#step-33-closure-lessons), [Sez. 8.2](#step-33-closure-lessons)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- provenienza non è verità (`PROVENANCE != TRUTH`): [Cap. 33 - Sez. 7](#step-33-closure-lessons)
+
+#### Psico-cognitivi, fattori (nei sistemi AI)
+- [Premessa «Nota Terminologica: ASSURANCE» - Sez. 5](#nota-terminologica)
+- [Cap. 1 - Sez. 10.4](#step-1-problem-definition)
+- [Cap. 2 - Sez. 8.2](#step-2-risk-classification)
+- [Cap. 3 - Sez. 10.4](#step-3-authority-responsibility)
+- [Cap. 8 - Sez. 3.3](#step-8-competence-gaps)
+- [Cap. 24 - Sez. 5.2](#step-24-human-review), [Sez. 12](#step-24-human-review)
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani»](#appendice-psico)
+
+#### pytest
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
+- [Appendice «Cookbook di Assurance» - Sez. 2.7](#appendice-cookbook)
+
+---
+
+<a name="ia-lettera-q"></a>
+
+### [↑ Q](#indice-analitico)
+
+#### Qdrant
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 6](#appendice-sw)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 3.4](#appendice-moltiplicatore-personale), [Sez. 5](#appendice-moltiplicatore-personale), [Sez. 10.2](#appendice-moltiplicatore-personale)
+
+#### Quantization (Quantizzazione)
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Appendice «Valutazione della Diversità tra Modelli» - Sez. 7.1](#appendice-diversita-llm)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 6.4](#appendice-moltiplicatore-personale)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- formati (Q8_0, Q4_K_M): [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 6.4](#appendice-moltiplicatore-personale)
+- impatto sulla precisione sintattica e logica (*Quantization Drift*): [Appendice «Valutazione della Diversità tra Modelli» - Sez. 7.1](#appendice-diversita-llm); [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 6.4](#appendice-moltiplicatore-personale)
+- quantizzazione della KV Cache: [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 6.3](#appendice-moltiplicatore-personale)
+
+---
+
+<a name="ia-lettera-r"></a>
+
+### [↑ R](#indice-analitico)
+
+#### RAG (Retrieval-Augmented Generation)
+- [Cap. 18 - Sez. 18.2](#step-18-property-based)
+- [Cap. 19 - Sez. 8.1](#step-19-threat-modeling)
+- [Cap. 32 - Sez. 9](#step-32-periodic-review), [Sez. 20](#step-32-periodic-review)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.5](#appendice-prompt-eng)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 3.4](#appendice-moltiplicatore-personale), [Sez. 5](#appendice-moltiplicatore-personale)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- chunking, overlap e embeddings: [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 5.2](#appendice-moltiplicatore-personale)
+- grounding check (ispezione delle fonti): [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 5.3](#appendice-moltiplicatore-personale), [Sez. 8.2](#appendice-moltiplicatore-personale)
+- memoria conversazionale vs archivio permanente: [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 5.1](#appendice-moltiplicatore-personale)
+- mutazione delle allucinazioni (da parametriche a contestuali): [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 5.3](#appendice-moltiplicatore-personale)
+
+#### Ragas
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 6](#appendice-sw)
+
+#### Rate Limiter
+- [Cap. 6 - Sez. 7](#step-6-critical-properties)
+- [Cap. 20 - Sez. 16](#step-20-multi-model)
+- [Cap. 24 - Sez. 9.1](#step-24-human-review)
+
+#### RCA (Root Cause Analysis)
+- [Cap. 22 - Sez. 4](#step-22-discrepancy-analysis), [Sez. 5.1](#step-22-discrepancy-analysis), [Sez. 8.1](#step-22-discrepancy-analysis)
+- [Cap. 29 - Sez. 8](#step-29-post-deployment)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 7 (Template 5)](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- causalità a 4 livelli (Sintomo, Causa Prossima, Fattori Contribuenti, Causa Sistemica): [Cap. 22 - Sez. 5.2](#step-22-discrepancy-analysis)
+- superamento del mito della causa singola: [Cap. 22 - Sez. 5.3](#step-22-discrepancy-analysis); [Cap. 29 - Sez. 4](#step-29-post-deployment), [Sez. 8](#step-29-post-deployment)
+
+#### RECOMMENDATION (Raccomandazione)
+- [Cap. 0 - Sez. 3](#guida-ai-5-concetti)
+- [Cap. 1 - Sez. 3.3](#step-1-problem-definition)
+- [Cap. 5 - Sez. 3.1](#step-5-assumptions-unknowns), [Sez. 4](#step-5-assumptions-unknowns)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Red Teaming
+- [Cap. 19 - Sez. 1](#step-19-threat-modeling), [Sez. 4](#step-19-threat-modeling), [Sez. 5](#step-19-threat-modeling)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- assenza di exploit `!=` assenza di vulnerabilità: [Cap. 19 - Sez. 6](#step-19-threat-modeling)
+- correlazione nel red teaming (le 10 dimensioni): [Cap. 19 - Sez. 13](#step-19-threat-modeling)
+- red teaming pass `!=` sistema sicuro: [Cap. 19 - Sez. 14](#step-19-threat-modeling)
+- test suite avversariale eseguibile: [Cap. 19 - Sez. 8.2](#step-19-threat-modeling)
+
+#### ReDoS (Regular Expression Denial of Service)
+- [Cap. 18 - Sez. 5.3](#step-18-property-based)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+- backtracking catastrofico: [Cap. 18 - Sez. 5.3](#step-18-property-based)
+
+#### Rego (Open Policy Agent)
+- [Cap. 14 - Sez. 8](#step-14-containment-least)
+- [Cap. 23 - Sez. 9.1](#step-23-evidence-decision)
+- [Appendice «Cookbook di Assurance» - Sez. 1.4](#appendice-cookbook), [Sez. 4.2](#appendice-cookbook), [Sez. 6.2](#appendice-cookbook)
+
+#### Regola del 3-Strike (3-Strike Rule)
+- [Cap. 15 - Sez. 8.1](#step-15-llm-assisted)
+- [Cap. 22 - Sez. 5.5](#step-22-discrepancy-analysis)
+
+#### Regression Testing
+- [Cap. 16 - Sez. 8.1](#step-16-automated-testing)
+- [Cap. 22 - Sez. 5.1](#step-22-discrepancy-analysis), [Sez. 10](#step-22-discrepancy-analysis)
+- [Cap. 31 - Sez. 4](#step-31-change-impact), [Sez. 5](#step-31-change-impact)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- regression test selection (RTS): [Cap. 31 - Sez. 4](#step-31-change-impact), [Sez. 5](#step-31-change-impact)
+
+#### Reinforcement Learning (RL)
+- [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico), [Sez. 6](#quadro-didattico)
+- allineamento post-addestramento (RLHF, RLAIF, GRPO, PPO): [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico)
+
+#### Requirement (Requisito)
+- [Cap. 1 - Sez. 2.2](#step-1-problem-definition), [Sez. 4](#step-1-problem-definition), [Sez. 6.1](#step-1-problem-definition)
+- [Cap. 4 - Sez. 2.1](#step-4-specification-costruzione), [Sez. 6.2](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 3.1](#step-6-critical-properties)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- requisito cieco (*Blind Requirement*): [Cap. 7 - Sez. 3.3](#step-7-traceability-evidence)
+- requisito vs proprietà: [Cap. 1 - Sez. 6.1](#step-1-problem-definition); [Cap. 4 - Sez. 6.2](#step-4-specification-costruzione); [Cap. 6 - Sez. 3.1](#step-6-critical-properties), [Sez. 6](#step-6-critical-properties)
+- requisito vs specifica: [Cap. 0 - Sez. 2](#guida-ai-5-concetti); [Cap. 1 - Sez. 2.2](#step-1-problem-definition); [Cap. 4 - Sez. 2.1](#step-4-specification-costruzione)
+
+#### Reversibility (Reversibilità)
+- [Cap. 1 - Sez. 14.1](#step-1-problem-definition)
+- [Cap. 2 - Sez. 3.2](#step-2-risk-classification), [Sez. 4](#step-2-risk-classification)
+- [Cap. 10 - Sez. 4](#step-10-assurance-level), [Sez. 7.1](#step-10-assurance-level)
+- [Cap. 28 - Sez. 6.1](#step-28-rollback-fallback)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- reversibilità vs capacità di rollback (`ROLLBACKABILITY != REVERSIBILITY`): [Cap. 28 - Sez. 6.1](#step-28-rollback-fallback), [Sez. 7](#step-28-rollback-fallback), [Sez. 17.1](#step-28-rollback-fallback)
+- transazioni di compensazione (*Compensating Actions / Saga Pattern*): [Cap. 28 - Sez. 6.1](#step-28-rollback-fallback), [Sez. 17.1](#step-28-rollback-fallback)
+
+#### Rice, Henry Gordon (Teorema di Rice)
+- [Cap. 17 - Sez. 6.3](#step-17-static-analysis), [Sez. 7](#step-17-static-analysis), [Sez. 16](#step-17-static-analysis)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Risk (Rischio)
+- [Cap. 2 - Sez. 2.2](#step-2-risk-classification), [Sez. 4](#step-2-risk-classification)
+- [Cap. 30 - Sez. 4](#step-30-risk-register), [Sez. 7.2](#step-30-risk-register)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- accettazione formale del rischio (*Risk Acceptance*): [Cap. 30 - Sez. 4](#step-30-risk-register), [Sez. 8](#step-30-risk-register)
+- contrabbando del rischio (*Risk Smuggling / Downgrading*): [Cap. 2 - Sez. 9.1](#step-2-risk-classification)
+- modello di usura classico e sua inapplicabilità al software: [Cap. 2 - Sez. 2.2](#step-2-risk-classification)
+- non-diluizione del rischio (regola di non-diluizione): [Cap. 2 - Sez. 5.4](#step-2-risk-classification)
+- rischio inerente vs rischio residuo: [Cap. 30 - Sez. 4](#step-30-risk-register), [Sez. 7.2](#step-30-risk-register), [Sez. 7.3](#step-30-risk-register)
+- rischio vs bug vs incidente: [Cap. 30 - Sez. 6](#step-30-risk-register)
+- tupla del profilo di rischio `RP`: [Cap. 2 - Sez. 5.1](#step-2-risk-classification)
+
+#### Risk Register (Registro dei rischi)
+- [Cap. 30 - Sez. 1](#step-30-risk-register), [Sez. 4](#step-30-risk-register), [Sez. 5](#step-30-risk-register)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- automa a stati finiti del rischio: [Cap. 30 - Sez. 8](#step-30-risk-register)
+- efficacia verificata della mitigazione `E_{mitig}`: [Cap. 30 - Sez. 7.3](#step-30-risk-register)
+- formula del rischio residuo e condizione `Validity = 0`: [Cap. 30 - Sez. 7.3](#step-30-risk-register)
+- schema YAML di Risk Item: [Cap. 30 - Sez. 9.1](#step-30-risk-register); [Appendice «Cookbook di Assurance» - Sez. 3.1.2](#appendice-cookbook)
+
+#### Rollback
+- [Cap. 28 - Sez. 4.1](#step-28-rollback-fallback), [Sez. 5](#step-28-rollback-fallback), [Sez. 6.1](#step-28-rollback-fallback)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- Asimmetria tra codice e stato persistente (dati): [Cap. 28 - Sez. 6.1](#step-28-rollback-fallback), [Sez. 8.3](#step-28-rollback-fallback), [Sez. 10.1](#step-28-rollback-fallback)
+- Rollbackability vs reversibility: [Cap. 28 - Sez. 6.1](#step-28-rollback-fallback), [Sez. 7](#step-28-rollback-fallback)
+- Schema migration e pattern Expand/Contract: 
+  - [Cap. 28 - Sez. 9.2](#step-28-rollback-fallback)
+  - [Cap. 25 - Sez. 5.4](#step-25-staging-canary), [Sez. 11.4](#step-25-staging-canary)
+
+#### Rubber-Stamping
+- [Cap. 3 - Sez. 4](#step-3-authority-responsibility), [Sez. 8.2](#step-3-authority-responsibility)
+- [Cap. 8 - Sez. 3.3](#step-8-competence-gaps), [Sez. 4](#step-8-competence-gaps), [Sez. 5.2](#step-8-competence-gaps)
+- [Cap. 24 - Sez. 1](#step-24-human-review), [Sez. 4.3](#step-24-human-review), [Sez. 10.1](#step-24-human-review)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- Dinamica probabilistica (quando `C_eff -> 0`): [Cap. 8 - Sez. 5.2](#step-8-competence-gaps)
+
+#### Ruff
+- [Cap. 17 - Sez. 6.1](#step-17-static-analysis)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1](#appendice-sw)
+- [Appendice «Cookbook di Assurance» - Sez. 2.7](#appendice-cookbook)
+
+#### Runbook (Playbook)
+- [Cap. 27 - Sez. 1](#step-27-alerting-runbooks), [Sez. 5](#step-27-alerting-runbooks), [Sez. 6.3](#step-27-alerting-runbooks)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- Anatomia a 7 dimensioni (Trigger, Precondizioni, Autorizzazioni, Triage sola-lettura, Mitigazione, Stop/Escalation, Criteri di chiusura): [Cap. 27 - Sez. 6.3](#step-27-alerting-runbooks), [Sez. 9.2](#step-27-alerting-runbooks)
+- Deterioramento del runbook (*Runbook Rot*): [Cap. 27 - Sez. 17.4](#step-27-alerting-runbooks)
+- Runbook non è recupero garantito (`RUNBOOK != GUARANTEED RECOVERY`): [Cap. 27 - Sez. 7](#step-27-alerting-runbooks)
+
+#### Runtime
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico), [Sez. 6](#quadro-didattico)
+- [Cap. 14 - Sez. 5](#step-14-containment-least), [Sez. 8](#step-14-containment-least)
+- [Cap. 26 - Sez. 4](#step-26-observability), [Sez. 5](#step-26-observability)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS e Autorizzazione dei Runtime»](#appendice-os)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- runtime ad autorità ambientale pura vs mediazione tramite permessi vs capability: [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3](#appendice-os)
+- tempo di esecuzione vs ambiente di supporto: [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+---
+
+<a name="ia-lettera-s"></a>
+
+### [↑ S](#indice-analitico)
+
+#### Safety Property (Proprietà di sicurezza)
+- [Cap. 4 - Sez. 2.3](#step-4-specification-costruzione), [Sez. 4](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 3.4](#step-6-critical-properties), [Sez. 4](#step-6-critical-properties)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 3.2.1](#appendice-alloy)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- safety vs liveness: [Cap. 4 - Sez. 2.3](#step-4-specification-costruzione); [Cap. 6 - Sez. 3.4](#step-6-critical-properties)
+
+#### Sandbox
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Cap. 14 - Sez. 1](#step-14-containment-least), [Sez. 4](#step-14-containment-least), [Sez. 8](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata»](#appendice-sandbox)
+- [Appendice «Cookbook di Assurance» - Sez. 6.2](#appendice-cookbook)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- baseline di hardening Podman rootless (comando e analisi dei parametri): [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 7](#appendice-sandbox)
+- cinque assi operativi (Namespaces, cgroups v2, seccomp-bpf, Netns, Oggetti/LSM): [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2](#appendice-sandbox)
+- famiglie architetturali (chroot, Jails, Container OCI, gVisor, MicroVM Firecracker, WASI): [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3](#appendice-sandbox)
+- suite minima di test negativi di conformità: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 7.4](#appendice-sandbox)
+- vettori di evasione (escape): [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 6](#appendice-sandbox)
+
+#### SAST (Static Application Security Testing)
+- [Cap. 17 - Sez. 1](#step-17-static-analysis), [Sez. 4](#step-17-static-analysis), [Sez. 5](#step-17-static-analysis), [Sez. 6.2](#step-17-static-analysis)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1](#appendice-sw)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- analisi intra-procedurale vs inter-procedurale: [Cap. 17 - Sez. 6.2](#step-17-static-analysis)
+- Taint Analysis (Source, Propagatore, Sanitizer, Sink): [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.2](#step-17-static-analysis), [Sez. 8.1](#step-17-static-analysis), [Sez. 9](#step-17-static-analysis)
+
+#### SAT (Boolean Satisfiability)
+- [Premessa «Quadro Didattico» - Sez. 2.2](#quadro-didattico), [Sez. 2.5](#quadro-didattico)
+- [Cap. 4 - Sez. 5.3](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 2](#step-9-specification-validity), [Sez. 5.1](#step-9-specification-validity), [Sez. 17](#step-9-specification-validity)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 10.1](#appendice-logica), [Sez. 13.1](#appendice-logica)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 0.2](#appendice-alloy), [Sez. 2.1](#appendice-alloy)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- SAT vs SMT: [Premessa «Quadro Didattico» - Sez. 2.2](#quadro-didattico); [Appendice «Elementi di Logica e Specifica Formale» - Sez. 13.1](#appendice-logica), [Sez. 13.2](#appendice-logica); [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 0.3](#appendice-alloy)
+
+#### SBOM (Software Bill of Materials)
+- [Cap. 17 - Sez. 4](#step-17-static-analysis), [Sez. 5](#step-17-static-analysis), [Sez. 6.4](#step-17-static-analysis)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 4](#appendice-sw)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- formati CycloneDX e SPDX: [Cap. 17 - Sez. 5](#step-17-static-analysis)
+
+#### SCA (Software Composition Analysis)
+- [Cap. 17 - Sez. 1](#step-17-static-analysis), [Sez. 4](#step-17-static-analysis), [Sez. 5](#step-17-static-analysis), [Sez. 6.4](#step-17-static-analysis)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 4](#appendice-sw)
+- [Appendice «Cookbook di Assurance» - Sez. 3.4.2](#appendice-cookbook)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- controllo licenze software: [Cap. 17 - Sez. 6.4](#step-17-static-analysis)
+- risoluzione albero dipendenze dirette e transitive: [Cap. 17 - Sez. 3](#step-17-static-analysis), [Sez. 6.4](#step-17-static-analysis)
+- scanner deterministico `check_dependencies.py`: [Appendice «Cookbook di Assurance» - Sez. 1.5](#appendice-cookbook), [Sez. 3.4.2](#appendice-cookbook)
+
+#### ScanCode Toolkit
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 4](#appendice-sw)
+
+#### Schemathesis
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 3](#appendice-sw)
+
+#### seccomp-bpf (Secure Computing Mode)
+- [Cap. 14 - Sez. 3](#step-14-containment-least), [Sez. 6](#step-14-containment-least), [Sez. 9](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2 (Asse 3)](#appendice-sandbox), [Sez. 7.2](#appendice-sandbox), [Sez. 7.4](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.4](#appendice-os), [Sez. 5.1](#appendice-os)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- profilo di hardening fail-closed (`runner_strict.json`): [Appendice «Cookbook di Assurance» - Sez. 6.2](#appendice-cookbook)
+
+#### Second Opinion
+- [Cap. 2 - Sez. 6.6](#step-2-risk-classification)
+- [Cap. 3 - Sez. 6.6](#step-3-authority-responsibility)
+- [Cap. 20 - Sez. 6](#step-20-multi-model)
+- [Cap. 21 - Sez. 6](#step-21-independent-verification)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Secret Scanning
+- [Cap. 17 - Sez. 1](#step-17-static-analysis), [Sez. 4](#step-17-static-analysis), [Sez. 5](#step-17-static-analysis), [Sez. 6.6](#step-17-static-analysis)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 4](#appendice-sw)
+- [Appendice «Cookbook di Assurance» - Sez. 2.5](#appendice-cookbook), [Sez. 4.2](#appendice-cookbook)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - entropia di Shannon e pattern matching: [Cap. 17 - Sez. 6.6](#step-17-static-analysis)
+  - scansione storica Git vs cancellazione locale (`git rm`): [Cap. 17 - Sez. 7](#step-17-static-analysis), [Sez. 11](#step-17-static-analysis), [Sez. 20](#step-17-static-analysis)
+
+#### Segregation of Duties (SoD / Separazione delle Funzioni)
+- [Cap. 3 - Sez. 4](#step-3-authority-responsibility), [Sez. 9.4](#step-3-authority-responsibility)
+- [Cap. 13 - Sez. 4.4](#step-13-implementation-design)
+  - modellazione e verifica formale con Alloy 6: [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 4](#appendice-alloy)
+
+#### Semantic Drift (Deriva semantica)
+- [Cap. 7 - Sez. 4](#step-7-traceability-evidence)
+- [Cap. 31 - Sez. 5](#step-31-change-impact)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Semantic Smoothing (Levigatura semantica)
+- [Cap. 1 - Sez. 10.1](#step-1-problem-definition)
+- [Cap. 3 - Sez. 10](#step-3-authority-responsibility)
+- [Cap. 4 - Sez. 10.1](#step-4-specification-costruzione)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Shannon, Claude E. (Entropia di Shannon)
+- vedi: Entropia di Shannon
+
+#### ShellCheck
+- [Cap. 10 - Sez. 9](#step-10-assurance-level)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1](#appendice-sw)
+
+#### Shostack, Adam (Modellazione delle minacce - 4 domande)
+- [Cap. 19 - Sez. 5.1](#step-19-threat-modeling)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Shrinking
+- [Cap. 6 - Sez. 17](#step-6-critical-properties)
+- [Cap. 18 - Sez. 4](#step-18-property-based), [Sez. 5.1](#step-18-property-based), [Sez. 7.2](#step-18-property-based)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 5](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - formalizzazione matematica: [Cap. 18 - Sez. 7.2](#step-18-property-based)
+  - shrinking vs verifica: [Cap. 18 - Sez. 6](#step-18-property-based)
+
+#### Side-Channel Attack (Attacco a canale laterale)
+- [Cap. 8 - Sez. 8.1](#step-8-competence-gaps)
+- [Cap. 14 - Sez. 6](#step-14-containment-least), [Sez. 16](#step-14-containment-least)
+- [Cap. 20 - Sez. 8.2](#step-20-multi-model)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3](#appendice-sandbox)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Sigstore Cosign
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 4](#appendice-sw)
+
+#### Silent Canary
+- [Cap. 25 - Sez. 10.1](#step-25-staging-canary), [Sez. 11](#step-25-staging-canary)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Silent Semantic Failure (Fallimento semantico silenzioso)
+- [Cap. 26 - Sez. 1](#step-26-observability), [Sez. 5.1](#step-26-observability)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Slopsquatting
+- [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.5](#step-17-static-analysis)
+- [Appendice «Cookbook di Assurance» - Sez. 3.4.2](#appendice-cookbook)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 2.1](#appendice-prompt-eng), [Sez. 8.5](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - script deterministico `check_dependencies.py`: [Appendice «Cookbook di Assurance» - Sez. 1.5](#appendice-cookbook), [Sez. 3.4.2](#appendice-cookbook)
+
+#### Small Scope Hypothesis
+- [Cap. 9 - Sez. 17](#step-9-specification-validity)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.2](#appendice-alloy)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### SMT (Satisfiability Modulo Theories)
+- [Premessa «Quadro Didattico» - Sez. 2.2](#quadro-didattico), [Sez. 2.5](#quadro-didattico)
+- [Cap. 4 - Sez. 5.3](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 17](#step-9-specification-validity)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 13.2](#appendice-logica)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 0.3](#appendice-alloy)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Socket
+- [Cap. 14 - Sez. 3](#step-14-containment-least), [Sez. 4](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2 (Asse 4)](#appendice-sandbox), [Sez. 6.2](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 4.3](#appendice-os)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Software Assurance
+- vedi: Assurance
+
+#### Software Bill of Materials
+- vedi: SBOM
+
+#### Software Composition Analysis
+- vedi: SCA
+
+#### Solver (Risolutore logico)
+- [Premessa «Quadro Didattico» - Sez. 2.2](#quadro-didattico)
+- [Cap. 4 - Sez. 5.3](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 17](#step-9-specification-validity)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 13.4](#appendice-logica)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.1](#appendice-alloy)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Soundness (Correttezza formale)
+- [Cap. 9 - Sez. 3.1](#step-9-specification-validity)
+- [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.3](#step-17-static-analysis), [Sez. 8.2](#step-17-static-analysis)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 9.3](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - soundness vs completeness: [Cap. 17 - Sez. 6.3](#step-17-static-analysis), [Sez. 8.2](#step-17-static-analysis)
+
+#### SOUP (Software of Unknown Provenance)
+- [Cap. 3 - Sez. 16.2](#step-3-authority-responsibility), [Sez. 18](#step-3-authority-responsibility)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Source & Sink
+- [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.2](#step-17-static-analysis), [Sez. 8.1](#step-17-static-analysis), [Sez. 9](#step-17-static-analysis)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 1](#appendice-ispezione-codice)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - modello Source -> Trasformazione -> Sink: [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 1](#appendice-ispezione-codice)
+
+#### SPDX (vedi SBOM)
+- [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.4](#step-17-static-analysis)
+
+#### Specification (Specifica)
+- [Cap. 0 - Sez. 2](#guida-ai-5-concetti)
+- [Cap. 1 - Sez. 2.2](#step-1-problem-definition)
+- [Cap. 4 - Sez. 1](#step-4-specification-costruzione), [Sez. 4](#step-4-specification-costruzione), [Sez. 5.1](#step-4-specification-costruzione)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - contratti (precondizioni, postcondizioni, invarianti): [Cap. 4 - Sez. 2.2](#step-4-specification-costruzione); [Cap. 13 - Sez. 4.3](#step-13-implementation-design), [Sez. 8.1](#step-13-implementation-design)
+  - non-inquinamento implementativo (*Implementation Leaks*): [Cap. 4 - Sez. 3.3](#step-4-specification-costruzione), [Sez. 9.2](#step-4-specification-costruzione)
+  - specifica circolare / tautologica: [Cap. 4 - Sez. 8.1](#step-4-specification-costruzione), [Sez. 10.3](#step-4-specification-costruzione), [Sez. 15](#step-4-specification-costruzione)
+  - specifica dichiarativa vs operativa: [Cap. 4 - Sez. 3.1](#step-4-specification-costruzione), [Sez. 4](#step-4-specification-costruzione)
+  - specifica vs implementazione: [Cap. 4 - Sez. 6.1](#step-4-specification-costruzione); [Cap. 13 - Sez. 7](#step-13-implementation-design)
+  - tupla formale di specifica `S`: [Cap. 4 - Sez. 5.1](#step-4-specification-costruzione)
+
+#### Specification Borrowing
+- [Cap. 21 - Sez. 10](#step-21-independent-verification)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Specification-Driven Generation (SDG)
+- [Cap. 15 - Sez. 4](#step-15-llm-assisted), [Sez. 8](#step-15-llm-assisted)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - ciclo operativo a 9 stadi: [Cap. 15 - Sez. 8](#step-15-llm-assisted)
+
+#### Specification Validity (Validità della specifica)
+- [Cap. 9 - Sez. 1](#step-9-specification-validity), [Sez. 3](#step-9-specification-validity), [Sez. 4](#step-9-specification-validity)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - protocollo dei sei filtri di validazione: [Cap. 9 - Sez. 5.2](#step-9-specification-validity)
+  - sei pilastri (Consistenza, Completezza, Realizzabilità, Non-ambiguità, Falsificabilità, Ancoraggio): [Cap. 9 - Sez. 3.2](#step-9-specification-validity)
+  - validazione (*Validation*) vs verifica (*Verification*): [Cap. 4 - Sez. 6.3](#step-4-specification-costruzione), [Sez. 12.3](#step-4-specification-costruzione); [Cap. 9 - Sez. 3.1](#step-9-specification-validity), [Sez. 6](#step-9-specification-validity)
+  - verità vacua nella specifica: [Cap. 9 - Sez. 3.3](#step-9-specification-validity), [Sez. 8.2](#step-9-specification-validity)
+
+#### Specification Verification (Verifica della specifica)
+- [Cap. 4 - Sez. 12.3](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 3.1](#step-9-specification-validity), [Sez. 4](#step-9-specification-validity), [Sez. 5.1](#step-9-specification-validity)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Spec-Fitting
+- [Cap. 22 - Sez. 10](#step-22-discrepancy-analysis), [Sez. 14](#step-22-discrepancy-analysis), [Sez. 16](#step-22-discrepancy-analysis)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Stack Tecnologico (Technology Stack)
+- [Cap. 14 - Sez. 4](#step-14-containment-least)
+
+#### Staging Environment (Ambiente di staging)
+- [Cap. 25 - Sez. 1](#step-25-staging-canary), [Sez. 4.3](#step-25-staging-canary), [Sez. 5.1](#step-25-staging-canary)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - Staging Fidelity Gap: [Cap. 25 - Sez. 5.1](#step-25-staging-canary), [Sez. 11.1](#step-25-staging-canary)
+  - staging test superato `!=` telemetria in-vivo: [Cap. 25 - Sez. 4.2](#step-25-staging-canary), [Sez. 6](#step-25-staging-canary)
+
+#### STAMP (System-Theoretic Accident Model and Processes)
+- [Cap. 2 - Sez. 2.3](#step-2-risk-classification)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Starvation (Inedia / Deprivazione di risorse)
+- [Cap. 5 - Sez. 15.2](#step-5-assumptions-unknowns)
+- [Cap. 6 - Sez. 3.4](#step-6-critical-properties)
+- [Cap. 9 - Sez. 17](#step-9-specification-validity)
+- [Cap. 12 - Sez. 5.2](#step-12-assumption-verification)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Static Analysis
+- vedi: Analisi Statica
+
+#### Static Application Security Testing
+- vedi: SAST
+
+#### Stele di Rosetta (per non programmatori)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 2](#appendice-ispezione-codice)
+
+#### STRIDE
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling), [Sez. 5.1](#step-19-threat-modeling)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+  - categorie e domande guida per l'auditor: [Cap. 19 - Sez. 4](#step-19-threat-modeling)
+  - registro delle minacce contestualizzato: [Cap. 19 - Sez. 8.1](#step-19-threat-modeling)
+
+#### Stryker Mutator
+- [Cap. 16 - Sez. 8.2](#step-16-automated-testing)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
+
+#### Supply Chain Security (Sicurezza della filiera software)
+- [Cap. 17 - Sez. 4](#step-17-static-analysis), [Sez. 6.4](#step-17-static-analysis), [Sez. 6.5](#step-17-static-analysis)
+- [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
+
+#### Sycophancy (Compiacenza algoritmica)
+- [Premessa «Quadro Didattico» - Sez. 4.2](#quadro-didattico)
+- [Cap. 1 - Sez. 10.1](#step-1-problem-definition)
+- [Cap. 2 - Sez. 10.3](#step-2-risk-classification)
+- [Cap. 3 - Sez. 10.2](#step-3-authority-responsibility)
+- [Cap. 4 - Sez. 11.2](#step-4-specification-costruzione)
+- [Cap. 5 - Sez. 11](#step-5-assumptions-unknowns)
+- [Cap. 10 - Sez. 11](#step-10-assurance-level)
+- [Cap. 11 - Sez. 11.1](#step-11-independent-evidence)
+- [Cap. 13 - Sez. 13](#step-13-implementation-design)
+- [Cap. 19 - Sez. 11](#step-19-threat-modeling)
+- [Cap. 20 - Sez. 5.2](#step-20-multi-model)
+- [Cap. 29 - Sez. 11](#step-29-post-deployment)
+- [Cap. 31 - Sez. 12](#step-31-change-impact)
+- [Cap. 32 - Sez. 12](#step-32-periodic-review)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 2.2](#appendice-prompt-eng), [Sez. 4 (Pattern P3)](#appendice-prompt-eng)
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 3](#appendice-psico)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Syft
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 4](#appendice-sw)
+
+---
+
+<a name="ia-lettera-t"></a>
+
+### [↑ T](#indice-analitico)
+
+#### Taint Analysis (Analisi di contaminazione del flusso dati)
+- [Cap. 17 - Sez. 3](#step-17-static-analysis), [Sez. 4](#step-17-static-analysis), [Sez. 5](#step-17-static-analysis), [Sez. 6.2](#step-17-static-analysis), [Sez. 8.1](#step-17-static-analysis), [Sez. 9](#step-17-static-analysis)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - bypass tramite memorizzazione indiretta: [Cap. 17 - Sez. 10](#step-17-static-analysis)
+  - modello logico e cammino non protetto (`UnsafePath`): [Cap. 17 - Sez. 8.1](#step-17-static-analysis)
+  - Source, Propagatore, Sanitizer, Sink: [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.2](#step-17-static-analysis)
+
+#### Tassonomia (Taxonomy)
+- [Cap. 1 - Sez. 3.3](#step-1-problem-definition)
+- [Cap. 4 - Sez. 2.3](#step-4-specification-costruzione)
+- [Cap. 5 - Sez. 7](#step-5-assumptions-unknowns)
+- [Cap. 11 - Sez. 7](#step-11-independent-evidence)
+- [Cap. 26 - Sez. 4.2](#step-26-observability)
+- [Cap. 28 - Sez. 4.1](#step-28-rollback-fallback)
+- [Cap. 29 - Sez. 4](#step-29-post-deployment)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Tautological Oracle / Tautological Test (Test tautologico / speculare)
+- [Cap. 4 - Sez. 8.1](#step-4-specification-costruzione), [Sez. 10.3](#step-4-specification-costruzione), [Sez. 15](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 8.1](#step-6-critical-properties)
+- [Cap. 11 - Sez. 4](#step-11-independent-evidence), [Sez. 10.1](#step-11-independent-evidence)
+- [Cap. 16 - Sez. 4](#step-16-automated-testing), [Sez. 5](#step-16-automated-testing), [Sez. 9](#step-16-automated-testing)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 7 (Template 3)](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### TCC (Transparency, Consent, and Control - macOS)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.3](#appendice-os), [Sez. 4.2](#appendice-os), [Sez. 5.1](#appendice-os)
+
+#### Telemetry (Telemetria)
+- [Cap. 26 - Sez. 4.2](#step-26-observability), [Sez. 8.1](#step-26-observability)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - distorsione telemetrica (*Telemetry Distortion*): [Cap. 29 - Sez. 4](#step-29-post-deployment)
+  - telemetria esogena disaccoppiata: [Cap. 26 - Sez. 5.4](#step-26-observability), [Sez. 9.1](#step-26-observability), [Sez. 15](#step-26-observability)
+  - telemetria infrastrutturale vs telemetria semantica: [Cap. 26 - Sez. 1](#step-26-observability), [Sez. 6](#step-26-observability)
+  - telemetria non è osservabilità (`TELEMETRY != OBSERVABILITY`): [Cap. 26 - Sez. 6](#step-26-observability), [Sez. 8.1](#step-26-observability)
+
+#### Temperatura (Sampling Parameter)
+- [Premessa «Quadro Didattico» - Sez. 4.1](#quadro-didattico)
+- [Cap. 12 - Sez. 12.2](#step-12-assumption-verification)
+- [Cap. 15 - Sez. 16](#step-15-llm-assisted)
+
+#### Terna di Hoare (Hoare Triple)
+- [Cap. 4 - Sez. 2.2](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 5.4](#step-6-critical-properties)
+- [Cap. 13 - Sez. 8.1](#step-13-implementation-design)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 12.3](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Test Doubles (Stub, Mock, Fake, Spy)
+- [Cap. 16 - Sez. 3](#step-16-automated-testing)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 3](#appendice-ispezione-codice)
+  - *vedi anche* Mock / Mocking
+
+#### Test-Time Reasoning (Reasoning Models: o1, o3, DeepSeek-R1, Claude Extended Thinking)
+- [Appendice «Valutazione della Diversità tra Modelli» - Sez. 2](#appendice-diversita-llm), [Sez. 4](#appendice-diversita-llm), [Sez. 5.3](#appendice-diversita-llm)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 5.2](#appendice-prompt-eng)
+  - ragionamento a inferenza non è dimostrazione formale: [Appendice «Valutazione della Diversità tra Modelli» - Sez. 5.3](#appendice-diversita-llm)
+
+#### Thread (Concorrenza)
+- [Cap. 6 - Sez. 3.4](#step-6-critical-properties)
+- [Cap. 8 - Sez. 7](#step-8-competence-gaps)
+- [Cap. 13 - Sez. 4.2](#step-13-implementation-design)
+- [Cap. 14 - Sez. 2](#step-14-containment-least)
+- [Cap. 24 - Sez. 9.3](#step-24-human-review)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2](#appendice-sandbox)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Threat (Minaccia)
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling), [Sez. 6.1](#step-19-threat-modeling)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - threat vs vulnerability vs exploit vs attack vs risk: [Cap. 19 - Sez. 6.1](#step-19-threat-modeling)
+
+#### Threat Modeling
+- [Cap. 19 - Sez. 1](#step-19-threat-modeling), [Sez. 4](#step-19-threat-modeling), [Sez. 5](#step-19-threat-modeling)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+  - applicazione STRIDE su DFD: [Cap. 19 - Sez. 5.1](#step-19-threat-modeling), [Sez. 8.1](#step-19-threat-modeling)
+  - approccio delle quattro domande di Shostack: [Cap. 19 - Sez. 5.1](#step-19-threat-modeling)
+  - modello di raggiungibilità formale e trust boundaries: [Cap. 19 - Sez. 7.1](#step-19-threat-modeling)
+
+#### Threshold Tampering
+- [Cap. 23 - Sez. 11.3](#step-23-evidence-decision)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Thundering Herd (Tempesta di richieste concorrenti)
+- [Cap. 28 - Sez. 5](#step-28-rollback-fallback), [Sez. 6.3](#step-28-rollback-fallback), [Sez. 10.2](#step-28-rollback-fallback)
+
+#### Timing Attack (CWE-208)
+- [Cap. 8 - Sez. 8.1](#step-8-competence-gaps)
+- [Cap. 15 - Sez. 17](#step-15-llm-assisted)
+- [Cap. 20 - Sez. 8.2](#step-20-multi-model)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 3](#appendice-ispezione-codice)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - confronto in tempo non costante vs `hmac.compare_digest`: [Cap. 8 - Sez. 8.1](#step-8-competence-gaps)
+  - [Cap. 20 - Sez. 8.2](#step-20-multi-model)
+  - [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 3](#appendice-ispezione-codice)
+
+#### TLA+ (Temporal Logic of Actions)
+- [Cap. 4 - Sez. 5.4](#step-4-specification-costruzione), [Sez. 14.2](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 14](#step-6-critical-properties)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 0.3](#appendice-alloy)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 5](#appendice-sw)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### TOCTOU (Time-Of-Check to Time-Of-Use)
+- [Cap. 6 - Sez. 7](#step-6-critical-properties)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 6.1](#appendice-os)
+  - atomicità e transazioni ACID: [Cap. 6 - Sez. 7](#step-6-critical-properties)
+
+#### Token (NLP / Tokenizer)
+- [Premessa «Quadro Didattico» - Sez. 4.1](#quadro-didattico)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 1.1](#appendice-prompt-eng)
+
+#### Token crittografici e di autorizzazione
+- [Cap. 17 - Sez. 6.6](#step-17-static-analysis)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 4.4](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 4.3](#appendice-os)
+
+#### Tool Calling (Function Calling)
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Cap. 1 - Sez. 16.2](#step-1-problem-definition)
+- [Cap. 7 - Sez. 14.1](#step-7-traceability-evidence)
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling), [Sez. 8.2](#step-19-threat-modeling)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.6](#appendice-prompt-eng)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 3.5](#appendice-moltiplicatore-personale)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - generare una chiamata `!=` eseguirla (confini runtime): [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.6](#appendice-prompt-eng)
+  - Tool Abuse: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.1](#appendice-prompt-eng), [Sez. 8.6](#appendice-prompt-eng)
+  - Tool Registry: [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+  - [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 4](#appendice-moltiplicatore-personale)
+  - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Topologia
+- [Cap. 1 - Sez. 6.5](#step-1-problem-definition)
+- [Cap. 2 - Sez. 3.3](#step-2-risk-classification), [Sez. 16.1](#step-2-risk-classification)
+- [Cap. 7 - Sez. 3.3](#step-7-traceability-evidence), [Sez. 5.2](#step-7-traceability-evidence)
+- [Cap. 13 - Sez. 1](#step-13-implementation-design), [Sez. 14](#step-13-implementation-design)
+- [Appendice «Elementi di Teoria dei Grafi» - Sez. 7](#appendice-grafi)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Traceability (Tracciabilità dell'Assurance)
+- [Cap. 7 - Sez. 1](#step-7-traceability-evidence), [Sez. 3.1](#step-7-traceability-evidence), [Sez. 4](#step-7-traceability-evidence)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - catena canonica a 10 nodi (Objective -> Requirement -> Assumption -> Property -> Oracle -> Test -> Implementation -> Result -> Review -> Approval): [Cap. 7 - Sez. 3.1](#step-7-traceability-evidence)
+  - collegamento burocratico cavo (*The Hollow Link*): [Cap. 7 - Sez. 8](#step-7-traceability-evidence)
+  - connettività completa, tracciabilità implementazione, coerenza di stato: [Cap. 7 - Sez. 5.2](#step-7-traceability-evidence)
+  - forward traceability vs backward traceability: [Cap. 7 - Sez. 3.2](#step-7-traceability-evidence), [Sez. 4](#step-7-traceability-evidence)
+  - [Cap. 15 - Sez. 15](#step-15-llm-assisted)
+  - Grafo Aciclico Diretto (DAG) di giustificazione: [Cap. 7 - Sez. 4](#step-7-traceability-evidence), [Sez. 5.1](#step-7-traceability-evidence)
+  - matrice tridimensionale (Requisito-Evidenza-Discrepanza): [Cap. 23 - Sez. 8](#step-23-evidence-decision)
+  - propagazione deterministica dell'invalidazione (algoritmo e complessità `O(|V|+|E|)`): [Cap. 7 - Sez. 5.3](#step-7-traceability-evidence), [Sez. 17](#step-7-traceability-evidence)
+  - tracciabilità della provenienza dei prompt: [Cap. 15 - Sez. 15](#step-15-llm-assisted)
+  - [Appendice «Cookbook di Assurance» - Sez. 2.1](#appendice-cookbook)
+- [Appendice «Elementi di Teoria dei Grafi» - Sez. 7](#appendice-grafi)
+- **Ordinamento topologico del DAG**:
+  - [Cap. 7 - Sez. 5.3](#step-7-traceability-evidence)
+  - [Appendice «Elementi di Teoria dei Grafi» - Sez. 7](#appendice-grafi)
+
+#### Transformer
+- [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico), [Sez. 4.1](#quadro-didattico)
+- [Cap. 1 - Sez. 10.3](#step-1-problem-definition)
+  - meccanismo di Self-Attention: [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico), [Sez. 2.3](#quadro-didattico)
+
+#### Tree-sitter
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1.1](#appendice-sw)
+
+#### Triangolo Fondativo (Claim, Argument, Evidence)
+- [Premessa «Nota Terminologica: ASSURANCE» - Sez. 1](#nota-terminologica)
+- [Cap. 0 - Sez. 1](#guida-ai-5-concetti)
+
+#### Trivy
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 4](#appendice-sw)
+
+#### Trojan Source (Caratteri Unicode invisibili / bidi)
+- [Cap. 17 - Sez. 3](#step-17-static-analysis), [Sez. 6](#step-17-static-analysis)
+- [Appendice «Cookbook di Assurance» - Sez. 2.5](#appendice-cookbook), [Sez. 3.4.4](#appendice-cookbook)
+  - scanner `check_unicode.py`: [Appendice «Cookbook di Assurance» - Sez. 3.4.4](#appendice-cookbook)
+
+#### Trust Boundary (Confine di fiducia)
+- [Cap. 5 - Sez. 7.4](#step-5-assumptions-unknowns)
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling), [Sez. 5.2](#step-19-threat-modeling), [Sez. 7.1](#step-19-threat-modeling)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - l'LLM come confine di fiducia interno non fidato: [Cap. 19 - Sez. 5.2](#step-19-threat-modeling)
+  - modello di raggiungibilità formale e `UnvalidatedCrossing`: [Cap. 19 - Sez. 7.1](#step-19-threat-modeling)
+
+#### Trust in Automation
+- [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 7](#appendice-psico)
+  - calibrazione della fiducia, overtrust (misuse) e undertrust (disuse): [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 7](#appendice-psico)
+
+#### Two-Person Integrity (TPI / Principio dei quattro occhi)
+- [Cap. 24 - Sez. 4.3](#step-24-human-review), [Sez. 7.2](#step-24-human-review)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Type-Driven Design
+- [Cap. 13 - Sez. 4.5](#step-13-implementation-design), [Sez. 9](#step-13-implementation-design), [Sez. 20](#step-13-implementation-design)
+- [Cap. 15 - Sez. 7.1](#step-15-llm-assisted)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4 (Pattern P1)](#appendice-prompt-eng)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - analogia della presa sagomata: [Cap. 13 - Sez. 4.5](#step-13-implementation-design)
+  - Parse, Don't Validate: [Cap. 13 - Sez. 4.5](#step-13-implementation-design)
+  - tipi algebrici, unioni discriminate, costruttori protetti: [Cap. 13 - Sez. 4.5](#step-13-implementation-design), [Sez. 9](#step-13-implementation-design), [Sez. 20](#step-13-implementation-design)
+
+---
+
+<a name="ia-lettera-u"></a>
+
+### [↑ U](#indice-analitico)
+
+#### Under-specification (Sotto-specificazione)
+- [Cap. 1 - Sez. 4](#step-1-problem-definition), [Sez. 12.2](#step-1-problem-definition)
+- [Cap. 4 - Sez. 4](#step-4-specification-costruzione), [Sez. 9.1](#step-4-specification-costruzione), [Sez. 11.1](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 3.4](#step-9-specification-validity), [Sez. 7](#step-9-specification-validity)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.4](#appendice-alloy)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - sotto-specificazione vs sovra-specificazione (*Over-specification*): [Cap. 4 - Sez. 4](#step-4-specification-costruzione), [Sez. 9.2](#step-4-specification-costruzione)
+  - [Cap. 9 - Sez. 3.4](#step-9-specification-validity)
+
+#### UNKNOWN
+- [Cap. 0 - Sez. 3](#guida-ai-5-concetti)
+- [Cap. 1 - Sez. 3.3](#step-1-problem-definition), [Sez. 6.3](#step-1-problem-definition), [Sez. 13.1](#step-1-problem-definition), [Sez. 13.2](#step-1-problem-definition)
+- [Cap. 5 - Sez. 3.1](#step-5-assumptions-unknowns), [Sez. 4](#step-5-assumptions-unknowns), [Sez. 6.2](#step-5-assumptions-unknowns)
+- [Cap. 12 - Sez. 6.1](#step-12-assumption-verification)
+- [Cap. 23 - Sez. 5.2](#step-23-evidence-decision), [Sez. 5.3](#step-23-evidence-decision)
+- [Cap. 24 - Sez. 15](#step-24-human-review)
+- [Cap. 33 - Sez. 16](#step-33-closure-lessons)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - ammissione del non-sapere come valore di assurance: [Premessa «Guida di Lettura per Ruoli» - Sez. 0](#guida-per-ruoli)
+  - [Cap. 0 - Sez. 3](#guida-ai-5-concetti)
+  - [Cap. 1 - Sez. 13.2](#step-1-problem-definition)
+  - [Cap. 24 - Sez. 15](#step-24-human-review)
+  - gestione attiva dell'incertezza e transizione a NO-GO al Decision Gate: [Cap. 23 - Sez. 5.2](#step-23-evidence-decision), [Sez. 5.3](#step-23-evidence-decision)
+  - known unknowns vs unknown unknowns (matrice di Rumsfeld applicata al software): [Cap. 5 - Sez. 3.1](#step-5-assumptions-unknowns), [Sez. 5.2](#step-5-assumptions-unknowns)
+  - pattern Explicit Epistemic Abstention: [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4 (Pattern P4)](#appendice-prompt-eng)
+  - sconosciuto vs falso (`UNKNOWN != FALSE`): [Cap. 1 - Sez. 6.3](#step-1-problem-definition)
+  - [Cap. 2 - Sez. 6.4](#step-2-risk-classification)
+  - [Cap. 5 - Sez. 6.2](#step-5-assumptions-unknowns)
+  - [Cap. 12 - Sez. 6.1](#step-12-assumption-verification)
+
+#### UNSAT Core
+- [Cap. 4 - Sez. 5.3](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 17](#step-9-specification-validity)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.3](#appendice-alloy), [Sez. 3.4](#appendice-alloy)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Use-After-Free
+- [Cap. 15 - Sez. 17](#step-15-llm-assisted)
+
+---
+
+<a name="ia-lettera-v"></a>
+
+### [↑ V](#indice-analitico)
+
+#### Vacuous Truth (Verità vacua)
+- [Cap. 5 - Sez. 5.1](#step-5-assumptions-unknowns)
+- [Cap. 6 - Sez. 4](#step-6-critical-properties), [Sez. 8.3](#step-6-critical-properties)
+- [Cap. 9 - Sez. 3.3](#step-9-specification-validity), [Sez. 8.2](#step-9-specification-validity)
+- [Cap. 18 - Sez. 9](#step-18-property-based)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 10.4](#appendice-logica), [Sez. 15](#appendice-logica)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.3](#appendice-alloy)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - precondizioni impossibili e compiacenza logica: [Cap. 6 - Sez. 8.3](#step-6-critical-properties)
+  - [Cap. 9 - Sez. 3.3](#step-9-specification-validity)
+  - [Cap. 18 - Sez. 9](#step-18-property-based)
+
+#### VAE (Variational Autoencoders)
+- [Premessa «Quadro Didattico» - Sez. 2.3](#quadro-didattico), [Sez. 6](#quadro-didattico)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Validation (Validazione)
+- [Premessa «Quadro Didattico» - Sez. 5](#quadro-didattico)
+- [Cap. 1 - Sez. 2.2](#step-1-problem-definition)
+- [Cap. 4 - Sez. 6.3](#step-4-specification-costruzione), [Sez. 12.3](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 3.1](#step-9-specification-validity), [Sez. 6](#step-9-specification-validity)
+- [Cap. 21 - Sez. 6](#step-21-independent-verification)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 12.5](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - validazione vs verifica (Boehm: "right system" vs "system right"): [Cap. 4 - Sez. 6.3](#step-4-specification-costruzione)
+  - [Cap. 9 - Sez. 3.1](#step-9-specification-validity), [Sez. 6](#step-9-specification-validity)
+  - [Cap. 21 - Sez. 6](#step-21-independent-verification)
+
+#### Verification (Verifica)
+- [Premessa «Quadro Didattico» - Sez. 5](#quadro-didattico)
+- [Cap. 4 - Sez. 6.3](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 3.1](#step-9-specification-validity)
+- [Cap. 21 - Sez. 4.1](#step-21-independent-verification), [Sez. 6](#step-21-independent-verification)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 12.5](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - gerarchia multilivello di verifica: [Premessa «Quadro Didattico» - Sez. 5](#quadro-didattico)
+  - [Appendice «Valutazione della Diversità tra Modelli» - Sez. 5.4](#appendice-diversita-llm)
+  - verifica dinamica: [Premessa «Quadro Didattico» - Sez. 5](#quadro-didattico)
+  - [Cap. 16 - Sez. 1](#step-16-automated-testing)
+  - [Cap. 18 - Sez. 1](#step-18-property-based)
+  - verifica formale: [Premessa «Quadro Didattico» - Sez. 2.2](#quadro-didattico), [Sez. 5](#quadro-didattico)
+  - [Cap. 9 - Sez. 17](#step-9-specification-validity)
+  - [Appendice «Strumenti per la verifica e l’assurance» - Sez. 5](#appendice-sw)
+  - [Appendice «Alloy e SAT per il Controllo delle Specifiche»](#appendice-alloy)
+  - verifica statica: [Premessa «Quadro Didattico» - Sez. 5](#quadro-didattico)
+  - [Cap. 17 - Sez. 1](#step-17-static-analysis)
+
+#### Vibe Coding
+- [Premessa «Guida di Lettura per Ruoli» - Sez. 0](#guida-per-ruoli)
+- [Cap. 15 - Sez. 4](#step-15-llm-assisted), [Sez. 8](#step-15-llm-assisted), [Sez. 11](#step-15-llm-assisted)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### VIES (VAT Information Exchange System)
+- [Cap. 7 - Sez. 7](#step-7-traceability-evidence)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### vLLM
+- [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 2](#appendice-moltiplicatore-personale), [Sez. 10.2](#appendice-moltiplicatore-personale)
+  - PagedAttention e gestione KV Cache: [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 10.2](#appendice-moltiplicatore-personale)
+
+#### Vulnerability (Vulnerabilità)
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling), [Sez. 6.1](#step-19-threat-modeling)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+---
+
+<a name="ia-lettera-w"></a>
+
+### [↑ W](#indice-analitico)
+
+#### Warranty (Garanzia contrattuale/commerciale)
+- [Premessa «Nota Terminologica: ASSURANCE» - Sez. 2](#nota-terminologica), [Sez. 3](#nota-terminologica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - garanzia commerciale vs assurance vs assicurazione: [Premessa «Nota Terminologica: ASSURANCE» - Sez. 2](#nota-terminologica)
+
+#### WASI (WebAssembly System Interface)
+- [Cap. 14 - Sez. 21](#step-14-containment-least)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia F)](#appendice-sandbox), [Sez. 4.2](#appendice-sandbox), [Sez. 5.1](#appendice-sandbox), [Sez. 8](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.4](#appendice-os), [Sez. 5.1](#appendice-os)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+  - assenza di syscall native e modello a capability: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia F)](#appendice-sandbox)
+  - [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.4](#appendice-os)
+  - isolamento della memoria lineare: [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia F)](#appendice-sandbox)
+  - [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.4](#appendice-os)
+- WASI Preview 1 vs Preview 2 (Component Model): [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.4](#appendice-os)
+
+#### Wasserstein, distanza di (Earth Mover's Distance)
+- [Cap. 26 - Sez. 7.2](#step-26-observability)
+- [Cap. 32 - Sez. 8](#step-32-periodic-review)
+- [Appendice «Cookbook di Assurance» - Sez. 6.2](#appendice-cookbook)
+
+#### Watchdog Timer
+- [Cap. 13 - Sez. 21](#step-13-implementation-design)
+- [Cap. 27 - Sez. 17.2](#step-27-alerting-runbooks)
+- [Cap. 28 - Sez. 21](#step-28-rollback-fallback)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 7.4](#appendice-sandbox), [Sez. 8](#appendice-sandbox)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### WCET (Worst-Case Execution Time)
+- [Cap. 1 - Sez. 7.1](#step-1-problem-definition)
+- [Cap. 24 - Sez. 19](#step-24-human-review)
+
+#### WebAssembly (Wasm)
+- [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 3 (Famiglia F)](#appendice-sandbox)
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.4](#appendice-os)
+
+#### Whisper
+- [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 3.2](#appendice-moltiplicatore-personale), [Sez. 8.3](#appendice-moltiplicatore-personale), [Sez. 10.2](#appendice-moltiplicatore-personale)
+  - faster-whisper e whisper.cpp: [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 3.2](#appendice-moltiplicatore-personale), [Sez. 10.2](#appendice-moltiplicatore-personale)
+
+#### Windows
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2](#appendice-os), [Sez. 5.1](#appendice-os)
+  - AppContainer: [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.5](#appendice-os), [Sez. 5.1](#appendice-os)
+  - DACL e ordine canonico delle ACE: [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.2](#appendice-os)
+  - Mandatory Integrity Control (MIC) e UIPI: [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.3](#appendice-os)
+  - Token di accesso e SID: [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.1](#appendice-os)
+  - WDAC (Windows Defender Application Control) e AppLocker: [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.3](#appendice-os)
+
+#### Word splitting (Bash)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 6 (Lab. 2)](#appendice-ispezione-codice)
+
+#### Working Code vs Verified Code
+- [Cap. 0 - Sez. 5](#guida-ai-5-concetti)
+- [Cap. 13 - Sez. 7](#step-13-implementation-design)
+- [Cap. 14 - Sez. 6](#step-14-containment-least)
+- [Cap. 15 - Sez. 6](#step-15-llm-assisted)
+
+#### WORM (Write Once, Read Many)
+- [Cap. 29 - Sez. 9](#step-29-post-deployment)
+- [Cap. 33 - Sez. 15](#step-33-closure-lessons)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+---
+
+<a name="ia-lettera-x"></a>
+
+### [↑ X](#indice-analitico)
+
+#### XOR (Disgiunzione esclusiva)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 2.1](#appendice-logica), [Sez. 4.1](#appendice-logica), [Sez. 4.2](#appendice-logica)
+
+---
+
+<a name="ia-lettera-y"></a>
+
+### [↑ Y](#indice-analitico)
+
+#### YAML
+- [Appendice «Cookbook di Assurance» - Sez. 2.5](#appendice-cookbook), [Sez. 3.2.2](#appendice-cookbook), [Sez. 3.3](#appendice-cookbook)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 8](#appendice-ispezione-codice)
+  - insidie e tipi indovinati (YAML 1.1 vs YAML 1.2): [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 8.3](#appendice-ispezione-codice), [Sez. 8.5](#appendice-ispezione-codice)
+  - caricamento non sicuro (`yaml.load` vs `yaml.safe_load`): [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 8.3](#appendice-ispezione-codice)
+
+---
+
+<a name="ia-lettera-z"></a>
+
+### [↑ Z](#indice-analitico)
+
+#### Z3
+- [Premessa «Quadro Didattico» - Sez. 2.2](#quadro-didattico)
+- [Cap. 4 - Sez. 5.3](#step-4-specification-costruzione)
+- [Cap. 9 - Sez. 5.3](#step-9-specification-validity)
+- [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 0.3](#appendice-alloy)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 5](#appendice-sw)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### ZAP (Zed Attack Proxy)
+- [Appendice «Strumenti per la verifica e l’assurance» - Sez. 4](#appendice-sw)
+
+#### Zero-Day Vulnerability
+- [Cap. 17 - Sez. 12](#step-17-static-analysis), [Sez. 16](#step-17-static-analysis)
+
+#### Zero-Width Characters
+- [Cap. 17 - Sez. 3](#step-17-static-analysis)
+- [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.5](#appendice-prompt-eng)
+- [Appendice «Cookbook di Assurance» - Sez. 2.5](#appendice-cookbook), [Sez. 3.4.4](#appendice-cookbook)
+  - scanner `check_unicode.py`: [Appendice «Cookbook di Assurance» - Sez. 3.4.4](#appendice-cookbook)
+
+---
+
+<div class="pagebreak"></div>
+
 [​▵Torna all'Indice](#indice-generale)
 
 <a name="bibliografia-essenziale-man"></a>
 
-## ▤ Bibliografia essenziale
+## ❏ Bibliografia essenziale
 
 La presente bibliografia raccoglie le principali fonti tecniche, scientifiche e normative cui fanno riferimento i concetti, i modelli e le distinzioni utilizzati nel presente manuale. Le citazioni non implicano che le formulazioni del manuale siano riproduzioni testuali delle fonti: ove indicato, i concetti sono rielaborati e integrati nel modello didattico del manuale.
 
