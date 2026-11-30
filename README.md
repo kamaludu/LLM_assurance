@@ -26,7 +26,7 @@
 ---
 
 **⛓ Assurance del Software Assistito da LLM  
-Principi, Verifica, Evidenze e Governance**
+*Principi, Verifica, Evidenze e Governance***
 
 **Indice generale**
 
