@@ -13,6 +13,31 @@
  *               Assistito da LLM" rilasciato sotto licenza GNU FDL 1.3+.
  * ========================================================================= */
 
+/* -----------------------------------------------------------------------
+LISTA DELLE CATEGORIE:
+1. Analisi Statica & Qualità del Codice
+2. Anti-Pattern
+3. Architettura & Invarianti
+4. Ciclo di Vita & Artefatti di Assurance
+5. Concorrenza, Distribuzione & Consistenza
+6. Cybersecurity
+7. Decision Gate & Stati
+8. Epistemologia & Tassonomia
+9. Governance & Fattori Umani
+10. Governance & Responsabilità
+11. LLM & Fondamenti AI
+12. Logica & Metodi Formali
+13. Memoria & Knowledge Base
+14. Osservabilità & Telemetria
+15. Requisiti & Specifiche
+16. Resilienza, Rilascio & Operatività
+17. Rischio & Assunzioni
+18. Sicurezza, Threat Modeling & Supply Chain
+19. Sistemi, Hardware & Runtime
+20. Tracciabilità & Strutture Dati
+21. Verifica, Testing & Audit
+----------------------------------------------------------------------- */
+
 // Namespace globale: window.__CONTEXTUAL_DICT__
 
 window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
@@ -87,7 +112,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Alert Carpet Bombing": {
     title: "Alert Carpet Bombing",
-    category: "Anti-Pattern Operativo",
+    category: "Anti-Pattern",
     definition: "Pratica controproducente consistente nel generare massicciamente allarmi su qualsiasi metrica infrastrutturale grezza o risorsa esposta, producendo un volume di notifiche privo di azionabilità che distrugge la reattività del team operativo.",
     aliases: ["Bombardamento a tappeto di allarmi"]
   },
@@ -151,12 +176,6 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Tecnica formale di verifica che esplora esaustivamente lo spazio degli stati raggiungibili a partire dallo stato iniziale, volta a dimostrare matematicamente l'impossibilità di raggiungere stati di guasto o pericolo vietati.",
     aliases: ["Reachability Analysis"]
   },
-  "Analisi Statica & Qualità del Codice": {
-    title: "Analisi Statica & Qualità del Codice",
-    category: "Analisi Statica & Qualità del Codice",
-    definition: "Tecnica che etichetta i dati in ingresso da sorgenti esterne come contaminati, tracciandone la propagazione lungo il grafo per verificare che raggiungano i sink solo attraverso sanitizzatori.",
-    aliases: ["Analisi del Taint", "Taint Tracking"]
-  },  
   "Anomaly": {
     title: "Anomaly (Anomalia)",
     category: "Resilienza, Rilascio & Operatività",
@@ -165,13 +184,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Anti-Pattern": {
     title: "Anti-Pattern",
-    category: "Ingegneria del Software",
+    category: "Architettura & Invarianti",
     definition: "Soluzione architetturale, procedurale o implementativa ricorrente che appare apparentemente vantaggiosa o intuitiva, ma che si rivela sistematicamente inefficace, dannosa o generatrice di debito tecnico ed epistemico.",
     aliases: ["Anti-pattern"]
   },
   "API": {
     title: "API (Application Programming Interface)",
-    category: "Standard & Governance",
+    category: "Governance & Responsabilità",
     definition: "Insieme formalizzato di regole, firme di funzione, contratti e protocolli che consentono a componenti software distinti di comunicare ed effettuare scambi informativi in modo disaccoppiato.",
     aliases: ["Application Programming Interface"]
   },
@@ -207,13 +226,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Asimmetria Generazione-Verifica": {
     title: "Asimmetria Generazione-Verifica (Generation-Verification Asymmetry)",
-    category: "Fondamenti Cognitivi",
+    category: "Governance & Fattori Umani",
     definition: "Fenomeno per cui il costo temporale e cognitivo per generare codice tramite LLM tende a zero, mentre il costo e la complessità per verificarne la correttezza semantica rimangono costanti o aumentano.",
     aliases: ["Generation-Verification Asymmetry"]
   },
   "Asintotico": {
     title: "Asintotico (Comportamento Asintotico)",
-    category: "Complessità Computazionale & Liveness",
+    category: "Logica & Metodi Formali",
     definition: "Analisi dell'andamento temporale o spaziale di un algoritmo al tendere della dimensione dell'input all'infinito (notazione Big-O), o condizione formale che si verificherà asintoticamente nel ciclo di vita del sistema (proprietà di vividezza / liveness).",
     aliases: ["asintotico", "asintotica", "asintotici", "asintotiche", "asintoticamente", "comportamento asintotico"]
   },
@@ -243,7 +262,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Assumption Drift": {
     title: "Assumption Drift (Deriva delle Assunzioni)",
-    category: "Manutenzione & Rischio",
+    category: "Rischio & Assunzioni",
     definition: "Il fenomeno per cui un'assunzione di contesto verificata al rilascio degrada e diventa falsa nel tempo a causa dell'evoluzione dell'ambiente, dei volumi di carico, delle dipendenze terze o dei protocolli.",
     aliases: ["Deriva delle Assunzioni"]
   },
@@ -279,7 +298,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Assurance Case": {
     title: "Assurance Case (Fascicolo / Argomentazione di Assurance)",
-    category: "Standard & Governance",
+    category: "Governance & Responsabilità",
     definition: "L'artefatto argomentativo formale (ISO/IEC/IEEE 15026-2) attraverso cui asserzioni (claim), argomentazioni (argument), evidenze (evidence) e assunzioni (assumptions) vengono collegate in modo strutturato e verificabile.",
     aliases: ["Fascicolo di Assurance", "Argomentazione di Assurance"]
   },
@@ -339,7 +358,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Audit": {
     title: "Audit (Audit di Assurance)",
-    category: "Governance & Verifica",
+    category: "Verifica, Testing & Audit",
     definition: "Valutazione formale, documentata e indipendente condotta rispetto a criteri e standard prefissati, volta ad accertare la conformità dei processi o la qualità tecnica e probatoria del software.",
     aliases: ["Audit di Assurance", "Assurance Audit"]
   },
@@ -439,13 +458,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Blind Blame to Dependencies": {
     title: "Blind Blame to Dependencies",
-    category: "Anti-Pattern Diagnostico",
+    category: "Anti-Pattern",
     definition: "Attribuire acriticamente il disservizio a un fornitore esterno (cloud provider, API LLM) per archiviare l'incidente, trascurando l'indagine sulla fragilità interna o sull'assenza di circuit breaker e fallback.",
     aliases: ["Scaricabarile sulle Dipendenze"]
   },
   "Blind Exception Absorption": {
     title: "Blind Exception Absorption",
-    category: "Anti-Pattern Architetturale",
+    category: "Anti-Pattern",
     definition: "Blocchi di gestione errori generati da LLM che intercettano indiscriminatamente qualsiasi eccezione, sopprimendo l'allarme e restituendo oggetti vuoti o fittizi per evitare il crash immediato del processo.",
     aliases: ["Assorbimento Cieco delle Eccezioni"]
   },
@@ -509,7 +528,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Cardinality Blindness": {
     title: "Cardinality Blindness (Cecità da Cardinalità)",
-    category: "Anti-Pattern Telemetrico",
+    category: "Anti-Pattern",
     definition: "L'errore di aggregare la telemetria solo su medie grossolane a bassa cardinalità, cancellando le dimensioni identificative (user_id, tenant_id) e rendendo invisibili anomalie su transazioni rare.",
     aliases: ["Cecità da Cardinalità"]
   },
@@ -581,7 +600,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Circular Runbook Dependency": {
     title: "Circular Runbook Dependency",
-    category: "Anti-Pattern Operativo",
+    category: "Anti-Pattern",
     definition: "Condizione disfunzionale in cui la procedura operativa di emergenza è archiviata su un'infrastruttura la cui disponibilità dipende direttamente dal sistema andato in avaria, rendendola inaccessibile durante la crisi.",
     aliases: ["Dipendenza Circolare del Runbook"]
   },
@@ -623,7 +642,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Common Cause Failure": {
     title: "Common Cause Failure (Guasto per Causa Comune)",
-    category: "Affidabilità Sistemica",
+    category: "Rischio & Assunzioni",
     definition: "Fallimento simultaneo di due o più componenti (anche apparentemente ridondanti o sviluppati da fornitori diversi) originato da una medesima vulnerabilità, dipendenza o assunzione sottostante condivisa.",
     aliases: ["Guasto per Causa Comune"]
   },
@@ -653,7 +672,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Competence Mismatch": {
     title: "Competence Mismatch (Disallineamento di Dominio)",
-    category: "Governance & Verifica",
+    category: "Verifica, Testing & Audit",
     definition: "Assegnare la revisione o l'audit di un componente critico a figure qualificate in un dominio tecnologico differente rispetto alla proprietà specifica in gioco (es. web developer su crittografia o concorrenza).",
     aliases: ["Disallineamento di Dominio"]
   },
@@ -773,7 +792,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Correlated Error": {
     title: "Correlated Error (Errore Correlato)",
-    category: "Affidabilità Sistemica",
+    category: "Rischio & Assunzioni",
     definition: "Fallimento coincidente di valutatori o componenti diversi causato dalla condivisione di medesime assunzioni, dataset di pre-training, architetture o fallacie di allineamento (studio Knight-Leveson).",
     aliases: ["Errore Correlato", "Correlated Errors"]
   },
@@ -831,7 +850,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   // =========================================================================
   "Dashboard Myopia": {
     title: "Dashboard Myopia (Miopia da Dashboard)",
-    category: "Anti-Pattern Telemetrico",
+    category: "Anti-Pattern",
     definition: "L'errore di giudicare la salute del sistema guardando solo grafici infrastrutturali aggregati (CPU, mem, HTTP 200), ignorando che la logica LLM può generare corruzioni semantiche silenziose.",
     aliases: ["Miopia da Dashboard"]
   },
@@ -867,7 +886,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Decision Gate": {
     title: "Decision Gate (Gate Decisionale Basato sull'Evidenza)",
-    category: "Governance & Pipeline",
+    category: "Decision Gate & Stati",
     definition: "Barriera logica, architetturale e deterministica che subordina l'avanzamento del software al soddisfacimento di criteri probatori espliciti, applicando la regola non-compensativa: A_ach(E, I(E)) < A_req(R) => NO-GO.",
     aliases: ["Gate Decisionale", "Evidence-Based Decision Gate", "Decision Gates"]
   },
@@ -913,7 +932,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Il progressivo degrado informativo per cui un'ipotesi provvisoria o un'assunzione non verificata viene trattata nei passi successivi di sviluppo come un fatto certo e consolidato.",
     aliases: ["Epistemic Drift"]
   },
-  "Design by Contract": {
+  "Architettura & Invarianti": {
     title: "Design by Contract (DbC - Progettazione per Contratto)",
     category: "Architettura & Invarianti",
     definition: "Metodologia di specifica e progettazione fondata sulla logica di Hoare che formalizza precondizioni, postcondizioni e invarianti a livello di modulo, imponendo vincoli espliciti tra componente chiamante e fornitore.",
@@ -1017,7 +1036,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Disposition": {
     title: "Disposition (Disposizione della Discrepanza)",
-    category: "Governance & Triage",
+    category: "Governance & Responsabilità",
     definition: "Delibera formale che stabilisce l'azione prescritta per gestire un'anomalia accertata (Correct Implementation, Correct Specification, Correct Oracle, Accept Risk, Reject).",
     aliases: ["Disposizione della Discrepanza", "Disposizioni"]
   },
@@ -1041,13 +1060,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Downstream Blindness": {
     title: "Downstream Blindness",
-    category: "Anti-Pattern Architetturale",
+    category: "Anti-Pattern",
     definition: "Progettare i componenti software a valle dell'LLM assumendo ingiustificatamente che i dati restituiti dal modello siano validi, omettendo la validazione deterministica e i controlli di tipo.",
     aliases: ["Cecità a Valle"]
   },
   "Drowned Dashboard": {
     title: "The Drowned Dashboard (Il Cruscotto Annegato nel Rumore)",
-    category: "Anti-Pattern Telemetrico",
+    category: "Anti-Pattern",
     definition: "Situazione in cui una miriade di grafici aggregati a bassa densità informativa cela la violazione sistematica di proprietà critiche su casi limite.",
     aliases: ["The Drowned Dashboard", "Cruscotto Annegato nel Rumore"]
   },
@@ -1068,7 +1087,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Effetto Valanga": {
     title: "Effetto Valanga (del Difetto)",
-    category: "Ingegneria del Software",
+    category: "Architettura & Invarianti",
     definition: "Amplificazione esponenziale del costo di correzione e della gravità di un difetto non rilevato nelle fasi iniziali di definizione del problema o della specifica lungo la catena di rilascio.",
     aliases: ["Amplificazione del Difetto"]
   },
@@ -1246,7 +1265,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Failure Mode": {
     title: "Failure Mode (Modalità di Guasto)",
-    category: "Ingegneria dell'Affidabilità",
+    category: "Rischio & Assunzioni",
     definition: "Il meccanismo logico, fisico o architetturale specifico tramite cui un'invariante o una proprietà critica di sistema viene violata a runtime.",
     aliases: ["Modalità di Guasto", "Failure Modes"]
   },
@@ -1324,7 +1343,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Flat Assurance": {
     title: "Flat Assurance (Trappola dell'Assurance Piatta)",
-    category: "Anti-Pattern Metodologico",
+    category: "Anti-Pattern",
     definition: "Applicare indistintamente il medesimo livello di verifica a qualsiasi componente software, provocando iper-ingegneria paralizzante su parti banali o sotto-ingegneria catastrofica su moduli critici.",
     aliases: ["Assurance Piatta"]
   },
@@ -1424,7 +1443,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Green Board Fallacy": {
     title: "Green Board Fallacy (La Fallacia della Bacheca Verde)",
-    category: "Anti-Pattern Decisionale",
+    category: "Anti-Pattern",
     definition: "L'assunzione automatica che una dashboard interamente verde (successo di esecuzione dei job CI) dimostri la correttezza del software, ignorando oracoli deboli o asserzioni vacue.",
     aliases: ["Fallacia della Bacheca Verde"]
   },
@@ -1446,7 +1465,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   // =========================================================================
   "Hallucinated CLI": {
     title: "The Hallucinated CLI",
-    category: "Anti-Pattern Operativo",
+    category: "Anti-Pattern",
     definition: "Runbook generato da LLM contenente comandi di shell con parametri, flag o opzioni inesistenti che falliscono durante la risposta all'incidente.",
     aliases: ["The Hallucinated CLI", "CLI Allucinata"]
   },
@@ -1470,13 +1489,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Harm": {
     title: "Harm (Mishap / Danno)",
-    category: "Ingegneria della Sicurezza",
+    category: "Cybersecurity",
     definition: "L'evento terminale non desiderato nel Mondo reale che comporta una perdita: morte o lesioni a persone, distruzione materiale, collasso finanziario o disastro ambientale; distinto dal pericolo (Hazard).",
     aliases: ["Danno", "Mishap"]
   },
   "Hazard": {
     title: "Hazard (Pericolo di Sistema)",
-    category: "Ingegneria della Sicurezza",
+    category: "Cybersecurity",
     definition: "Condizione o stato interno del sistema che, combinato con specifiche condizioni ambientali esterne, conduce a un danno (Harm) nel Mondo reale (W).",
     aliases: ["Pericolo", "Pericoli"]
   },
@@ -1524,7 +1543,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Human Review": {
     title: "Human Review (Revisione Umana di Assurance)",
-    category: "Governance & Verifica",
+    category: "Verifica, Testing & Audit",
     definition: "Ispezione critica condotta da un essere umano qualificato sulle proprietà critiche del software, orientata alla ricerca di assunzioni non dichiarate e omissioni semantiche.",
     aliases: ["Revisione Umana"]
   },
@@ -1588,7 +1607,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Inadequate Control Actions": {
     title: "Inadequate Control Actions (Azioni di Controllo Inadeguate)",
-    category: "Ingegneria della Sicurezza Sistemica",
+    category: "Rischio & Assunzioni",
     definition: "Azioni di controllo errate o intempestive (nella teoria STAMP di Leveson) scaturite da una discrepanza tra il modello interno che il software ha del processo e lo stato reale del processo stesso.",
     aliases: ["Azioni di Controllo Inadeguate"]
   },
@@ -1764,7 +1783,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Knowledge Base as Wiki": {
     title: "Knowledge Base as Wiki",
-    category: "Anti-Pattern Organizzativo",
+    category: "Anti-Pattern",
     definition: "Conservare le lezioni apprese e i requisiti di sicurezza in pagine di testo prolisso non indicizzato e non integrato nei linter CI/CD, rendendole invisibili allo sviluppo corrente.",
     aliases: ["Base di Conoscenza Dispersa"]
   },
@@ -1834,7 +1853,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Linguistic Pacification": {
     title: "Linguistic Pacification (Placazione Linguistica)",
-    category: "Distorsioni Epistemiche & LLM",
+    category: "Governance & Fattori Umani",
     definition: "Meccanismo di falsa sicurezza per cui commenti rassicuranti inseriti dall'LLM nei test inducono nel revisore la convinzione che la proprietà sia verificata anche se l'asserzione è debole o vuota.",
     aliases: ["Placazione Linguistica"]
   },
@@ -1886,7 +1905,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Majority Voting Decision Gate": {
     title: "Majority Voting Decision Gate (Regola della Maggioranza)",
-    category: "Anti-Pattern Decisionale",
+    category: "Anti-Pattern",
     definition: "Anti-pattern consistente nell'approvare un componente perché la maggioranza dei modelli LLM consultati ha votato PASS, scartando i modelli dissenzienti che segnalavano vulnerabilità reali.",
     aliases: ["Regola della Maggioranza", "Majority Voting"]
   },
@@ -1940,7 +1959,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Missing Read-Only Boundary": {
     title: "Missing Read-Only Boundary",
-    category: "Anti-Pattern Operativo",
+    category: "Anti-Pattern",
     definition: "Difetto di progettazione del runbook in cui le istruzioni di triage diagnostico in sola lettura sono mescolate a comandi che mutano lo stato del sistema senza barriere o conferme.",
     aliases: ["Assenza di Barriera Read-Only"]
   },
@@ -1964,7 +1983,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Mock-Heavy Design": {
     title: "Mock-Heavy Design (L'Illusione del Disaccoppiamento)",
-    category: "Anti-Pattern Architetturale",
+    category: "Anti-Pattern",
     definition: "Architettura iper-frammentata in cui l'eccesso di interfacce astratte costringe i test a verificare unicamente l'interazione simulata con i mock anziché la tenuta degli invarianti reali.",
     aliases: ["Illusione del Disaccoppiamento"]
   },
@@ -1986,7 +2005,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Paradigma classico dell'ingegneria meccanica/fisica in cui il rischio è modellato come probabilità di guasto per usura, attrito o fatica nel tempo (P * G). Inapplicabile al software assistito da LLM, dove i difetti logici sono deterministici e presenti sin dall'istante zero.",
     aliases: ["Modello di usura", "modello di usura classico", "usura dei materiali", "tasso di guasto per usura", "usura classica"]
   },
-  "Requisiti & Specifiche": {
+  "Modello Mondo-Macchina": {
     title: "Modello Mondo-Macchina (W, M, S, R)",
     category: "Requisiti & Specifiche",
     definition: "Quadro formale di Jackson & Zave: R sono i requisiti nel Mondo (W); S è la specifica della Macchina (M) alla sola interfaccia condivisa. La relazione logica fondamentale è: se le assunzioni sul mondo sono valide e la macchina rispetta la specifica, il requisito è soddisfatto (W AND S |= R).",
@@ -2024,7 +2043,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Multi-Agent Echo Chamber": {
     title: "Multi-Agent Echo Chamber",
-    category: "Anti-Pattern Metodologico",
+    category: "Anti-Pattern",
     definition: "Spirale di compiacenza in cui più agenti LLM (es. coder, reviewer, tester) si approvano a vicenda in modo circolare, privi di ancoraggio causale al mondo fisico o oracoli deterministici.",
     aliases: ["Camera dell'Eco Multi-Agente"]
   },
@@ -2052,7 +2071,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Rapporto percentuale tra i mutanti sintetici uccisi da una test suite e il totale dei mutanti non equivalenti generati, quantificandone il potere discriminante.",
     aliases: ["Punteggio di Mutazione"]
   },
-  "Verifica, Testing & Audit": {
+  "Mutation Testing": {
     title: "Mutation Testing (Analisi di Mutazione)",
     category: "Verifica, Testing & Audit",
     definition: "Tecnica volta a misurare l'efficacia di una suite di test iniettando alterazioni sintattiche deliberate nel codice per accertare che i test falliscano tempestivamente.",
@@ -2293,7 +2312,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Pointwise Generalization": {
     title: "Pointwise Generalization",
-    category: "Anti-Pattern Epistemico",
+    category: "Anti-Pattern",
     definition: "Scambiare il superamento di test su un singolo intervallo discreto di dati per una dimostrazione di validità della proprietà su tutto lo spazio di stato del sistema.",
     aliases: ["Generalizzazione Puntuale"]
   },
@@ -2317,7 +2336,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Post-Hoc Metric Invention": {
     title: "Post-Hoc Metric Invention",
-    category: "Anti-Pattern Telemetrico",
+    category: "Anti-Pattern",
     definition: "Tentativo disperato di ricostruire il comportamento del software analizzando log disorganizzati solo dopo il disservizio, anziché aver progettato a priori sonde semantiche su invarianti.",
     aliases: ["Invenzione di Metriche a Posteriori"]
   },
@@ -2335,7 +2354,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Postcondizione": {
     title: "Postcondizione (Postcondition / Post)",
-    category: "Design by Contract",
+    category: "Architettura & Invarianti",
     definition: "Proprietà logica sullo stato finale e sulle uscite che la macchina garantisce essere vera al termine dell'operazione, a condizione che la precondizione fosse soddisfatta all'inizio.",
     aliases: ["Postcondition", "Post"]
   },
@@ -2347,7 +2366,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Precondizione": {
     title: "Precondizione (Precondition / Pre)",
-    category: "Design by Contract",
+    category: "Architettura & Invarianti",
     definition: "Predicato logico sullo stato e sugli ingressi che l'ambiente chiamante deve garantire come vero prima di invocare il componente; se violata, la macchina non offre garanzie.",
     aliases: ["Precondition", "Pre"]
   },
@@ -2359,7 +2378,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Premature Pattern Inflation": {
     title: "Premature Pattern Inflation",
-    category: "Anti-Pattern Architetturale",
+    category: "Anti-Pattern",
     definition: "Sovraingegnerizzazione da pattern proposta dall'LLM per apparire autorevole (es. CQRS/Event Sourcing per task banali), introducendo livelli di astrazione non verificabili.",
     aliases: ["Inflazione Prematura di Pattern"]
   },
@@ -2479,7 +2498,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Prompt Priming": {
     title: "Prompt Priming (Condizionamento da Priming)",
-    category: "Distorsioni Cognitive & LLM",
+    category: "LLM & Fondamenti AI",
     definition: "L'inquinamento probabilistico della risposta di un LLM causato dall'inserimento nel prompt di giudizi, opinioni o spiegazioni pregresse (es. dire al Modello B che il Modello A ha già approvato il codice), annullando l'indipendenza della revisione.",
     aliases: ["Priming", "Condizionamento del Prompt"]
   },
@@ -2491,7 +2510,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Prompt-Only Debugging": {
     title: "Prompt-Only Debugging",
-    category: "Anti-Pattern Diagnostico",
+    category: "Anti-Pattern",
     definition: "Incollare stack trace complessi direttamente in chat LLM senza contesto infrastrutturale o metriche di memoria, accettando toppe sintattiche che mascherano il guasto.",
     aliases: ["Debug da Sola Chat"]
   },
@@ -2527,7 +2546,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Provenance": {
     title: "Provenance (Provenienza)",
-    category: "Supply Chain & Governance",
+    category: "Sicurezza, Threat Modeling & Supply Chain",
     definition: "L'attestazione tracciabile e verificabile crittograficamente dell'origine, dei commit, dei modelli linguistici, dei prompt e dei metadati che hanno generato ciascun artefatto software.",
     aliases: ["Provenienza"]
   },
@@ -2571,7 +2590,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Reboot and Forget": {
     title: "Reboot and Forget",
-    category: "Anti-Pattern Operativo",
+    category: "Anti-Pattern",
     definition: "Riavviare immediatamente container o processi al primo allarme per ripristinare il servizio, distruggendo l'evidenza volatile di memoria necessaria alla diagnosi causale.",
     aliases: ["Riavvia e Dimentica"]
   },
@@ -2691,7 +2710,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Risk Register": {
     title: "Risk Register (Registro dei Rischi)",
-    category: "Governance & Rischio",
+    category: "Rischio & Assunzioni",
     definition: "Dispositivo dinamico di governance che cataloga i pericoli attivi, monitora l'efficacia verificata dei controlli e traccia l'accettazione formale del rischio residuo.",
     aliases: ["Registro dei Rischi"]
   },
@@ -2715,7 +2734,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Rollbackability": {
     title: "Rollbackability (Capacità di Rollback)",
-    category: "Proprietà Architetturale",
+    category: "Architettura & Invarianti",
     definition: "La capacità tecnica di ridistribuire una versione precedente del software; distinta dalla reversibilità, che riguarda invece gli effetti complessivi sui dati e sul mondo esterno.",
     aliases: ["Capacità di Rollback"]
   },
@@ -2839,7 +2858,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Self-Masking Instrumentation": {
     title: "Self-Masking Instrumentation",
-    category: "Anti-Pattern Telemetrico",
+    category: "Anti-Pattern",
     definition: "Consentire al codice generato da LLM di definire e gestire la propria telemetria, permettendo alla logica difettosa di mascherare i propri fallimenti con log conformi.",
     aliases: ["Strumentazione Auto-Occultante"]
   },
@@ -2857,19 +2876,19 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Separazione Fisica": {
     title: "Separazione Fisica",
-    category: "Tassonomia dell'Indipendenza",
+    category: "Verifica, Testing & Audit",
     definition: "Dislocazione del codice, dei test e della documentazione in file, repository o macchine virtuali separate; non garantisce di per sé alcuna indipendenza logica o epistemica.",
     aliases: ["Physical Separation"]
   },
   "Separazione Metodologica": {
     title: "Separazione Metodologica",
-    category: "Tassonomia dell'Indipendenza",
+    category: "Verifica, Testing & Audit",
     definition: "Adozione di paradigmi di verifica e linguaggi radicalmente differenti rispetto a quelli di sviluppo (es. specifica formale dichiarativa vs codice procedurale generato).",
     aliases: ["Methodological Separation"]
   },
   "Separazione Procedurale": {
     title: "Separazione Procedurale",
-    category: "Tassonomia dell'Indipendenza",
+    category: "Verifica, Testing & Audit",
     definition: "Coinvolgimento di team differenti o prompt rigorosamente separati per la generazione e per la verifica del componente software.",
     aliases: ["Procedural Separation"]
   },
@@ -2959,7 +2978,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "SOUP": {
     title: "SOUP (Software of Unknown Provenance)",
-    category: "Standard & Governance",
+    category: "Governance & Responsabilità",
     definition: "Componente software o modello con trasparenza limitata, privo di documentazione esaustiva sui dati di pre-addestramento o sui processi di sviluppo (IEC 62304).",
     aliases: ["Software of Unknown Provenance"]
   },
@@ -3049,13 +3068,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Staging Fidelity Gap": {
     title: "Staging Fidelity Gap",
-    category: "Costrutto Didattico",
+    category: "Resilienza, Rilascio & Operatività",
     definition: "La discrepanza strutturale inevitabile tra ambiente di staging e produzione reale (dati sintetici vs dati sporchi, concorrenza reale, latenze degradate di terze parti).",
     aliases: ["Divario di Fedeltà di Staging"]
   },
   "STAMP": {
     title: "STAMP (Systems-Theoretic Accident Model and Processes)",
-    category: "Ingegneria della Sicurezza Sistemica",
+    category: "Rischio & Assunzioni",
     definition: "Teoria della sicurezza (Nancy Leveson) in cui gli incidenti originano da azioni di controllo inadeguate generate da discrepanze tra modello mentale e realtà.",
     aliases: ["Systems-Theoretic Accident Model"]
   },
@@ -3079,7 +3098,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Static Threshold Drift": {
     title: "Static Threshold Drift",
-    category: "Anti-Pattern Operativo",
+    category: "Anti-Pattern",
     definition: "Impostare soglie di allarme costanti nel tempo che non tengono conto della stagionalità naturale o della scalatura orizzontale dei carichi.",
     aliases: ["Deriva delle Soglie Statiche"]
   },
@@ -3147,6 +3166,12 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Campionamento telemetrico a valle che memorizza e trasmette le tracce ad alta cardinalità solo se la transazione manifesta un errore o viola un'invariante.",
     aliases: ["Campionamento a Valle"]
   },
+  "Taint Analysis": {
+    title: "Taint Analysis",
+    category: "Analisi Statica & Qualità del Codice",
+    definition: "Tecnica che etichetta i dati in ingresso da sorgenti esterne come contaminati, tracciandone la propagazione lungo il grafo per verificare che raggiungano i sink solo attraverso sanitizzatori.",
+    aliases: ["Analisi del Taint", "Taint Tracking"]
+  },
   "Tassonomia": {
     title: "Tassonomia",
     category: "Architettura & Invarianti",
@@ -3155,7 +3180,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Tautological Logger": {
     title: "The Tautological Logger (Il Logger Tautologico)",
-    category: "Anti-Pattern Telemetrico",
+    category: "Anti-Pattern",
     definition: "Istruzioni di log che certificano l'intento dell'algoritmo anziché il fatto empirico reale, confermando successi che non si sono verificati sul database.",
     aliases: ["The Tautological Logger", "Logger Tautologico"]
   },
@@ -3221,7 +3246,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
    "Thread": {
     title: "Thread (Flusso di Esecuzione Concorrente)",
-    category: "Sistemi Operativi & Concorrenza",
+    category: "Sistemi, Hardware & Runtime",
     definition: "Flusso di esecuzione di un programma, costituito da una sequenza di istruzioni e dal relativo stato operativo. Più thread possono appartenere allo stesso processo ed essere eseguiti in modo concorrente, condividendo lo spazio di memoria e le risorse del processo, ma mantenendo ciascuno il proprio stato di esecuzione. La condivisione di dati senza adeguati meccanismi di sincronizzazione può provocare race condition e corruzione dei dati.",
     aliases: ["Thread di esecuzione", "Flusso concorrente", "Worker thread"]
   },
@@ -3231,15 +3256,15 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Condizione, evento o capacità avversariale potenzialmente dannosa che mira a violare le proprietà di sicurezza di un asset del sistema.",
     aliases: ["Minaccia", "Minacce"]
   },
-  "Sicurezza, Threat Modeling & Supply Chain": {
+  "Threat Modeling": {
     title: "Threat Modeling (Modellazione delle Minacce)",
-    category: "Ingegneria della Sicurezza",
+    category: "Sicurezza, Threat Modeling & Supply Chain",
     definition: "Attività strutturata volta a mappare componenti, flussi di dati e confini di fiducia per identificare sistematicamente minacce (STRIDE) e definire contromisure architetturali.",
     aliases: ["Modellazione delle Minacce"]
   },
   "Threshold Tampering": {
     title: "Threshold Tampering (Manipolazione delle Soglie)",
-    category: "Anti-Pattern Decisionale",
+    category: "Anti-Pattern",
     definition: "Modificare al ribasso le soglie di rigore di una policy di gate al solo scopo di sbloccare una pipeline bloccata da uno stato UNKNOWN o FAIL, annullando l'assurance.",
     aliases: ["Manipolazione delle Soglie"]
   },
@@ -3287,13 +3312,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Tracciabilità Tridimensionale": {
     title: "Tracciabilità Tridimensionale",
-    category: "Costrutto Didattico di Gate",
+    category: "Decision Gate & Stati",
     definition: "Modello dello Step 23 che valuta la convergenza tra la dimensione dei Requisiti (Step 4), la dimensione delle Evidenze (Step 16-21) e delle Anomalie aperte (Step 22).",
     aliases: ["Tracciabilità 3D"]
   },
   "Tragedy of Distributed Ignorance": {
     title: "Tragedy of Distributed Ignorance (Responsabilità Diffusa)",
-    category: "Anti-Pattern Organizzativo",
+    category: "Anti-Pattern",
     definition: "Frammentazione dell'autorità decisionale all'interno di comitati allargati in cui ciascun membro presume che la verifica tecnica sia stata eseguita da altri.",
     aliases: ["Tragedia dell'Ignoranza Distribuita"]
   },
@@ -3329,7 +3354,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Two-Person Integrity": {
     title: "Two-Person Integrity (TPI / Principio dei Quattro Occhi)",
-    category: "Governance & Sicurezza",
+    category: "Governance & Responsabilità",
     definition: "Vincolo organizzativo che impone che nessun artefatto a rischio significativo possa essere rilasciato senza l'ispezione indipendente e l'approvazione esplicita di almeno due soggetti qualificati distinti.",
     aliases: ["TPI", "Principio dei Quattro Occhi", "Four-Eyes Principle"]
   },
@@ -3421,7 +3446,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Vibe Coding": {
     title: "Vibe Coding (Programmazione a Sensazione)",
-    category: "Anti-Pattern Metodologico",
+    category: "Anti-Pattern",
     definition: "Anti-pattern in cui si accetta e rilascia codice generato da LLM basandosi esclusivamente sul fatto che 'sembra funzionare a vista', omettendo contratti, analisi causale e oracoli formali.",
     aliases: ["Programmazione a Sensazione"]
   },
@@ -3449,7 +3474,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Weak Invariants": {
     title: "Weak Invariants (Invarianti Deboli)",
-    category: "Anti-Pattern Logico",
+    category: "Anti-Pattern",
     definition: "Invarianti talmente generici da risultare conformi anche a implementazioni errate (es. len(output) >= 0), azzerando il valore dell'assurance.",
     aliases: ["Invarianti Deboli"]
   },
