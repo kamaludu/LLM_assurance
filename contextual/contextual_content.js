@@ -20,7 +20,7 @@ LISTA DELLE CATEGORIE:
 3. Architettura & Invarianti
 4. Ciclo di Vita & Artefatti di Assurance
 5. Concorrenza, Distribuzione & Consistenza
-6. Cybersecurity
+6. Cybersecurity, Threat Modeling & Supply Chain
 7. Decision Gate & Stati
 8. Epistemologia & Tassonomia
 9. Governance & Fattori Umani
@@ -32,10 +32,9 @@ LISTA DELLE CATEGORIE:
 15. Requisiti & Specifiche
 16. Resilienza, Rilascio & Operatività
 17. Rischio & Assunzioni
-18. Sicurezza, Threat Modeling & Supply Chain
-19. Sistemi, Hardware & Runtime
-20. Tracciabilità & Strutture Dati
-21. Verifica, Testing & Audit
+18. Sistemi, Hardware & Runtime
+19. Tracciabilità & Strutture Dati
+20. Verifica, Testing & Audit
 ----------------------------------------------------------------------- */
 
 // Namespace globale: window.__CONTEXTUAL_DICT__
@@ -100,7 +99,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Air-Gap Architetturale": {
     title: "Air-Gap Architetturale",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Separazione logica o infrastrutturale invalicabile che impedisce a un modello o agente probabilistico di invocare direttamente comandi o mutazioni sul mondo reale senza l'intermediazione obbligatoria di una pipeline deterministica controllata.",
     aliases: ["Air-Gap", "Isolamento Air-Gap"]
   },
@@ -154,7 +153,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Ambient Authority": {
     title: "Ambient Authority (Autorità Ambientale)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Modello di controllo accessi in cui l'autorità per compiere un'operazione non è passata esplicitamente tramite una capacità o token, ma è implicitamente associata all'ambiente di esecuzione del processo (es. utente root). Causa primaria di vulnerabilità nel codice assistito.",
     aliases: ["Autorità Ambientale", "Autorità implicita"]
   },
@@ -184,13 +183,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Anti-Pattern": {
     title: "Anti-Pattern",
-    category: "Architettura & Invarianti",
+    category: "Epistemologia & Tassonomia",
     definition: "Soluzione architetturale, procedurale o implementativa ricorrente che appare apparentemente vantaggiosa o intuitiva, ma che si rivela sistematicamente inefficace, dannosa o generatrice di debito tecnico ed epistemico.",
     aliases: ["Anti-pattern"]
   },
   "API": {
     title: "API (Application Programming Interface)",
-    category: "Governance & Responsabilità",
+    category: "Architettura & Invarianti",
     definition: "Insieme formalizzato di regole, firme di funzione, contratti e protocolli che consentono a componenti software distinti di comunicare ed effettuare scambi informativi in modo disaccoppiato.",
     aliases: ["Application Programming Interface"]
   },
@@ -250,7 +249,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Assume Breach": {
     title: "Assume Breach",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Paradigma di sicurezza in cui si assume a priori che l'avversario riesca a superare il perimetro iniziale o che un modulo LLM sia compromesso/allucinato, focalizzando l'architettura sul confinamento del danno e sulla limitazione del raggio d'impatto.",
     aliases: ["Assunzione di compromissione"]
   },
@@ -328,7 +327,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Assurance State": {
     title: "Assurance State (Stato di Assurance)",
-    category: "Governance & Responsabilità",
+    category: "Decision Gate & Stati",
     definition: "La qualifica formale attribuita a un claim o all'intero sistema nel Decision Gate (PASS, PARTIAL, UNKNOWN, FAIL, NOT APPLICABLE, NO-GO) in base al soddisfacimento dei criteri probatori di policy.",
     aliases: ["Stato di Assurance", "Stati di Assurance"]
   },
@@ -346,13 +345,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Attack": {
     title: "Attack (Attacco)",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Sequenza coordinata di azioni ostili mediante la quale un agente malevolo sfrutta una o più vulnerabilità per violare una politica di sicurezza o arrecare danno a un asset del sistema.",
     aliases: ["Attacco", "Attacchi"]
   },
   "Attack Surface": {
     title: "Attack Surface (Superficie d'Attacco)",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "La totalità dei punti d'ingresso, canali di rete, API, formati dati e interfacce attraverso cui un'entità esterna può interagire con il sistema o tentare di alterarne lo stato.",
     aliases: ["Superficie d'Attacco"]
   },
@@ -382,7 +381,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Audit Trail": {
     title: "Audit Trail (Traccia di Audit)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Registrazione cronologica, immutabile e verificabile di tutti gli eventi significativi, comandi eseguiti, transizioni di stato e modifiche di configurazione all'interno del sistema.",
     aliases: ["Traccia di Audit"]
   },
@@ -400,7 +399,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Authority Mismatch": {
     title: "Authority Mismatch (Asimmetria di Autorità)",
-    category: "Governance & Fattori Umani",
+    category: "Anti-Pattern",
     definition: "Assegnazione del ruolo di revisore a una figura che, pur possedendo la competenza tecnica per rilevare difetti, si trova in una posizione gerarchica o contrattuale subordinata tale da rendere difficile esprimere un verdetto di REJECTED.",
     aliases: ["Asimmetria di Autorità"]
   },
@@ -516,7 +515,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Capability": {
     title: "Capability (Capacità)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Riferimento infalsificabile a una risorsa di sistema che incorpora in modo inscindibile il diritto di compiere specifiche azioni su di essa, opponendosi all'autorità ambientale (Capability-Based Security).",
     aliases: ["Capacità", "Capability-Based Security"]
   },
@@ -630,7 +629,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Cognitive Debt": {
     title: "Cognitive Debt (Debito Cognitivo)",
-    category: "Tracciabilità & Strutture Dati",
+    category: "Governance & Fattori Umani",
     definition: "L'accumulo progressivo di codice generato automaticamente da LLM la cui semantica interna, gestione delle eccezioni e limiti operativi non sono pienamente compresi da alcun membro del team umano.",
     aliases: ["Debito Cognitivo"]
   },
@@ -672,7 +671,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Competence Mismatch": {
     title: "Competence Mismatch (Disallineamento di Dominio)",
-    category: "Verifica, Testing & Audit",
+    category: "Anti-Pattern",
     definition: "Assegnare la revisione o l'audit di un componente critico a figure qualificate in un dominio tecnologico differente rispetto alla proprietà specifica in gioco (es. web developer su crittografia o concorrenza).",
     aliases: ["Disallineamento di Dominio"]
   },
@@ -744,13 +743,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Containment": {
     title: "Containment (Contenimento Architetturale)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Insieme di meccanismi strutturali che impongono barriere invalicabili attorno a un'unità di esecuzione non fidata, limitandone a priori l'autorità ed evitando la propagazione del danno (riduzione del blast radius).",
     aliases: ["Contenimento Architetturale", "Contenimento"]
   },
   "Contenimento dell'Incertezza": {
     title: "Contenimento dell'Incertezza (Damage Containment Architecture)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Progettazione a compartimenti stagni (zero-trust, isolamento cgroups, circuit breaker) volta a limitare deterministicamente il raggio di danno a fronte dell'esplosione di incognite non identificabili a priori.",
     aliases: ["Damage Containment Architecture"]
   },
@@ -828,19 +827,19 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Cryptographic Provenance Manifest": {
     title: "Cryptographic Provenance Manifest",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Manifesto tecnico strutturato basato su digest SHA-256 e marcature temporali che vincola univocamente e rende non manomettibili i 15 componenti canonici del fascicolo di chiusura (ACP).",
     aliases: ["Manifesto di Provenienza"]
   },
   "CVE / CVSS / EPSS": {
     title: "CVE / CVSS / EPSS",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Standard internazionali per la gestione delle vulnerabilità: CVE (identificatore del difetto pubblico), CVSS (punteggio di severità intrinseca 0-10), EPSS (probabilità di sfruttamento attivo reale 0-1).",
     aliases: ["CVE", "CVSS", "EPSS"]
   },
   "CWE": {
     title: "CWE (Common Weakness Enumeration)",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Dizionario e tassonomia standardizzata delle tipologie di debolezze e difetti architetturali/implementativi nel software (es. CWE-89 per SQL Injection, CWE-798 per Hardcoded Secrets).",
     aliases: ["Common Weakness Enumeration"]
   },
@@ -904,7 +903,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Default Deny": {
     title: "Default Deny (Rifiuto Predefinito)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Principio in cui qualsiasi azione, accesso al filesystem, chiamata di sistema o connessione di rete è esplicitamente negata per impostazione predefinita, a meno che non sia formalmente e preventivamente autorizzata da una regola specifica.",
     aliases: ["Rifiuto Predefinito", "Default-Deny"]
   },
@@ -952,7 +951,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "DFD": {
     title: "DFD (Data Flow Diagram)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Diagramma dei Flussi di Dati: rappresentazione grafica e concettuale dei processi, archivi di dati, flussi e attori esterni, utilizzata nel Threat Modeling per individuare esattamente dove transitano i dati attraverso i Confini di Fiducia (Trust Boundaries).",
     aliases: ["Data Flow Diagram", "Diagramma dei Flussi di Dati"]
   },
@@ -1000,7 +999,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Discrepancy": {
     title: "Discrepancy (Discrepanza)",
-    category: "Resilienza, Rilascio & Operatività",
+    category: "Verifica, Testing & Audit",
     definition: "Divergenza formale e documentata osservata tra il comportamento effettivo del software e un riferimento giustificato di specifica, invariante o oracolo di test.",
     aliases: ["Discrepanza", "Discrepanze"]
   },
@@ -1123,7 +1122,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Epistemic Laundering": {
     title: "Epistemic Laundering (Riciclaggio Epistemico)",
-    category: "Epistemologia & Tassonomia",
+    category: "Anti-Pattern",
     definition: "Processo mediante il quale un'ipotesi o un'assunzione probabilistica generata da un LLM viene copiata in documenti o commenti fino ad acquisire ingiustificatamente lo status di fatto accertato senza alcuna verifica empirica.",
     aliases: ["Riciclaggio Epistemico"]
   },
@@ -1207,7 +1206,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Excessive Agency": {
     title: "Excessive Agency (Eccesso di Delega Agenziale)",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Vulnerabilità architetturale (OWASP LLM08) in cui a un agente basato su LLM vengono attribuiti permessi, tool o funzionalità di esecuzione sproporzionati rispetto al minimo necessario.",
     aliases: ["Eccesso di Delega Agenziale"]
   },
@@ -1225,7 +1224,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Exploit": {
     title: "Exploit",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Tecnica, sequenza di comandi o payload software sviluppato per sfruttare una specifica vulnerabilità e ottenere comportamenti non previsti dal sistema.",
     aliases: ["Exploits"]
   },
@@ -1247,7 +1246,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Fail-Closed vs Fail-Open": {
     title: "Fail-Closed vs Fail-Open",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Fail-Closed privilegia l'integrità bloccando le operazioni in caso di anomalia; Fail-Open privilegia la disponibilità consentendo l'accesso e accettando un degrado di sicurezza.",
     aliases: ["Fail-Closed", "Fail-Open"]
   },
@@ -1295,7 +1294,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Feasible Breach Path": {
     title: "Feasible Breach Path (Percorso di Compromissione Ammissibile)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Cammino orientato nel grafo architetturale che consente a un dato ostile proveniente dall'esterno di raggiungere ed eseguire comandi su un asset critico senza incontrare validazioni deterministiche.",
     aliases: ["Percorso di Compromissione Ammissibile"]
   },
@@ -1489,13 +1488,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Harm": {
     title: "Harm (Mishap / Danno)",
-    category: "Cybersecurity",
+    category: "Rischio & Assunzioni",
     definition: "L'evento terminale non desiderato nel Mondo reale che comporta una perdita: morte o lesioni a persone, distruzione materiale, collasso finanziario o disastro ambientale; distinto dal pericolo (Hazard).",
     aliases: ["Danno", "Mishap"]
   },
   "Hazard": {
     title: "Hazard (Pericolo di Sistema)",
-    category: "Cybersecurity",
+    category: "Rischio & Assunzioni",
     definition: "Condizione o stato interno del sistema che, combinato con specifiche condizioni ambientali esterne, conduce a un danno (Harm) nel Mondo reale (W).",
     aliases: ["Pericolo", "Pericoli"]
   },
@@ -1649,7 +1648,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Indirect Prompt Injection": {
     title: "Indirect Prompt Injection (Iniezione Indiretta di Prompt)",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Attacco in cui un modello elabora dati provenienti da fonti terze non attendibili (PDF, pagine web) contenenti istruzioni avversariali che sovrascrivono il system prompt primario.",
     aliases: ["Iniezione Indiretta di Prompt"]
   },
@@ -1761,7 +1760,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   // =========================================================================
   "Jailbreak": {
     title: "Jailbreak (Jailbreaking di LLM)",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Tecnica avversariale mediante la quale un utente struttura un prompt per aggirare i filtri di allineamento e le policy di sicurezza incorporate nel modello linguistico, costringendolo a eseguire istruzioni proibite.",
     aliases: ["Jailbreaking"]
   },
@@ -1795,7 +1794,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Knowledge Entry": {
     title: "Knowledge Entry",
-    category: "Tracciabilità & Strutture Dati",
+    category: "Memoria & Knowledge Base",
     definition: "Elemento strutturato e formalizzato archiviato nella Knowledge Base contenente descrizione del difetto, contesto, pattern vietato, pattern conforme e guardrail automatizzati.",
     aliases: ["Knowledge Entries"]
   },
@@ -1817,13 +1816,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   // =========================================================================
   "Least Authority": {
     title: "Least Authority (POLA - Principio della Minima Autorità)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Principio architetturale secondo cui a ogni componente o agente deve essere concessa esclusivamente l'autorità minima indispensabile (risorse, socket, syscall) per svolgere il compito assegnato.",
     aliases: ["POLA", "Minima Autorità"]
   },
   "Least Privilege": {
     title: "Least Privilege (PoLP - Principio del Minimo Privilegio)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Principio classico (Saltzer & Schroeder) che impone di concedere a ogni utente o processo solo i privilegi e ruoli formali minimi necessari per operare.",
     aliases: ["PoLP", "Minimo Privilegio"]
   },
@@ -1971,7 +1970,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "MITRE ATLAS": {
     title: "MITRE ATLAS",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Knowledge base globale di tattiche, tecniche e procedure (TTP) avversariali documentate empiricamente contro sistemi basati su intelligenza artificiale e machine learning.",
     aliases: ["ATLAS"]
   },
@@ -2106,7 +2105,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Network Egress Blackholing": {
     title: "Network Egress Blackholing",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Pattern di contenimento che impone il default-deny su tutto il traffico di rete uscente dal container o processo, neutralizzando sul nascere esfiltrazioni di dati o download di payload malevoli.",
     aliases: ["Egress Blackholing", "Isolamento Egress"]
   },
@@ -2230,7 +2229,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "OWASP Top 10 for LLM": {
     title: "OWASP Top 10 for LLM",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Classificazione aperta delle dieci vulnerabilità più critiche specifiche per le applicazioni che integrano modelli linguistici (Prompt Injection, Insecure Output Handling, Excessive Agency).",
     aliases: ["OWASP LLM Top 10"]
   },
@@ -2240,7 +2239,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   // =========================================================================
   "Package Hallucination": {
     title: "Package Hallucination (Allucinazione di Pacchetto)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Fenomeno in cui un LLM genera importazioni riferite a librerie inesistenti nei registri pubblici, esponendo il sistema ad attacchi di slopsquatting.",
     aliases: ["Allucinazione di Pacchetto"]
   },
@@ -2546,7 +2545,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Provenance": {
     title: "Provenance (Provenienza)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "L'attestazione tracciabile e verificabile crittograficamente dell'origine, dei commit, dei modelli linguistici, dei prompt e dei metadati che hanno generato ciascun artefatto software.",
     aliases: ["Provenienza"]
   },
@@ -2602,13 +2601,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Red Teaming": {
     title: "Red Teaming",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Attività empirica orientata all'obiettivo condotta assumendo la prospettiva dell'avversario per verificare la tenuta dei trust boundaries e dei controlli architetturali.",
     aliases: ["Red Team"]
   },
   "ReDoS": {
     title: "ReDoS (Regular Expression Denial of Service / CWE-1333)",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Vulnerabilità algoritmica provocata da espressioni regolari con backtracking catastrofico esponenziale (es. (a+)+$) che saturano la CPU a fronte di stringhe avversariali.",
     aliases: ["Regular Expression Denial of Service", "CWE-1333"]
   },
@@ -2698,7 +2697,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Risk Item": {
     title: "Risk Item",
-    category: "Tracciabilità & Strutture Dati",
+    category: "Rischio & Assunzioni",
     definition: "Elemento formale strutturato (YAML) del Risk Register che correla pericolo, scenario di guasto, invarianti violate, assunzioni sottostanti, controlli ed evidenze.",
     aliases: ["Scheda di Rischio"]
   },
@@ -2740,7 +2739,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Root Assurance Hash": {
     title: "Root Assurance Hash",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Il digest crittografico radice calcolato concatenando i digest SHA-256 dei 15 componenti canonici dell'Assurance Closure Package, sigillando il fascicolo.",
     aliases: ["Radice di Integrità"]
   },
@@ -2792,7 +2791,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Sandbox": {
     title: "Sandbox",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Ambiente di esecuzione isolato a livello di sistema operativo o hypervisor (container, seccomp, network isolation) che confina il codice non fidato a minima autorità.",
     aliases: ["Ambiente di Confino"]
   },
@@ -2804,7 +2803,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "SAST": {
     title: "SAST (Static Application Security Testing)",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Metodologia di analisi statica che modella il flusso di controllo e dei dati (Taint Analysis) per intercettare percorsi non sanitizzati tra sorgenti non fidate (Source) e operazioni critiche (Sink).",
     aliases: ["Static Application Security Testing"]
   },
@@ -2816,13 +2815,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "SBOM": {
     title: "SBOM (Software Bill of Materials)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Inventario strutturato e formalizzato (CycloneDX/SPDX) che elenca componenti, metadati, relazioni di dipendenza e firme crittografiche del software integrato.",
     aliases: ["Software Bill of Materials", "Distinta Base del Software"]
   },
   "SCA": {
     title: "SCA (Software Composition Analysis)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Disciplina che esamina le dipendenze di terze parti per identificare componenti vulnerabili a CVE note, pacchetti allucinati o licenze incompatibili.",
     aliases: ["Software Composition Analysis"]
   },
@@ -2846,7 +2845,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Secret Scanning": {
     title: "Secret Scanning",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Scansione statica dei sorgenti, delle configurazioni e dell'intera cronologia Git volta a intercettare credenziali, chiavi private o token esposti tramite regex ed entropia di Shannon.",
     aliases: ["Scansione dei Segreti"]
   },
@@ -2960,7 +2959,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Slopsquatting": {
     title: "Slopsquatting",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Attacco alla filiera software consistente nel registrare su repository pubblici (PyPI, npm) nomi di pacchetti inesistenti generati frequentemente per allucinazione da LLM, associandovi malware.",
     aliases: ["Package Slopsquatting"]
   },
@@ -3050,7 +3049,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Stack Memory": {
     title: "Call Stack / Stack Memory / Stack Trace",
-    category: "Memoria & Knowledge Base",
+    category: "Sistemi, Hardware & Runtime",
     definition: "Il Call Stack è la struttura che registra le chiamate alle funzioni e le relative informazioni di esecuzione; la Stack Memory è l'area di memoria utilizzata per memorizzare tali informazioni, come parametri, variabili locali e indirizzi di ritorno. Lo Stack Trace è la rappresentazione della sequenza delle chiamate effettuate, utilizzata per diagnosticare errori. Scritture oltre i limiti dei buffer allocati nello stack possono causare vulnerabilità denominate Stack-based Buffer Overflow.",
     aliases: ["Call Stack", "Stack Memory", "Stack Trace", "Stack-based", "Buffer Overflow"]
   },
@@ -3122,7 +3121,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "STRIDE": {
     title: "STRIDE",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Tassonomia di modellazione delle minacce che classifica le violazioni alle proprietà di sicurezza: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege.",
     aliases: ["Modello STRIDE"]
   },
@@ -3174,7 +3173,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Tassonomia": {
     title: "Tassonomia",
-    category: "Architettura & Invarianti",
+    category: "Epistemologia & Tassonomia",
     definition: "Sistema di classificazione che organizza concetti ed elementi in categorie e sottocategorie secondo criteri definiti, facilitandone la distinzione, la comprensione e l'analisi coerente.",
     aliases: ["tassonomia", "tassonomico", "tassonomica", "tassonomici", "tassonomiche", "tassonomicamente"]
   },
@@ -3198,7 +3197,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Telemetry": {
     title: "Telemetry (Telemetria di Sistema)",
-    category: "Architettura & Invarianti",
+    category: "Osservabilità & Telemetria",
     definition: "Flusso grezzo di segnali (metriche, log, tracce) emesso da un software in esecuzione; non costituisce di per sé evidenza di correttezza funzionale.",
     aliases: ["Telemetria"]
   },
@@ -3252,13 +3251,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Threat": {
     title: "Threat (Minaccia)",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Condizione, evento o capacità avversariale potenzialmente dannosa che mira a violare le proprietà di sicurezza di un asset del sistema.",
     aliases: ["Minaccia", "Minacce"]
   },
   "Threat Modeling": {
     title: "Threat Modeling (Modellazione delle Minacce)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Attività strutturata volta a mappare componenti, flussi di dati e confini di fiducia per identificare sistematicamente minacce (STRIDE) e definire contromisure architetturali.",
     aliases: ["Modellazione delle Minacce"]
   },
@@ -3282,7 +3281,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Timing Attack": {
     title: "Timing Attack (Attacco di Temporizzazione / CWE-208)",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Attacco a canale laterale in cui la durata microscopica dell'esecuzione di una funzione (es. confronto di stringhe non in tempo costante) rivela informazioni segrete.",
     aliases: ["Attacco di Temporizzazione", "CWE-208"]
   },
@@ -3330,7 +3329,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Trust Boundary": {
     title: "Trust Boundary (Confine di Fiducia)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Linea di demarcazione logica o fisica in cui si verifica una variazione nel livello di privilegio, autorità o affidabilità dei dati; ogni dato che lo attraversa richiede validazione deterministica.",
     aliases: ["Confine di Fiducia", "Trust Boundaries"]
   },
@@ -3452,7 +3451,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "Vulnerability": {
     title: "Vulnerability (Vulnerabilità)",
-    category: "Cybersecurity",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Debolezza o difetto intrinseco nella progettazione, implementazione o configurazione del software che può essere sfruttato da una minaccia per violare una politica di sicurezza.",
     aliases: ["Vulnerabilità"]
   },
@@ -3492,7 +3491,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   },
   "WORM": {
     title: "WORM (Write Once, Read Many)",
-    category: "Sicurezza, Threat Modeling & Supply Chain",
+    category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Modalità o supporto di memorizzazione protetto crittograficamente che consente la scrittura del dato una sola volta, impedendo qualsiasi alterazione o cancellazione fino alla scadenza del periodo di ritenzione.",
     aliases: ["Write Once Read Many", "Storage WORM"]
   },
@@ -3508,7 +3507,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   // =========================================================================
   "Zero-Failure Fallacy": {
     title: "Zero-Failure Fallacy (Inganno della Probabilità Zero)",
-    category: "Epistemologia & Tassonomia",
+    category: "Anti-Pattern",
     definition: "Dedurre che la probabilità di guasto sia zero solo perché nessun test su un campione limitato ha fallito, violando il principio di non-diluizione del rischio.",
     aliases: ["Inganno della Probabilità Zero"]
   }
