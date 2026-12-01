@@ -13,8 +13,8 @@
  *               Assistito da LLM" rilasciato sotto licenza GNU FDL 1.3+.
  * ========================================================================= */
 
-/* -----------------------------------------------------------------------
-LISTA DELLE CATEGORIE:
+/* -----------------------------------------------------
+   LISTA DELLE CATEGORIE:
 1. Analisi Statica & Qualità del Codice
 2. Anti-Pattern
 3. Architettura & Invarianti
@@ -35,7 +35,7 @@ LISTA DELLE CATEGORIE:
 18. Sistemi, Hardware & Runtime
 19. Tracciabilità & Strutture Dati
 20. Verifica, Testing & Audit
------------------------------------------------------------------------ */
+----------------------------------------------------- */
 
 // Namespace globale: window.__CONTEXTUAL_DICT__
 
