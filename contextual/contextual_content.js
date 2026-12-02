@@ -886,7 +886,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Decision Gate": {
     title: "Decision Gate (Gate Decisionale Basato sull'Evidenza)",
     category: "Decision Gate & Stati",
-    definition: "Barriera logica, architetturale e deterministica che subordina l'avanzamento del software al soddisfacimento di criteri probatori espliciti, applicando la regola non-compensativa: A_ach(E, I(E)) < A_req(R) => NO-GO.",
+    definition: "Barriera logica, architetturale e deterministica che subordina l'avanzamento del software al raggiungimento del livello minimo di affidabilità richiesto, sulla base di evidenze verificate. Il mancato soddisfacimento di tale soglia determina obbligatoriamente NO-GO, senza possibilità di compensazione mediante altri risultati positivi.",
     aliases: ["Gate Decisionale", "Evidence-Based Decision Gate", "Decision Gates"]
   },
   "Decision Responsibility": {
@@ -931,7 +931,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Il progressivo degrado informativo per cui un'ipotesi provvisoria o un'assunzione non verificata viene trattata nei passi successivi di sviluppo come un fatto certo e consolidato.",
     aliases: ["Epistemic Drift"]
   },
-  "Architettura & Invarianti": {
+  "Design by Contract": {
     title: "Design by Contract (DbC - Progettazione per Contratto)",
     category: "Architettura & Invarianti",
     definition: "Metodologia di specifica e progettazione fondata sulla logica di Hoare che formalizza precondizioni, postcondizioni e invarianti a livello di modulo, imponendo vincoli espliciti tra componente chiamante e fornitore.",
