@@ -52,7 +52,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Accountability": {
     title: "Accountability (Rendicontabilità / Imputabilità)",
     category: "Governance & Responsabilità",
-    definition: "L'obbligo formale, istituzionale e non delegabile di rispondere delle decisioni, delle conseguenze operative e dell'accettazione del rischio residuo generate dal software, riservato esclusivamente a una persona fisica o organo preposto. L'uso di un LLM non trasferisce né attenua l'accountability umana.",
+    definition: "L'obbligo formale, istituzionale e non delegabile di rispondere delle conseguenze operative generate dal software, nonché delle relative decisioni e dell'accettazione del rischio residuo, riservato esclusivamente a una persona fisica o organo preposto. L'uso di un LLM non trasferisce né attenua l'accountability umana.",
     aliases: ["Rendicontabilità", "Imputabilità", "Epistemic Accountability"]
   },
   "Achieved Assurance": {
@@ -84,6 +84,12 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     category: "Requisiti & Specifiche",
     definition: "Proprietà esterna per cui la combinazione delle assunzioni sul mondo (W) e della specifica della macchina (S) soddisfa logicamente i requisiti desiderati nell'ambiente reale (W AND S |= R). Differisce dalla correttezza, che misura solo la conformità del codice alla specifica.",
     aliases: ["Adequacy", "Adeguatezza semantica"]
+  },
+  "ADMIT": {
+    title: "ADMIT (Ammissione Incondizionata)",
+    category: "Decision Gate & Stati",
+    definition: "Azione operativa terminale del Decision Gate che autorizza la transizione dell'artefatto verso l'ambiente target senza vincoli di confinamento aggiuntivi. Si attiva esclusivamente quando tutti i claim obbligatori risultano PASS (o NOT APPLICABLE) e il Discrepancy Budget è rispettato, abilitando la successiva revisione formale.",
+    aliases: ["Azione ADMIT"]
   },
   "Adversarial Input": {
     title: "Adversarial Input (Input Avversariale)",
@@ -232,7 +238,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Asintotico": {
     title: "Asintotico (Comportamento Asintotico)",
     category: "Logica & Metodi Formali",
-    definition: "Analisi dell'andamento temporale o spaziale di un algoritmo al tendere della dimensione dell'input all'infinito (notazione Big-O), o condizione formale che si verificherà asintoticamente nel ciclo di vita del sistema (proprietà di vividezza / liveness).",
+    definition: "Analisi dell'andamento temporale o spaziale di un algoritmo al tendere della dimensione dell'input all'infinito (notazione Big-O), o condizione formale che si verificherà asintoticamente nel ciclo di vita del sistema (Proprietà di Vivacità / liveness).",
     aliases: ["asintotico", "asintotica", "asintotici", "asintotiche", "asintoticamente", "comportamento asintotico"]
   },
   "Assertion": {
@@ -256,7 +262,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Assumption": {
     title: "Assumption (Assunzione)",
     category: "Epistemologia & Tassonomia",
-    definition: "Condizione o presupposto operativo riguardante l'ambiente, i dati o il runtime postulata come vera per progettare o verificare il sistema, non controllata direttamente e soggetta a monitoraggio, verifica o confutazione.",
+    definition: "Presupposto o condizione operativa riguardante l'ambiente, i dati o il runtime, postulata come vera per progettare o verificare il sistema, non controllata direttamente e soggetta a monitoraggio, verifica o confutazione.",
     aliases: ["Assunzione", "Assunzioni", "ASSUMPTION"]
   },
   "Assumption Drift": {
@@ -374,10 +380,10 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     aliases: ["Indipendenza dell'Audit"]
   },
   "Audit Log Placation": {
-    title: "Audit Log Placation (Placidazione da Registro di Audit)",
+    title: "Audit Log Placation (Placazione da Registro di Audit)",
     category: "Anti-Pattern",
     definition: "L'illusione di sicurezza consistente nel ritenere che la mera registrazione passiva di eventi e log nel database costituisca di per sé una misura di mitigazione del rischio o un meccanismo di controllo preventivo.",
-    aliases: ["Placidazione da Log"]
+    aliases: ["Placazione da Log"]
   },
   "Audit Trail": {
     title: "Audit Trail (Traccia di Audit)",
@@ -420,6 +426,12 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     category: "Governance & Fattori Umani",
     definition: "Decadimento della capacità critica e di sorveglianza dell'operatore umano indotto da un sistema automatizzato che produce output abitualmente plausibili e fluidi.",
     aliases: ["Autocompiacimento da Automazione"]
+  },
+  "Azione Operativa del Gate": {
+    title: "Azione Operativa del Gate (Azione Terminale)",
+    category: "Decision Gate & Stati",
+    definition: "Comando attuativo deterministico (ADMIT, HOLD, BLOCK, ESCALATE) eseguito dall'Enforcement Actuator del Decision Gate sulla transizione di fase dell'artefatto a valle della valutazione degli stati di assurance (PASS, PARTIAL, UNKNOWN, FAIL, NOT APPLICABLE, NO-GO).",
+    aliases: ["Azioni Operative del Gate", "Azione Terminale", "Azioni Terminali"]
   },
 
   // =========================================================================
@@ -478,6 +490,12 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     category: "Verifica, Testing & Audit",
     definition: "Protocollo operativo in cui un valutatore (umano o modello) esamina un artefatto in completo isolamento, senza accedere a pareri pregressi, prompt d'autore o verdetti concorrenti, azzerando il condizionamento da priming.",
     aliases: ["Revisione Cieca"]
+  },
+  "BLOCK": {
+    title: "BLOCK (Arresto Ordinario della Transizione)",
+    category: "Decision Gate & Stati",
+    definition: "Azione operativa terminale del Decision Gate che rifiuta la transizione per l'artefatto corrente in presenza di verdetto FAIL, UNKNOWN o superamento del budget di discrepanze Major. Non è sbloccabile con una semplice conferma operativa: richiede nuovo codice, evidenze indipendenti valide o, nei soli casi ammessi dalla policy per UNKNOWN, un Override formale.",
+    aliases: ["Azione BLOCK"]
   },
   "Bounding": {
     title: "Bounding (Principio di Bounding)",
@@ -655,7 +673,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     title: "Competence (Competenza)",
     category: "Governance & Fattori Umani",
     definition: "La capacità effettiva di comprendere, analizzare criticamente e falsificare il comportamento del software e le evidenze prodotte; distinta sia dall'autorità formale sia dalla mera abilità d'uso degli strumenti.",
-    aliases: ["Competenza", "Competenza Epistemica"]
+    aliases: ["Competenza"]
   },
   "Competence Debt": {
     title: "Competence Debt (Debito di Competenza)",
@@ -850,7 +868,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Dashboard Myopia": {
     title: "Dashboard Myopia (Miopia da Dashboard)",
     category: "Anti-Pattern",
-    definition: "L'errore di giudicare la salute del sistema guardando solo grafici infrastrutturali aggregati (CPU, mem, HTTP 200), ignorando che la logica LLM può generare corruzioni semantiche silenziose.",
+    definition: "L'errore di giudicare la salute del sistema guardando solo grafici infrastrutturali aggregati (CPU, memoria / RAM, HTTP 200), ignorando che la logica LLM può generare corruzioni semantiche silenziose.",
     aliases: ["Miopia da Dashboard"]
   },
   "Data Drift": {
@@ -863,7 +881,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     title: "Dead Man's Switch / Heartbeat Monitoring",
     category: "Resilienza, Rilascio & Operatività",
     definition: "Meccanismo di sicurezza a rilascio continuo in cui il sistema monitorato emette periodicamente un segnale vitale; l'interruzione del segnale innesca allarmi critici anche in caso di blocco totale dei logger.",
-    aliases: ["Dead Man's Snitch", "Heartbeat Monitoring"]
+    aliases: ["Heartbeat Monitoring"]
   },
   "Deadlock": {
     title: "Deadlock (Blocco Critico / Stallo)",
@@ -886,7 +904,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Decision Gate": {
     title: "Decision Gate (Gate Decisionale Basato sull'Evidenza)",
     category: "Decision Gate & Stati",
-    definition: "Barriera logica, architetturale e deterministica che subordina l'avanzamento del software al raggiungimento del livello minimo di affidabilità richiesto, sulla base di evidenze verificate. Il mancato soddisfacimento di tale soglia determina obbligatoriamente NO-GO, senza possibilità di compensazione mediante altri risultati positivi.",
+    definition: "Barriera logica, architetturale e deterministica che subordina l'avanzamento del software al livello minimo di affidabilità richiesto, sulla base di evidenze verificate e non compensabili. Distingue tra lo stato di assurance (PASS, PARTIAL, UNKNOWN, FAIL, NOT APPLICABLE, NO-GO) e l'azione operativa risultante (ADMIT, HOLD, BLOCK, ESCALATE); il mancato soddisfacimento della soglia impone categoricamente l'arresto (BLOCK o NO-GO/ESCALATE), senza possibilità di compensazione mediante altri risultati positivi.",
     aliases: ["Gate Decisionale", "Evidence-Based Decision Gate", "Decision Gates"]
   },
   "Decision Responsibility": {
@@ -1006,13 +1024,13 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Discrepancy Analysis": {
     title: "Discrepancy Analysis (Analisi delle Discrepanze)",
     category: "Verifica, Testing & Audit",
-    definition: "Processo strutturato volto a isolare la causa sistemica di un fallimento ed emettere una disposizione formale approvata (Correct Code, Correct Spec, Correct Oracle, Accept Risk).",
+    definition: "Processo strutturato volto a isolare la causa sistemica di un fallimento ed emettere una disposizione formale approvata (Correct Code, Correct Specification, Correct Oracle, Accept Risk).",
     aliases: ["Analisi delle Discrepanze"]
   },
   "Discrepancy Budget": {
     title: "Discrepancy Budget (Budget di Discrepanza)",
     category: "Decision Gate & Stati",
-    definition: "Numero massimo di anomalie residue non bloccanti tollerate da una policy di gate decisionale prima di autorizzare la transizione del componente alla fase successiva.",
+    definition: "Numero massimo di anomalie residue non bloccanti tollerate da una policy di gate decisionale per poter autorizzare la transizione del componente alla fase successiva.",
     aliases: ["Budget di Discrepanza"]
   },
   "Discrepancy Matrix": {
@@ -1162,10 +1180,16 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Pratica architetturale consistente nel trattare gli errori non come eccezioni generiche non controllate, ma come tipi di dato espliciti facenti parte del dominio di ritorno della funzione.",
     aliases: ["Modellazione degli Errori"]
   },
+  "ESCALATE": {
+    title: "ESCALATE (Interdizione Strutturale ed Escalation)",
+    category: "Decision Gate & Stati",
+    definition: "Azione operativa categorica del Decision Gate attivata esclusivamente da un verdetto NO-GO (discrepanze critiche aperte, violazioni di invarianti primari, policy invalida o manomessa, evidenze prodotte su una versione del codice diversa da quella in esame). Impone il blocco della release con allerta di governance/sicurezza e vieta qualsiasi override ordinario.",
+    aliases: ["Azione ESCALATE"]
+  },
   "Evidence": {
     title: "Evidence (Evidenza di Assurance)",
     category: "Epistemologia & Tassonomia",
-    definition: "Artefatto oggettivo, tracciabile, riproducibile e auditabile (log, prova formale, trace) che supporta razionalmente una claim; distinta dalla confidenza soggettiva e dall'asserzione.",
+    definition: "Artefatto oggettivo, tracciabile, riproducibile e auditabile (log, prova formale, trace) che supporta razionalmente un claim; distinta dalla confidenza soggettiva e dall'asserzione.",
     aliases: ["Evidenza", "Evidenze"]
   },
   "Evidence Applicability": {
@@ -1207,7 +1231,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Excessive Agency": {
     title: "Excessive Agency (Eccesso di Delega Agenziale)",
     category: "Cybersecurity, Threat Modeling & Supply Chain",
-    definition: "Vulnerabilità architetturale (OWASP LLM08) in cui a un agente basato su LLM vengono attribuiti permessi, tool o funzionalità di esecuzione sproporzionati rispetto al minimo necessario.",
+    definition: "Vulnerabilità architetturale (OWASP LLM03:2026; LLM08 nella v1.1 del 2023) in cui a un agente basato su LLM vengono attribuiti permessi, tool o funzionalità di esecuzione sproporzionati rispetto al minimo necessario.",
     aliases: ["Eccesso di Delega Agenziale"]
   },
   "Expand/Contract Pattern": {
@@ -1265,7 +1289,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Failure Mode": {
     title: "Failure Mode (Modalità di Guasto)",
     category: "Rischio & Assunzioni",
-    definition: "Il meccanismo logico, fisico o architetturale specifico tramite cui un'invariante o una proprietà critica di sistema viene violata a runtime.",
+    definition: "Il meccanismo logico, fisico o architetturale specifico tramite cui un invariante o una proprietà critica di sistema viene violata a runtime.",
     aliases: ["Modalità di Guasto", "Failure Modes"]
   },
   "Fallback": {
@@ -1469,10 +1493,10 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     aliases: ["The Hallucinated CLI", "CLI Allucinata"]
   },
   "Hand-Waving Requirements": {
-    title: "Hand-Waving Requirements (Requisiti Evagativi)",
+    title: "Hand-Waving Requirements (Requisiti Vaghi)",
     category: "Anti-Pattern",
     definition: "Formulazione di requisiti basata su aggettivi qualitativi non quantificati ('veloce', 'sicuro', 'intuitivo') che impediscono la costruzione di oracoli di verifica deterministici falsificabili.",
-    aliases: ["Requisiti Evagativi"]
+    aliases: ["Requisiti Vaghi"]
   },
   "Happy Path": {
     title: "Happy Path (Percorso Nominale)",
@@ -1521,6 +1545,12 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     category: "Governance & Fattori Umani",
     definition: "La convinzione retrospettiva fallace che un incidente fosse perfettamente ovvio e prevedibile fin dall'inizio, inducendo il team ad accontentarsi di toppe sintomatiche superficiali.",
     aliases: ["Senno di Poi"]
+  },
+  "HOLD": {
+    title: "HOLD (Sospensione Condizionata)",
+    category: "Decision Gate & Stati",
+    definition: "Azione operativa del Decision Gate che congela temporaneamente la transizione di fase senza rigettare l'artefatto, in presenza di un verdetto globale PARTIAL. Non equivale mai a un silenzio-assenso: lo sblocco richiede la verifica umana dei guardrail di confinamento (evolvendo in ammissione condizionata) oppure l'arresto (BLOCK).",
+    aliases: ["Azione HOLD"]
   },
   "Hollow Link": {
     title: "Hollow Link (Collegamento Burocratico Cavo)",
@@ -1583,7 +1613,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "IEEE 754": {
     title: "IEEE 754 (Aritmetica in Virgola Mobile / Float)",
     category: "Sistemi, Hardware & Runtime",
-    definition: "Standard tecnico binario per la rappresentazione dei numeri decimali su computer. Introduce approssimazioni microscopiche (es. 0.1 + 0.2 != 0.3) che nei calcoli finanziari, contabili o mission-critical accumulano errori sistematici inaccettabili. Il manuale ne vieta l'uso per calcoli monetari, imponendo tipi decimali a virgola fissa.",
+    definition: "Standard tecnico per la rappresentazione e l'aritmetica dei numeri reali in virgola mobile (floating-point). Nei formati binari di uso comune (float/double) introduce approssimazioni microscopiche (es. 0.1 + 0.2 != 0.3) che nei calcoli finanziari, contabili o mission-critical accumulano errori sistematici inaccettabili. Il manuale ne vieta l'uso per calcoli monetari, imponendo tipi decimali a virgola fissa.",
     aliases: ["Floating Point", "Virgola Mobile", "Float"]
   },
   "Impatient Canary": {
@@ -1694,11 +1724,11 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Obiettivo formale assegnato a una specifica proprietà critica che deve essere garantita con un livello prefissato di rigore probatorio e confidenza.",
     aliases: ["Bersaglio del Livello di Integrità"]
   },
-  "Interleaving temporali": {
-    title: "Interleaving temporali (Alternanze di Esecuzione Concorrente)",
+  "Interleaving temporale": {
+    title: "Interleaving temporale (Alternanze di Esecuzione Concorrente)",
     category: "Concorrenza, Distribuzione & Consistenza",
     definition: "Le diverse possibili sequenze con cui le operazioni di più thread o processi concorrenti si alternano durante l'esecuzione. Ogni flusso di esecuzione mantiene i propri vincoli di ordinamento, mentre le operazioni appartenenti a flussi diversi possono intercalarsi secondo le decisioni dello scheduler, i meccanismi di sincronizzazione e gli altri vincoli del sistema. Alcune sequenze possono violare gli invarianti del programma, provocando race condition, deadlock o altri comportamenti errati.",
-    aliases: ["Interleaving", "Interleaving temporale", "Intercalamento temporale", "Interleaving concorrente", "Thread interleaving"]
+    aliases: ["Interleaving", "Interleaving temporali", "Intercalamento temporale", "Interleaving concorrente", "Thread interleaving"]
   },
   "Invalidation Propagation": {
     title: "Invalidation Propagation (Propagazione dell'Invalidazione)",
@@ -1746,7 +1776,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     title: "Isomorfismo (Corrispondenza Strutturale)",
     category: "Architettura & Invarianti",
     definition: "Corrispondenza biunivoca che preserva integralmente le relazioni e le proprietà logiche tra due strutture o insiemi differenti. Alla base delle proprietà di invertibilità round-trip: decode(encode(x)) == x.",
-    aliases: ["isomorfismo", "isomorfo", "isomorfi", "isomorfe", "isomorfica", "isomorfismo strutturale"]
+    aliases: ["isomorfismo", "isomorfo", "isomorfi", "isomorfe", "isomorfa", "isomorfismo strutturale"]
   },
   "Ispezione Inversa": {
     title: "Ispezione Inversa (Protocollo di Ispezione Inversa)",
@@ -1851,22 +1881,22 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     aliases: ["Metodi Formali Leggeri"]
   },
   "Linguistic Pacification": {
-    title: "Linguistic Pacification (Placazione Linguistica)",
+    title: "Linguistic Pacification (Pacificazione Linguistica)",
     category: "Governance & Fattori Umani",
     definition: "Meccanismo di falsa sicurezza per cui commenti rassicuranti inseriti dall'LLM nei test inducono nel revisore la convinzione che la proprietà sia verificata anche se l'asserzione è debole o vuota.",
-    aliases: ["Placazione Linguistica"]
+    aliases: ["Pacificazione Linguistica"]
   },
   "Liveness Property": {
     title: "Liveness Property (Proprietà di Vivacità)",
     category: "Logica & Metodi Formali",
-    definition: "Prescrizione logica che garantisce che uno stato desiderato o un evento favorevole si verificherà entro un tempo determinato ('qualcosa di buono prima o poi accadrà').",
+    definition: "Prescrizione logica che garantisce che uno stato desiderato o un evento favorevole si verificherà prima o poi nel corso dell'esecuzione ('qualcosa di buono prima o poi accadrà'), senza fissare un limite temporale determinato (a differenza della bounded liveness, che ricade formalmente nelle proprietà di safety).",
     aliases: ["Proprietà di Vivacità", "Liveness"]
   },
   "LLM": {
     title: "LLM (Large Language Model)",
     category: "LLM & Fondamenti AI",
     definition: "Modello linguistico probabilistico basato su architettura Transformer, addestrato su vasti corpora testuali per produrre continuazioni di token massimamente plausibili.",
-    aliases: ["Large Language Model", "LLM & Fondamenti AI"]
+    aliases: ["Large Language Model"]
   },
   "LLM-Assisted Implementation": {
     title: "LLM-Assisted Implementation (Sviluppo Assistito da LLM)",
@@ -1880,11 +1910,11 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Il singolo punto architetturale a cui è delegata in via esclusiva la responsabilità di far rispettare un invariante critico, impedendone la frammentazione nel codice.",
     aliases: ["Punto di Presidio"]
   },
-  "Logic flaws": {
+  "Logic Flaws": {
     title: "Logic Flaws (Errori Logici / Difetti Semantici)",
     category: "Verifica, Testing & Audit",
     definition: "Difetti nella logica di un programma o di un algoritmo, causati da assunzioni errate, condizioni decisionali non corrette o combinazioni improprie di istruzioni. Il programma può compilare ed essere eseguito senza errori tecnici evidenti, producendo tuttavia risultati errati, comportamenti imprevisti o violazioni degli invarianti richiesti.",
-    aliases: ["Errori logici", "Difetti semantici", "Bug logici", "Semantic defects"]
+    aliases: ["Logic Flaw", "Errori logici", "Difetti semantici", "Bug logici", "Semantic defects"]
   },
 
   // =========================================================================
@@ -2149,7 +2179,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "La proprietà che consente di dedurre lo stato interno del software e il rispetto degli invarianti basandosi unicamente sui dati telemetrici emessi verso l'esterno.",
     aliases: ["Osservabilità"]
   },
-  "Off-by-one errors": {
+  "Off-by-One Error": {
     title: "Off-by-One Error (Errore di Una Unità)",
     category: "Verifica, Testing & Audit",
     definition: "Sottoclasse di errore logico in cui un conteggio, un indice o un limite di intervallo risulta errato di una singola unità. Si verifica tipicamente per un'errata gestione dei confini di un intervallo, ad esempio confondendo una condizione di confronto stretta (<) con una non stretta (<=), oppure includendo o escludendo erroneamente un elemento. Le tecniche di Boundary Value Analysis possono aiutare a individuare questa tipologia di errore.",
@@ -2194,7 +2224,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Orphan Code": {
     title: "Orphan Code (Codice Orfano)",
     category: "Analisi Statica & Qualità del Codice",
-    definition: "Linee di codice o moduli presenti nella base di codice privi di qualsiasi legame di tracciabilità verso un requisito o un'invariante approvata, spesso generati per allucinazione statistica.",
+    definition: "Linee di codice o moduli presenti nella base di codice privi di qualsiasi legame di tracciabilità verso un requisito o un invariante approvata, spesso generati per allucinazione statistica.",
     aliases: ["Codice Orfano"]
   },
   "Orphan Risk Item": {
@@ -2207,7 +2237,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     title: "Ortogonalità (agg. ortogonale)",
     category: "Architettura & Invarianti",
     definition: "In senso generale, indica l'indipendenza reciproca tra due elementi, dimensioni o aspetti: variare l'uno non altera né vincola l'altro.",
-    aliases: ["l'ortogonalità", "ortogonale", "ortogonali"]
+    aliases: ["ortogonale", "ortogonali"]
   },  
   "Over-Scoped Token": {
     title: "The Over-Scoped Token (Il Token Universale)",
@@ -2230,7 +2260,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "OWASP Top 10 for LLM": {
     title: "OWASP Top 10 for LLM",
     category: "Cybersecurity, Threat Modeling & Supply Chain",
-    definition: "Classificazione aperta delle dieci vulnerabilità più critiche specifiche per le applicazioni che integrano modelli linguistici (Prompt Injection, Insecure Output Handling, Excessive Agency).",
+    definition: "Classificazione aperta delle dieci vulnerabilità più critiche specifiche per le applicazioni che integrano modelli linguistici (es. Prompt Injection, Excessive Agency, Improper Output Handling).",
     aliases: ["OWASP LLM Top 10"]
   },
 
@@ -2325,7 +2355,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     title: "Post-Deployment Analysis",
     category: "Resilienza, Rilascio & Operatività",
     definition: "Processo analitico che acquisisce ed esamina le evidenze empiriche derivanti dall'esercizio reale in produzione (incidenti, degradi, near miss) per aggiornare la catena di assurance.",
-    aliases: ["Resilienza, Rilascio & Operatività"]
+    aliases: ["Analisi Post-Deployment"]
   },
   "Post-Deployment Evidence": {
     title: "Post-Deployment Evidence (Evidenza Post-Deployment)",
@@ -2396,7 +2426,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Principio delle Sonde di Invariante": {
     title: "Principio delle Sonde di Invariante",
     category: "Osservabilità & Telemetria",
-    definition: "Regola metodologica dello Step 26: un'invariante critica contribuisce all'assurance operativa solo nella misura in cui il suo comportamento a runtime è osservabile tramite sonde affidabili.",
+    definition: "Regola metodologica dello Step 26: un invariante critica contribuisce all'assurance operativa solo nella misura in cui il suo comportamento a runtime è osservabile tramite sonde affidabili.",
     aliases: ["Principio delle Sonde"]
   },
   "Principio di Conservazione della Responsabilità Decisionale": {
@@ -2408,7 +2438,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Principio di Non-Compensazione dei Criteri Obbligatori": {
     title: "Principio di Non-Compensazione dei Criteri Obbligatori",
     category: "Decision Gate & Stati",
-    definition: "Regola di gate per cui l'assurance non è una media sommabile: cento verifiche perfette su funzioni secondarie non compensano l'incertezza (UNKNOWN) o il fallimento (FAIL) su un'invariante critica.",
+    definition: "Regola di gate per cui l'assurance non è una media sommabile: cento verifiche perfette su funzioni secondarie non compensano l'incertezza (UNKNOWN) o il fallimento (FAIL) su un invariante critica.",
     aliases: ["Non-Compensazione"]
   },
   "Principio di Non-Delega della Responsabilità Decisionale": {
@@ -2445,7 +2475,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     title: "Priors Statistici del Modello",
     category: "LLM & Fondamenti AI",
     definition: "Pattern, convenzioni e assunzioni statisticamente dominanti nel corpus di addestramento dell'LLM (es. float IEEE 754, connessione HTTP affidabile) iniettate tacitamente in assenza di vincoli nel prompt.",
-    aliases: ["Priors del Modello", "Priors statistici", "Priors", "prior statistici", "prior", "prior del modello"]
+    aliases: ["Priors del Modello", "Priors statistici", "prior statistici", "prior del modello"]
   },
   "Probe Effect": {
     title: "Probe Effect (Effetto Sonda)",
@@ -2531,7 +2561,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "La misura di quante proprietà critiche, invarianti di sicurezza e scenari di rischio sono coperti da evidenze indipendenti, distinta dalla mera esecuzione delle righe di codice.",
     aliases: ["Copertura delle Proprietà"]
   },
-  "Verifica, Testing & Audit": {
+  "Property-Based Testing": {
     title: "Property-Based Testing (PBT)",
     category: "Verifica, Testing & Audit",
     definition: "Metodologia di prova in cui i test verificano la tenuta di invarianti universali su ampie distribuzioni di dati sintetizzati proceduralmente, supportata da algoritmi di shrinking.",
@@ -2793,7 +2823,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     title: "Sandbox",
     category: "Cybersecurity, Threat Modeling & Supply Chain",
     definition: "Ambiente di esecuzione isolato a livello di sistema operativo o hypervisor (container, seccomp, network isolation) che confina il codice non fidato a minima autorità.",
-    aliases: ["Ambiente di Confino"]
+    aliases: ["Ambiente di Confinamento"]
   },
   "Sanitizer / Neutralizer": {
     title: "Sanitizer / Neutralizer (Sanitizzatore)",
@@ -2840,7 +2870,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Seccomp": {
     title: "Seccomp (Secure Computing Mode)",
     category: "Sistemi, Hardware & Runtime",
-    definition: "Strumento di sicurezza del kernel Linux che intercetta e filtra le chiamate di sistema (syscall) invocate da un processo, consentendo di bloccare a livello hardware qualsiasi operazione non preventivamente inclusa nella whitelist di sicurezza.",
+    definition: "Strumento di sicurezza del kernel Linux che intercetta e filtra le chiamate di sistema (syscall) invocate da un processo, consentendo di bloccare a livello di kernel (sistema operativo) qualsiasi operazione non preventivamente inclusa nella whitelist di sicurezza.",
     aliases: ["Secure Computing Mode", "Filtro Seccomp"]
   },
   "Secret Scanning": {
@@ -2907,7 +2937,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     title: "Shared Phenomena (Fenomeni Condivisi)",
     category: "Requisiti & Specifiche",
     definition: "L'insieme di eventi, stati, segnali e registri osservabili e manipolabili sia dal Mondo esterno sia dalla Macchina alla frontiera di interfaccia condivisa.",
-    aliases: ["Fenomeni Condivisi", "Interfaccia"]
+    aliases: ["Fenomeni Condivisi"]
   },
   "Shrinking": {
     title: "Shrinking (Riduzione Algoritmica del Controesempio)",
@@ -3051,7 +3081,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     title: "Call Stack / Stack Memory / Stack Trace",
     category: "Sistemi, Hardware & Runtime",
     definition: "Il Call Stack è la struttura che registra le chiamate alle funzioni e le relative informazioni di esecuzione; la Stack Memory è l'area di memoria utilizzata per memorizzare tali informazioni, come parametri, variabili locali e indirizzi di ritorno. Lo Stack Trace è la rappresentazione della sequenza delle chiamate effettuate, utilizzata per diagnosticare errori. Scritture oltre i limiti dei buffer allocati nello stack possono causare vulnerabilità denominate Stack-based Buffer Overflow.",
-    aliases: ["Call Stack", "Stack Memory", "Stack Trace", "Stack-based", "Buffer Overflow"]
+    aliases: ["Call Stack", "Stack Memory", "Stack Trace", "Buffer Overflow"]
   },
   "Stack tecnologico": {
     title: "Stack tecnologico (Technology Stack)",
@@ -3117,7 +3147,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     title: "Stocastico (Processo Stocastico)",
     category: "LLM & Fondamenti AI",
     definition: "Processo o comportamento regolato dal caso o governato da distribuzioni probabilistiche, in contrapposizione a un sistema puramente deterministico. Gli LLM sono generatori stocastici di sequenze di token.",
-    aliases: ["stocastico", "stocastica", "stocastici", "stocastiche", "stocasticita", "processo stocastico", "natura stocastica"]
+    aliases: ["stocastico", "stocastica", "stocastici", "stocastiche", "stocasticità", "processo stocastico", "natura stocastica"]
   },
   "STRIDE": {
     title: "STRIDE",
@@ -3162,7 +3192,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
   "Tail-Based Sampling": {
     title: "Tail-Based Sampling",
     category: "Osservabilità & Telemetria",
-    definition: "Campionamento telemetrico a valle che memorizza e trasmette le tracce ad alta cardinalità solo se la transazione manifesta un errore o viola un'invariante.",
+    definition: "Campionamento telemetrico a valle che memorizza e trasmette le tracce ad alta cardinalità solo se la transazione manifesta un errore o viola un invariante.",
     aliases: ["Campionamento a Valle"]
   },
   "Taint Analysis": {
@@ -3243,7 +3273,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Termine ombrello che designa qualsiasi simulacro software impiegato nei test per sostituire un componente reale: lo Stub risponde passivamente con dati fissi; il Mock registra e spia le interazioni ricevute; il Fake è un'implementazione funzionante ma semplificata (es. database in memoria RAM).",
     aliases: ["Test Doubles", "Mock", "Stub", "Fake"]
   },
-   "Thread": {
+  "Thread": {
     title: "Thread (Flusso di Esecuzione Concorrente)",
     category: "Sistemi, Hardware & Runtime",
     definition: "Flusso di esecuzione di un programma, costituito da una sequenza di istruzioni e dal relativo stato operativo. Più thread possono appartenere allo stesso processo ed essere eseguiti in modo concorrente, condividendo lo spazio di memoria e le risorse del processo, ma mantenendo ciascuno il proprio stato di esecuzione. La condivisione di dati senza adeguati meccanismi di sincronizzazione può provocare race condition e corruzione dei dati.",
