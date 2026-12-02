@@ -1139,10 +1139,10 @@ Ogni lettore può quindi partire dalle sezioni più vicine alle proprie responsa
 ### I 5 CONCETTI FONDAMENTALI DELL'ASSURANCE
 
 1. **IL TRIANGOLO FONDATIVO:** Claim ➝ Argument ➝ Evidence
-2. **IL MODELLO MONDO-MACCHINA:** W AND S |= R (Garanzia Condizionale)
+2. **IL MODELLO MONDO-MACCHINA:** `W AND S |= R` (Garanzia Condizionale)
 3. **LA CLASSIFICAZIONE A 5 STATI:** Fact, Assumption, Hypothesis, Recommendation, Unknown
 4. **L'INVARIANTE DI SISTEMA:** La proprietà che deve essere preservata
-5. **LA DISTINZIONE FONDAMENTALE:** Plausibilità Linguistica != Correttezza
+5. **LA DISTINZIONE FONDAMENTALE:** Plausibilità Linguistica `!=` Correttezza
 
 ---
 
@@ -1181,13 +1181,13 @@ Un software non opera nel vuoto. Il suo risultato finale dipende sia dalla macch
 
 Per distinguere questi elementi, il manuale utilizza il seguente modello:
 
-- **M (Machine, Macchina):** il codice, l'hardware e le configurazioni che sviluppiamo o controlliamo direttamente.
+- **`M` (Machine, Macchina):** il codice, l'hardware e le configurazioni che sviluppiamo o controlliamo direttamente.
 
-- **W (World, Mondo):** l'ambiente esterno alla macchina, che non controlliamo direttamente (sensori fisici, utenti umani, reti di terze parti, condizioni ambientali, clock e altre dipendenze esterne). Nel ragionamento logico, `W` indica **le proprietà e le assunzioni sul comportamento di questo ambiente**.
+- **`W` (World, Mondo):** l'ambiente esterno alla macchina, che non controlliamo direttamente (sensori fisici, utenti umani, reti di terze parti, condizioni ambientali, clock e altre dipendenze esterne). Nel ragionamento logico, `W` indica **le proprietà e le assunzioni sul comportamento di questo ambiente**.
 
-- **S (Specification, Specifica):** il contratto rigoroso alla frontiera tra Mondo e Macchina, cioè ciò che la macchina `M` deve garantire attraverso la propria interfaccia.
+- **`S` (Specification, Specifica):** il contratto rigoroso alla frontiera tra Mondo e Macchina, cioè ciò che la macchina `M` deve garantire attraverso la propria interfaccia.
 
-- **R (Requirements, Requisiti):** ciò che vogliamo ottenere nel mondo reale.
+- **`R` (Requirements, Requisiti):** ciò che vogliamo ottenere nel mondo reale.
 
   Esempio:
   *"I passeggeri del treno non devono subire collisioni."*
@@ -19936,7 +19936,7 @@ L'analisi e la classificazione delle discrepanze costituisce il banco di prova d
 2. **Profilo delle Competenze Necessarie e Competence Gaps**: Separare la capacità di eseguire script di automazione dalla competenza epistemica e dall'autorità decisionale.
 3. **Prerequisiti**: Collegamenti con la definizione degli invarianti (Step 6), i livelli di assurance (Step 10), gli oracoli indipendenti (Step 11, 21) e il catalogo delle discrepanze (Step 22).
 4. **Concetti Fondamentali e Terminologia**: Il flusso concettuale corretto (`EVIDENCE -> EVIDENCE ASSESSMENT -> ASSURANCE STATE -> DECISION GATE -> ADMIT / BLOCK / HOLD / ESCALATE`), le disuguaglianze epistemiche e la terminologia operativa.
-5. **Teoria Completa dei Decision Gates**: Il modello degli stati decisionali, la gestione dell'incertezza, la propagazione del dubbio probatorio e la distinzione tra stati di verifica e verdetti d'azione.
+5. **Teoria Completa dei Decision Gates**: Il modello degli stati decisionali, la gestione dell'incertezza, la propagazione del dubbio probatorio e la distinzione tra stati decisionali e azioni operative (o terminali).
 6. **Distinzioni concettuali critiche**: Test superato vs Proprietà dimostrata; Pipeline verde vs Evidenza sufficiente; Volume probatorio vs Sufficienza probatoria.
 7. **Modello logico di valutazione delle evidenze**: Riuso del modello concettuale dello Step 21 (`A_ach(E, I(E)) < A_req(R) -> NO-GO`), principio di non-compensazione e modello didattico vettoriale.
 8. **Tracciabilità nel Decision Gate**: Il costrutto didattico della tracciabilità tridimensionale (Requisito-Evidenza-Discrepanza).
@@ -20075,6 +20075,7 @@ Il lettore deve memorizzare e applicare costantemente le seguenti disuguaglianze
 - **Gate Policy — Politica di Gate**: Specifica dichiarativa formale che stabilisce quali evidenze siano obbligatorie per ciascun claim, quali soglie debbano essere rispettate e quali tolleranze sulle discrepanze siano ammesse.
 - **Epistemic Sufficiency — Sufficienza Epistemica**: Condizione per cui l'insieme di evidenze indipendenti raccolto è qualitativamente e quantitativamente adeguato a giustificare l'ammissione dell'artefatto per il livello di rischio target.
 - **Discrepancy Budget — Budget di Discrepanza**: Numero massimo di discrepanze residue non bloccanti tollerate dalla policy per consentire la transizione condizionata.
+- **Terminal Actions — Azioni Terminali (`ADMIT`, `BLOCK`, `HOLD`, `ESCALATE`)**: Comandi attuativi deterministici eseguiti dal gate sulla transizione di fase dell'artefatto, distinti dagli stati epistemici di verifica e definiti formalmente nella Sez. 5.4.
 
 ---
 
@@ -20112,9 +20113,7 @@ Il gate adotta un modello a sei stati, distinguendo tra stati di verifica dei si
 
 Quando il gate valuta l'insieme delle proprietà critiche `C = {c_1, c_2, ..., c_m}`, il verdetto globale non è una media aritmetica. È regolato da una precedenza categorica e non negoziabile:
 
-```text
-NO-GO  >  FAIL  >  UNKNOWN  >  PARTIAL  >  PASS
-```
+**`NO-GO  →  FAIL  →  UNKNOWN  →  PARTIAL  →  PASS`**
 
 - Se un solo claim critico riceve `NO-GO`, il verdetto globale è **NO-GO**.
 - Se nessun claim è in `NO-GO`, ma almeno uno è in `FAIL`, il verdetto globale è **FAIL**.
@@ -20126,7 +20125,7 @@ Per garantire la perfetta coerenza logica dell'intero percorso di assurance, la 
 | Statuto Epistemico dell'Informazione (Step 5 & 12) | Condizione Operativa Verificata nel Dossier | Stato Assegnato al Claim nel Decision Gate | Impatto sul Verdetto Globale del Gate |
 | :--- | :--- | :--- | :--- |
 | **FACT (Fatto Verificato)** | Proprietà dimostrata mediante oracolo indipendente, test PBT o prova statica riproducibile conforme all'AL richiesto. | **PASS** | Abilita l'ammissione (`ADMIT`) se e solo se tutti gli altri claim critici sono PASS. |
-| **ASSUMPTION (Confinata e Monitorata)** | Presupposto operativo esterno non controllabile, ma circoscritto da guardrail difensivi attivi e circuit breaker a runtime. | **PARTIAL** | Consente unicamente ammissione condizionata (`HOLD / ADMIT CON CONFINAMENTO`) in staging o canary. |
+| **ASSUMPTION (Confinata e Monitorata)** | Presupposto operativo esterno non controllabile, ma circoscritto da guardrail difensivi attivi e circuit breaker a runtime. | **PARTIAL** | Attiva la sospensione (`HOLD`), evolvibile in ammissione con confinamento solo previa verifica dei guardrail in staging o canary. |
 | **ASSUMPTION (Falsificata dall'Evidenza)** | L'esperienza operativa o i test dimostrano che il presupposto sul contesto o sui dati è falso nel mondo reale. | **FAIL** o **NO-GO** | **BLOCCO CATEGORICO (`BLOCK` o `ESCALATE`).** Rifiuto della transizione verso l'esercizio. |
 | **HYPOTHESIS (Non Dimostrata)** | Spiegazione causale o congettura di sicurezza priva di controprova empirica riproducibile (es. parere discorsivo di un LLM). | **UNKNOWN** | **BLOCCO PROBATORIO (`BLOCK`).** L'ipotesi non corroborata non può surrogare l'evidenza. |
 | **UNKNOWN (Assenza di Evidenza / Gap)** | Variabile, limite di memoria, modello di concorrenza o proprietà critica priva di dati o non compresa dal revisore. | **UNKNOWN** | **BLOCCO CATEGORICO (`BLOCK`).** L'ignoranza informativa impone la presunzione di non idoneità. |
@@ -20134,17 +20133,31 @@ Per garantire la perfetta coerenza logica dell'intero percorso di assurance, la 
 
 #### 5.4 Azioni Operative del Gate
 
-Dalla combinazione degli stati scaturiscono quattro azioni operative:
+Mentre gli stati della Sezione 5.2 esprimono la valutazione epistemica delle evidenze, le **azioni operative (o terminali)** rappresentano il comando deterministico che l'*Enforcement Actuator* esegue sulla transizione di fase:
+
+- **ADMIT (Ammissione incondizionata):**  
+  Autorizzazione formale alla transizione dell'artefatto verso l'ambiente target successivo senza vincoli di confinamento aggiuntivi. Presuppone che tutti i claim obbligatori risultino `PASS` (o `NOT APPLICABLE`) e che il catalogo delle discrepanze rispetti integralmente il budget previsto. L'azione conclude positivamente il passaggio di gate, rendendo il pacchetto idoneo alla promozione e alla successiva revisione formale.
+
+- **HOLD (Sospensione condizionata / Attesa attiva):**  
+  Sospensione temporanea della transizione che congela l'avanzamento dell'artefatto senza rigettarlo definitivamente, subordinandone lo sblocco a un'azione esplicita di verifica o contenimento. Si attiva in presenza di un verdetto globale `PARTIAL`. Non equivale mai a un silenzio-assenso: la transizione resta congelata finché un'autorità umana competente non verifica l'attivazione dei guardrail di confinamento, convertendo l'esito in un'ammissione vincolata (*ADMIT con confinamento*) o in un arresto (`BLOCK`).
+
+- **BLOCK (Arresto ordinario della transizione):**  
+  Rifiuto netto della transizione per l'artefatto corrente, che impedisce l'accesso all'ambiente target fino alla rimozione della causa ostativa. Si attiva quando il verdetto globale è `FAIL` (difetto o violazione accertata), `UNKNOWN` (vuoto probatorio, oracolo non indipendente o evidenza mancante) oppure per superamento del budget di discrepanze di gravità *Major*. A differenza di `HOLD`, un `BLOCK` non è sbloccabile con una semplice conferma operativa in pipeline: richiede il ritorno al ciclo di sviluppo/verifica (nuovo commit, correzione del codice o produzione di evidenza indipendente valida) oppure, nei soli casi ammessi dalla policy per `UNKNOWN`, l'attivazione formale del protocollo di *Override* (Sez. 15).
+
+- **ESCALATE (Interdizione strutturale ed escalation di governance):**  
+  Arresto categorico e non derogabile dell'intero flusso di rilascio, accompagnato da allerta immediata verso le funzioni di sicurezza, Incident Response o governance. Si attiva esclusivamente su verdetto `NO-GO` (discrepanze critiche aperte, violazioni di invarianti primari di sicurezza o integrità, manomissione o invalidità strutturale della Gate Policy, evidenze non riferite al commit in esame). Comporta l'interdizione crittografica/architetturale della release e il divieto assoluto di override ordinario da parte del team di sviluppo: il ripristino del flusso richiede un intervento autorizzato dagli organi di governance e la chiusura verificata della non conformità critica.
+
+La tabella seguente riepiloga la mappatura deterministica tra verdetto globale e azione operativa:
 
 | Verdetto Globale | Azione Operativa | Conseguenza Architetturale |
 | :--- | :--- | :--- |
 | **PASS** | ADMIT | Transizione autorizzata verso l'ambiente target. |
-| **PARTIAL** | HOLD / ADMIT* | Transizione ammessa solo con contenimento (*). |
-| **UNKNOWN** | BLOCK / HOLD | Transizione arrestata. Richiesta nuova evidenza. |
+| **PARTIAL** | HOLD* | Transizione congelata in attesa di conferma e confinamento (*). |
+| **UNKNOWN** | BLOCK | Transizione arrestata. Richiesta nuova evidenza indipendente. |
 | **FAIL** | BLOCK | Transizione arrestata. Richiesta modifica codice. |
-| **NO-GO** | ESCALATE | Transizione interdetta. Revoca permessi, allerta. |
+| **NO-GO** | ESCALATE | Transizione interdetta. Revoca permessi, allerta di governance. |
 
-(*) L'azione di ammissione condizionata sotto `PARTIAL` impone l'attivazione di vincoli di confinamento nello Step 25 (es. sandboxing, canary deployment con traffico minimo, feature flagging disattivato di default).
+(*) Sotto verdetto `PARTIAL`, l'azione `HOLD` evolve in ammissione condizionata (*ADMIT con confinamento*) esclusivamente dopo verifica umana e attivazione dei vincoli di contenimento nello Step 25 (es. sandboxing, canary deployment con traffico minimo, feature flagging disattivato di default).
 
 > [!TIP]
 > **⌕ Focus di lettura per non programmatori e DevOps: come implementare i verdetti HOLD ed ESCALATE nei sistemi CI/CD reali**
@@ -20425,7 +20438,7 @@ class EvidenceGateEngine:
         if not isinstance(required_claims_dict, dict) or not required_claims_dict:
             self.log_record("ERRORE DI POLICY: required_claims assente, non valido o vuoto.")
             return {
-                "action": "BLOCK",
+                "action": "ESCALATE",
                 "gate_verdict": "NO-GO",
                 "reason": "La policy del gate non contiene una mappa valida di claim obbligatori (Rischio Verità Vacua).",
                 "claims": {},
@@ -20801,8 +20814,8 @@ SIGNATURE: "lead_dev_account_id"
 #### Soluzione Scenario 2
 1. **Verdetto globale del Gate (per Staging)**: **PARTIAL**.  
    *Spiegazione*: Il claim di robustezza è valutato `PARTIAL` per interruzione anticipata della campagna di verifica. Non essendovi stati `FAIL` o `UNKNOWN` bloccanti e rispettando il budget sulle discrepanze minori, la combinazione produce `PARTIAL`.
-2. **Azione operativa**: **HOLD / ADMIT CON CONFINAMENTO**.  
-   *Spiegazione*: La policy consente l'accesso a Staging ma impone l'attivazione di restrizioni (Step 25): il servizio viene avviato in una sandbox isolata senza accesso a database esterni reali, con l'obbligo di completare la campagna di fuzzing al 100%.
+2. **Azione operativa**: **HOLD (evolvibile in ADMIT con confinamento)**.  
+   *Spiegazione*: Il gate congela inizialmente la transizione (`HOLD`) finché non viene verificata l'attivazione delle restrizioni previste dalla policy per Staging (Step 25): il servizio può essere ammesso solo in una sandbox isolata senza accesso a database esterni reali, con l'obbligo di completare la campagna di fuzzing al 100%.
 3. **Comportamento verso la Produzione**:  
    Se presentato al gate di Produzione (dove la policy non tollera stati `PARTIAL` sulla robustezza), il verdetto determinerebbe l'azione **BLOCK**.
 
