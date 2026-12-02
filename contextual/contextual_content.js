@@ -1184,7 +1184,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     title: "ESCALATE (Interdizione Strutturale ed Escalation)",
     category: "Decision Gate & Stati",
     definition: "Azione operativa categorica del Decision Gate attivata esclusivamente da un verdetto NO-GO (discrepanze critiche aperte, violazioni di invarianti primari, policy invalida o manomessa, evidenze prodotte su una versione del codice diversa da quella in esame). Impone il blocco della release con allerta di governance/sicurezza e vieta qualsiasi override ordinario.",
-    aliases: ["Azione ESCALATE"]
+    aliases: ["Azione ESCALATE", "ESCALATED"]
   },
   "Evidence": {
     title: "Evidence (Evidenza di Assurance)",
@@ -3261,8 +3261,8 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     definition: "Teorema fondamentale dell'indecidibilità: qualsiasi proprietà semantica non banale del comportamento a runtime di un programma Turing-completo è formalmente indecidibile a riposo.",
     aliases: ["Rice's Theorem"]
   },
-  "Terna di Hoare": {
-    title: "Terna di Hoare",
+  "Tripla di Hoare": {
+    title: "Tripla di Hoare",
     category: "Logica & Metodi Formali",
     definition: "Formalismo assiomatico { Pre } C { Post } che stabilisce che se il comando C viene eseguito partendo da uno stato conforme a Pre e termina, il nuovo stato soddisferà Post.",
     aliases: ["Hoare Triple"]
