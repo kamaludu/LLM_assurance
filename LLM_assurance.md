@@ -3299,7 +3299,7 @@ Un'approvazione non è una firma burocratica apposta su un documento, ma un **at
 - **Rubber-stamping — Approvazione burocratica passiva / Timbro a vuoto**: L'anti-pattern in cui un revisore convalida un artefatto senza averne esaminato o compreso le evidenze tecniche sottostanti.
 - **Segregation of duties (SoD) — Separazione delle funzioni**: Il principio organizzativo per cui le funzioni di autore, verificatore e approvatore di un artefatto sono attribuite a soggetti disgiunti.
 - **Authority inversion — Inversione dell'autorità**: Situazione in cui l'operatore umano si adegua acriticamente alle raccomandazioni del modello AI, subordinando il proprio giudizio alla predizione algoritmica.
-- **Audit log placation — Placidazione da registro di audit**: L'illusione di sicurezza consistente nel ritenere che la mera registrazione passiva di eventi nei log costituisca di per sé un meccanismo di controllo operativo o di prevenzione del danno.
+- **Audit log placation — Placazione da registro di audit**: L'illusione di sicurezza consistente nel ritenere che la mera registrazione passiva di eventi nei log costituisca di per sé un meccanismo di controllo operativo o di prevenzione del danno.
 
 > *(Per un elenco alfabetico dei termini utilizzati nel manuale, vedi: [❖&nbsp;GLOSSARIO](#glossario-manuale))*
 
@@ -3632,7 +3632,7 @@ Formalmente la procedura risulta adempiuta, ma dal punto di vista dell'assurance
 - **Descrizione**: La coincidenza tra l'autore dell'artefatto (o il prompt engineer che ha calibrato il modello) e il soggetto incaricato di emettere la verifica di conformità.
 - **Rimedio**: Imposizione della **Segregation of Duties (SoD)** a livello di policy di processo e di controllo dei repository: il sistema di versionamento deve impedire che l'autore di un commit apponga la firma di approvazione al gate di verifica.
 
-#### 9.5 Placidazione da Registro di Audit (*Audit Log Placation*)
+#### 9.5 Placazione da Registro di Audit (*Audit Log Placation*)
 - **Descrizione**: La convinzione rassicurante che la memorizzazione passiva di tutti i prompt, contesti e risposte dell'LLM all'interno di un database di audit costituisca di per sé una misura di mitigazione del rischio.
 - **Perché fallisce**: Il log consente un'analisi post-mortem a danno avvenuto, ma non previene l'accadimento dell'evento avverso. Confondere la registrabilità forense con il controllo operativo è un grave errore metodologico.
 
@@ -4168,7 +4168,7 @@ Il comportamento di qualsiasi modulo o funzione è definito mediante la terna:
   ```
 
 > [!NOTE]
-> ✎ **Comprensione intuitiva della Terna di Hoare e del Contratto Software**  
+> ✎ **Comprensione intuitiva della Tripla di Hoare e del Contratto Software**  
 > Per visualizzare la terna `{ Pre } C { Post }` senza farsi intimidire dalla notazione formale, si pensi a una comune compravendita immobiliare:
 > 1. **La Precondizione (`Pre`) è l'obbligo a carico dell'acquirente:** ad esempio "aver depositato il denaro sul conto corrente prima della firma". Se l'acquirente non rispetta questo patto (`Pre == FALSE`), il notaio non ha alcun obbligo di stipulare l'atto.
 > 2. **Il Comando (`C`) è l'azione tecnica:** la sequenza di istruzioni informatiche o clausole legali eseguita dal programma.
@@ -4374,7 +4374,7 @@ Il rigore formale adottato nella stesura di `S` deve essere direttamente proporz
 | LIVELLO | NOTAZIONE DELLA SPECIFICA | PROPRIETÀ FORMALI OBBLIGATORIE |
 | :--- | :--- | :--- |
 | **AL-3** | Specifica Matematica Formale Rigorosa (Logica del Primo Ordine, Logiche Temporali LTL/CTL o Notazione Algebrica). | Modello a stati formale esaustivo (TLA+, B-Method, Z). Dimostrazione matematica o model checking di assenza di violazioni di Invarianti di Safety. Completezza di dominio provata al 100%. |
-| **AL-2** | Contratti Software Tipizzati e Macchine a Stati Finite Rigorose. | Terna di Hoare formalizzata per ogni interfaccia. Macchine a stati finite complete con gestione totale dei casi di errore. Pre/Post scritte in predicati. |
+| **AL-2** | Contratti Software Tipizzati e Macchine a Stati Finite Rigorose. | Tripla di Hoare formalizzata per ogni interfaccia. Macchine a stati finite complete con gestione totale dei casi di errore. Pre/Post scritte in predicati. |
 | **AL-1** | Contratti Funzionali Semiformali Strutturati. | Precondizioni e postcondizioni formali nel codice o nei documenti d'interfaccia (es. schemi OpenAPI/JSON-Schema con vincoli numerici e di range precisi). |
 | **AL-0** | Specifica Strutturata Dichiarativa Standard. | Tipi statici rigorosi, invarianti di base e contratti minimi documentati. |
 
@@ -4469,7 +4469,7 @@ I seguenti predicati devono essere VERI in ogni stato raggiungibile Sigma:
 [INV-03: ARRESTO IN BRADICARDIA ACUTA]
   FORALL s in Sigma: (Heart_Rate_BPM < 45) -> (Motor_Step_Command == 0)
 
-3. CONTRATTI DI TRANSIZIONE (TERNE DI HOARE)
+3. CONTRATTI DI TRANSIZIONE (Triple di Hoare)
 
 Operazione: Update_Pumping_Cycle()
 - Precondizione (Pre):
@@ -4861,7 +4861,7 @@ STEP 5 & 6: ASSUMPTIONS, PROPERTIES & INVARIANTS
 L'Assurance Level (STEP 2 e STEP 10) determina la soglia minima di rigore formale che la specifica deve possedere per consentire il passaggio di gate:
 
 - **AL-3 (Safety-Critical / Mission-Critical)**: Specifica matematica formale rigorosa (Logica del Primo Ordine, TLA+, B-Method, Z). Dimostrazione matematica o model checking di consistenza interna, assenza di deadlock e completezza di dominio al 100% sullo spazio degli ingressi;
-- **AL-2 (Business-Critical / Rischio Elevato)**: Contratti software tipizzati e macchine a stati finite esaustive. Terne di Hoare (Pre/Post/Invarianti) formalizzate per ogni interfaccia pubblica, con gestione esplicita del 100% degli stati di degradazione, timeout e gestione errori;
+- **AL-2 (Business-Critical / Rischio Elevato)**: Contratti software tipizzati e macchine a stati finite esaustive. Triple di Hoare (Pre/Post/Invarianti) formalizzate per ogni interfaccia pubblica, con gestione esplicita del 100% degli stati di degradazione, timeout e gestione errori;
 - **AL-1 (Low-Impact / Basso Rischio)**: Contratti funzionali semiformali strutturati (schemi OpenAPI/JSON-Schema con vincoli numerici, di range, regex ed enumerazioni obbligatorie);
 - **AL-0 (Trivial / Rischio Minimo)**: Specifica strutturata dichiarativa standard con forte tipizzazione statica e gestione degli errori di base.
 
@@ -6154,7 +6154,7 @@ Tutte le proprietà del software possono essere rigorosamente classificate all'i
 - **State Invariant — Invariante di stato:** Proprietà che assume valore booleano `TRUE` all'inizializzazione del sistema e preserva tale valore in ogni stato successivo raggiungibile.
 - **Inductive Invariant — Invariante induttivo:** Invariante che può essere dimostrato valido per induzione matematica: è vero nello stato iniziale e la sua validità nello stato corrente implica logicamente la sua validità nello stato successivo, senza richiedere l'ispezione della storia passata.
 - **Safety Property — Proprietà di sicurezza:** Garanzia formale che nessuno stato ammissibile del sistema violerà un perimetro prefissato di correttezza o integrità.
-- **Liveness Property — Proprietà di vividezza:** Garanzia formale che il sistema effettuerà progresso utile verso uno stato di completamento o terminazione.
+- **Liveness Property — Proprietà di Vivacità:** Garanzia formale che il sistema effettuerà progresso utile verso uno stato di completamento o terminazione.
 - **State Space — Spazio degli stati:** L'insieme teorico di tutte le configurazioni possibili delle variabili di memoria, dei registri e dei canali di comunicazione del sistema.
 - **Reachable State — Stato raggiungibile:** Qualsiasi configurazione dello spazio degli stati che può essere effettivamente generata a partire dallo stato iniziale mediante una sequenza lecita di transizioni.
 - **Execution Trace — Traccia di esecuzione:** Sequenza temporale ordinata e discreta di stati `(s_0, s_1, s_2, ..., s_k)` prodotta dall'esecuzione del codice.
@@ -8002,7 +8002,7 @@ Un team istituisce una pipeline completamente automatizzata per accelerare il ri
 ##### Perché la catena crolla:
 Questa configurazione annulla completamente l'Indipendenza Epistemica (trattata negli Step 5, 6 e 7):
 * I modelli A, B e C condividono i medesimi dati di addestramento e le medesime euristiche statistiche.
-* Se un'invariante di sistema viene ignorato dal Modello A (es. presupporre che l'ordine delle chiavi JSON sia invariante durante l'hashing), il Modello C tenderà sistematicamente a confermare la scelta, condividendo la medesima fallacia interpretativa (*Correlated Hallucination*).
+* Se un invariante di sistema viene ignorato dal Modello A (es. presupporre che l'ordine delle chiavi JSON sia invariante durante l'hashing), il Modello C tenderà sistematicamente a confermare la scelta, condividendo la medesima fallacia interpretativa (*Correlated Hallucination*).
 * Il sistema crea un simulacro di governance: i log registrano una "revisione formale eseguita", ma il processo è avvenuto all'interno di un perimetro autoreferenziale a **competenza zero**, privo di qualsiasi ancoraggio al mondo fisico e di qualsiasi agente responsabile delle conseguenze.
 
 ---
@@ -8739,7 +8739,7 @@ La specifica era internamente coerente, ma **totalmente priva di ancoraggio al d
 | **The SRS Illusion (L'Illusione del Documento Ricco)** | Ritenere che un documento di requisiti lungo, impaginato bene e pieno di tabelle generato da LLM sia garanzia di validita. |
 | **Self-Fulfilling Specification (Specifica Auto-Assolutoria)** | Scrivere prima il codice con l'LLM, e chiedere poi all'LLM di "scrivere la specifica che descrive questo codice". |
 | **The Unbounded Environment Trap (La Trappola dell'Ambiente Infinito)** | Scrivere requisiti assumendo implicitamente che l'hardware non fallisca, che la rete sia istantanea e che non vi sia jitter. |
-| **Hand-Waving Requirements (Requisiti Evagativi)** | Accettare espressioni come "il sistema deve essere sicuro", "risposta rapida", "interfaccia intuitiva" prive di oracoli. |
+| **Hand-Waving Requirements (Requisiti Vaghi)** | Accettare espressioni come "il sistema deve essere sicuro", "risposta rapida", "interfaccia intuitiva" prive di oracoli. |
 | **Spec-Code Entanglement (Intreccio Specifica-Codice)** | Mescolare requisiti di business con dettagli del database o delle librerie usate, vincolando l'implementazione a priori. |
 
 ---
@@ -9207,7 +9207,7 @@ L'Assurance Level determina la severita' del profilo probatorio richiesto: non d
 Nel modello metodologico di questo manuale, l'Assurance Level richiesto per una specifica proprietà critica `P_i` viene derivato dall'analisi congiunta di dieci fattori dimensionali:
 
 1. Impatto potenziale del fallimento (**Severity of Harm**): L'entita' del peggior danno plausibile conseguente alla violazione della proprietà (incolumita' fisica, collasso infrastrutturale, sanzioni legali, perdita finanziaria, degrado prestazionale o puro disagio cosmetico).
-2. Probabilita' o incertezza epistemica (**Epistemic Uncertainty**): Il grado di opacita', stocasticita' o novita' associato alla specifica e all'implementazione. Il codice generato o assistito da LLM porta con se' un'incertezza intrinseca legata alla potenziale allucinazione e all'assenza di un modello mentale causale nell'agente generativo.
+2. Probabilita' o incertezza epistemica (**Epistemic Uncertainty**): Il grado di opacita', stocasticità o novita' associato alla specifica e all'implementazione. Il codice generato o assistito da LLM porta con se' un'incertezza intrinseca legata alla potenziale allucinazione e all'assenza di un modello mentale causale nell'agente generativo.
 3. Raggio d'impatto (**Blast Radius**): L'estensione sistemica del guasto. L'errore rimane confinato nel processo locale o può propagarsi a database condivisi, servizi terzi, file system o nodi remoti?
 4. Reversibilita' dell'azione (**Reversibility**): La fattibilita' e il costo di un ripristino (rollback) dello stato pre-errore. Un bonifico irrevocabile o l'invio di notifiche a milioni di utenti hanno reversibilità nulla; una scrittura su cache temporanea ha reversibilità immediata.
 5. Esposizione operativa (**Operational Exposure**): La frequenza di esecuzione, il volume di transazioni elaborate e l'accessibilita' del componente (ad esempio isolato su rete privata rispetto a esposto a input non validati su Internet).
@@ -9289,7 +9289,7 @@ La confusione concettuale nell'assegnazione dell'assurance genera decisioni erra
 - L'errore epistemico: Considerare le risposte o le autodichiarazioni di un LLM come elementi di evidenza.
 
 #### 6.10 Failure vs Inability to Verify (Fallimento vs Incapacita' di Verificare)
-- Failure: L'evidenza che una proprietà è stata violata (un test fallisce, un'invariante è rotta).
+- Failure: L'evidenza che una proprietà è stata violata (un test fallisce, un invariante è rotta).
 - Inability to Verify: L'impossibilita' di stabilire se la proprietà sia rispettata o violata (mancanza di oracolo, timeout del proof assistant, ambiguita' della specifica).
 - L'errore epistemico: Concludere che l'assenza di controesempi trovati da un LLM o da un test incompleto equivalga a un verdetto positivo (PASS). Lo stato epistemico corretto è UNKNOWN.
 
@@ -9978,7 +9978,7 @@ L'obiettivo dello STEP 11 è insegnare a:
 ### 2. Prerequisiti
 
 Per assimilare i contenuti di questo capitolo, il lettore deve padroneggiare:
-* **Specifiche e proprietà invarianti (STEP 4 e 6):** Sapere che una specifica stabilisce una relazione attesa tra ingressi e uscite e che un'invariante è una condizione che deve rimanere vera in ogni stato valido del sistema.
+* **Specifiche e proprietà invarianti (STEP 4 e 6):** Sapere che una specifica stabilisce una relazione attesa tra ingressi e uscite e che un invariante è una condizione che deve rimanere vera in ogni stato valido del sistema.
 * **Catena di tracciabilità (STEP 7):** Comprendere che ogni test deve discendere logicamente da una proprietà e da un requisito, e non nascere come esercizio fine a se stesso.
 * **Assurance Level (STEP 10):** Ricordare che ad AL più elevati (AL-2, AL-3) corrispondono requisiti di indipendenza metodologica ed epistemica più stringenti per gli oracoli.
 * **Nozioni di base sulla logica delle proposizioni:** Comprensione delle condizioni necessarie, sufficienti e della falsificazione popperiana (un'asserzione universale non può essere dimostrata da un numero finito di casi favorevoli, ma può essere smentita da un singolo controesempio).
@@ -10127,7 +10127,7 @@ La validita' di un processo di assurance dipende dalla precisione concettuale co
 #### 6.6 Oracle Correctness vs Oracle Implementation Correctness (Correttezza dell'Oracolo vs Correttezza dell'Implementazione dell'Oracolo)
 - Oracle Correctness: La validita' logica e concettuale del criterio di giudizio rispetto all'intento della specifica.
 - Oracle Implementation Correctness: L'assenza di bug nello script, nel codice o nel programma che implementa tale oracolo.
-- L'errore epistemico: Assumere che un'invariante formalmente corretta sia verificata accuratamente anche se lo script Python che la valuta contiene un errore di off-by-one o un'eccezione mascherata da un blocco try/catch generico.
+- L'errore epistemico: Assumere che un invariante formalmente corretta sia verificata accuratamente anche se lo script Python che la valuta contiene un errore di off-by-one o un'eccezione mascherata da un blocco try/catch generico.
 
 #### 6.7 Failure of the System vs Failure/Inadequacy of the Oracle (Fallimento del Sistema vs Fallimento o Inadeguatezza dell'Oracolo)
 - Failure of the System: Il software sotto test ha violato la proprietà attesa; il comportamento del programma è errato.
@@ -10426,7 +10426,7 @@ La falsa sensazione di sicurezza giustificata (False Assurance) si radica profon
 #### Meccanismi causali della False Assurance:
 1. **Automation Bias:** Gli ingegneri umani, vedendo una suite di cinquanta test complessi con nomi descrittivi e asserzioni dettagliate che passano in pochi secondi, tendono psicologicamente a disattivare la vigilanza critica, presumendo che il sistema sia collaudato a fondo.
 2. **Illusione della Copertura Strutturale:** La metrica di *code coverage* misura solo se una riga di codice è stata caricata in memoria ed eseguita dalla CPU. **Non misura se l'oracolo ha controllato il risultato di quella riga.** Puoi avere il 100% di branch coverage senza avere un singolo oracolo valido (es. test privi di asserzioni o con asserzioni banali).
-3. **Placazione Linguistica (Linguistic Pacification):** L'LLM genera commenti rassicuranti nei test (es. `# Verifica rigorosa dell'assenza di memory leak e rispetto dei limiti di sicurezza`), inducendo nel revisore la falsa convinzione che il test verifichi quanto dichiarato nel commento, anche quando il codice dell'asserzione è vuoto o controlla solo una stringa fittizia.
+3. **Pacificazione Linguistica (Linguistic Pacification):** L'LLM genera commenti rassicuranti nei test (es. `# Verifica rigorosa dell'assenza di memory leak e rispetto dei limiti di sicurezza`), inducendo nel revisore la falsa convinzione che il test verifichi quanto dichiarato nel commento, anche quando il codice dell'asserzione è vuoto o controlla solo una stringa fittizia.
 
 ---
 
@@ -10616,7 +10616,7 @@ Il lettore padroneggia pienamente lo STEP 11 se dimostra empiricamente le seguen
 2. **Progettazione di oracoli metamorfici:** Posto di fronte a un problema complesso privo di un oracolo esatto a priori (es. algoritmi di ottimizzazione, motori di ricerca, machine learning), sa formulare almeno due relazioni metamorfiche non banali capaci di falsificare l'implementazione.
 3. **Valutazione dell'Indipendenza Epistemica:** Sa analizzare la catena di produzione di un'evidenza e classificarla secondo i quattro livelli di separazione (Fisica, Procedurale, Metodologica, Epistemica), motivando perché una soluzione multi-LLM non supervisionata non raggiunge l'indipendenza metodologica.
 4. **Gestione degli stati decisionali:** Distingue rigorosamente tra `FAIL` (difetto accertato) e `UNKNOWN` (incapacità di verificare dovuta a timeout, dati mancanti o oracoli ambigui), rifiutando categoricamente di far transitare un `UNKNOWN` come `PASS` all'interno di un decision gate critico.
-5. **Formalizzazione di invarianti come oracoli:** Sa tradurre un'invariante di business (es. bilancio a somma zero, idempotenza, conservazione di insiemi) in un predicato di controllo per property-based testing deterministico.
+5. **Formalizzazione di invarianti come oracoli:** Sa tradurre un invariante di business (es. bilancio a somma zero, idempotenza, conservazione di insiemi) in un predicato di controllo per property-based testing deterministico.
 6. **Immunità all'Automation Bias:** Rifiuta di approvare report di test basati unicamente su alte percentuali di code coverage o su pareri verbali rassicuranti generati da LLM privi di evidenze riproducibili e tracciabili.
 
 ---
@@ -12514,7 +12514,7 @@ Per evitare ambiguità, adottiamo le seguenti convenzioni terminologiche:
 - **Ambient Authority — Autorità ambientale**: Condizione in cui l'autorità per compiere un'operazione non è esplicitamente passata insieme alla richiesta, ma è implicitamente associata all'ambiente di esecuzione del soggetto chiamante. Esempio: un processo che esegue come utente `root` o amministratore possiede l'autorità ambientale di cancellare qualunque file, indipendentemente dal fatto che l'operazione specifica richiedesse o meno tale facoltà.
 - **Containment — Contenimento**: Insieme di meccanismi architetturali, infrastrutturali e logici che impongono barriere invalicabili attorno a un'unità di esecuzione, impedendo che i suoi effetti collaterali si propaghino al di fuori del perimetro autorizzato.
 - **Blast Radius — Raggio di impatto**: L'insieme potenziale di risorse, componenti, dati e stati di sistema che possono essere danneggiati, alterati o compromessi in caso di fallimento logico, allucinazione o deviazione malevola di una determinata componente software.
-- **Sandbox — Ambiente di confino**: Meccanismo di sicurezza che isola l'esecuzione del codice non fidato (o assistito da LLM) dal sistema operativo sottostante e da altre applicazioni, intercettando e limitando le operazioni privilegiate e l'accesso alle risorse.
+- **Sandbox — Ambiente di Confinamento**: Meccanismo di sicurezza che isola l'esecuzione del codice non fidato (o assistito da LLM) dal sistema operativo sottostante e da altre applicazioni, intercettando e limitando le operazioni privilegiate e l'accesso alle risorse.
 - **Capability — Capacità**: Riferimento non forgiabile a una risorsa del sistema, associato a un insieme specifico di diritti di accesso. Il possesso della capacità è condizione necessaria e sufficiente per esercitare l'autorità sulla risorsa.
 - **Default Deny — Rifiuto predefinito**: Modello di controllo accessi in cui qualsiasi azione, canale di comunicazione, syscall o accesso ai dati è esplicitamente negato a meno che non sia stato formalmente e preventivamente autorizzato da una regola specifica.
 
@@ -12641,7 +12641,7 @@ Limitare l'accesso ai dati sensibili impedisce la fuga di informazioni, ma non g
 - **Prompt Instruction**: Scrivere nel prompt: *"Assicurati di modificare solo il file X e non accedere mai a internet"*. Questa istruzione è semanticamente debole, non deterministica, aggirabile tramite prompt injection, jailbreak o semplice deviazione probabilistica del modello.
 - **Architectural Containment**: Eseguire il programma in un container con filesystem root montato in sola lettura (`read-only`), con la sola cartella di destinazione montata come volume effimero (`tmpfs`), e senza interfaccia di rete configurata (`--network none`). Questa è una garanzia strutturale, deterministica, imposta a livello di sistema operativo.
 
-> *(Per l'analisi approfondita della sicurezza avversariale, l'anatomia dei payload malevoli e la dimostrazione tecnica di come attacchi di Jailbreaking e Direct/Indirect Prompt Injection scavalchino sistematicamente le istruzioni verbali del prompt, si veda la Sezione 8 dell'appendice:* [⌨ Prompt Engineering Contrattuale e Difensivo](#appendice-prompt-eng)).
+> *(Per l'analisi approfondita della sicurezza avversariale, l'anatomia dei payload malevoli e la dimostrazione tecnica di come attacchi di Jailbreaking e Direct/Indirect Prompt Injection forzatureno sistematicamente le istruzioni verbali del prompt, si veda la Sezione 8 dell'appendice:* [⌨ Prompt Engineering Contrattuale e Difensivo](#appendice-prompt-eng)).
 
 #### 11. Detection vs. Prevention (and Containment)
 La rilevazione (*detection*) si limita a registrare che una violazione è avvenuta dopo il fatto. Il contenimento (*prevention and containment*) impedisce fisicamente l'azione prima che possa alterare lo stato del sistema.
@@ -14260,7 +14260,7 @@ Il lettore deve possedere la padronanza dei seguenti concetti fondamentali:
 Definiamo con precisione i termini tecnici impiegati nello STEP 16:
 
 - **Test Case — Caso di prova**: Tupla formale composta da un insieme di input, condizioni di esecuzione preliminari e un oracolo di valutazione dell'output atteso o dello stato finale.
-- **Test Suite — Insieme di prove**: Collezione di casi di prova progettati per verificare un modulo, un'interfaccia o un'invariante architetturale.
+- **Test Suite — Insieme di prove**: Collezione di casi di prova progettati per verificare un modulo, un'interfaccia o un invariante architetturale.
 - **Test Oracle — Oracolo di test**: Meccanismo, principio o fonte di verità che determina se il risultato di una computazione per un dato input è corretto rispetto alla specifica. Può essere umano, formale, comparativo o algoritmico.
 - **Tautological Test (Mirror Test) — Test tautologico / speculare**: Costrutto didattico del manuale che indica un caso di prova generato ricalcando l'implementazione del codice anziché la specifica, tale per cui il test si limita ad asserire che *"il codice fa esattamente ciò che il codice fa"*, riproducendo gli stessi errori logici del componente esaminato.
 - **Discriminating Power — Potere discriminante**: La capacità effettiva di una suite di test di distinguere tra un'implementazione corretta e un'implementazione errata, misurabile mediante la percentuale di mutanti intercettati.
@@ -18515,7 +18515,7 @@ L'audit multi-modello rappresenta uno strumento diagnostico di grande valore eur
 Nel percorso di assurance tracciato in questo manuale abbiamo introdotto controlli automatizzati (Step 16), analisi statica (Step 17), testing basato su proprietà e fuzzing (Step 18), modellazione delle minacce (Step 19) e audit multi-modello (Step 20). 
 
 A questo punto dello sviluppo, chi utilizza Large Language Models rischia di incorrere in un grave fraintendimento metodologico: considerare l'autoverifica come universalmente sufficiente.
-Quando lo stesso soggetto (umano, modello linguistico o team di sviluppo) progetta la soluzione, genera il codice, scrive le asserzioni di test e interroga i modelli per l'audit, l'intero edificio di verifica poggia inevitabilmente su **assunzioni condivise non falsificate**. Se l'autore ha frainteso un requisito fondamentale di business o ha trascurato un'invariante critica, ogni test automatizzato da lui predisposto verificherà unicamente che il software sia coerente con quel fraintendimento.
+Quando lo stesso soggetto (umano, modello linguistico o team di sviluppo) progetta la soluzione, genera il codice, scrive le asserzioni di test e interroga i modelli per l'audit, l'intero edificio di verifica poggia inevitabilmente su **assunzioni condivise non falsificate**. Se l'autore ha frainteso un requisito fondamentale di business o ha trascurato un invariante critica, ogni test automatizzato da lui predisposto verificherà unicamente che il software sia coerente con quel fraintendimento.
 
 ```text
 IL CIRCUITO CHIUSO DELL'AUTOVERIFICA NON PRESIDIATA:
@@ -19946,7 +19946,7 @@ L'analisi e la classificazione delle discrepanze costituisce il banco di prova d
 12. **Meccanismi di False Assurance**: Copertura lineare ingannevole, sintesi allucinate dei log e fatica da allarmi (*alert fatigue*).
 13. **Ruolo e Limiti degli LLM nei Decision Gates**: Condizioni e limiti di non-delega epistemica: cosa può assistere un LLM e cosa non deve mai essergli delegato.
 14. **Indipendenza delle Evidenze e Correlazione degli Errori**: Quantificazione dell'indipendenza probatoria ed eliminazione dei bias correlati.
-15. **Assunzioni, Unknown e Protocolli di Scavalco (Override)**: Gestione controllata delle eccezioni senza cancellazione del debito probatorio.
+15. **Assunzioni, Unknown e Protocolli di Forzatura (Override)**: Gestione controllata delle eccezioni senza cancellazione del debito probatorio.
 16. **Casi Limite Operativi**: Disaccordo tra strumenti deterministici, campagne interrotte e test intermittenti.
 17. **Esercizi e Scenari Diagnostici**: Problemi pratici di valutazione del gate.
 18. **Soluzioni e Spiegazioni Dettagliate**: Risoluzione analitica degli scenari.
@@ -20034,14 +20034,13 @@ TESTS ---> SCORE NUMERICO ---> PASS AUTOMATICO
 
 Nel software assistito da LLM, il gate opera secondo una **catena epistemica rigorosa**:
 
-```text
-[MODELLO EPISTEMICO CORRETTO DELLO STEP 23]
-EVIDENCE
-    -> EVIDENCE ASSESSMENT
-    -> ASSURANCE STATE
-    -> DECISION GATE
-    -> ADMIT / BLOCK / HOLD / ESCALATE
-```
+*MODELLO EPISTEMICO CORRETTO DELLO STEP 23*
+
+EVIDENCE  
+ → EVIDENCE ASSESSMENT  
+ → ASSURANCE STATE  
+ → DECISION GATE  
+ → ADMIT / BLOCK / HOLD / ESCALATE  
 
 1. **EVIDENCE (Evidenza)**: Dati empirici e deterministici grezzi (report di analisi statica, output di fuzzing, log di esecuzione su vettori certificati).
 2. **EVIDENCE ASSESSMENT (Valutazione Epistemica)**: Controllo della validità dei dati rispetto a freschezza, pertinenza, copertura e indipendenza dell'oracolo.
@@ -20145,7 +20144,7 @@ Mentre gli stati della Sezione 5.2 esprimono la valutazione epistemica delle evi
   Rifiuto netto della transizione per l'artefatto corrente, che impedisce l'accesso all'ambiente target fino alla rimozione della causa ostativa. Si attiva quando il verdetto globale è `FAIL` (difetto o violazione accertata), `UNKNOWN` (vuoto probatorio, oracolo non indipendente o evidenza mancante) oppure per superamento del budget di discrepanze di gravità *Major*. A differenza di `HOLD`, un `BLOCK` non è sbloccabile con una semplice conferma operativa in pipeline: richiede il ritorno al ciclo di sviluppo/verifica (nuovo commit, correzione del codice o produzione di evidenza indipendente valida) oppure, nei soli casi ammessi dalla policy per `UNKNOWN`, l'attivazione formale del protocollo di *Override* (Sez. 15).
 
 - **ESCALATE (Interdizione strutturale ed escalation di governance):**  
-  Arresto categorico e non derogabile dell'intero flusso di rilascio, accompagnato da allerta immediata verso le funzioni di sicurezza, Incident Response o governance. Si attiva esclusivamente su verdetto `NO-GO` (discrepanze critiche aperte, violazioni di invarianti primari di sicurezza o integrità, manomissione o invalidità strutturale della Gate Policy, evidenze non riferite al commit in esame). Comporta l'interdizione crittografica/architetturale della release e il divieto assoluto di override ordinario da parte del team di sviluppo: il ripristino del flusso richiede un intervento autorizzato dagli organi di governance e la chiusura verificata della non conformità critica.
+  Arresto categorico e non derogabile dell'intero flusso di rilascio, accompagnato da allerta immediata verso le funzioni di sicurezza, Incident Response o governance. Si attiva esclusivamente su verdetto `NO-GO` (discrepanze critiche aperte, violazioni di invarianti primari di sicurezza o integrità, manomissione o invalidità strutturale della Gate Policy, evidenze prodotte su una versione del codice diversa da quella in esame). Comporta l'interdizione crittografica/architetturale della release e il divieto assoluto di override ordinario da parte del team di sviluppo: il ripristino del flusso richiede un intervento autorizzato dagli organi di governance e la chiusura verificata della non conformità critica.
 
 La tabella seguente riepiloga la mappatura deterministica tra verdetto globale e azione operativa:
 
@@ -20197,14 +20196,12 @@ Per formalizzare la decisione senza ricorrere a soglie arbitrarie, riutilizziamo
 #### 7.1 Il Modello di Assicurazione Qualitativa del Manuale
 
 Definiamo:
-- A_req(R): Livello di assurance qualitativa formalmente richiesto dal profilo di rischio R del componente (Step 2 e Step 10).
-- A_ach(E, I(E)): Livello di assurance effettivamente raggiunto dal corpo di evidenze E, ponderato in base all'indice di Indipendenza Epistemica I(E).
+- **A_req(R)**: Livello di assurance qualitativa formalmente richiesto dal profilo di rischio R del componente (Step 2 e Step 10).
+- **A_ach(E, I(E))**: Livello di assurance effettivamente raggiunto dal corpo di evidenze E, ponderato in base all'indice di Indipendenza Epistemica I(E).
 
 La regola di arresto categorico del Decision Gate è:
 
-```text
-A_ach(E, I(E)) < A_req(R) -> NO-GO
-```
+`A_ach(E, I(E)) < A_req(R) -> NO-GO`
 
 Significato concettuale: se l'assurance concretamente raggiunta dalle evidenze disponibili, depurata dal rischio di correlazione degli errori, risulta inferiore a quella richiesta dalla gravità del rischio, il gate deve categoricamente rifiutare la transizione (`NO-GO` o `BLOCK`).
 
@@ -20212,9 +20209,7 @@ Significato concettuale: se l'assurance concretamente raggiunta dalle evidenze d
 
 La condizione di ammissibilità:
 
-```text
-A_ach(E, I(E)) >= A_req(R)
-```
+`A_ach(E, I(E)) >= A_req(R)`
 
 è una condizione necessaria, ma **valida solo se tutti i criteri obbligatori del gate risultano individualmente soddisfatti**.
 
@@ -20240,7 +20235,7 @@ A_ach(E, I(E)) >= A_req(R)
 > - I sedili sono confortevoli e l'intrattenimento di bordo è eccellente (`PASS`);
 > - Il sistema elettronico che governa il timone di coda ha il sensore principale non testato (`UNKNOWN`).
 > 
-> Salireste su quell'aereo confortati dal fatto che "la media dei controlli è del 99% positiva"? Ovviamente no, perché il fallimento del timone di coda fa precipitare l'aereo indipendentemente da quanto sia efficiente l'aria condizionata. Nel software ad alta affidabilità vige la medesima legge ingegneristica: un'invariante di sicurezza critica (es. non corrompere i dati, non violare le autorizzazioni, non consentire prelievi negativi) non può essere negoziata né compensata dalla perfetta riuscita di mille funzioni secondarie.
+> Salireste su quell'aereo confortati dal fatto che "la media dei controlli è del 99% positiva"? Ovviamente no, perché il fallimento del timone di coda fa precipitare l'aereo indipendentemente da quanto sia efficiente l'aria condizionata. Nel software ad alta affidabilità vige la medesima legge ingegneristica: un invariante di sicurezza critica (es. non corrompere i dati, non violare le autorizzazioni, non consentire prelievi negativi) non può essere negoziata né compensata dalla perfetta riuscita di mille funzioni secondarie.
 
 ---
 
@@ -20250,15 +20245,13 @@ A_ach(E, I(E)) >= A_req(R)
 
 Nel modello del manuale, l'idoneità di un artefatto è rappresentata come un vettore logico a quattro dimensioni di valutazione:
 
-```text
-V_gate = [ D_inv, D_ind, D_cov, D_disc ]
-```
+`V_gate = [ D_inv, D_ind, D_cov, D_disc ]`
 
 Dove:
-- `D_inv` (Conformità Invarianti): Predicato booleano. È `TRUE` solo se tutte le proprietà critiche e gli invarianti hanno ricevuto esito `PASS`. Se anche uno solo è `UNKNOWN` o `FAIL`, `D_inv = FALSE`.
-- `D_ind` (Indipendenza degli Oracoli): Misura compresa tra 0.0 e 1.0 che esprime la separazione epistemica tra codice e test. Deve superare la soglia `MinInd(AL)`.
-- `D_cov` (Copertura Semantica delle Asserzioni): Verifica che i casi di prova coprano le partizioni di rischio individuate nello Step 6 e non mere righe di codice superficiali.
-- `D_disc` (Budget di Discrepanza): Verifica che il catalogo discrepanze (Step 22) rispetti i limiti di tolleranza prefissati: `Critical_Count == 0` e `Major_Count <= Allowed_Major`.
+- **D_inv** (Conformità Invarianti): Predicato booleano. È `TRUE` solo se tutte le proprietà critiche e gli invarianti hanno ricevuto esito `PASS`. Se anche uno solo è `UNKNOWN` o `FAIL`, `D_inv = FALSE`.
+- **D_ind** (Indipendenza degli Oracoli): Misura compresa tra 0.0 e 1.0 che esprime la separazione epistemica tra codice e test. Deve superare la soglia `MinInd(AL)`.
+- **D_cov** (Copertura Semantica delle Asserzioni): Verifica che i casi di prova coprano le partizioni di rischio individuate nello Step 6 e non mere righe di codice superficiali.
+- **D_disc** (Budget di Discrepanza): Verifica che il catalogo discrepanze (Step 22) rispetti i limiti di tolleranza prefissati: `Critical_Count == 0` e `Major_Count <= Allowed_Major`.
 
 Il predicato di ammissione finale del Gate è dunque:
 
@@ -20669,7 +20662,7 @@ Esistono funzioni di gate che **non devono mai essere delegate esclusivamente a 
 | **1.** Nessun LLM deve formulare autonomamente il verdetto finale (ADMIT / BLOCK). |
 | **2.** Nessun LLM deve determinare se un'evidenza sia sufficientemente indipendente. |
 | **3.** Nessun LLM deve decidere se una discrepanza rilevata sia 'trascurabile'. |
-| **4.** Nessun LLM deve avere l'autorità di autorizzare uno scavalco (override). |
+| **4.** Nessun LLM deve avere l'autorità di autorizzare una forzatura (override). |
 | **5.** Nessun LLM deve validare la correttezza della Gate Policy che lo controlla. |
 
 Il verdetto deve scaturire da un **motore algoritmico deterministico** che applica predicati logici immutabili su dati strutturati. L'LLM può contribuire a formattare i dati di ingresso, ma non partecipa al giudizio logico.
@@ -20708,7 +20701,7 @@ Se la Gate Policy per un componente ad alto rischio impone `MinInd = 0.8`, l'esi
 
 ---
 
-### 15. Assunzioni, Unknown e Protocolli di Scavalco (Override)
+### 15. Assunzioni, Unknown e Protocolli di Forzatura (Override)
 
 #### 15.1 L'Override non Cancella l'Insufficienza Probatoria
 
@@ -20718,21 +20711,21 @@ In situazioni operative eccezionali (es. rilascio di emergenza per bloccare un d
 
 | NATURA EPISTEMICA DELLO SCAVALCO |
 | :--- |
-| Uno scavalco (override) manuale **NON** trasforma magicamente l'evidenza insufficiente in evidenza sufficiente. |
+| Una forzatura (override) manuale **NON** trasforma magicamente l'evidenza insufficiente in evidenza sufficiente. |
 | **NON** converte lo stato da `UNKNOWN` a `PASS`. |
 | Registra semplicemente un atto di volontà e responsabilità umana che accetta deliberatamente di operare in condizioni di rischio non quantificato. |
 
 #### 15.2 Protocollo Obbligatorio di Override
 
-Uno scavalco è legittimo ai fini dell'assurance solo se rispetta le seguenti cinque condizioni contemporaneamente:
+Una forzatura è legittima ai fini dell'assurance solo se rispetta le seguenti cinque condizioni contemporaneamente:
 
-1. **Autorità Competente e Tracciata**: La richiesta deve essere firmata digitalmente da un individuo dotato dell'autorità di governance adeguata (Step 3). Uno sviluppatore non può scavalcare il gate sul proprio codice; un LLM non ha personalità giuridica e non può autorizzare alcuno scavalco.
+1. **Autorità Competente e Tracciata**: La richiesta deve essere firmata digitalmente da un individuo dotato dell'autorità di governance adeguata (Step 3). Uno sviluppatore non può scavalcare il gate sul proprio codice; un LLM non ha personalità giuridica e non può autorizzare alcuna forzatura.
 2. **Giustificazione Razionale Verbalizzata**: Documentazione formale delle ragioni per cui il rilascio immediato comporta un rischio operativo inferiore rispetto al blocco della pipeline.
 3. **Contenimento Operativo Obbligatorio**: Applicazione immediata di misure di mitigazione del blast radius nello Step 25 (instradamento su percentuale minima di utenti, isolamento di rete, feature flag spento).
 4. **Iscrizione del Debito Epistemico nel Registro dei Rischi**: Apertura di una voce obbligatoria nel Registro dei Rischi (Step 30) con scadenza temporale perentoria (*Time-to-Evaporate*) entro cui l'evidenza mancante deve essere prodotta.
 5. **Piano di Rollback Verificato**: Presenza di una procedura deterministica e già collaudata per revocare la modifica in caso di anomalia in esercizio (Step 28).
 
-Se il verdetto del gate era **NO-GO** a causa di una violazione conclamata di sicurezza o di legge, lo scavalco deve essere **strutturalmente interdetto dall'infrastruttura**.
+Se il verdetto del gate era **NO-GO** a causa di una violazione conclamata di sicurezza o di legge, la forzatura deve essere **strutturalmente interdetta dall'infrastruttura**.
 
 ---
 
@@ -20784,7 +20777,7 @@ Un componente per la serializzazione di messaggi push viene analizzato dal gate 
 
 ---
 
-#### Scenario 3: La Richiesta di Scavalco del Lead Developer
+#### Scenario 3: La Richiesta di Forzatura del Lead Developer
 Un team deve rilasciare un aggiornamento critico entro fine giornata. Il gate blocca la transizione emettendo `FAIL` su un claim di sicurezza perimetrale: il SAST ha identificato una concatenazione insicura di query SQL generata dall'LLM. Il Lead Developer, convinto che il parametro provenga solo da una sorgente interna fidata, compila una form di override nel tool di CI:
 
 ```yaml
@@ -20794,7 +20787,7 @@ SIGNATURE: "lead_dev_account_id"
 ```
 
 *Domande*:
-1. Il motore del gate deve accettare lo scavalco ed emettere l'azione `ADMIT`?
+1. Il motore del gate deve accettare la forzatura ed emettere l'azione `ADMIT`?
 2. Quali violazioni procedurali ed epistemiche si configurano in questo scenario?
 
 ---
@@ -20825,8 +20818,8 @@ SIGNATURE: "lead_dev_account_id"
 1. **Esito del Gate**: **RIFIUTO CATEGORICO DELLO SCAVALCO (BLOCCO IMMUTABILE)**.  
    *Spiegazione*: L'azione deve rimanere **BLOCK** (o **ESCALATE**).
 2. **Violazioni rilevate**:
-   - **Violazione sull'applicabilità dell'override**: Il protocollo vieta categoricamente lo scavalco su verdetti `FAIL` o `NO-GO` relativi a invarianti di sicurezza primaria (vulnerabilità SQL injection accertata empiricamente dallo strumento deterministico).
-   - **Separazione dei poteri / Autorità insufficiente**: Lo sviluppatore che ha partecipato alla produzione non può autorizzare lo scavalco sul proprio codice. L'autorità appartiene al responsabile della sicurezza o al delegato formale di governance (Step 3).
+   - **Violazione sull'applicabilità dell'override**: Il protocollo vieta categoricamente la forzatura su verdetti `FAIL` o `NO-GO` relativi a invarianti di sicurezza primaria (vulnerabilità SQL injection accertata empiricamente dallo strumento deterministico).
+   - **Separazione dei poteri / Autorità insufficiente**: Lo sviluppatore che ha partecipato alla produzione non può autorizzare la forzatura sul proprio codice. L'autorità appartiene al responsabile della sicurezza o al delegato formale di governance (Step 3).
    - **Assenza di contenimento e presunzione infondata**: L'affermazione che il parametro sia "trusted" è un'assunzione non verificata. Non è stata predisposta alcuna contromisura tecnica di isolamento architetturale.
 
 ---
@@ -20863,7 +20856,9 @@ Il modello dell'Evidence-Based Decision Gate rimane concettualmente invariato in
 La comprensione effettiva di questo Step non si misura con la capacità di ripetere definizioni a memoria, ma attraverso comportamenti e decisioni osservabili. Il lettore ha acquisito la padronanza dello Step 23 se è in grado di:
 
 1. **Riconoscere l'Insufficienza Epistemica della CI Tradizionale**: Spiegare chiaramente perché una serie di test verdi prodotti o assistiti dallo stesso LLM non costituisce evidenza sufficiente di correttezza, identificando la natura tautologica dell'oracolo correlato.
-2. **Applicare la Catena Epistemica del Gate**: Strutturare il processo decisionale secondo il flusso `EVIDENCE -> EVIDENCE ASSESSMENT -> ASSURANCE STATE -> DECISION GATE -> ADMIT / BLOCK / HOLD / ESCALATE`, rigettando il modello ingenuo basato su punteggi medi o percentuali di successo.
+2. **Applicare la Catena Epistemica del Gate**: Strutturare il processo decisionale secondo il flusso:  
+EVIDENCE → EVIDENCE ASSESSMENT → ASSURANCE STATE → DECISION GATE → ADMIT / BLOCK / HOLD / ESCALATE  
+rigettando il modello ingenuo basato su punteggi medi o percentuali di successo.
 3. **Trattare Correttamente lo Stato UNKNOWN**: Riconoscere l'assenza di evidenza o l'incompetenza di valutazione come uno stato informativo valido e vincolante (`UNKNOWN`), impedendo che la mancanza di prove venga interpretata come silenzio-assenso (`PASS`).
 4. **Applicare il Principio di Non-Compensazione**: Rifiutare qualsiasi tentativo di compensare la violazione o l'incertezza su una proprietà critica mediante il superamento di decine di controlli secondari.
 5. **Configurare Politiche di Gate Rigorose**: Scrivere o validare configurazioni di gate che specifichino per ciascun claim critico:
@@ -20871,7 +20866,7 @@ La comprensione effettiva di questo Step non si misura con la capacità di ripet
    - Soglia quantitativa di copertura;
    - Livello minimo di indipendenza dell'oracolo (`I(E) >= MinInd`).
 6. **Riconoscere e Rigettare gli Anti-Pattern**: Individuare immediatamente casi di *Green Board Fallacy*, *Gate Theater*, *Threshold Tampering* e *Echo Chamber Gate* all'interno di pipeline reali.
-7. **Governare il Protocollo di Override**: Rifiutare scavalchi manuali informali, autorizzando eccezioni operative solo in presenza delle cinque condizioni obbligatorie (autorita' formale, motivazione verbalizzata, confinamento del blast radius, iscrizione del debito nel Registro dei Rischi e piano di rollback).
+7. **Governare il Protocollo di Override**: Rifiutare forzature manuali informali, autorizzando eccezioni operative solo in presenza delle cinque condizioni obbligatorie (autorita' formale, motivazione verbalizzata, confinamento del blast radius, iscrizione del debito nel Registro dei Rischi e piano di rollback).
 
 ---
 
@@ -20940,8 +20935,8 @@ I punti fermi da ricordare sono:
    ```
    L'ammissione è consentita solo se l'assurance raggiunta soddisfa quella richiesta dal rischio, sotto il vincolo che tutti i criteri obbligatori siano individualmente rispettati (non-compensazione).
 4. **Il Valore di UNKNOWN**: L'assenza di conoscenza, l'incompletezza della prova o l'uso di un oracolo non qualificato determinano lo stato `UNKNOWN`, che agisce come blocco vincolante della transizione.
-5. **Limiti Rigidi per gli LLM**: Gli LLM possono aiutare a normalizzare i dati probatori e a redigere bozze di policy, ma non devono mai avere l'autorita' di formulare il verdetto, stimare l'indipendenza delle proprie generazioni o concedere scavalchi.
-6. **La Trasparenza dell'Override**: Uno scavalco manuale non trasforma l'incertezza in certezza; registra un atto di responsabilita' umana eccezionale, vincolato a mitigazioni operative e iscritto come debito nel Registro dei Rischi.
+5. **Limiti Rigidi per gli LLM**: Gli LLM possono aiutare a normalizzare i dati probatori e a redigere bozze di policy, ma non devono mai avere l'autorita' di formulare il verdetto, stimare l'indipendenza delle proprie generazioni o concedere forzature.
+6. **La Trasparenza dell'Override**: Una forzatura manuale non trasforma l'incertezza in certezza; registra un atto di responsabilita' umana eccezionale, vincolato a mitigazioni operative e iscritto come debito nel Registro dei Rischi.
 
 ---
 
@@ -20988,13 +20983,13 @@ Un sistema software non acquisisce legittimità operativa semplicemente perché 
 
 Con l'adozione diffusa dei Large Language Models, la revisione umana del codice attraversa una crisi metodologica senza precedenti. Nei flussi di lavoro tradizionali, il codice scritto male da un essere umano presentava spesso spie visibili di disordine: indentazione irregolare, convenzioni di naming disomogenee, blocchi inutilmente arzigogolati o errori elementari di sintassi. L'LLM, al contrario, produce codice dotato di una **fluidità superficiale ingannevole**: la sintassi è impeccabile, i commenti sono articolati e persuasivi, la struttura stilistica ricalca con precisione i pattern di design più diffusi.
 
-```text
-[CODICE UMANO DIFETTOSO (Spesso evidente)]       [CODICE LLM DIFETTOSO (Spesso ingannevole)]
-- Sintassi incerta                              - Sintassi impeccabile
-- Errori visibili a colpo d'occhio              - Estrema Plausibilità superficiale
-- Struttura disordinata                          - Struttura formalmente canonica
-- Allarme immediato nel revisore                - Induzione di fiducia acritica (Fluency Bias)
-```
+| CODICE UMANO DIFETTOSO | CODICE LLM DIFETTOSO |
+|---|---|
+| *Spesso evidente* | *Spesso ingannevole* |
+| Sintassi incerta | Sintassi impeccabile |
+| Errori visibili a colpo d'occhio | Estrema Plausibilità superficiale |
+| Struttura disordinata | Struttura formalmente canonica |
+| ***Allarme immediato nel revisore*** | ***Induzione di fiducia acritica*** (Fluency Bias) |
 
 In questo scenario, il revisore umano è costantemente esposto all'anti-pattern del **Rubber-Stamping** (inteso rigorosamente come *approvazione meramente formale / senza effettiva revisione*): di fronte a centinaia di righe di codice generate in pochi secondi da un LLM, accompagnate da una sintesi rassicurante e da una suite di test che passa al 100%, l'umano tende a scorrere rapidamente il testo, presumere che il modello "abbia fatto la cosa giusta" e apporre la propria firma.
 
@@ -21009,12 +21004,11 @@ L'obiettivo dello Step 24 è **sostituire la revisione estetica o fiduciaria con
 
 La revisione di software assistito da LLM esige una chiara **separazione dei poteri**. Non è ammissibile che l'individuo che ha guidato la generazione del codice tramite prompt sia l'unico responsabile della revisione e dell'approvazione formale dell'artefatto.
 
-```text
-[PROMPT OPERATOR]                 [EPISTEMIC REVIEWER]               [GOVERNANCE AUTHORITY]
-Formula le richieste all'LLM.     Verifica la validita' probatoria.  Accetta il rischio residuo.
-Guida la generazione locale.      Ispeziona assunzioni e limiti.     Autorizza la transizione di fase.
-NON PUO' auto-approvarsi.         Competente sulla proprieta'.       Dotato di autorita' formale.
-```
+| OPERATORE LLM | REVISORE | APPROVATORE FORMALE |
+|---|---|---|
+| Formula le richieste all'LLM | Verifica la validita' probatoria | Accetta il rischio residuo |
+| Guida la generazione locale | Ispeziona assunzioni e limiti | Autorizza la transizione di fase |
+| NON PUO' auto-approvarsi | Competente sulla proprietà | Dotato di autorita' formale |
 
 #### La Tripartizione delle Responsabilità
 
@@ -21026,13 +21020,13 @@ NON PUO' auto-approvarsi.         Competente sulla proprieta'.       Dotato di a
 
 L'utilizzatore di LLM si trova frequentemente in una condizione di asimmetria cognitiva:
 
-| IL GAP DI ISPEZIONE DELL'OPERATORE |
-| :--- |
-| L'operatore genera un modulo complesso che non avrebbe saputo progettare da solo. |
-| Chiede all'LLM: "Spiegami questo codice passo dopo passo". |
-| L'LLM produce una spiegazione fluida, logica e rassicurante. |
-| L'operatore legge la spiegazione, ne comprende il senso discorsivo e conclude: |
-| "Ora ho compreso il codice, quindi sono competente per approvarlo". |
+**IL GAP DI ISPEZIONE DELL'OPERATORE**
+
+- L'operatore genera un modulo complesso che non avrebbe saputo progettare da solo.
+- Chiede all'LLM: "Spiegami questo codice passo dopo passo".
+- L'LLM produce una spiegazione fluida, logica e rassicurante.
+- L'operatore legge la spiegazione, ne comprende il senso discorsivo e conclude:
+- "Ora ho compreso il codice, quindi sono competente per approvarlo".
 
 Questo ragionamento contiene un errore logico essenziale: **comprendere una spiegazione generata non equivale a possedere la competenza per verificare il codice spiegato**. L'LLM può spiegare con straordinaria coerenza linguistica una soluzione che contiene una race condition fatale, oppure che si fonda su assunzioni smentite dalla rete fisica o dal database. Se l'operatore non possiede la competenza tecnica indipendente per rilevare l'omissione senza l'ausilio del modello, **non possiede la competenza per approvare**.
 
@@ -21057,15 +21051,14 @@ Lo Step 24 costituisce il vertice della Parte II del manuale e presuppone il com
 
 L'approvazione formale non agisce direttamente sul codice grezzo, ma si inserisce al termine di una precisa catena di vaglio:
 
-```text
-[CATENA EPISTEMICA CENTRALE]
-EVIDENCE
-    -> EVIDENCE ASSESSMENT
-    -> DECISION GATE
-    -> HUMAN REVIEW
-    -> FORMAL DECISION
-    -> ACCOUNTABLE APPROVAL
-```
+*CATENA EPISTEMICA CENTRALE*
+
+EVIDENCE  
+ → EVIDENCE ASSESSMENT  
+ → DECISION GATE  
+ → HUMAN REVIEW  
+ → FORMAL DECISION  
+ → ACCOUNTABLE APPROVAL  
 
 1. **EVIDENCE**: Dati sperimentali, tracce di esecuzione, report deterministici di test e analisi statica.
 2. **EVIDENCE ASSESSMENT**: Verifica di validità, freschezza e indipendenza dell'oracolo.
@@ -21139,38 +21132,19 @@ Per neutralizzare la trappola della plausibilità, il revisore non deve iniziare
 
 Il metodo prescritto da questo manuale è l'**Ispezione Inversa Epistemica**:
 
-```text
-[FASE 1: ESAME DEGLI INVARIANTI E DELLE PROPRIETÀ CRITICHE]
-Il revisore parte dalla specifica (Step 6) e si pone la domanda:
-"Quali condizioni devono rimanere categoricamente vere affinché il componente non provochi danni?"
-
-                                   |
-                                   v
-
-[FASE 2: INTERROGAZIONE DELL'ORACLE EVIDENCE]
-Il revisore analizza i test dello Step 21 e le verifiche dello Step 23.
-Domanda guida: "Questi test hanno tentato attivamente di rompere l'invariante, 
-oppure ne hanno verificato solo il comportamento nominale favorevole (happy path)?"
-
-                                   |
-                                   v
-
-[FASE 3: CACCIA ALLE OMISSIONI (HUNTER MODE)]
-Solo a questo punto il revisore apre il codice sorgente, con un obiettivo specifico:
-cercare ciò che l'LLM HA DIMENTICATO di implementare.
-Domande di controllo:
-- "Dov'è il timeout sulla chiamata bloccante?"
-- "Come si comporta il puntatore se il payload in ingresso è vuoto?"
-- "Cosa accade se due thread eseguono questo blocco all'unisono?"
-- "Cosa succede se la transazione fallisce a metà percorso?"
-
-                                   |
-                                   v
-
-[FASE 4: DISPOSIZIONE DELLE DISCREPANZE RESIDUE]
-Il revisore analizza le discrepanze minori annotate nello Step 22 e valuta se le assunzioni 
-di tollerabilità reggano nell'ambiente operativo di destinazione.
-```
+1. **FASE 1: ESAME DEGLI INVARIANTI E DELLE PROPRIETÀ CRITICHE**  
+   Il revisore parte dalla specifica (Step 6) e si pone la domanda: "Quali condizioni devono rimanere categoricamente vere affinché il componente non provochi danni?"
+2. **FASE 2: INTERROGAZIONE DELL'ORACLE EVIDENCE**  
+   Il revisore analizza i test dello Step 21 e le verifiche dello Step 23. Domanda guida: "Questi test hanno tentato attivamente di rompere l'invariante, oppure ne hanno verificato solo il comportamento nominale favorevole (happy path)?"
+3. **FASE 3: CACCIA ALLE OMISSIONI (HUNTER MODE)**  
+   Solo a questo punto il revisore apre il codice sorgente, con un obiettivo specifico: cercare ciò che l'LLM HA DIMENTICATO di implementare.  
+   *Domande di controllo:*
+     * "Dov'è il timeout sulla chiamata bloccante?"
+     * "Come si comporta il puntatore se il payload in ingresso è vuoto?"
+     * "Cosa accade se due thread eseguono questo blocco all'unisono?"
+     * "Cosa succede se la transazione fallisce a metà percorso?"
+4. **FASE 4: DISPOSIZIONE DELLE DISCREPANZE RESIDUE**  
+   Il revisore analizza le discrepanze minori annotate nello Step 22 e valuta se le assunzioni di tollerabilità reggano nell'ambiente operativo di destinazione.
 
 > [!IMPORTANT]
 > ⚑ **Prontuario operativo di Ispezione Inversa a 4 linguaggi**  
@@ -21227,9 +21201,7 @@ APPROVAL     !=  PROOF
 
 Definiamo l'atto di approvazione come una funzione di decisione:
 
-```text
-Approval(H, A, D, Omega) -> { APPROVED, REJECTED, ESCALATED }
-```
+`Approval(H, A, D, Omega) -> { APPROVED, REJECTED, ESCALATED }`
 
 Dove:
 - `H` è il revisore umano;
@@ -21239,25 +21211,23 @@ Dove:
 
 L'esito `APPROVED` può essere emesso legittimamente se e solo se risultano simultaneamente verificate le seguenti condizioni:
 
-```text
 1. Condizione di Pre-requisito del Gate:
-   GateVerdict(D) in { PASS, PARTIAL (confinato) }
+   `GateVerdict(D) in { PASS, PARTIAL (confinato) }`
 
 2. Condizione di Competenza Specifica sulla Proprieta':
-   Competence(H, CriticalProperties(A)) >= ReqCompetence(Omega)
+   `Competence(H, CriticalProperties(A)) >= ReqCompetence(Omega)`
 
 3. Condizione di Indipendenza dei Ruoli:
-   Identity(H) != PromptAuthor(A)
+   `Identity(H) != PromptAuthor(A)`
 
 4. Condizione di Riserva Cognitiva (Tempo Minimo di Ispezione):
-   InspectionTime(H, A) >= MinTime(Complexity(A))
+   `InspectionTime(H, A) >= MinTime(Complexity(A))`
 
 5. Condizione di Trasparenza Epistemica:
-   UnknownCriticalProperties(H, A) == EMPTY_SET
+   `UnknownCriticalProperties(H, A) == EMPTY_SET`
 
 6. Condizione di Disposizione delle Discrepanze:
-   forall d in OpenDiscrepancies(D), FormallyDisposed(d, H) == TRUE
-```
+   `forall d in OpenDiscrepancies(D), FormallyDisposed(d, H) == TRUE`
 
 Se anche una sola condizione viene violata:
 - Se l'ispezione evidenzia difetti bloccanti o la violazione di invarianti: l'esito è **REJECTED**.
@@ -21285,18 +21255,18 @@ Se anche una sola condizione viene violata:
 L'approvazione umana non deve essere una notazione volatile (come un messaggio informale in chat), ma un elemento tracciabile e verificabile lungo l'intero ciclo di vita del componente.
 
 ```text
-[SPECIFICA E REQUISITI] ----------> Invarianti e Proprieta' Critiche (Step 6)
+[SPECIFICA E REQUISITI] ---> Invarianti e Proprieta' Critiche (Step 6)
                                                |
                                                v
-[EVIDENZE DEL GATE] --------------> Verdetto Step 23 (Hash dei log, PBT, SAST)
+[EVIDENZE DEL GATE] -------> Verdetto Step 23 (Hash dei log, PBT, SAST)
                                                |
                                                v
-[VERSIONE ESAMINATA] -------------> Commit Hash univoco dell'artefatto (SHA-256)
+[VERSIONE ESAMINATA] ------> Commit Hash univoco dell'artefatto (SHA-256)
                                                |
                                                v
-[ATTO DI APPROVAZIONE] -----------> Identita' del Revisore + Ruolo + Timestamp
-                                    + Discrepanze Formalmente Accettate
-                                    + Motivazione Decisionale Esplicita
+[ATTO DI APPROVAZIONE] ----> Identita' del Revisore + Ruolo + Timestamp
+                             + Discrepanze Formalmente Accettate
+                             + Motivazione Decisionale Esplicita
 ```
 
 La tracciabilità verificabile garantisce che:
@@ -21493,24 +21463,24 @@ L'errore cognitivo di ritenere che la capacità dell'LLM di spiegare esaustivame
 I meccanismi che alimentano la falsa sicurezza durante la revisione umana si articolano lungo tre vettori principali:
 
 ```text
-               [CODICE ASSISTITO DA LLM: ALTA FLUIDITÀ SINTATTICA]
-                                        |
-                   +--------------------+--------------------+
-                   |                                         |
-                   v                                         v
-         [ILLUSIONE ESTETICA]                      [DELEGA COGNITIVA]
-      Il codice appare pulito e                La pipeline automatica era verde
-      documentato come da manuale.             e l'LLM ha spiegato tutto bene.
-                   |                                         |
-                   +--------------------+--------------------+
-                                        |
-                                        v
-                       [ABBATTIMENTO DELLO SFORZO CRITICO]
-                       Si cessa di cercare le omissioni.
-                                        |
-                                        v
-                          [APPROVAZIONE MERAMENTE FORMALE]
-                                (Rubber-Stamping)
+       [CODICE ASSISTITO DA LLM: ALTA FLUIDITÀ SINTATTICA]
+                                |
+             +------------------+------------------+
+             |                                     |
+             v                                     v
+  [ILLUSIONE ESTETICA]                  [DELEGA COGNITIVA]
+Il codice appare pulito e            La pipeline automatica era verde
+documentato come da manuale.         e l'LLM ha spiegato tutto bene.
+             |                                     |
+             +------------------+------------------+
+                                |
+                                v
+               [ABBATTIMENTO DELLO SFORZO CRITICO]
+               Si cessa di cercare le omissioni.
+                                |
+                                v
+                  [APPROVAZIONE MERAMENTE FORMALE]
+                        (Rubber-Stamping)
 ```
 
 1. **L'Ipnotismo della Documentazione Coerente**: Gli LLM generano commenti descrittivi che spiegano *cosa il codice intende fare*, distogliendo l'attenzione da *cosa il codice fa effettivamente a runtime*. Il revisore legge il commento, ne approva l'intento e dà per scontato che l'istruzione sottostante ne sia la fedele realizzazione.
@@ -21682,21 +21652,24 @@ Il lettore ha assimilato gli obiettivi formativi di questo Step se dimostra di s
 Lo Step 24 chiude formalmente la **Parte II (Implementazione e Verifica)** e costituisce la porta d'accesso obbligata alla **Parte III (Esercizio Controllato)**:
 
 ```text
-[Step 22: Analisi Discrepanze] -> [Step 23: Decision Gates]
-                                          |
-                                          | Review Dossier (Gate PASS / PARTIAL)
-                                          v
-                              +-------------------------+
-                              | STEP 24: HUMAN REVIEW   |
-                              | & FORMAL APPROVAL       |
-                              +-------------------------+
-                                          |
-                                          | Atto di Approvazione Formale
-                                          v
-                              +-------------------------+
-                              | PARTE III: ESERCIZIO    |
-                              | Step 25: Staging/Canary |
-                              +-------------------------+
+[Step 22: Analisi Discrepanze]
+              |
+              v
+  [Step 23: Decision Gates]
+              |
+              | Review Dossier (Gate PASS / PARTIAL)
+              v
+  +-------------------------+
+  | STEP 24: HUMAN REVIEW   |
+  | & FORMAL APPROVAL       |
+  +-------------------------+
+              |
+              | Atto di Approvazione Formale
+              v
+  +-------------------------+
+  | PARTE III: ESERCIZIO    |
+  | Step 25: Staging/Canary |
+  +-------------------------+
 ```
 
 #### Relazioni a Monte (Cosa riceve questo Step)
@@ -22866,7 +22839,7 @@ La formulazione rigorosa del principio cardine per l'osservabilità nel manuale 
 
 | PRINCIPIO DELLE SONDE DI INVARIANTE |
 | :--- |
-| Un'invariante critica contribuisce all'assurance operativa solo nella misura in cui gli aspetti rilevanti del suo comportamento a runtime sono osservabili, la sonda è sufficientemente affidabile rispetto alla proprietà monitorata e le osservazioni raccolte possono essere interpretate secondo criteri espliciti. |
+| un invariante critica contribuisce all'assurance operativa solo nella misura in cui gli aspetti rilevanti del suo comportamento a runtime sono osservabili, la sonda è sufficientemente affidabile rispetto alla proprietà monitorata e le osservazioni raccolte possono essere interpretate secondo criteri espliciti. |
 
 Questo principio impone di **rendere osservabili, quando tecnicamente e operativamente possibile, gli aspetti runtime rilevanti degli invarianti critici**. Non si tratta di monitorare in modo continuo ogni singola variabile di stato (approccio impraticabile che distruggerebbe le prestazioni), ma di garantire che le proprietà non negoziabili emettano segnali deterministici di conformità.
 
@@ -23636,7 +23609,7 @@ Nel modello di assurance di questo manuale vigono le seguenti regole di non-dele
 
 | LIMITI DI NON-DELEGA NELL'OSSERVABILITÀ |
 | :--- |
-| **1.** Nessun LLM deve fungere da unico oracolo di rilevamento a runtime per stabilire se una transazione attiva violi un'invariante critica. (Il rilevamento a runtime esige verifiche deterministiche a latenza prevedibile).<br />**2.** Nessun LLM deve possedere l'autorita' di sopprimere o silenziare avvisi telemetrici classificandoli autonomamente come 'falsi allarmi'.<br />**3.** La progettazione delle sonde semantiche può essere assistita da un LLM, ma la sonda risultante deve essere verificata deterministicamente da un umano.<br />**4.** L'accordo tra due LLM sulle cause di un'anomalia telemetrica costituisce un segnale diagnostico esplorativo, non una prova causale accertata. |
+| **1.** Nessun LLM deve fungere da unico oracolo di rilevamento a runtime per stabilire se una transazione attiva violi un invariante critica. (Il rilevamento a runtime esige verifiche deterministiche a latenza prevedibile).<br />**2.** Nessun LLM deve possedere l'autorita' di sopprimere o silenziare avvisi telemetrici classificandoli autonomamente come 'falsi allarmi'.<br />**3.** La progettazione delle sonde semantiche può essere assistita da un LLM, ma la sonda risultante deve essere verificata deterministicamente da un umano.<br />**4.** L'accordo tra due LLM sulle cause di un'anomalia telemetrica costituisce un segnale diagnostico esplorativo, non una prova causale accertata. |
 
 ---
 
@@ -24542,11 +24515,11 @@ Quando un componente infrastrutturale centrale (ad esempio lo storage condiviso 
 - L'operatore viene sommerso da una raffica di notifiche che impedisce di individuare l'origine dell'evento.
 - **Risoluzione di Assurance**: La configurazione deve contenere **regole formali di inibizione gerarchica**. Quando l'allarme di primo livello `DatabaseClusterDown` è attivo, il motore deve sopprimere automaticamente le notifiche derivate dai microservizi dipendenti, lasciando attivo solo l'allarme radice e indirizzando l'operatore sul runbook corretto.
 
-#### 17.2 Guasto dell'infrastruttura di telemetria e Dead Man's Snitch
+#### 17.2 Guasto dell'infrastruttura di telemetria e Dead Man's Switch
 Cosa accade se il server di monitoraggio o il demone di alerting crolla o perde la connettività?
 - Nessun allarme suonerà mai.
 - Il cruscotto mostrerà un ingannevole stato di calma.
-- **Risoluzione di Assurance**: Implementazione di un **meccanismo a rilascio continuo (*Dead Man's Snitch / Heartbeat*)**. Il motore di monitoraggio deve inviare ogni minuto un segnale crittografato a un servizio terzo completamente disaccoppiato. Se il terzo cessa di ricevere il battito per oltre 2 minuti, invia una notifica di massima priorità: *"Il sistema di osservabilità è muto o disconnesso"*.
+- **Risoluzione di Assurance**: Implementazione di un **meccanismo a rilascio continuo (*Dead Man's Switch / Heartbeat*)**. Il motore di monitoraggio deve inviare ogni minuto un segnale crittografato a un servizio terzo completamente disaccoppiato. Se il terzo cessa di ricevere il battito per oltre 2 minuti, invia una notifica di massima priorità: *"Il sistema di osservabilità è muto o disconnesso"*.
 
 #### 17.3 Perdita del canale di notifica ed escalation senza destinatario
 - Se il provider di invio SMS o l'integrazione chat subisce un disservizio, l'allarme non raggiunge l'operatore reperibile.
@@ -27082,7 +27055,7 @@ Assurance Case                 L'argomentazione logica strutturata che       For
 **Control / Mitigation — Controllo o Mitigazione**: qualsiasi meccanismo tecnico, architetturale o procedurale (es. asserzione di invariante, circuit breaker, sandboxing, test di mutazione) introdotto per ridurre la probabilità di accadimento o contenere il danno di un pericolo.
 **Residual Risk — Rischio Residuo**: la porzione di rischio che permane nel sistema dopo che tutti i controlli noti sono stati implementati e la cui efficacia è stata verificata mediante evidenze.
 **Risk Acceptance — Accettazione del Rischio**: la decisione formale ed esplicita con cui l'autorità designata (STEP 3) delibera che il rischio residuo è conforme alla tolleranza del sistema, assumendosi la responsabilità delle conseguenze operative.
-**Failure Mode — Modalità di Guasto**: il meccanismo logico o fisico specifico tramite cui un'invariante viene violata (es. corruzione dello stack asincrono, deadlock per mancato ordinamento delle risorse, esaurimento dei descrittori di file).
+**Failure Mode — Modalità di Guasto**: il meccanismo logico o fisico specifico tramite cui un invariante viene violata (es. corruzione dello stack asincrono, deadlock per mancato ordinamento delle risorse, esaurimento dei descrittori di file).
 
 ---
 
@@ -39075,7 +39048,7 @@ Un programma in esecuzione è costituito da istruzioni macchina caricate nella m
 
 Per interagire con il mondo esterno (leggere o scrivere file su disco, trasmettere pacchetti di rete, avviare processi concorrenti, interrogare timer di precisione), il programma deve richiedere l'intervento dell'arbitro del sistema: il **Kernel del sistema operativo**. Questa richiesta formale prende il nome di **chiamata di sistema (*System Call* o *syscall*)**.
 
-Una sandbox (*ambiente di confino*) non è un blocco monolitico impenetrabile; è una composizione di controlli, filtri e meccanismi di isolamento disposti lungo i canali di interazione tra l'applicazione e le risorse fisiche o logiche dell'elaboratore.
+Una sandbox (*Ambiente di Confinamento*) non è un blocco monolitico impenetrabile; è una composizione di controlli, filtri e meccanismi di isolamento disposti lungo i canali di interazione tra l'applicazione e le risorse fisiche o logiche dell'elaboratore.
 
 Per analizzare e progettare una sandbox in modo rigoroso, adottiamo un **modello a cinque assi operativi**. Questi assi non sono compartimenti stagni e indipendenti; sono **dimensioni analitiche interdipendenti** che si sovrappongono e si condizionano reciprocamente.
 
@@ -39113,7 +39086,7 @@ Governa la quantità massima di risorse computazionali fisiche che il processo o
 - *Attenzione metodologica*: I cgroups sono meccanismi di misurazione e regolazione volumetrica; non impediscono l'accesso a dati riservati né proteggono l'integrità logica dei file.
 
 #### Asse 3: Filtro e Intercettazione delle Syscall (Superficie di chiamata)
-Governa quali chiamate di sistema il processo sia autorizzato a richiedere al kernel host. Il kernel Linux espone centinaia di chiamate di sistema (il cui numero esatto e la cui disponibilità variano in base all'architettura hardware e alla versione del kernel). La maggior parte degli algoritmi e dei runtime applicativi necessita unicamente di una frazione ridotta di queste (chiamate di base per I/O come `read`, `write`, sincronizzazione come `futex`, terminazione come `exit_group`). Chiamate specialistiche o storiche (come `ptrace`, `bpf`, `kexec_load`, `pivot_root`, `io_uring`) espongono codice interno del kernel che può contenere vulnerabilità sfruttabili per uscire dall'ambiente di confino.
+Governa quali chiamate di sistema il processo sia autorizzato a richiedere al kernel host. Il kernel Linux espone centinaia di chiamate di sistema (il cui numero esatto e la cui disponibilità variano in base all'architettura hardware e alla versione del kernel). La maggior parte degli algoritmi e dei runtime applicativi necessita unicamente di una frazione ridotta di queste (chiamate di base per I/O come `read`, `write`, sincronizzazione come `futex`, terminazione come `exit_group`). Chiamate specialistiche o storiche (come `ptrace`, `bpf`, `kexec_load`, `pivot_root`, `io_uring`) espongono codice interno del kernel che può contenere vulnerabilità sfruttabili per uscire dall'Ambiente di Confinamento.
 - *Meccanismi principali*: **`seccomp-bpf`** (Secure Computing Mode combinato con Berkeley Packet Filter) per intercettare e filtrare le syscall prima della loro esecuzione nel kernel, notificando errori (`SECCOMP_RET_ERRNO`), terminando il processo (`SECCOMP_RET_KILL_PROCESS`) o delegando la decisione a un supervisore esterno in user space (`SECCOMP_RET_USER_NOTIF`).
 
 #### Asse 4: Connettività e Isolamento di Rete (Traffico di trasporto)
@@ -41010,7 +40983,7 @@ La formula
 
 si legge: «per ogni `x`, vale `P(x)`».
 
-È vera se `P(x)` è vera per tutti gli elementi del dominio. Nel contesto del software, esprime tipicamente un requisito globale o un'invariante che ogni input, dato o stato deve soddisfare:
+È vera se `P(x)` è vera per tutti gli elementi del dominio. Nel contesto del software, esprime tipicamente un requisito globale o un invariante che ogni input, dato o stato deve soddisfare:
 `forall req: (IsUntrusted(req) -> HasValidSignature(req))`
 
 #### 5.2 Quantificatore esistenziale
@@ -42110,7 +42083,7 @@ Il fondamento teorico ed empirico della verifica limitata (*bounded verification
 > *"Most bugs have small counterexamples"*  
 > (La maggior parte dei difetti ammette controesempi di piccole dimensioni).
 
-In termini operativi per l'ingegnere di assurance, questa ipotesi implica che se un'invariante o una proprietà di business è fallata, la violazione si manifesta quasi sempre combinando un numero ridotto di entità (tipicamente tra 3 e 5 atomi) in configurazioni limite o asimmetriche.
+In termini operativi per l'ingegnere di assurance, questa ipotesi implica che se un invariante o una proprietà di business è fallata, la violazione si manifesta quasi sempre combinando un numero ridotto di entità (tipicamente tra 3 e 5 atomi) in configurazioni limite o asimmetriche.
 
 I difetti logici del software non richiedono un milione di record per manifestarsi: richiedono **combinazioni sfavorevoli di relazioni** (es. due nodi in ciclo, un utente con doppio ruolo incompatibile, un puntatore ricorsivo, una transazione autorizzata a metà). Esplorare in modo esaustivo tutte le combinazioni fino a uno scope pari a 4 o 5 garantisce un livello di confidenza straordinariamente elevato, molto superiore al testing casuale.
 
@@ -44669,7 +44642,7 @@ Per la mappa di tutte le occorrenze, vedere: [▤ INDICE ANALITICO](#indice-anal
 - [Tassonomia (Taxonomy)](#tassonomia-taxonomy)
 - [Tautological Oracle / Tautological Test](#tautological-oracle--tautological-test)
 - [Telemetry (Telemetria di Sistema)](#telemetry-telemetria-di-sistema)
-- [Terna di Hoare (Hoare Triple)](#terna-di-hoare-hoare-triple)
+- [Tripla di Hoare (Hoare Triple)](#terna-di-hoare-hoare-triple)
 - [Thread (Flusso di esecuzione concorrente)](#thread-flusso-di-esecuzione-concorrente)
 - [Threat (Minaccia)](#threat-minaccia)
 - [Threat Modeling (Modellazione delle Minacce)](#threat-modeling-modellazione-delle-minacce)
@@ -45173,7 +45146,7 @@ Per la mappa di tutte le occorrenze, vedere: [▤ INDICE ANALITICO](#indice-anal
 #### Dead Man's Switch / Heartbeat Monitoring
 **Categoria:** Termine tecnico d'uso professionale consolidato  
 **Definizione:** Meccanismo di sicurezza a rilascio continuo in cui un sottosistema o sonda invia segnali periodici (heartbeat) a un supervisore indipendente; l'interruzione del segnale oltre una soglia temporale attiva allarmi critici per indisponibilità silente del sistema di osservabilità.  
-*<u>Approfondimento nel manuale</u>: vedi Capitolo 27 (Alerting & Runbooks), Sezione 17.2 (nel testo citato come Dead Man's Snitch / Heartbeat).*
+*<u>Approfondimento nel manuale</u>: vedi Capitolo 27 (Alerting & Runbooks), Sezione 17.2 (nel testo citato come Dead Man's Switch / Heartbeat).*
 
 #### Decision Gate (Gate Decisionale Basato sull'Evidenza)
 **Categoria:** Modello concettuale didattico formalizzato dal manuale  
@@ -46063,7 +46036,7 @@ Per la mappa di tutte le occorrenze, vedere: [▤ INDICE ANALITICO](#indice-anal
 
 #### Sandbox
 **Categoria:** Termine tecnico di cybersecurity consolidato  
-**Definizione:** Ambiente di confino e isolamento che limita l'autorità operativa di un processo non fidato sul sistema operativo host, intercettando chiamate di sistema, isolando la rete e contingentando le risorse tramite meccanismi kernel o hardware.  
+**Definizione:** Ambiente di Confinamento e isolamento che limita l'autorità operativa di un processo non fidato sul sistema operativo host, intercettando chiamate di sistema, isolando la rete e contingentando le risorse tramite meccanismi kernel o hardware.  
 *<u>Approfondimento nel manuale</u>: vedi Capitolo 14 (Containment & Least Authority), Sezione 4 e Sezione 8, e [▣ Progettazione di Sandbox ed Esecuzione Isolata](#appendice-sandbox).*
 
 #### SAST (Static Application Security Testing)
@@ -46257,7 +46230,7 @@ Per la mappa di tutte le occorrenze, vedere: [▤ INDICE ANALITICO](#indice-anal
 **Definizione:** Insieme dei dati grezzi emessi a runtime dal software (metriche, eventi, log strutturati, tracce distribuite) per consentire l'osservabilità e la diagnosi dello stato interno dei processi.  
 *<u>Approfondimento nel manuale</u>: vedi Capitolo 26 (Observability), Sezione 4.2 e Sezione 8.1.*
 
-#### Terna di Hoare (Hoare Triple)
+#### Tripla di Hoare (Hoare Triple)
 **Categoria:** Modello logico-matematico formale consolidato  
 **Definizione:** Costrutto fondativo della logica assiomatica dei programmi espresso nella forma `{ P } C { Q }`, dove P è la precondizione, C è il comando e Q è la postcondizione garantita al termine, costituente la base per il Design by Contract.  
 *<u>Approfondimento nel manuale</u>: vedi Capitolo 4 (Specification, Sez. 2.2), Capitolo 6 (Sez. 5.4) e Capitolo 13 (Implementation Design, Sez. 8.1).*
@@ -46423,6 +46396,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 
 ### [↑ A](#indice-analitico)
 
+#### 3-Strike Rule (Soglia di abbandono del codice candidato)
+- vedi: Regola del 3-Strike (3-Strike Rule)
+
 #### Accoppiamento (Coupling)
 - [Cap. 13 - Sez. 5](#step-13-implementation-design)
 - [Cap. 31 - Sez. 5](#step-31-change-impact)
@@ -46439,9 +46415,11 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 1 - Sez. 3.2](#step-1-problem-definition)
 - [Cap. 4 - Sez. 5.2](#step-4-specification-costruzione)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
-  - adeguatezza vs correttezza: [Cap. 1 - Sez. 3.2](#step-1-problem-definition)
-  - [Cap. 4 - Sez. 6.3](#step-4-specification-costruzione)
+  - adeguatezza vs correttezza: [Cap. 1 - Sez. 3.2](#step-1-problem-definition), [Cap. 4 - Sez. 6.3](#step-4-specification-costruzione)
   - teorema di adeguatezza della specifica: [Cap. 4 - Sez. 5.2](#step-4-specification-costruzione)
+
+#### ADMIT (Azione di transizione del Decision Gate)
+- [Cap. 23 - Sez. 4.1](#step-23-evidence-decision), [Sez. 5.4](#step-23-evidence-decision), [Sez. 9.2](#step-23-evidence-decision)
 
 #### Adversarial Testing (Test avversariali)
 - [Cap. 18 - Sez. 1](#step-18-property-based), [Sez. 5.3](#step-18-property-based)
@@ -46462,11 +46440,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 7 - Sez. 14.1](#step-7-traceability-evidence)
 - [Cap. 9 - Sez. 14.1](#step-9-specification-validity)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
-  - Attacchi a toolchain e confused deputy: [Cap. 19 - Sez. 5.2](#step-19-threat-modeling)
-  - [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.6](#appendice-prompt-eng)
-  - Confinamento e allowlist comandi: [Cap. 15 - Sez. 8.1](#step-15-llm-assisted)
-  - [Appendice «Cookbook di Assurance» - Sez. 2.4](#appendice-cookbook)
-- Agenti ad alta velocità e Human-in-Command: [Cap. 3 - Sez. 16.1](#step-3-authority-responsibility)
+  - agenti ad alta velocità e Human-in-Command: [Cap. 3 - Sez. 16.1](#step-3-authority-responsibility)
+  - attacchi a toolchain e confused deputy: [Cap. 19 - Sez. 5.2](#step-19-threat-modeling), [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 8.6](#appendice-prompt-eng)
+  - confinamento e allowlist comandi: [Cap. 15 - Sez. 8.1](#step-15-llm-assisted), [Appendice «Cookbook di Assurance» - Sez. 2.4](#appendice-cookbook)
 
 #### AI Probabilistica e Reti Bayesiane
 - [Premessa «Quadro Didattico» - Sez. 2.2](#quadro-didattico), [Sez. 2.5](#quadro-didattico)
@@ -46544,8 +46520,7 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
   - *Alert Carpet Bombing*: [Cap. 27 - Sez. 11](#step-27-alerting-runbooks)
   - *Alert Starvation by Omission*: [Cap. 27 - Sez. 11](#step-27-alerting-runbooks)
-  - *Assumption Mocking*: [Cap. 12 - Sez. 12.1](#step-12-assumption-verification)
-  - [Cap. 16 - Sez. 10.1](#step-16-automated-testing)
+  - *Assumption Mocking*: [Cap. 12 - Sez. 12.1](#step-12-assumption-verification), [Cap. 16 - Sez. 10.1](#step-16-automated-testing)
   - *Authority Inversion*: [Cap. 3 - Sez. 4](#step-3-authority-responsibility), [Sez. 9.3](#step-3-authority-responsibility)
   - *Authority Mismatch*: [Cap. 24 - Sez. 11.3](#step-24-human-review)
   - *Blame Shifting*: [Cap. 24 - Sez. 11.4](#step-24-human-review)
@@ -46564,8 +46539,7 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
   - *Flag Debt Explosion*: [Cap. 25 - Sez. 11.3](#step-25-staging-canary)
   - *Gate Theater*: [Cap. 23 - Sez. 11.2](#step-23-evidence-decision)
   - *Ghost Code Acceptance*: [Cap. 15 - Sez. 11](#step-15-llm-assisted)
-  - *Green Board Fallacy*: [Cap. 23 - Sez. 11.1](#step-23-evidence-decision)
-  - [Cap. 27 - Sez. 12.2](#step-27-alerting-runbooks)
+  - *Green Board Fallacy*: [Cap. 23 - Sez. 11.1](#step-23-evidence-decision), [Cap. 27 - Sez. 12.2](#step-27-alerting-runbooks)
   - *Lethal Schema Drift*: [Cap. 25 - Sez. 11.4](#step-25-staging-canary)
   - *LGTM Syndrome*: [Cap. 24 - Sez. 11.1](#step-24-human-review)
   - *LLM Patch-and-Pray*: [Cap. 22 - Sez. 1](#step-22-discrepancy-analysis), [Sez. 5.4](#step-22-discrepancy-analysis), [Sez. 10](#step-22-discrepancy-analysis)
@@ -46578,9 +46552,7 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
   - *Premature Solutioning*: [Cap. 1 - Sez. 3.1](#step-1-problem-definition), [Sez. 4](#step-1-problem-definition), [Sez. 9.1](#step-1-problem-definition)
   - *Prompt Amnesia*: [Cap. 30 - Sez. 11](#step-30-risk-register)
   - *Prompt CIA Amnesia*: [Cap. 31 - Sez. 11](#step-31-change-impact)
-  - *Rubber-Stamping*: [Cap. 3 - Sez. 4](#step-3-authority-responsibility), [Sez. 8.2](#step-3-authority-responsibility)
-  - [Cap. 8 - Sez. 3.3](#step-8-competence-gaps)
-  - [Cap. 24 - Sez. 1](#step-24-human-review)
+  - *Rubber-Stamping*: [Cap. 3 - Sez. 4](#step-3-authority-responsibility), [Sez. 8.2](#step-3-authority-responsibility), [Cap. 8 - Sez. 3.3](#step-8-competence-gaps), [Cap. 24 - Sez. 1](#step-24-human-review)
   - *Self-Masking Instrumentation*: [Cap. 26 - Sez. 11.2](#step-26-observability)
   - *Silent Canary*: [Cap. 25 - Sez. 10.1](#step-25-staging-canary)
   - *Spec-Fitting*: [Cap. 22 - Sez. 10](#step-22-discrepancy-analysis)
@@ -46616,10 +46588,7 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 5 - Sez. 4](#step-5-assumptions-unknowns), [Sez. 6.5](#step-5-assumptions-unknowns)
 - [Cap. 6 - Sez. 6](#step-6-critical-properties)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
-  - asserzione vs evidenza: [Cap. 3 - Sez. 6.4](#step-3-authority-responsibility)
-  - [Cap. 5 - Sez. 6.5](#step-5-assumptions-unknowns)
-  - [Cap. 6 - Sez. 6](#step-6-critical-properties)
-  - [Cap. 10 - Sez. 6.9](#step-10-assurance-level)
+  - asserzione vs evidenza: [Cap. 3 - Sez. 6.4](#step-3-authority-responsibility), [Cap. 5 - Sez. 6.5](#step-5-assumptions-unknowns), [Cap. 6 - Sez. 6](#step-6-critical-properties), [Cap. 10 - Sez. 6.9](#step-10-assurance-level)
 
 #### Assume Breach
 - [Cap. 19 - Sez. 5.3](#step-19-threat-modeling)
@@ -46632,20 +46601,14 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 5 - Sez. 3.1](#step-5-assumptions-unknowns), [Sez. 4](#step-5-assumptions-unknowns)
 - [Cap. 12 - Sez. 3.1](#step-12-assumption-verification)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
-  - assunzioni ambientali e di dominio: [Cap. 1 - Sez. 2.2](#step-1-problem-definition), [Sez. 4](#step-1-problem-definition)
-  - [Cap. 5 - Sez. 7.1](#step-5-assumptions-unknowns)
+  - assunzioni ambientali e di dominio: [Cap. 1 - Sez. 2.2](#step-1-problem-definition), [Sez. 4](#step-1-problem-definition), [Cap. 5 - Sez. 7.1](#step-5-assumptions-unknowns)
   - assunzioni nelle precondizioni: [Cap. 4 - Sez. 6.8](#step-4-specification-costruzione), [Sez. 9.3](#step-4-specification-costruzione)
-  - assunzioni silenti (*Silent Assumptions*): [Cap. 1 - Sez. 9.4](#step-1-problem-definition)
-  - [Cap. 5 - Sez. 4](#step-5-assumptions-unknowns), [Sez. 8](#step-5-assumptions-unknowns)
-  - assunzione vs fatto (*Fact*): [Cap. 1 - Sez. 6.2](#step-1-problem-definition)
-  - [Cap. 2 - Sez. 6.3](#step-2-risk-classification)
-  - [Cap. 5 - Sez. 6.1](#step-5-assumptions-unknowns)
+  - assunzioni silenti (*Silent Assumptions*): [Cap. 1 - Sez. 9.4](#step-1-problem-definition), [Cap. 5 - Sez. 4](#step-5-assumptions-unknowns), [Sez. 8](#step-5-assumptions-unknowns)
+  - assunzione vs fatto (*Fact*): [Cap. 1 - Sez. 6.2](#step-1-problem-definition), [Cap. 2 - Sez. 6.3](#step-2-risk-classification), [Cap. 5 - Sez. 6.1](#step-5-assumptions-unknowns)
   - assunzione vs requisito (*Requirement*): [Cap. 12 - Sez. 6.5](#step-12-assumption-verification)
   - condizioni sentinella di invalidazione: [Cap. 1 - Sez. 5.1](#step-1-problem-definition), [Sez. 13.2](#step-1-problem-definition)
-  - deriva delle assunzioni (*Assumption Drift*): [Cap. 5 - Sez. 15.2](#step-5-assumptions-unknowns)
-  - [Cap. 12 - Sez. 4](#step-12-assumption-verification), [Sez. 16](#step-12-assumption-verification)
-  - tassonomia delle assunzioni negli LLM: [Cap. 5 - Sez. 7](#step-5-assumptions-unknowns)
-  - [Cap. 12 - Sez. 8](#step-12-assumption-verification)
+  - deriva delle assunzioni (*Assumption Drift*): [Cap. 5 - Sez. 15.2](#step-5-assumptions-unknowns), [Cap. 12 - Sez. 4](#step-12-assumption-verification), [Sez. 16](#step-12-assumption-verification)
+  - tassonomia delle assunzioni negli LLM: [Cap. 5 - Sez. 7](#step-5-assumptions-unknowns), [Cap. 12 - Sez. 8](#step-12-assumption-verification)
   - trattamento delle assunzioni (Verify, Eliminate, Contain/Accept): [Cap. 12 - Sez. 9](#step-12-assumption-verification)
 
 #### Assurance
@@ -46678,14 +46641,10 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 10 - Sez. 1](#step-10-assurance-level), [Sez. 3.1](#step-10-assurance-level), [Sez. 5.2](#step-10-assurance-level)
 - [Appendice «Cookbook di Assurance» - Sez. 7.1](#appendice-cookbook)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
-  - AL-0 (Triviale / Sperimentale): [Cap. 2 - Sez. 5.2](#step-2-risk-classification)
-  - [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
-  - AL-1 (Basso Impatto / Standard): [Cap. 2 - Sez. 5.2](#step-2-risk-classification)
-  - [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
-  - AL-2 (Business-Critical / Rischio Elevato): [Cap. 2 - Sez. 5.2](#step-2-risk-classification)
-  - [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
-  - AL-3 (Safety-Critical / Mission-Critical): [Cap. 2 - Sez. 5.2](#step-2-risk-classification)
-  - [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
+  - AL-0 (Triviale / Sperimentale): [Cap. 2 - Sez. 5.2](#step-2-risk-classification), [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
+  - AL-1 (Basso Impatto / Standard): [Cap. 2 - Sez. 5.2](#step-2-risk-classification), [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
+  - AL-2 (Business-Critical / Rischio Elevato): [Cap. 2 - Sez. 5.2](#step-2-risk-classification), [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
+  - AL-3 (Safety-Critical / Mission-Critical): [Cap. 2 - Sez. 5.2](#step-2-risk-classification), [Cap. 10 - Sez. 5.2](#step-10-assurance-level), [Sez. 7.4](#step-10-assurance-level)
   - formula dell'Indice di Rischio Sintetico (`IR`): [Cap. 10 - Sez. 7.2](#step-10-assurance-level)
   - regola di override (*Safety-First*): [Cap. 10 - Sez. 7.4](#step-10-assurance-level)
   - vettore di rischio `(S, E, A, R, D, C, gamma)`: [Cap. 10 - Sez. 7.1](#step-10-assurance-level)
@@ -46743,6 +46702,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 
 ### [↑ B](#indice-analitico)
 
+#### Backfill (Riconciliazione asincrona dati storici)
+- [Cap. 28 - Sez. 9.2](#step-28-rollback-fallback)
+
 #### Backward Traceability
 - [Cap. 7 - Sez. 3.2](#step-7-traceability-evidence), [Sez. 4](#step-7-traceability-evidence)
 - [Cap. 15 - Sez. 15](#step-15-llm-assisted)
@@ -46799,6 +46761,13 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Appendice «Valutazione della Diversità tra Modelli» - Sez. 6](#appendice-diversita-llm)
 - [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 4 (Pattern P3)](#appendice-prompt-eng), [Sez. 7 (Template 4)](#appendice-prompt-eng)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### BLOCK (Azione di arresto del Decision Gate)
+- [Cap. 23 - Sez. 4.1](#step-23-evidence-decision), [Sez. 5.4](#step-23-evidence-decision), [Sez. 9.2](#step-23-evidence-decision)
+
+#### BOLA / IDOR (Broken Object Level Authorization)
+- [Cap. 24 - Sez. 19](#step-24-human-review)
+- [Cap. 30 - Sez. 13](#step-30-risk-register)
 
 #### Bounded Verification
 - [Cap. 9 - Sez. 17](#step-9-specification-validity)
@@ -46917,8 +46886,7 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Appendice «Cookbook di Assurance» - Sez. 2.2](#appendice-cookbook)
 
 #### Codice fantasma (Ghost Code)
-- [Cap. 15 - Sez. 4](#step-15-llm-assisted), [Sez. 7.2](#step-15-llm-assisted), [Sez. 15](#step-15-llm-assisted)
-- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- vedi: Ghost Code
 
 #### Codice orfano (Orphan Code)
 - [Cap. 7 - Sez. 3.3](#step-7-traceability-evidence), [Sez. 4](#step-7-traceability-evidence), [Sez. 5.2](#step-7-traceability-evidence), [Sez. 15.2](#step-7-traceability-evidence)
@@ -47030,15 +46998,8 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 13 - Sez. 7](#step-13-implementation-design)
 - [Cap. 15 - Sez. 6](#step-15-llm-assisted)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
-  - correttezza condizionale: [Cap. 0 - Sez. 2](#guida-ai-5-concetti)
-  - [Cap. 12 - Sez. 3.2](#step-12-assumption-verification), [Sez. 4](#step-12-assumption-verification), [Sez. 7](#step-12-assumption-verification)
-  - correttezza vs plausibilità: [Cap. 0 - Sez. 5](#guida-ai-5-concetti)
-  - [Cap. 1 - Sez. 6.4](#step-1-problem-definition)
-  - [Cap. 4 - Sez. 6.5](#step-4-specification-costruzione)
-  - [Cap. 6 - Sez. 6](#step-6-critical-properties)
-  - [Cap. 10 - Sez. 6.8](#step-10-assurance-level)
-  - [Cap. 13 - Sez. 7](#step-13-implementation-design)
-  - [Cap. 15 - Sez. 6](#step-15-llm-assisted)
+  - correttezza condizionale: [Cap. 0 - Sez. 2](#guida-ai-5-concetti), [Cap. 12 - Sez. 3.2](#step-12-assumption-verification), [Sez. 4](#step-12-assumption-verification), [Sez. 7](#step-12-assumption-verification)
+  - correttezza vs plausibilità: [Cap. 0 - Sez. 5](#guida-ai-5-concetti), [Cap. 1 - Sez. 6.4](#step-1-problem-definition), [Cap. 4 - Sez. 6.5](#step-4-specification-costruzione), [Cap. 6 - Sez. 6](#step-6-critical-properties), [Cap. 10 - Sez. 6.8](#step-10-assurance-level), [Cap. 13 - Sez. 7](#step-13-implementation-design), [Cap. 15 - Sez. 6](#step-15-llm-assisted)
 
 #### Coverage (Copertura dei test)
 - [Cap. 16 - Sez. 3](#step-16-automated-testing), [Sez. 5.3](#step-16-automated-testing)
@@ -47113,16 +47074,20 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 #### Data Flow Graph (DFG)
 - [Cap. 17 - Sez. 3](#step-17-static-analysis), [Sez. 6.1](#step-17-static-analysis)
 
+#### Dead Letter Queue (DLQ — Coda dei messaggi scartati)
+- [Cap. 27 - Sez. 21](#step-27-alerting-runbooks)
+- [Cap. 28 - Sez. 21](#step-28-rollback-fallback)
+
+#### Dead Man's Switch / Heartbeat Monitoring
+- [Cap. 27 - Sez. 17.2](#step-27-alerting-runbooks)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
 #### Deadlock
 - [Cap. 6 - Sez. 3.4](#step-6-critical-properties)
 - [Cap. 10 - Sez. 9](#step-10-assurance-level)
 - [Cap. 22 - Sez. 16](#step-22-discrepancy-analysis)
 - [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 4](#appendice-alloy)
-
-#### Dead Man's Snitch / Heartbeat Monitoring
-- [Cap. 27 - Sez. 17.2](#step-27-alerting-runbooks)
-- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
-- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
 
 #### Debito cognitivo (Cognitive Debt)
 - [Cap. 32 - Sez. 5](#step-32-periodic-review), [Sez. 14](#step-32-periodic-review)
@@ -47150,6 +47115,10 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
 
+#### Defensive Clamping (Tetto massimo di salvaguardia numerica)
+- [Cap. 2 - Sez. 18](#step-2-risk-classification)
+- [Cap. 4 - Sez. 16](#step-4-specification-costruzione)
+
 #### Deno
 - [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os), [Sez. 5.1](#appendice-os)
   - modello permessi (`--allow-read`, `--allow-net`): [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os)
@@ -47165,6 +47134,7 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 13 - Sez. 4.3](#step-13-implementation-design)
 - [Cap. 15 - Sez. 3](#step-15-llm-assisted)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+- vedi anche: Tripla di Hoare
 
 #### DFG
 - vedi: Data Flow Graph
@@ -47252,6 +47222,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Premessa «Quadro Didattico» - Sez. 2.3](#quadro-didattico)
 - [Appendice «Architettura di un Ecosistema AI Locale» - Sez. 5.2](#appendice-moltiplicatore-personale)
 
+#### EMFILE (Errore esaurimento file descriptor)
+- [Cap. 27 - Sez. 19](#step-27-alerting-runbooks), [Sez. 20](#step-27-alerting-runbooks)
+
 #### EN 18286:2026 (Sistema di Gestione della Qualità per l'AI Act)
 - [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
 - [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
@@ -47272,6 +47245,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 #### Error Budget (Budget di errore)
 - [Cap. 27 - Sez. 5](#step-27-alerting-runbooks), [Sez. 8.2](#step-27-alerting-runbooks)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### ESCALATE (Azione di deviazione gerarchica del Decision Gate)
+- [Cap. 23 - Sez. 4.1](#step-23-evidence-decision), [Sez. 5.4](#step-23-evidence-decision), [Sez. 9.2](#step-23-evidence-decision)
 
 #### ESLint
 - [Appendice «Strumenti per la verifica e l’assurance» - Sez. 1](#appendice-sw)
@@ -47297,21 +47273,12 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 11 - Sez. 3.2](#step-11-independent-evidence), [Sez. 5.2](#step-11-independent-evidence)
 - [Cap. 16 - Sez. 6](#step-16-automated-testing)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
-  - evidenza vs asserzione: [Cap. 3 - Sez. 6.4](#step-3-authority-responsibility)
-  - [Cap. 5 - Sez. 6.5](#step-5-assumptions-unknowns)
-  - [Cap. 10 - Sez. 6.9](#step-10-assurance-level)
-  - evidenza vs confidenza: [Cap. 2 - Sez. 6.5](#step-2-risk-classification)
-  - [Cap. 5 - Sez. 6.3](#step-5-assumptions-unknowns)
-  - evidenza vs prova (*Proof*): [Cap. 5 - Sez. 6](#step-5-assumptions-unknowns)
-  - [Cap. 23 - Sez. 4.2](#step-23-evidence-decision)
-  - [Cap. 24 - Sez. 4.2](#step-24-human-review)
-  - evidenza vs spiegazione LLM: [Cap. 1 - Sez. 11.2](#step-1-problem-definition)
-  - [Cap. 29 - Sez. 10](#step-29-post-deployment)
-  - [Cap. 33 - Sez. 7](#step-33-closure-lessons)
-  - gerarchia dell'indipendenza: [Cap. 1 - Sez. 11.1](#step-1-problem-definition)
-  - [Cap. 11 - Sez. 8.2](#step-11-independent-evidence), [Sez. 14](#step-11-independent-evidence)
-  - Evidence Dossier (schema JSON): [Cap. 23 - Sez. 4.3](#step-23-evidence-decision), [Sez. 5.1](#step-23-evidence-decision)
-  - [Appendice «Cookbook di Assurance» - Sez. 3.1.3](#appendice-cookbook)
+  - evidenza vs asserzione: [Cap. 3 - Sez. 6.4](#step-3-authority-responsibility), [Cap. 5 - Sez. 6.5](#step-5-assumptions-unknowns), [Cap. 10 - Sez. 6.9](#step-10-assurance-level)
+  - evidenza vs confidenza: [Cap. 2 - Sez. 6.5](#step-2-risk-classification), [Cap. 5 - Sez. 6.3](#step-5-assumptions-unknowns)
+  - evidenza vs prova (*Proof*): [Cap. 5 - Sez. 6](#step-5-assumptions-unknowns), [Cap. 23 - Sez. 4.2](#step-23-evidence-decision), [Cap. 24 - Sez. 4.2](#step-24-human-review)
+  - evidenza vs spiegazione LLM: [Cap. 1 - Sez. 11.2](#step-1-problem-definition), [Cap. 29 - Sez. 10](#step-29-post-deployment), [Cap. 33 - Sez. 7](#step-33-closure-lessons)
+  - gerarchia dell'indipendenza: [Cap. 1 - Sez. 11.1](#step-1-problem-definition), [Cap. 11 - Sez. 8.2](#step-11-independent-evidence), [Sez. 14](#step-11-independent-evidence)
+  - Evidence Dossier (schema JSON): [Cap. 23 - Sez. 4.3](#step-23-evidence-decision), [Sez. 5.1](#step-23-evidence-decision), [Appendice «Cookbook di Assurance» - Sez. 3.1.3](#appendice-cookbook)
 
 #### Excessive Agency
 - [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
@@ -47383,6 +47350,11 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Appendice «Elementi di Logica e Specifica Formale» - Sez. 11.3](#appendice-logica)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
 - [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+
+#### Fat Tails (Distribuzioni statistiche a code pesanti)
+- [Cap. 1 - Sez. 18](#step-1-problem-definition)
+- [Cap. 18 - Sez. 6](#step-18-property-based)
+- [Cap. 30 - Sez. 7.1](#step-30-risk-register)
 
 #### Fault Injection
 - vedi: Chaos Engineering
@@ -47532,6 +47504,10 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 29 - Sez. 11](#step-29-post-deployment)
 - [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
 
+#### HMAC-SHA256 (Firma di autenticazione dei token)
+- [Cap. 8 - Sez. 8.1](#step-8-competence-gaps)
+- [Cap. 20 - Sez. 8.2](#step-20-multi-model)
+
 #### Hoare, C.A.R. (Triple di Hoare)
 - [Cap. 4 - Sez. 2.2](#step-4-specification-costruzione)
 - [Cap. 6 - Sez. 5.4](#step-6-critical-properties)
@@ -47539,11 +47515,18 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Appendice «Elementi di Logica e Specifica Formale» - Sez. 12.3](#appendice-logica)
 - [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
 
+#### HOLD (Azione di sospensione controllata del Decision Gate)
+- [Cap. 23 - Sez. 4.1](#step-23-evidence-decision), [Sez. 5.4](#step-23-evidence-decision), [Sez. 9.2](#step-23-evidence-decision)
+
 #### Hollow Test (Test cavo)
 - [Cap. 7 - Sez. 3.3](#step-7-traceability-evidence), [Sez. 4](#step-7-traceability-evidence), [Sez. 8](#step-7-traceability-evidence)
 - [Cap. 16 - Sez. 8.1](#step-16-automated-testing)
 - [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 7 (Template 3-bis)](#appendice-prompt-eng)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### HSM (Hardware Security Module)
+- [Cap. 2 - Sez. 16.1](#step-2-risk-classification)
+- [Cap. 3 - Sez. 17](#step-3-authority-responsibility), [Sez. 18](#step-3-authority-responsibility)
 
 #### Human-in-the-Loop (HITL)
 - [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
@@ -47618,6 +47601,10 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Appendice «Elementi di Logica e Specifica Formale» - Sez. 2.1](#appendice-logica), [Sez. 4.1](#appendice-logica)
 - differenza notazionale tra `->` e `=>`: [Appendice «Elementi di Logica e Specifica Formale» - Sez. 2.1.1](#appendice-logica); [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 1.3.2](#appendice-alloy)
 
+#### In-Scope vs Out-of-Scope (Perimetro operativo)
+- [Cap. 1 - Sez. 5.2](#step-1-problem-definition), [Sez. 7.1](#step-1-problem-definition), [Sez. 7.2](#step-1-problem-definition)
+- [Cap. 14 - Sez. 16](#step-14-containment-least)
+
 #### Incertezza Aleatoria vs Incertezza Epistemica
 - [Cap. 2 - Sez. 3.4](#step-2-risk-classification)
 - [Cap. 5 - Sez. 3.1](#step-5-assumptions-unknowns)
@@ -47673,6 +47660,15 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 
 #### Inspect AI
 - [Appendice «Strumenti per la verifica e l’assurance» - Sez. 6](#appendice-sw)
+
+#### Interface Stub (Cornice contrattuale vuota)
+- [Cap. 13 - Sez. 15](#step-13-implementation-design)
+- [Cap. 16 - Sez. 8.1](#step-16-automated-testing)
+
+#### Interleaving concorrente
+- [Cap. 4 - Sez. 14.2](#step-4-specification-costruzione)
+- [Cap. 18 - Sez. 14](#step-18-property-based)
+- [Cap. 29 - Sez. 1](#step-29-post-deployment)
 
 #### Invariante (Invariant)
 - [Cap. 0 - Sez. 4](#guida-ai-5-concetti)
@@ -47790,6 +47786,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 #### Kodkod
 - [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 2.1](#appendice-alloy), [Sez. 5.3](#appendice-alloy)
 
+#### Kolmogorov-Smirnov (Test di divergenza telemetrica)
+- [Cap. 26 - Sez. 7.2](#step-26-observability)
+
 ---
 
 <a name="ia-lettera-l"></a>
@@ -47800,6 +47799,10 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 14 - Sez. 8](#step-14-containment-least)
 - [Appendice «Progettazione di Sandbox ed Esecuzione Isolata» - Sez. 2 (Asse 5)](#appendice-sandbox), [Sez. 8](#appendice-sandbox)
 - [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 2.4](#appendice-os), [Sez. 5.1](#appendice-os)
+
+#### Latenza p99 (Percentile 99 dei tempi di risposta)
+- [Cap. 25 - Sez. 7.2](#step-25-staging-canary)
+- [Cap. 26 - Sez. 7.2](#step-26-observability), [Sez. 12](#step-26-observability)
 
 #### Lean 4
 - [Appendice «Strumenti per la verifica e l’assurance» - Sez. 5](#appendice-sw)
@@ -47823,9 +47826,8 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
 
 #### Leveson, Nancy (Modello STAMP)
-- [Cap. 2 - Sez. 2.3](#step-2-risk-classification)
 - [Cap. 20 - Sez. 5.1](#step-20-multi-model)
-- [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
+- vedi: STAMP (System-Theoretic Accident Model and Processes)
 
 #### Liveness Property (Proprietà di vivacità)
 - [Cap. 4 - Sez. 2.3](#step-4-specification-costruzione), [Sez. 4](#step-4-specification-costruzione)
@@ -47888,6 +47890,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Premessa «Guida di Lettura per Ruoli»](#guida-per-ruoli)
 - [Cap. 2 - Sez. 1](#step-2-risk-classification)
 - [Appendice «Matrice di Raccordo Normativo e Standard Industriali»](#appendice-normativa)
+
+#### MC/DC (Modified Condition/Decision Coverage)
+- [Cap. 10 - Sez. 7.4](#step-10-assurance-level), [Sez. 7.5](#step-10-assurance-level)
 
 #### MCP (Model Context Protocol)
 - [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
@@ -47964,6 +47969,13 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 
 #### Molteplicità (Alloy 6)
 - vedi: Alloy 6
+
+#### Monotonicità (Proprietà di monotonia)
+- [Cap. 4 - Sez. 3.1](#step-4-specification-costruzione)
+- [Cap. 5 - Sez. 7.1](#step-5-assumptions-unknowns), [Sez. 8](#step-5-assumptions-unknowns)
+- [Cap. 6 - Sez. 5.5](#step-6-critical-properties)
+- [Cap. 18 - Sez. 8.1](#step-18-property-based)
+- [Cap. 22 - Sez. 8.1](#step-22-discrepancy-analysis)
 
 #### Multi-Agent Echo Chamber
 - [Cap. 20 - Sez. 11](#step-20-multi-model)
@@ -48050,12 +48062,6 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Appendice «Matrice di Raccordo Normativo»](#appendice-normativa)
 - [Appendice «❏ Bibliografia essenziale»](#bibliografia-essenziale-man)
 
-#### Node.js
-- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os), [Sez. 4.2](#appendice-os), [Sez. 5.1](#appendice-os)
-- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 2](#appendice-ispezione-codice), [Sez. 6 (Lab. 3)](#appendice-ispezione-codice)
-- Permission Model (`--permission`): [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os)
-  - limitazioni e vulnerabilità da addon nativi: [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os), [Sez. 4.2](#appendice-os)
-
 #### NO-GO
 - [Cap. 1 - Sez. 13.1](#step-1-problem-definition), [Sez. 13.2](#step-1-problem-definition)
 - [Cap. 2 - Sez. 13.1](#step-2-risk-classification), [Sez. 13.2](#step-2-risk-classification)
@@ -48068,6 +48074,18 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 23 - Sez. 5.2](#step-23-evidence-decision), [Sez. 5.3](#step-23-evidence-decision)
 - [Cap. 24 - Sez. 7.2](#step-24-human-review)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Node.js
+- [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os), [Sez. 4.2](#appendice-os), [Sez. 5.1](#appendice-os)
+- [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 2](#appendice-ispezione-codice), [Sez. 6 (Lab. 3)](#appendice-ispezione-codice)
+- Permission Model (`--permission`): [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os)
+  - limitazioni e vulnerabilità da addon nativi: [Appendice «Modelli di Sicurezza dell'Host OS» - Sez. 3.3](#appendice-os), [Sez. 4.2](#appendice-os)
+
+#### Non-Compensazione (Principio di non-compensazione dell'assurance)
+- [Cap. 23 - Sez. 7.2](#step-23-evidence-decision)
+
+#### Non-Diluizione del Rischio (Regola di non-diluizione)
+- [Cap. 2 - Sez. 5.4](#step-2-risk-classification)
 
 #### NOT APPLICABLE
 - [Cap. 1 - Sez. 13.1](#step-1-problem-definition)
@@ -48156,6 +48174,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 7 - Sez. 5.3](#step-7-traceability-evidence)
 - [Appendice «Elementi di Teoria dei Grafi» - Sez. 7](#appendice-grafi)
 
+#### Outbox Pattern (Transactional Outbox)
+- [Cap. 30 - Sez. 12](#step-30-risk-register)
+
 #### Outlines
 - [Cap. 12 - Sez. 19](#step-12-assumption-verification)
 - [Appendice «Strumenti per la verifica e l’assurance» - Sez. 6](#appendice-sw)
@@ -48164,7 +48185,7 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 #### Overconfidence Effect
 - [Appendice «Concetti di Psicologia Cognitiva e Fattori Umani» - Sez. 8](#appendice-psico)
 
-#### Override (Scavalco manuale del Decision Gate)
+#### Override (Forzatura manuale del Decision Gate)
 - [Cap. 23 - Sez. 15.1](#step-23-evidence-decision), [Sez. 15.2](#step-23-evidence-decision)
 - le cinque condizioni obbligatorie di override: [Cap. 23 - Sez. 15.2](#step-23-evidence-decision)
 
@@ -48187,6 +48208,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.5](#step-17-static-analysis)
 - [Appendice «Prompt Engineering Contrattuale e Difensivo» - Sez. 2.1](#appendice-prompt-eng)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Parse, don't validate (Type-Driven Design)
+- [Cap. 13 - Sez. 4.5](#step-13-implementation-design), [Sez. 9](#step-13-implementation-design), [Sez. 20](#step-13-implementation-design)
 
 #### PARTIAL
 - [Cap. 1 - Sez. 13.1](#step-1-problem-definition)
@@ -48215,6 +48239,14 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - quattro categorie di trigger (Time, Event, Risk, Condition): [Cap. 32 - Sez. 6](#step-32-periodic-review)
 - re-baselining: [Cap. 32 - Sez. 5](#step-32-periodic-review)
 - revisione periodica vs audit vs monitoring vs testing: [Cap. 32 - Sez. 7](#step-32-periodic-review)
+
+#### Plausibilità linguistica vs Correttezza semantica
+- [Cap. 0 - Sez. 5](#guida-ai-5-concetti)
+- [Cap. 1 - Sez. 6.4](#step-1-problem-definition)
+- [Cap. 4 - Sez. 6.5](#step-4-specification-costruzione)
+- [Cap. 10 - Sez. 6.8](#step-10-assurance-level)
+- [Cap. 13 - Sez. 7](#step-13-implementation-design)
+- [Cap. 15 - Sez. 6](#step-15-llm-assisted)
 
 #### Playwright
 - [Appendice «Strumenti per la verifica e l’assurance» - Sez. 2](#appendice-sw)
@@ -48256,6 +48288,10 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - quasi-incidente (*Near Miss*): [Cap. 29 - Sez. 4](#step-29-post-deployment), [Sez. 12 (Scenario B)](#step-29-post-deployment)
 - tassonomia eventi (Incident, Degradation, Near Miss, Anomaly, Expected, Absence of Signal): [Cap. 29 - Sez. 4](#step-29-post-deployment)
 - vettore multidimensionale d'impatto: [Cap. 29 - Sez. 7.2](#step-29-post-deployment)
+
+#### Precision e Recall (nell'analisi statica e negli allarmi)
+- [Cap. 17 - Sez. 8.2](#step-17-static-analysis)
+- [Cap. 27 - Sez. 8.1](#step-27-alerting-runbooks)
 
 #### Precondizione
 - [Cap. 4 - Sez. 2.2](#step-4-specification-costruzione), [Sez. 5.1](#step-4-specification-costruzione), [Sez. 6.8](#step-4-specification-costruzione)
@@ -48374,6 +48410,11 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 
 ### [↑ R](#indice-analitico)
 
+#### Race condition (Condizione di contesa concorrente)
+- [Cap. 4 - Sez. 14.2](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 7](#step-6-critical-properties)
+- [Cap. 24 - Sez. 9.3](#step-24-human-review)
+
 #### RAG (Retrieval-Augmented Generation)
 - [Cap. 18 - Sez. 18.2](#step-18-property-based)
 - [Cap. 19 - Sez. 8.1](#step-19-threat-modeling)
@@ -48402,6 +48443,10 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - causalità a 4 livelli (Sintomo, Causa Prossima, Fattori Contribuenti, Causa Sistemica): [Cap. 22 - Sez. 5.2](#step-22-discrepancy-analysis)
 - superamento del mito della causa singola: [Cap. 22 - Sez. 5.3](#step-22-discrepancy-analysis); [Cap. 29 - Sez. 4](#step-29-post-deployment), [Sez. 8](#step-29-post-deployment)
 
+#### ReAct Pattern (Reasoning and Acting nei tool agentici)
+- [Cap. 7 - Sez. 14.1](#step-7-traceability-evidence)
+- [Cap. 19 - Sez. 4](#step-19-threat-modeling)
+
 #### RECOMMENDATION (Raccomandazione)
 - [Cap. 0 - Sez. 3](#guida-ai-5-concetti)
 - [Cap. 1 - Sez. 3.3](#step-1-problem-definition)
@@ -48415,6 +48460,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - correlazione nel red teaming (le 10 dimensioni): [Cap. 19 - Sez. 13](#step-19-threat-modeling)
 - red teaming pass `!=` sistema sicuro: [Cap. 19 - Sez. 14](#step-19-threat-modeling)
 - test suite avversariale eseguibile: [Cap. 19 - Sez. 8.2](#step-19-threat-modeling)
+
+#### Redazione e pseudonimizzazione (Privacy by Design nei log)
+- [Cap. 26 - Sez. 17](#step-26-observability)
 
 #### ReDoS (Regular Expression Denial of Service)
 - [Cap. 18 - Sez. 5.3](#step-18-property-based)
@@ -48487,11 +48535,12 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 #### Rollback
 - [Cap. 28 - Sez. 4.1](#step-28-rollback-fallback), [Sez. 5](#step-28-rollback-fallback), [Sez. 6.1](#step-28-rollback-fallback)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
-- Asimmetria tra codice e stato persistente (dati): [Cap. 28 - Sez. 6.1](#step-28-rollback-fallback), [Sez. 8.3](#step-28-rollback-fallback), [Sez. 10.1](#step-28-rollback-fallback)
-- Rollbackability vs reversibility: [Cap. 28 - Sez. 6.1](#step-28-rollback-fallback), [Sez. 7](#step-28-rollback-fallback)
-- Schema migration e pattern Expand/Contract: 
-  - [Cap. 28 - Sez. 9.2](#step-28-rollback-fallback)
-  - [Cap. 25 - Sez. 5.4](#step-25-staging-canary), [Sez. 11.4](#step-25-staging-canary)
+  - asimmetria tra codice e stato persistente (dati): [Cap. 28 - Sez. 6.1](#step-28-rollback-fallback), [Sez. 8.3](#step-28-rollback-fallback), [Sez. 10.1](#step-28-rollback-fallback)
+  - rollbackability vs reversibility: [Cap. 28 - Sez. 6.1](#step-28-rollback-fallback), [Sez. 7](#step-28-rollback-fallback)
+  - schema migration e pattern Expand/Contract: [Cap. 25 - Sez. 5.4](#step-25-staging-canary), [Sez. 11.4](#step-25-staging-canary), [Cap. 28 - Sez. 9.2](#step-28-rollback-fallback)
+
+#### Rollout Undo
+- [Cap. 28 - Sez. 10.1](#step-28-rollback-fallback)
 
 #### Rubber-Stamping
 - [Cap. 3 - Sez. 4](#step-3-authority-responsibility), [Sez. 8.2](#step-3-authority-responsibility)
@@ -48534,6 +48583,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Appendice «Alloy e SAT per il Controllo delle Specifiche» - Sez. 3.2.1](#appendice-alloy)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
 - safety vs liveness: [Cap. 4 - Sez. 2.3](#step-4-specification-costruzione); [Cap. 6 - Sez. 3.4](#step-6-critical-properties)
+
+#### Salami Attack (Frode a micro-transazioni progressive)
+- [Cap. 9 - Sez. 16](#step-9-specification-validity)
 
 #### Sandbox
 - [Premessa «Quadro Didattico» - Sez. 3](#quadro-didattico)
@@ -48623,6 +48675,12 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 4 - Sez. 10.1](#step-4-specification-costruzione)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
 
+#### Service Level Indicator (SLI)
+- [Cap. 27 - Sez. 5](#step-27-alerting-runbooks), [Sez. 8.2](#step-27-alerting-runbooks)
+
+#### Service Level Objective (SLO)
+- [Cap. 27 - Sez. 5](#step-27-alerting-runbooks), [Sez. 8.2](#step-27-alerting-runbooks)
+
 #### Shannon, Claude E. (Entropia di Shannon)
 - vedi: Entropia di Shannon
 
@@ -48659,6 +48717,10 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 #### Silent Semantic Failure (Fallimento semantico silenzioso)
 - [Cap. 26 - Sez. 1](#step-26-observability), [Sez. 5.1](#step-26-observability)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
+
+#### Single Event Upset (SEU — Raggi cosmici e ionizzazione hardware)
+- [Cap. 4 - Sez. 16](#step-4-specification-costruzione)
+- [Cap. 5 - Sez. 15.1](#step-5-assumptions-unknowns)
 
 #### Slopsquatting
 - [Cap. 17 - Sez. 5](#step-17-static-analysis), [Sez. 6.5](#step-17-static-analysis)
@@ -48762,6 +48824,10 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 22 - Sez. 10](#step-22-discrepancy-analysis), [Sez. 14](#step-22-discrepancy-analysis), [Sez. 16](#step-22-discrepancy-analysis)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
 
+#### Split-Brain (nel consenso o nei circuit breaker)
+- [Cap. 27 - Sez. 19](#step-27-alerting-runbooks)
+- [Cap. 28 - Sez. 17.3](#step-28-rollback-fallback)
+
 #### Stack Tecnologico (Technology Stack)
 - [Cap. 14 - Sez. 4](#step-14-containment-least)
 
@@ -48790,6 +48856,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 
 #### Stele di Rosetta (per non programmatori)
 - [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 2](#appendice-ispezione-codice)
+
+#### Sticky Sessions (Affinità di sessione nel Canary)
+- [Cap. 25 - Sez. 17.1](#step-25-staging-canary)
 
 #### STRIDE
 - [Cap. 19 - Sez. 4](#step-19-threat-modeling), [Sez. 5.1](#step-19-threat-modeling)
@@ -48835,6 +48904,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 
 ### [↑ T](#indice-analitico)
 
+#### Tail-Based Sampling vs Head-Based Sampling (Campionamento telemetrico a valle)
+- [Cap. 26 - Sez. 17](#step-26-observability)
+
 #### Taint Analysis (Analisi di contaminazione del flusso dati)
 - [Cap. 17 - Sez. 3](#step-17-static-analysis), [Sez. 4](#step-17-static-analysis), [Sez. 5](#step-17-static-analysis), [Sez. 6.2](#step-17-static-analysis), [Sez. 8.1](#step-17-static-analysis), [Sez. 9](#step-17-static-analysis)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
@@ -48876,13 +48948,6 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Cap. 12 - Sez. 12.2](#step-12-assumption-verification)
 - [Cap. 15 - Sez. 16](#step-15-llm-assisted)
 
-#### Terna di Hoare (Hoare Triple)
-- [Cap. 4 - Sez. 2.2](#step-4-specification-costruzione)
-- [Cap. 6 - Sez. 5.4](#step-6-critical-properties)
-- [Cap. 13 - Sez. 8.1](#step-13-implementation-design)
-- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 12.3](#appendice-logica)
-- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
-
 #### Test Doubles (Stub, Mock, Fake, Spy)
 - [Cap. 16 - Sez. 3](#step-16-automated-testing)
 - [Appendice «Guida alla Decodifica e Ispezione del Codice» - Sez. 3](#appendice-ispezione-codice)
@@ -48921,6 +48986,14 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 
 #### Thundering Herd (Tempesta di richieste concorrenti)
 - [Cap. 28 - Sez. 5](#step-28-rollback-fallback), [Sez. 6.3](#step-28-rollback-fallback), [Sez. 10.2](#step-28-rollback-fallback)
+
+#### Time-to-Evaporate (Scadenza temporale dello scavalco/override)
+- [Cap. 8 - Sez. 14.2](#step-8-competence-gaps)
+- [Cap. 23 - Sez. 15.2](#step-23-evidence-decision)
+- [Cap. 24 - Sez. 16.2](#step-24-human-review)
+
+#### Time-to-Retire (Dismissione programmata dei feature flag)
+- [Cap. 25 - Sez. 5.3](#step-25-staging-canary), [Sez. 8](#step-25-staging-canary)
 
 #### Timing Attack (CWE-208)
 - [Cap. 8 - Sez. 8.1](#step-8-competence-gaps)
@@ -48975,23 +49048,22 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 - [Appendice «Elementi di Teoria dei Grafi» - Sez. 7](#appendice-grafi)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
 
+#### Total Store Order (TSO — Modello di memoria hardware x86)
+- [Cap. 8 - Sez. 7](#step-8-competence-gaps)
+
 #### Traceability (Tracciabilità dell'Assurance)
 - [Cap. 7 - Sez. 1](#step-7-traceability-evidence), [Sez. 3.1](#step-7-traceability-evidence), [Sez. 4](#step-7-traceability-evidence)
+- [Appendice «Elementi di Teoria dei Grafi» - Sez. 7](#appendice-grafi)
 - [Appendice «❖ GLOSSARIO»](#glossario-manuale)
-  - catena canonica a 10 nodi (Objective -> Requirement -> Assumption -> Property -> Oracle -> Test -> Implementation -> Result -> Review -> Approval): [Cap. 7 - Sez. 3.1](#step-7-traceability-evidence)
+  - catena canonica a 10 nodi: [Cap. 7 - Sez. 3.1](#step-7-traceability-evidence)
   - collegamento burocratico cavo (*The Hollow Link*): [Cap. 7 - Sez. 8](#step-7-traceability-evidence)
   - connettività completa, tracciabilità implementazione, coerenza di stato: [Cap. 7 - Sez. 5.2](#step-7-traceability-evidence)
-  - forward traceability vs backward traceability: [Cap. 7 - Sez. 3.2](#step-7-traceability-evidence), [Sez. 4](#step-7-traceability-evidence)
-  - [Cap. 15 - Sez. 15](#step-15-llm-assisted)
+  - forward traceability vs backward traceability: [Cap. 7 - Sez. 3.2](#step-7-traceability-evidence), [Cap. 15 - Sez. 15](#step-15-llm-assisted)
   - Grafo Aciclico Diretto (DAG) di giustificazione: [Cap. 7 - Sez. 4](#step-7-traceability-evidence), [Sez. 5.1](#step-7-traceability-evidence)
   - matrice tridimensionale (Requisito-Evidenza-Discrepanza): [Cap. 23 - Sez. 8](#step-23-evidence-decision)
-  - propagazione deterministica dell'invalidazione (algoritmo e complessità `O(|V|+|E|)`): [Cap. 7 - Sez. 5.3](#step-7-traceability-evidence), [Sez. 17](#step-7-traceability-evidence)
-  - tracciabilità della provenienza dei prompt: [Cap. 15 - Sez. 15](#step-15-llm-assisted)
-  - [Appendice «Cookbook di Assurance» - Sez. 2.1](#appendice-cookbook)
-- [Appendice «Elementi di Teoria dei Grafi» - Sez. 7](#appendice-grafi)
-- **Ordinamento topologico del DAG**:
-  - [Cap. 7 - Sez. 5.3](#step-7-traceability-evidence)
-  - [Appendice «Elementi di Teoria dei Grafi» - Sez. 7](#appendice-grafi)
+  - ordinamento topologico del DAG: [Cap. 7 - Sez. 5.3](#step-7-traceability-evidence), [Appendice «Elementi di Teoria dei Grafi» - Sez. 7](#appendice-grafi)
+  - propagazione deterministica dell'invalidazione: [Cap. 7 - Sez. 5.3](#step-7-traceability-evidence), [Sez. 17](#step-7-traceability-evidence)
+  - tracciabilità della provenienza dei prompt: [Cap. 15 - Sez. 15](#step-15-llm-assisted), [Appendice «Cookbook di Assurance» - Sez. 2.1](#appendice-cookbook)
 
 #### Transformer
 - [Premessa «Quadro Didattico» - Sez. 2.1](#quadro-didattico), [Sez. 4.1](#quadro-didattico)
@@ -49004,6 +49076,13 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 #### Triangolo Fondativo (Claim, Argument, Evidence)
 - [Premessa «Nota Terminologica: ASSURANCE» - Sez. 1](#nota-terminologica)
 - [Cap. 0 - Sez. 1](#guida-ai-5-concetti)
+
+#### Tripla di Hoare (Hoare Triple)
+- [Cap. 4 - Sez. 2.2](#step-4-specification-costruzione)
+- [Cap. 6 - Sez. 5.4](#step-6-critical-properties)
+- [Cap. 13 - Sez. 8.1](#step-13-implementation-design)
+- [Appendice «Elementi di Logica e Specifica Formale» - Sez. 12.3](#appendice-logica)
+- [Appendice «❖ GLOSSARIO»](#glossario-manuale)
 
 #### Trivy
 - [Appendice «Strumenti per la verifica e l’assurance» - Sez. 4](#appendice-sw)
@@ -49261,6 +49340,9 @@ Nel contesto dell'assurance, consente di identificare le relazioni di dipendenza
 
 #### Zero-Day Vulnerability
 - [Cap. 17 - Sez. 12](#step-17-static-analysis), [Sez. 16](#step-17-static-analysis)
+
+#### Zero-Failure Fallacy (Inganno della probabilità zero empirica)
+- [Cap. 2 - Sez. 8.1](#step-2-risk-classification)
 
 #### Zero-Width Characters
 - [Cap. 17 - Sez. 3](#step-17-static-analysis)
