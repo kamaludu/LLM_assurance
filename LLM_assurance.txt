@@ -20310,7 +20310,7 @@ Un gate decisionale basato su evidenze richiede la coerenza lungo le tre dimensi
 
 Analizziamo uno scenario didattico: un microservizio per il calcolo delle tariffe e dei limiti di credito in un'applicazione di gestione ordini, sviluppato con l'ausilio di un LLM.
 
-*Nota didattica*: Questo esempio è uno scenario concettuale semplificato a scopo di insegnamento e non costituisce una procedura normativa o contabile vincolante.
+> *Nota didattica*: Questo esempio è uno scenario concettuale semplificato a scopo di insegnamento e non costituisce una procedura normativa o contabile vincolante.
 
 #### 9.1 Definizione della Gate Policy e del Dossier
 
@@ -20551,7 +20551,7 @@ Forniamo al motore una configurazione in formato JSON in cui l'evidenza per il c
 
 #### 10.1 Il Gate della "Camera dell'Eco" (The Echo Chamber Gate)
 
-*Nota didattica*: "The Echo Chamber Gate" è un costrutto didattico di questo manuale, strettamente correlato al fenomeno della Multi-Agent Echo Chamber descritto nello Step 20.
+> *Nota didattica*: "The Echo Chamber Gate" è un costrutto didattico di questo manuale, strettamente correlato al fenomeno della Multi-Agent Echo Chamber descritto nello Step 20.
 
 **Scenario didattico**: Un team di sviluppo realizza un componente per la validazione di documenti di identità mediante una pipeline multi-LLM completamente automatizzata:
 1. `LLM-Alpha` genera la funzione di validazione del codice fiscale.
@@ -20599,7 +20599,7 @@ Se il test passa anche una sola volta su cinque tentativi consecutivi, lo script
 
 I seguenti comportamenti rappresentano gli errori più frequenti nell'adozione dei gate decisionali.
 
-*Nota didattica*: Le espressioni "Green Board Fallacy", "Gate Theater" e "Threshold Tampering" sono denominazioni e costrutti didattici coniati da questo manuale per catalogare gli schemi ricorrenti di errore epistemico.
+> *Nota didattica*: Le espressioni "Green Board Fallacy", "Gate Theater" e "Threshold Tampering" sono denominazioni e costrutti didattici coniati da questo manuale per catalogare gli schemi ricorrenti di errore epistemico.
 
 #### 11.1 The Green Board Fallacy (La Fallacia della Bacheca Verde)
 L'assunzione automatica che una sequenza di controlli visivamente contrassegnati come verdi (successo di esecuzione) costituisca dimostrazione di idoneità all'esercizio. Nel codice assistito da LLM, la bacheca verde certifica unicamente che il codice rispetta le asserzioni scritte. Se le asserzioni condividono le allucinazioni o le semplificazioni del generatore, il verde è solo la misura grafica dell'accordo del modello con i propri errori.
@@ -21409,7 +21409,7 @@ Questo esempio mostra come la revisione umana non sia una verifica estetica, ma 
 
 #### 10.1 The Friday Afternoon Rubber-Stamp (L'Approvazione per Stanchezza)
 
-*Nota didattica*: "The Friday Afternoon Rubber-Stamp" è un costrutto didattico introdotto da questo manuale per illustrare l'anti-pattern del collasso della riserva cognitiva sotto pressione temporale.
+> *Nota didattica*: "The Friday Afternoon Rubber-Stamp" è un costrutto didattico introdotto da questo manuale per illustrare l'anti-pattern del collasso della riserva cognitiva sotto pressione temporale.
 
 **Scenario didattico**: È venerdì pomeriggio. Un operatore deve rilasciare un aggiornamento che modifica la logica di fatturazione automatica per clienti esteri. Il codice, generato da un LLM, è composto da 1.200 righe di modifiche. Il Decision Gate (Step 23) ha emesso `PASS` poiché tutti i test scritti a corredo dall'LLM sono stati superati.
 
@@ -21423,7 +21423,7 @@ Il revisore designato, desideroso di concludere la settimana lavorativa e rassic
 
 #### 10.2 The Sycophantic Review Assistant (L'Assistente alla Revisione Compiacente)
 
-*Nota didattica*: "The Sycophantic Review Assistant" è un costrutto didattico introdotto dal manuale per evidenziare il rischio di delegare la revisione a un LLM privo di indipendenza probatoria.
+> *Nota didattica*: "The Sycophantic Review Assistant" è un costrutto didattico introdotto dal manuale per evidenziare il rischio di delegare la revisione a un LLM privo di indipendenza probatoria.
 
 **Scenario didattico**: Un revisore riceve una Pull Request che introduce una funzione in linguaggio C per il parsing di intestazioni binarie di rete. Sentendosi insicuro sul linguaggio C, il revisore copia il diff e lo incolla in un prompt rivolto a un secondo LLM: *"Fai un code review approfondito di questa funzione C. Controlla se ci sono buffer overflow e dimmi se posso approvarla"*.
 
@@ -21437,7 +21437,7 @@ L'LLM risponde: *"Il codice è scritto in modo chiaro e segue le convenzioni idi
 
 ### 11. Errori Comuni e Anti-Pattern
 
-*Nota didattica*: Le definizioni di seguito riportate costituiscono terminologia didattica coniata da questo manuale per catalogare le anomalie ricorrenti nel processo di revisione di codice assistito da intelligenza artificiale.
+> *Nota didattica*: Le definizioni di seguito riportate costituiscono terminologia didattica coniata da questo manuale per catalogare le anomalie ricorrenti nel processo di revisione di codice assistito da intelligenza artificiale.
 
 #### 11.1 LGTM Syndrome (Looks Good To Me)
 L'anti-pattern consistente nell'approvare formalmente una modifica sulla base di un'occhiata superficiale, confidando esclusivamente nel fatto che i controlli automatici siano verdi e che la documentazione allegata sia convincente.
@@ -21629,7 +21629,7 @@ I principi della revisione umana e dell'approvazione formale si applicano trasve
 | **Ruolo del Revisore:** Verifica dell'invariante di controllo accessi (assenza di BOLA/IDOR); riscontro che non siano esposti identificativi non pseudonimizzati nei log diagnostici o nelle risposte JSON. |
 | **Modalita' di Approvazione:** Firma del responsabile di sicurezza applicativa e registrazione nel fascicolo di Conformità prima dell'apertura dello Step 25. |
 
-*Nota didattica*: Gli scenari sopra riportati hanno esclusiva finalità illustrativa dei principi di revisione e non costituiscono manuali operativi di conformità per le specifiche normative di settore.
+> *Nota didattica*: Gli scenari sopra riportati hanno esclusiva finalità illustrativa dei principi di revisione e non costituiscono manuali operativi di conformità per le specifiche normative di settore.
 
 ---
 
@@ -21829,10 +21829,10 @@ Rilasciare tale codice secondo la modalità tradizionale cosiddetta "Big Bang" (
 
 ```text
 [RILASCIO CONVENZIONALE 'BIG BANG' - INACCETTABILE PER RISCHIO NON TRASCURABILE]
-Codice Approvato ---> Sostituzione Istantanea 100% Traffico ---> Guasto Imprevisto
-                                                                      |
-                                                              Blast Radius Totale
-                                                            (Danno non contenuto)
+Codice Approvato --> Sostituzione Istantanea 100% Traffico --> Guasto Imprevisto
+                                                                     |
+                                                            Blast Radius Totale
+                                                           (Danno non contenuto)
 ```
 
 L'obiettivo dello **Step 25**, che inaugura la **Parte III (Esercizio Controllato)**, è **sostituire il rilascio binario con una transizione operativa a esposizione graduale, osservabile e contenuta**.
@@ -21846,8 +21846,8 @@ Gli ambienti di Staging, le Canary Release e i Feature Flag non sono semplici pr
 La corretta gestione dell'esercizio controllato richiede la convergenza di tre competenze distinte:
 
 ```text
-[Competenza di Deployment]     !=    [Competenza di Dominio/Rischio]   !=    [Competenza Telemetrica]
-(Orchestrare container e proxy)       (Definire gli invarianti ammessi)       (Distinguere segnale da rumore)
+[Competenza di Deployment]   !=  [Competenza di Dominio/Rischio]  != [Competenza Telemetrica]
+(Orchestrare container e proxy)  (Definire gli invarianti ammessi)   (Distinguere segnale da rumore)
 ```
 
 1. **Competenza di Deployment e Routing**: Capacità di configurare bilanciatori di carico, proxy inversi (es. Envoy, Traefik, NGINX, componenti di smistamento che dividono il traffico di rete), service mesh o motori di feature flagging per suddividere il traffico in modo deterministico e isolato.
@@ -21893,60 +21893,50 @@ Staging, Canary e Feature Flag non sono adatti a ogni tipologia di software:
 
 Nel modello didattico di questo manuale, l'ingresso nell'ambiente operativo non segue la logica ingenua `DEPLOY -> NESSUN ERRORE -> SUCCESSO`. Si articola invece in una transizione di stato strutturata:
 
-```text
-[MODELLO EPISTEMICO DELL'ESERCIZIO CONTROLLATO]
-PRE-RELEASE EVIDENCE (Step 23-24)
-        |
-        v
-CONTROLLED DEPLOYMENT (Installazione isolata senza rilascio globale)
-        |
-        v
-LIMITED EXPOSURE (Esposizione confinata: Staging o Canary a basso volume)
-        |
-        v
-OBSERVATION (Raccolta telemetrica su finestra temporale definita)
-        |
-        v
-NEW EVIDENCE (Evidenza empirica complementare in-vivo)
-        |
-        v
-UPDATED ASSURANCE STATE (Rivalutazione dello stato di garanzia)
-        |
-        +----> PROMOTION (Avanzamento scaglionato verso quota superiore)
-        |
-        +----> HOLD (Prolungamento dell'osservazione per incertezza)
-        |
-        +----> ROLLBACK / FALLBACK (Ritiro deterministico per scostamento)
-        |
-        +----> ESCALATION (Blocco operativo e convocazione specialisti)
-```
+**MODELLO EPISTEMICO DELL'ESERCIZIO CONTROLLATO**
+
+1. **PRE-RELEASE EVIDENCE**  
+   (Step 23-24)
+2. **CONTROLLED DEPLOYMENT**  
+   (Installazione isolata senza rilascio globale)
+3. **LIMITED EXPOSURE**  
+   (Esposizione confinata: Staging o Canary a basso volume)
+4. **OBSERVATION**  
+   (Raccolta telemetrica su finestra temporale definita)
+5. **NEW EVIDENCE**  
+   (Evidenza empirica complementare in-vivo)
+6. **UPDATED ASSURANCE STATE**  
+   (Rivalutazione dello stato di garanzia)
+
+   - ***PROMOTION*** (Avanzamento scaglionato verso quota superiore)
+   - ***HOLD*** (Prolungamento dell'osservazione per incertezza)
+   - ***ROLLBACK / FALLBACK*** (Ritiro deterministico per scostamento)
+   - ***ESCALATION*** (Blocco operativo e convocazione specialisti)
 
 #### 4.2 Criteri e Condizioni di Validità dell'Osservazione in Esercizio
 
 L'operatore deve fondare l'analisi sui seguenti principi metodologici:
 
-```text
-CANARY PASS                 !=  SOFTWARE CORRECT
+`CANARY PASS  !=  SOFTWARE CORRECT`  
 (L'assenza di guasti nel canary non costituisce prova matematica di correttezza)
 
-NO OBSERVED FAILURE         !=  NO FAILURE
+`NO OBSERVED FAILURE!=  NO FAILURE`  
 (Non aver osservato fallimenti non prova l'assenza di bug nello spazio non sollecitato)
 
-LOW TRAFFIC                 !=  LOW RISK
+`LOW TRAFFIC  !=  LOW RISK`  
 (Una frazione minima di traffico può comunque corrompere dati critici irreversibili)
 
-HIGH TRAFFIC                !=  SUFFICIENT EVIDENCE
+`HIGH TRAFFIC  !=  SUFFICIENT EVIDENCE`  
 (Un elevato volume di richieste identiche non genera evidenza sui casi limite rari)
 
-FLAG OFF                    !=  NO SIDE EFFECT
+`FLAG OFF  !=  NO SIDE EFFECT`  
 (Un flag disattivato non garantisce l'assenza di mutazioni globali o lock all'avvio)
 
-STAGING PASS                !=  PRODUCTION EQUIVALENCE
+`STAGING PASS  !=  PRODUCTION EQUIVALENCE`  
 (Il successo in staging verifica l'integrazione, ma assume una parita' ambientale da validare)
 
-ROLLBACK AVAILABLE          !=  ROLLBACK GUARANTEED
+`ROLLBACK AVAILABLE  !=  ROLLBACK GUARANTEED`  
 (Disporre di uno script di rollback non garantisce il ripristino indolore se i dati sono mutati)
-```
 
 #### 4.3 Terminologia Operativa
 
@@ -21963,7 +21953,7 @@ ROLLBACK AVAILABLE          !=  ROLLBACK GUARANTEED
 
 #### 5.1 Lo Staging Fidelity Gap (Costrutto Didattico del Manuale)
 
-*Nota didattica*: Definiamo come **Staging Fidelity Gap** il costrutto didattico introdotto da questo manuale per formalizzare la discrepanza strutturale inevitabile tra l'ambiente di pre-produzione e l'ambiente operativo reale.
+> *Nota didattica*: Definiamo come **Staging Fidelity Gap** il costrutto didattico introdotto da questo manuale per formalizzare la discrepanza strutturale inevitabile tra l'ambiente di pre-produzione e l'ambiente operativo reale.
 
 La convinzione che "se funziona in Staging, funzionerà certamente in Produzione" poggia su una fallacia metodologica. La parità tra Staging e Produzione è un'**ASSUNZIONE** da sottoporre a costante verifica empirica, mai un fatto acquisito.
 
@@ -21999,14 +21989,14 @@ Tuttavia, inserire un flag **non rende automaticamente il codice sicuro o revers
 ```text
 [CODICE DEPLOYATO CON FLAG DISATTIVATO (OFF)]
                    |
-     +-------------+-------------+
-     |                           |
-     v                           v
-[FLUSSO LOGICO INERTE]    [EFFETTI COLLATERALI ATTIVI]
-Il blocco principale       - Inizializzazioni asincrone all'avvio del container
-non viene eseguito.        - Connessioni persistenti aperte verso broker esterni
-                           - Mutazioni allo schema dati eseguite dalle migrazioni
-                           - Occupazione di memoria statica
+     +-------------+--------------+
+     |                            |
+     v                            v
+[FLUSSO LOGICO INERTE]   [EFFETTI COLLATERALI ATTIVI]
+Il blocco principale     - Inizializzazioni asincrone all'avvio del container
+non viene eseguito.      - Connessioni persistenti aperte verso broker esterni
+                         - Mutazioni allo schema dati eseguite dalle migrazioni
+                         - Occupazione di memoria statica
 ```
 
 Un Feature Flag è architetturalmente sicuro solo se:
@@ -22041,13 +22031,13 @@ Durante una Canary Release, la versione consolidata (Baseline) e la versione spe
 Se il codice generato dall'LLM richiede modifiche distruttive allo schema (es. rinomina di una colonna, rimozione di un campo o aggiunta di un vincolo `NOT NULL` senza valore predefinito), il Canary provoca l'arresto immediato della Baseline.
 
 ```text
-[VERSIONE BASELINE (Attiva 95%)]       [VERSIONE CANARY (Attiva 5%)]
-             \                                    /
-              \                                  /
-               v                                v
-        [DATABASE CONDIVISO DI PRODUZIONE CON SCHEMA UNICO]
-        Se il Canary esegue: ALTER TABLE DROP COLUMN 'totale'
-        ---> La Baseline fallisce all'istante sul 95% del traffico!
+[VERSIONE BASELINE (Attiva 95%)]     [VERSIONE CANARY (Attiva 5%)]
+             \                                 /
+              \                               /
+               v                             v
+     [DATABASE CONDIVISO DI PRODUZIONE CON SCHEMA UNICO]
+   Se il Canary esegue: ALTER TABLE DROP COLUMN 'totale'
+   ---> La Baseline fallisce all'istante sul 95% del traffico!
 ```
 
 > [!TIP]
@@ -22086,30 +22076,26 @@ Confondere questi concetti genera una falsa percezione di controllo durante la f
 
 Definiamo il Raggio d'Impatto operativo `BR(t)` al tempo t come una funzione composita:
 
-```text
-BR(t) = f( Exposure(t), Criticality(Scope), DataReversibility )
-```
+`BR(t) = f( Exposure(t), Criticality(Scope), DataReversibility )`
 
 In forma algebrica didattica:
 
-```text
-BR(t) = (W_pop * (Pop_canary(t) / Pop_tot)) + (W_crit * CritScope) + (W_rev * IrreversibilityScore)
-```
+`BR(t) = (W_pop * (Pop_canary(t) / Pop_tot)) + (W_crit * CritScope) + (W_rev * IrreversibilityScore)`
 
 Dove:
 - `Pop_canary(t)` è la popolazione esposta alla versione Canary al tempo t;
 - `Pop_tot` è la popolazione complessiva del sistema;
-- `W_pop`, `W_crit`, `W_rev` sono pesi ponderati normalizzati (sum(pesi) == 1.0);
+- `W_pop`, `W_crit`, `W_rev` sono pesi ponderati normalizzati (`sum(pesi) == 1.0`);
 - `CritScope` vale `1.0` se il modulo tocca invarianti primari (pagamenti, sicurezza, dati personali) e `0.0` se tocca elementi secondari;
 - `IrreversibilityScore` esprime la difficolta' di annullare gli effetti sui dati in caso di guasto (`0.0` sola lettura, `1.0` scritture irreversibili su database).
 
 > [!TIP]
 > **☼ Come interpretare la formula BR(t) senza perdersi nell'algebra**  
-> La formula del Blast Radius non serve a calcolare astratti punteggi accademici con la calcolatrice; serve a impedire un errore tipico del rilascio: *credere che una percentuale di traffico bassa equivalga automaticamente a un rischio basso*.  
+> *La formula del Blast Radius* non serve a calcolare astratti punteggi accademici con la calcolatrice; serve a impedire un errore tipico del rilascio: *credere che una percentuale di traffico bassa equivalga automaticamente a un rischio basso*.  
 > 
 > Esaminiamo i tre addendi che compongono il calcolo:
 > 1. **La componente di popolazione `(Pop_canary(t) / Pop_tot)`:** misura quante persone o richieste tocchiamo fisicamente. Se esponiamo l'1% del traffico, questo fattore è piccolo (0.01).
-> 2. **La componente di criticità `CritScope`:** misura *cosa* stiamo toccando. Se il codice modifica solo la formattazione dei caratteri nel cruscotto utente, `CritScope = 0.0`. Ma se tocca l'invariante di addebito sulla carta di credito o la scrittura su un registro contabile, `CritScope = 1.0`.
+> 2. **La componente di criticità `CritScope`:** misura *cosa* stiamo toccando. Se il codice modifica solo la formattazione dei caratteri nel interfaccia utente, `CritScope = 0.0`. Ma se tocca l'invariante di addebito sulla carta di credito o la scrittura su un registro contabile, `CritScope = 1.0`.
 > 3. **La componente di irreversibilità `IrreversibilityScore`:** misura quanto sia costoso o impossibile rimediare se il codice sbaglia. Se una richiesta legge dati dalla memoria temporanea, l'errore è innocuo (`0.0`). Se invia un bonifico bancario, trasmette un'email all'esterno o applica una migrazione distruttiva a un database, l'azione non può essere annullata premendo un pulsante (`1.0`).
 > 
 > *La morale di governance per l'assurance:*  
@@ -22117,9 +22103,7 @@ Dove:
 
 La regola di rilascio del manuale impone:
 
-```text
-forall t in [t_start, t_full], BR(t) <= MaxAllowedBlastRadius(AssuranceLevel)
-```
+`forall t in [t_start, t_full], BR(t) <= MaxAllowedBlastRadius(AssuranceLevel)`
 
 Se il livello di assurance stabilito nello Step 10 impone un limite massimo di rischio, l'operatore non può ampliare la coorte canary oltre la soglia che mantiene `BR(t)` entro il valore ammesso.
 
@@ -22138,7 +22122,7 @@ CanaryAdvance(v_can, v_base, W_obs, Delta_tol) =
 
 > [!NOTE]
 > ✎ **Che cos'è la latenza p99 e perché non va confusa con una percentuale di successo?**  
-> Nelle formule di promozione del Canary compare la metrica `Latency_p99`. Chi non ha familiarità con l'ingegneria dei sistemi distribuiti commette spesso l'errore di pensare che "p99" indichi che "il 99% delle risposte è andato a buon fine".
+> Nelle formule di promozione del Canary compare la metrica **`Latency_p99`**. Chi non ha familiarità con l'ingegneria dei sistemi distribuiti commette spesso l'errore di pensare che "p99" indichi che "il 99% delle risposte è andato a buon fine".
 > Il termine indica invece il **99-esimo percentile dei tempi di risposta**:
 > - Se prendiamo 100 richieste arrivate al Canary e le ordiniamo dalla più veloce alla più lenta, la latenza p99 è il tempo impiegato dalla 99-esima richiesta (la seconda peggiore dell'intero gruppo). Misura il tempo di attesa subito dall'1% degli utenti più sfortunati.
 > - *Perché l'assurance guarda il p99 anziché la media?* Perché nei sistemi software assistiti da LLM, le allucinazioni algoritmiche, i blocchi concorrenti su lock condivisi e i leak di memoria non colpiscono tutte le richieste: si annidano proprio nella coda lenta estrema. Un sistema può avere un'ottima latenza media di 20 millisecondi (il 95% delle richieste banali è istantaneo), ma avere un p99 disastroso di 15 secondi perché determinate interrogazioni complesse mandano in blocco il codice. Giudicare la salute del Canary guardando la media significa nascondere la testa sotto la sabbia.
@@ -22149,26 +22133,26 @@ Se `ObservedInvariantViolations > 0`, il predicato fallisce istantaneamente: **n
 
 ### 8. Tracciabilità delle Configurazioni di Rilascio
 
-Il rilascio controllato deve essere pienamente tracciabile e verificabile a posteriori (in conformità con gli Step 7, 8 e 24). La documentazione non può essere dispersa in impostazioni temporanee su cruscotti web, ma deve essere archiviata come configurazione versionata (*Configuration-as-Code*):
+Il rilascio controllato deve essere pienamente tracciabile e verificabile a posteriori (in conformità con gli Step 7, 8 e 24). La documentazione non può essere dispersa in impostazioni temporanee su dashboard web, ma deve essere archiviata come configurazione versionata (*Configuration-as-Code*):
 
 ```text
 [COMMIT HASH APPROVATO (Step 24)]
-              |
-              +---> [REGISTRO CONFIGURAZIONE FEATURE FLAG]
-              |     - Identificativo univoco: FLAG_BILLING_TAX_2026
-              |     - Stato iniziale: DISABLED (Fail-safe default)
-              |     - Logica di fallback: LEGACY_CALCULATION_ENGINE
-              |     - Data perentoria di dismissione (Time-to-Retire): 30 giorni
-              |
-              +---> [MANIFESTO DI ROUTING CANARY]
-              |     - Versione configurazione di rete: ingress-canary-v1.4.yaml
-              |     - Coorte target: Tenant_Beta_Group (Esclusione Tenant Tier-1)
-              |     - Schema di progressione: 1% -> 5% -> 25% -> 100%
-              |
-              +---> [CRITERI DI PROMOZIONE E STOP (Step 6 e Step 10)]
-                    - Finestra minima per stadio: W_obs = 120 minuti
-                    - Invarianti monitorati: INV-PAYMENT-CONSERVATION == 0 violazioni
-                    - Condizione di arresto automatico: Errore delta > 0.05%
+      |
+      +---> [REGISTRO CONFIGURAZIONE FEATURE FLAG]
+      |     - Identificativo univoco: FLAG_BILLING_TAX_2026
+      |     - Stato iniziale: DISABLED (Fail-safe default)
+      |     - Logica di fallback: LEGACY_CALCULATION_ENGINE
+      |     - Data perentoria di dismissione (Time-to-Retire): 30 giorni
+      |
+      +---> [MANIFESTO DI ROUTING CANARY]
+      |     - Versione configurazione di rete: ingress-canary-v1.4.yaml
+      |     - Coorte target: Tenant_Beta_Group (Esclusione Tenant Tier-1)
+      |     - Schema di progressione: 1% -> 5% -> 25% -> 100%
+      |
+      +---> [CRITERI DI PROMOZIONE E STOP (Step 6 e Step 10)]
+            - Finestra minima per stadio: W_obs = 120 minuti
+            - Invarianti monitorati: INV-PAYMENT-CONSERVATION == 0 violazioni
+            - Condizione di arresto automatico: Errore delta > 0.05%
 ```
 
 Questo schema garantisce che, in caso di audit o incidente (Step 29), sia sempre possibile risalire a quale specifica popolazione riceveva quale versione del codice in un determinato istante.
@@ -22179,7 +22163,7 @@ Questo schema garantisce che, in caso di audit o incidente (Step 29), sia sempre
 
 Analizziamo un caso concreto: l'introduzione di un nuovo algoritmo di calcolo delle commissioni di servizio in una piattaforma di transazioni, sviluppato con assistenza di un Large Language Model.
 
-*Nota didattica*: Il codice seguente è un modello concettuale didattico mirato a illustrare la struttura di isolamento e di fallback. Non costituisce un'implementazione esaustiva pronta per ambienti di produzione specifici.
+> *Nota didattica*: Il codice seguente è un modello concettuale didattico mirato a illustrare la struttura di isolamento e di fallback. Non costituisce un'implementazione esaustiva pronta per ambienti di produzione specifici.
 
 #### 9.1 Implementazione del Router Canary con Guardia di Invariante
 
@@ -22318,21 +22302,21 @@ Anche senza competenze avanzate di sviluppo, è possibile comprendere come quest
 
 #### 10.1 The Silent Canary (Il Canary Privo di Traffico Rappresentativo)
 
-*Nota didattica*: "The Silent Canary" è un costrutto didattico coniato da questo manuale per illustrare l'anti-pattern del rollout fittizio che induce falsa sicurezza.
+> *Nota didattica*: "The Silent Canary" è un costrutto didattico coniato da questo manuale per illustrare l'anti-pattern del rollout fittizio che induce falsa sicurezza.
 
-**Scenario**: Un'organizzazione distribuisce un nuovo motore di generazione documentale per contratti di mutuo, realizzato tramite LLM. La pipeline di deployment prevede un Canary al 5% per una durata di 3 ore. Al termine delle 3 ore, i cruscotti mostrano: 0 errori, CPU al 2%, tempo di risposta medio di 15 millisecondi. Ritenendo l'evidenza pienamente soddisfacente, la pipeline promuove il componente al 100% del traffico. Mezz'ora dopo il rilascio globale, il servizio crolla per esaurimento di memoria e centinaia di contratti risultano corrotti.
+**Scenario**: Un'organizzazione distribuisce un nuovo motore di generazione documentale per contratti di mutuo, realizzato tramite LLM. La pipeline di deployment prevede un Canary al 5% per una durata di 3 ore. Al termine delle 3 ore, le dashboard mostrano: 0 errori, CPU al 2%, tempo di risposta medio di 15 millisecondi. Ritenendo l'evidenza pienamente soddisfacente, la pipeline promuove il componente al 100% del traffico. Mezz'ora dopo il rilascio globale, il servizio crolla per esaurimento di memoria e centinaia di contratti risultano corrotti.
 
 ```text
 [ANALISI DEL ROUTING NEL SILENT CANARY]
 Configurazione Ingress: Invio al Canary del 5% delle richieste HTTP in ingresso.
-Realtà del traffico: Il 99.8% delle richieste arrivate in quelle 3 ore erano 'Health Checks' 
-automatici del bilanciatore di carico e chiamate di ping non autenticate.
-                                      |
-                                      v
+Realtà del traffico: Il 99.8% delle richieste arrivate in quelle 3 ore erano
+'Health Checks' automatici del bilanciatore di carico e chiamate di ping non autenticate.
+                                |
+                                v
 Contratti reali elaborati dal Canary in 3 ore: ZERO
 Metriche osservate: "Verdi e perfette" (FALSA SICUREZZA TOTALE)
-                                      |
-                                      v
+                                |
+                                v
 PROMOZIONE AL 100% ---> IMPATTO CON IL PRIMO CONTRATTO COMPLESSO ---> CRASH
 ```
 
@@ -22342,7 +22326,7 @@ PROMOZIONE AL 100% ---> IMPATTO CON IL PRIMO CONTRATTO COMPLESSO ---> CRASH
 
 #### 10.2 The Phantom Flag (Il Flag con Effetto Collaterale Persistente)
 
-*Nota didattica*: "The Phantom Flag" è un costrutto didattico del manuale che descrive l'illusione secondo cui disattivare la diramazione logica principale renda il codice circostante privo di effetti collaterali.
+> *Nota didattica*: "The Phantom Flag" è un costrutto didattico del manuale che descrive l'illusione secondo cui disattivare la diramazione logica principale renda il codice circostante privo di effetti collaterali.
 
 **Scenario**: Uno sviluppatore utilizza un LLM per generare un nuovo gestore di notifiche push per eventi di trading. Per cautela, inserisce un Feature Flag:
 
@@ -22372,7 +22356,7 @@ event_broker.subscribe("topic_transazioni_principale", listener_nuovo_motore)
 
 ### 11. Errori Comuni e Anti-Pattern
 
-*Nota didattica*: Le definizioni seguenti costituiscono terminologia didattica coniata da questo manuale per catalogare le anomalie ricorrenti nella transizione operativa del software assistito da AI.
+> *Nota didattica*: Le definizioni seguenti costituiscono terminologia didattica coniata da questo manuale per catalogare le anomalie ricorrenti nella transizione operativa del software assistito da AI.
 
 #### 11.1 Staging Parity Mirage (Il Miraggio della Parità di Staging)
 L'assunzione acritica che il successo delle prove in ambiente di Staging autorizzi a considerare superata ogni incertezza operativa. Questo anti-pattern induce i team a bypassare il rilascio progressivo o a considerare la Canary Release come una pura formalità cerimoniale.
@@ -22394,26 +22378,26 @@ La falsa sicurezza a runtime non nasce dalla mancanza di dati, ma dalla loro err
 
 ```text
                   [CANARY ROLLOUT AL 5% ATTIVATO]
-                                 |
-        +------------------------+------------------------+
-        |                                                 |
-        v                                                 v
-[TRAFFICO NON RAPPRESENTATIVO]                  [METRICHE AGGREGATE CIECHE]
-Il 5% campiona solo accessi                     La dashboard mostra 99.9% HTTP 200.
-banali, escludendo i casi rari.                 Il payload contiene calcoli a zero!
-        |                                                 |
-        +------------------------+------------------------+
-                                 |
-                                 v
-                 [FALSA ASSURANCE STATISTICA]
+                                |
+          +---------------------+---------------------+
+          |                                           |
+          v                                           v
+[TRAFFICO NON RAPPRESENTATIVO]           [METRICHE AGGREGATE CIECHE]
+Il 5% campiona solo accessi              La dashboard mostra 99.9% HTTP 200.
+banali, escludendo i casi rari.          Il payload contiene calcoli a zero!
+          |                                           |
+          +---------------------+---------------------+
+                                |
+                                v
+                   [FALSA ASSURANCE STATISTICA]
           "I grafici sono verdi, possiamo andare al 100%"
-                                 |
-                                 v
-                     [DISASTRO OPERATIVO]
+                                |
+                                v
+                       [DISASTRO OPERATIVO]
 ```
 
 1. **La Fallacia del Protocollo di Rete (`HTTP 200 != Correttezza`)**: Un'infrastruttura di monitoraggio che osservi unicamente codici di stato di rete o percentuali di uptime genera una pericolosa illusione. Il codice generato da LLM può rispondere perfettamente con codice HTTP 200 restituendo contemporaneamente dati finanziari sballati, stringhe troncate o record non salvati. **La metrica osservata non coincide con la proprietà critica**.
-2. **Telemetria Corretta ma Insufficiente**: Disporre di grafici precisi ed esatti su latenza e memoria è un'evidenza corretta, ma **non è evidenza sufficiente** per affermare che il sistema rispetti gli invarianti semantici di dominio. Se i cruscotti non monitorano l'integrità logica dei dati in uscita, la telemetria è muta sui fallimenti funzionali.
+2. **Telemetria Corretta ma Insufficiente**: Disporre di grafici precisi ed esatti su latenza e memoria è un'evidenza corretta, ma **non è evidenza sufficiente** per affermare che il sistema rispetti gli invarianti semantici di dominio. Se le dashboard non monitorano l'integrità logica dei dati in uscita, la telemetria è muta sui fallimenti funzionali.
 
 ---
 
@@ -22469,10 +22453,10 @@ EVIDENZA PRE-RILASCIO (Step 16-21)            EVIDENZA TELEMETRICA (Step 25-26)
 - Forte rischio di bias correlato con l'LLM   - Complementare rispetto ai test
                                                        |
                                                        v
-                   VALUTAZIONE DELL'INDIPENDENZA EPISTEMICA:
-    La telemetria è realmente indipendente solo se gli strumenti di monitoraggio,
-    le sonde e gli invarianti NON condividono le medesime librerie, filtri o 
-    assunzioni cieche introdotte nel codice generato dall'LLM.
+                           VALUTAZIONE DELL'INDIPENDENZA EPISTEMICA:
+           La telemetria è realmente indipendente solo se gli strumenti di monitoraggio,
+           le sonde e gli invarianti NON condividono le medesime librerie, filtri o 
+           assunzioni cieche introdotte nel codice generato dall'LLM.
 ```
 
 Se la funzione di log o il calcolo della metrica telemetrica è stato generato dallo stesso LLM che ha scritto l'algoritmo applicativo, la telemetria rischia di ereditare le medesime allucinazioni (es. sopprimere silenziosamente le eccezioni per non mostrare errori). L'oracolo telemetrico deve poggiare su strumenti indipendenti dal codice valutato.
@@ -22626,10 +22610,8 @@ I principi di confinamento del raggio d'impatto e rilascio progressivo mantengon
 Il lettore ha acquisito la piena padronanza delle competenze dello Step 25 se dimostra di saper:
 
 1. **Riconoscere l'Insufficienza dello Staging**: Rifiutare l'assunzione acritica di parità tra laboratorio ed esercizio, articolando le ragioni specifiche per cui un test positivo in staging non autorizza il rilascio al 100%.
-2. **Dimensionare il Canary secondo Metriche Epistemiche**: Definire strategie di rilascio progressivo fondate non su percentuali arbitrarie, ma sulla rappresentatività del traffico, sulla sollecitazione verificata delle proprietà critiche e sul contenimento rigoroso del Blast Radius:
-   ```text
-   BR(t) <= MaxAllowedBlastRadius(AssuranceLevel)
-   ```
+2. **Dimensionare il Canary secondo Metriche Epistemiche**: Definire strategie di rilascio progressivo fondate non su percentuali arbitrarie, ma sulla rappresentatività del traffico, sulla sollecitazione verificata delle proprietà critiche e sul contenimento rigoroso del Blast Radius:  
+   `BR(t) <= MaxAllowedBlastRadius(AssuranceLevel)`
 3. **Implementare Feature Flag con Fail-Safe Default**: Progettare deviazioni condizionali che integrino sempre la gestione del fallimento del provider di configurazione, garantendo la degradazione trasparente verso la logica consolidata.
 4. **Individuare e Prevenire i Silent Canary e i Phantom Flag**: Riconoscere configurazioni di instradamento prive di valore informativo e impedire che moduli dichiarati inattivi introducano effetti collaterali persistenti all'avvio dell'applicazione.
 5. **Governare la Convivenza delle Versioni su Dati Condivisi**: Pianificare modifiche allo schema di persistenza tramite strategie retrocompatibili (es. *Expand-Contract*), impedendo che la versione Canary distrugga l'operatività della Baseline.
@@ -22642,10 +22624,8 @@ Il lettore ha acquisito la piena padronanza delle competenze dello Step 25 se di
 L'ingresso del software assistito da Large Language Models nell'ambiente operativo reale non può essere affidato a un atto di fede o a una sostituzione globale istantanea. La plausibilità formale del codice sintetico esige una rigorosa disciplina di contenimento:
 
 1. **Il Ruolo della Parte III**: Gli Step 25–28 costituiscono il dispositivo di verifica in-vivo dell'intero percorso di assurance. Lo Step 25 stabilisce i confini e le valvole di esposizione; gli step successivi forniranno gli strumenti di misurazione (Osservabilità), i protocolli di allarme (Alerting) e i meccanismi di ripristino (Rollback).
-2. **La Sequenza dell'Assurance Operativa**: Il rilascio è un processo epistemico iterativo:
-   ```text
-   APPROVAL -> CONTROLLED DEPLOYMENT -> LIMITED EXPOSURE -> OBSERVATION -> EVIDENCE -> DECISION -> PROMOTION / HOLD / ROLLBACK / ESCALATION
-   ```
+2. **La Sequenza dell'Assurance Operativa**: Il rilascio è un processo epistemico iterativo:  
+   APPROVAL → CONTROLLED DEPLOYMENT → LIMITED EXPOSURE → OBSERVATION → EVIDENCE → DECISION → PROMOTION / HOLD / ROLLBACK / ESCALATION
 3. **Il Blast Radius come Vincolo di Garanzia**: L'obiettivo dell'assurance non è presumere l'inesistenza di difetti, ma garantire razionalmente che, nel momento in cui un difetto latente si manifesta, esso sia confinato entro una superficie di impatto controllata, reversibile e non distruttiva.
 4. **La Responsabilità Umana nel Rollout**: Gli strumenti generativi possono accelerare la scrittura delle configurazioni e delle matrici di routing, ma l'autorità di interpretare la telemetria, decidere l'avanzamento di quota o comandare l'arresto operativo appartiene inderogabilmente a persone competenti dotate di formale responsabilità decisionale.
 
@@ -22672,7 +22652,7 @@ L'ingresso del software assistito da Large Language Models nell'ambiente operati
 9. **Esempio Pratico e Didattica del Codice per Non Programmatori**
 10. **Controesempi Didattici**
 11. **Errori Comuni e Anti-Pattern**: *Dashboard Myopia*, *Self-Masking Instrumentation*, *Cardinality Blindness* e *Post-Hoc Metric Invention* (costrutti didattici del manuale).
-12. **Meccanismi di False Assurance nell'Osservabilità**: L'inganno dei cruscotti verdi, l'uso improprio di medie e percentili (p99/p99.9) e la telemetria non indipendente.
+12. **Meccanismi di False Assurance nell'Osservabilità**: L'inganno delle dashboard verdi, l'uso improprio di medie e percentili (p99/p99.9) e la telemetria non indipendente.
 13. **Ruolo e Limiti degli LLM nell'Osservabilità**
 14. **Comprensione, Competenza e Delega**: Cosa l'operatore umano deve comprendere direttamente dai segnali di telemetria e cosa non può essere demandato a sintesi automatizzate.
 15. **Indipendenza delle Evidenze Telemetriche**: Valutazione critica della separazione tra codice generato da LLM e strumenti di misurazione: perché la strumentazione separata non garantisce automaticamente evidenza indipendente.
@@ -22697,7 +22677,7 @@ Nei sistemi software convenzionali, l'attenzione del monitoraggio è storicament
 
 Nel software generato o modificato tramite Large Language Models, **questo approccio può non rilevare adeguatamente i fallimenti semantici**.
 
-La modalità di guasto tipica introdotta da un modello generativo non è il crash plateale (che verrebbe intercettato banalmente da un compilatore o da un test di fumo). La vera minaccia è il **fallimento semantico silenzioso** (*Silent Semantic Failure*):
+La modalità di guasto tipica introdotta da un modello generativo non è il crash plateale (che verrebbe intercettato banalmente da un compilatore o da uno smoke test). La vera minaccia è il **fallimento semantico silenzioso** (*Silent Semantic Failure*):
 - Il servizio risponde `HTTP 200` con una latenza eccellente (es. 12 millisecondi), ma il corpo della risposta contiene un calcolo contabile errato derivante da una formula allucinata nel prompt;
 - Il codice gestisce correttamente il flusso nominale, ma scarta o altera silenziosamente i caratteri speciali all'interno di un payload JSON, corrompendo gradualmente lo stato del database;
 - Una funzione di autorizzazione complessa concede permessi non dovuti a causa di un'omissione logica in una condizione booleana annidata, senza generare alcuna eccezione nei log di sistema;
@@ -22705,10 +22685,10 @@ La modalità di guasto tipica introdotta da un modello generativo non è il cras
 
 ```text
 [MONITORAGGIO TRADIZIONALE - INSUFFICIENTE SUI GUASTI SEMANTICI]
-Traffico In-Vivo ---> Codice LLM con Bug Logico ---> Risposta HTTP 200 (OK)
-                             |                                  |
-                             v                                  v
-                  Stato Database Corrotto             Cruscotto: VERDE (Nessun allarme)
+Traffico In-Vivo --> Codice LLM con Bug Logico --> Risposta HTTP 200 (OK)
+                             |                               |
+                             v                               v
+                  Stato Database Corrotto      Dashboard: VERDE (Nessun allarme)
 ```
 
 L'obiettivo dello **Step 26** è **costruire una disciplina di osservabilità semantica** capace di inferire in modo trasparente se il software stia preservando gli **invarianti critici** formalizzati nello Step 6.
@@ -22722,8 +22702,8 @@ L'osservabilità nell'assurance non serve semplicemente a "sapere quando un serv
 La progettazione e la gestione dell'osservabilità esigono l'integrazione di tre competenze distinte:
 
 ```text
-[Competenza di Strumentazione]   !=   [Competenza di Invariante Semantico]   !=   [Competenza Diagnostica Epistemica]
-(Configurare agenti e collettori)     (Sapere cosa deve rimanere vero)            (Dedurre lo stato dal segnale)
+[Competenza di Strumentazione]  !=  [Competenza di Invariante Semantico]  !=  [Competenza Diagnostica Epistemica]
+(Configurare agenti e collettori)     (Sapere cosa deve rimanere vero)          (Dedurre lo stato dal segnale)
 ```
 
 1. **Competenza di Strumentazione Telemetrica**: Capacità di integrare librerie e protocolli standard (es. OpenTelemetry), configurare esportatori di dati, tracciamento distribuito (*distributed tracing*), metriche aggregate e politiche di campionamento.
@@ -22738,7 +22718,7 @@ L'utilizzatore di LLM incorre frequentemente in un errore di prospettiva:
 | :--- |
 | L'operatore genera un modulo con l'LLM e fa scrivere allo stesso LLM le istruzioni di logging. Consulta poi una dashboard preconfigurata e presume che:<br />**1.** Se i grafici di latenza e CPU sono regolari, il codice sia privo di difetti;<br />**2.** I log generati dal modello riportino fedelmente lo stato empirico reale;<br />**3.** I contatori aggregati (es. 99.9% di successi) dimostrino che nessun utente stia subendo alterazioni o corruzioni di dati. |
 
-Riconoscere questo divario è essenziale: un cruscotto visivamente rassicurante focalizzato unicamente su grandezze di sistema (CPU, memoria, codici di protocollo di rete) fornisce **zero informazioni** sulla correttezza della logica generata da un LLM. L'operatore deve acquisire la competenza necessaria per progettare e pretendere telemetria orientata agli invarianti di dominio.
+Riconoscere questo divario è essenziale: un interfaccia visivamente rassicurante focalizzata unicamente su grandezze di sistema (CPU, memoria, codici di protocollo di rete) fornisce **zero informazioni** sulla correttezza della logica generata da un LLM. L'operatore deve acquisire la competenza necessaria per progettare e pretendere telemetria orientata agli invarianti di dominio.
 
 ---
 
@@ -22788,7 +22768,7 @@ Questa tassonomia è una convenzione descrittiva, non uno standard universale im
 
 #### 4.3 Le Sonde di Invariante a Runtime (*Runtime Invariant Probes*)
 
-*Nota didattica*: Definiamo come **Runtime Invariant Probes** (Sonde di Invariante a Runtime) il costrutto metodologico introdotto da questo manuale per estendere la telemetria classica all'assurance del software assistito da LLM.
+> *Nota didattica*: Definiamo come **Runtime Invariant Probes** (Sonde di Invariante a Runtime) il costrutto metodologico introdotto da questo manuale per estendere la telemetria classica all'assurance del software assistito da LLM.
 
 Una Sonda di Invariante è un meccanismo perimetrale di verifica deterministica che confronta lo stato elaborato dal software con l'invariante di specifica, emettendo un'osservazione esplicita:
 
@@ -22917,7 +22897,7 @@ Per evitare trappole di interpretazione durante l'esercizio operativo, il valuta
 
 ### 7. Formalizzazione Logico-Epistemica dell'Osservabilità
 
-*Nota didattica*: La formalizzazione logica seguente costituisce un modello didattico del manuale, sviluppato per analogia concettuale con la teoria dei sistemi per strutturare il processo di diagnosi.
+> *Nota didattica*: La formalizzazione logica seguente costituisce un modello didattico del manuale, sviluppato per analogia concettuale con la teoria dei sistemi per strutturare il processo di diagnosi.
 
 #### 7.1 Modello di Osservabilità dello Stato Logico
 
@@ -23500,7 +23480,7 @@ Queste informazioni possono contribuire all'attivazione di meccanismi di conteni
 
 #### 10.1 The Tautological Logger (Il Logger Tautologico)
 
-*Nota didattica*: "The Tautological Logger" è un costrutto didattico del manuale che descrive l'anti-pattern in cui i log descrivono l'intento teorico dell'algoritmo anziché il fatto empirico avvenuto a runtime.
+> *Nota didattica*: "The Tautological Logger" è un costrutto didattico del manuale che descrive l'anti-pattern in cui i log descrivono l'intento teorico dell'algoritmo anziché il fatto empirico avvenuto a runtime.
 
 **Scenario didattico**: Un'applicazione bancaria include una funzione per il trasferimento fondi generata da un LLM, a cui è stato richiesto di "inserire logging completo per la conformità". L'LLM scrive:
 
@@ -23536,7 +23516,7 @@ def execute_wire_transfer(account_from, account_to, amount):
 
 #### 10.2 The Drowned Dashboard (Il Cruscotto Annegato nel Rumore)
 
-*Nota didattica*: "The Drowned Dashboard" illustra l'anti-pattern in cui un'enorme quantità di dati aggregati a bassa densità informativa cela la violazione di proprietà critiche.
+> *Nota didattica*: "The Drowned Dashboard" illustra l'anti-pattern in cui un'enorme quantità di dati aggregati a bassa densità informativa cela la violazione di proprietà critiche.
 
 **Scenario didattico**: Un'organizzazione distribuisce un sistema di refertazione clinica generato con l'ausilio di un LLM. Il team allestisce una dashboard comprendente 60 pannelli: carico CPU dei nodi, pacchetti di rete, latenza media, tasso di errori HTTP, memoria occupata. Il cruscotto mostra indicatori costantemente verdi (latenza media 50 ms, errori 500 allo 0.01%).
 
@@ -23548,10 +23528,10 @@ Tuttavia, per lo 0.05% dei pazienti affetti da patologie complesse (circa 20 ind
 
 ### 11. Errori Comuni e Anti-Pattern
 
-*Nota didattica*: Le definizioni di seguito riportate costituiscono terminologia didattica coniata da questo manuale per catalogare le patologie dell'osservabilità nel software assistito da AI.
+> *Nota didattica*: Le definizioni di seguito riportate costituiscono terminologia didattica coniata da questo manuale per catalogare le patologie dell'osservabilità nel software assistito da AI.
 
 #### 11.1 Dashboard Myopia (Miopia da Dashboard)
-La tendenza a valutare la salute di un sistema basandosi esclusivamente su cruscotti infrastrutturali aggregati (CPU, memoria, percentuali di risposta HTTP), assumendo indebitamente che l'assenza di crash corrisponda alla correttezza della logica generata dall'LLM.
+La tendenza a valutare la salute di un sistema basandosi esclusivamente su cruscotti (dashboard) infrastrutturali aggregati (CPU, memoria, percentuali di risposta HTTP), assumendo indebitamente che l'assenza di crash corrisponda alla correttezza della logica generata dall'LLM.
 
 #### 11.2 Self-Masking Instrumentation (Strumentazione Auto-Occultante)
 L'errore architetturale di consentire al codice generato da LLM di definire e gestire autonomamente la propria telemetria. Il codice difettoso tende a mascherare i propri fallimenti tramite log tautologici o catture improprie di eccezioni.
@@ -23582,7 +23562,7 @@ L'osservabilità può diventare fonte di falsa sicurezza (*False Assurance*) se 
              +-----------------------+-----------------------+
                                      |
                                      v
-                       [CRUSCOTTO COMPLETAMENTE VERDE]
+                       [INTERFACCIA COMPLETAMENTE VERDE]
                      Falsa Confidenza Operativa del Team
                                      |
                                      v
@@ -23621,7 +23601,7 @@ L'operatore di assurance non può limitarsi a guardare grafici senza comprendern
 | :--- |
 | **L'operatore DEVE comprendere direttamente e saper spiegare:**<br />**1.** Quale specifica proprietà logica o fisica rappresenta ciascuna metrica;<br />**2.** Quale invariante dello Step 6 è presidiato da ciascuna sonda telemetrica;<br />**3.** Perche' la media statistica può mascherare allucinazioni nella coda p99;<br />**4.** Come isolare tramite TraceID il contesto esatto dell'input anomalo.<br /><br />Non è ammesso delegare la diagnosi a una sintesi discorsiva di un LLM. |
 
-Se un operatore osserva una deviazione su un cruscotto e non sa spiegare quale invariante di business sia sotto stress, quell'operatore **non possiede la competenza per governare l'esercizio controllato**. In caso di incidente, la mancata comprensione impedirà qualsiasi decisione tempestiva di rollback (Step 28).
+Se un operatore osserva una deviazione su un interfaccia e non sa spiegare quale invariante di business sia sotto stress, quell'operatore **non possiede la competenza per governare l'esercizio controllato**. In caso di incidente, la mancata comprensione impedirà qualsiasi decisione tempestiva di rollback (Step 28).
 
 ---
 
@@ -23723,9 +23703,9 @@ L'Osservabilità occupa una posizione baricentrica nella **Parte III (Esercizio 
 
 *Istruzione didattica*: Leggi ciascuno scenario, individua l'errore metodologico o la trappola telemetrica, stabilisci lo stato decisionale corretto e proponi la contromisura architetturale prima di leggere la soluzione nella sezione successiva.
 
-#### Scenario 1: Il Cruscotto Perfetto con Bug Silenzioso
+#### Scenario 1: Il Pannello Perfetto con Bug Silenzioso
 Un componente per il calcolo delle tariffe doganali per spedizioni internazionali, sviluppato con assistenza di un LLM, viene rilasciato in modalità Canary al 5%.
-I cruscotti del monitoraggio APM mostrano:
+I pannelli del monitoraggio APM mostrano:
 - Latenza media: 32 ms;
 - Risposte di rete: 100% `HTTP 200 OK`;
 - Error rate infrastrutturale: 0.00%.
@@ -23750,7 +23730,7 @@ def validate_token(token_string):
     return True
 ```
 
-Il cruscotto della sicurezza mostra che su 200.000 accessi, solo 12 sono stati scartati per token assente, mentre il 99.994% è accompagnato dal log: *"Token valido... Accesso consentito"*. Il team conclude che il sistema di autenticazione è solido e privo di difetti. In realtà, qualsiasi token forgiato con firma fittizia viene accettato.
+Il pannello della sicurezza mostra che su 200.000 accessi, solo 12 sono stati scartati per token assente, mentre il 99.994% è accompagnato dal log: *"Token valido... Accesso consentito"*. Il team conclude che il sistema di autenticazione è solido e privo di difetti. In realtà, qualsiasi token forgiato con firma fittizia viene accettato.
 
 *Domanda*: Perché l'evidenza dei log è viziata alla radice? Quale principio di disaccoppiamento è stato violato?
 
@@ -23798,7 +23778,7 @@ I principi dell'osservabilità semantica si applicano trasversalmente a moltepli
 
 Il lettore ha acquisito la piena padronanza delle competenze dello Step 26 se dimostra di saper:
 
-1. **Distinguere Telemetria di Sistema da Telemetria Semantica**: Rifiutare l'idea che cruscotti infrastrutturali verdi garantiscano la correttezza del software assistito da LLM, progettando metriche orientate agli invarianti di business.
+1. **Distinguere Telemetria di Sistema da Telemetria Semantica**: Rifiutare l'idea che dashboard infrastrutturali verdi garantiscano la correttezza del software assistito da LLM, progettando metriche orientate agli invarianti di business.
 2. **Applicare la Catena della Trasformazione Telemetrica**: Governare i passaggi rigorosi che separano l'emissione dei dati dalla decisione di assurance:
    ```text
    SYSTEM -> INSTRUMENTATION -> TELEMETRY -> OBSERVATION -> INTERPRETATION -> EVIDENCE -> ASSURANCE DECISION
@@ -24339,7 +24319,7 @@ except Exception as e:
 ```
 
 ##### Perché costituisce un fallimento catastrofico:
-1. **Soppressione del segnale di errore**: Il servizio restituisce costantemente codice HTTP 200. I cruscotti di monitoraggio rimangono completamente verdi.
+1. **Soppressione del segnale di errore**: Il servizio restituisce costantemente codice HTTP 200. Le dashboard di monitoraggio rimangono completamente verdi.
 2. **Manifestazione dell'Alert Starvation (`FN > 0`)**: Nessun allarme scatta, poiché la regola basata sugli errori HTTP 5xx vede un tasso di errore pari a 0.0%.
 3. **Danno cumulativo irreversibile**: In realtà, le transazioni finanziarie vengono scartate silenziosamente e i dati contabili si corrompono progressivamente per giorni. L'anomalia verrà scoperta settimane dopo attraverso i reclami dei revisori contabili o dei clienti.
 4. **Lezione di assurance**: La verifica dell'alerting deve accertare non solo che esistano regole per le risposte HTTP, ma che esistano allarmi semantici sui contatori interni di fallimento (ad esempio: discordanza tra transazioni ricevute e transazioni consolidate nel database).
@@ -25546,7 +25526,7 @@ L'introduzione di pattern di resilienza nel software assistito da LLM è frequen
 
 - **L'illusione del tasto di rollback universale**: Il team assume che l'uso di infrastrutture a container o piattaforme cloud elimini il rischio di deployment (*"basta fare rollout undo"*). Questa convinzione ignora la presenza di code asincrone popolate con messaggi incompatibili, mutazioni di database non reversibili o modifiche ai contratti verso integrazioni esterne.
 - **La fallacia del circuit breaker protettivo ma cieco**: Si presume che l'inserimento di una libreria di circuit breaking metta al sicuro l'applicazione. Tuttavia, se l'automa è configurato solo per catturare errori di connessione socket ma non intercetta errori logici o risposte lente che non superano il timeout, l'interruttore rimarrà perennemente in stato `CLOSED` mentre i thread applicativi si esauriscono.
-- **La fallacia della degradazione invisibile**: Si verifica quando un fallback restituisce un risultato approssimato o statico registrando l'esito come codice HTTP 200. I cruscotti telemetrici appaiono privi di allarmi, occultando il fatto che il 100% degli utenti sta ricevendo un servizio degradato e privo di valore reale.
+- **La fallacia della degradazione invisibile**: Si verifica quando un fallback restituisce un risultato approssimato o statico registrando l'esito come codice HTTP 200. Le dashboard telemetriche appaiono prive di allarmi, occultando il fatto che il 100% degli utenti sta ricevendo un servizio degradato e privo di valore reale.
 - **La divergenza operativa: `rollback disponibile != rollback eseguibile sotto pressione`**: L'esistenza teorica di una procedura di rollback documentata o generata da un LLM non garantisce che essa sia realmente applicabile durante un incidente. Lock attivi sulle tabelle del database, autorizzazioni IAM mancanti per il personale reperibile notturno o conflitti di configurazione possono paralizzare l'esecuzione della manovra di ripristino.
 
 ---
@@ -38393,7 +38373,7 @@ Scripting   Visione,   Specialistico  RAG Personale Automazione
 
 #### 3.1 Ambito A: Programmazione e sviluppo software accessibile a tutti
 
-- **Problema concreto:** Necessità di manipolare archivi di dati, automatizzare conversioni di formati, realizzare cruscotti o risolvere errori informatici senza possedere una laurea tecnica o conoscere la sintassi di Python, JavaScript o SQL.
+- **Problema concreto:** Necessità di manipolare archivi di dati, automatizzare conversioni di formati, realizzare dashboard o risolvere errori informatici senza possedere una laurea tecnica o conoscere la sintassi di Python, JavaScript o SQL.
 - **Risultato raggiungibile:** Creare da zero script di automazione per il proprio archivio, costruire piccole interfacce web per la visualizzazione di parametri, comprendere il significato di errori di sistema e verificare codici sorgente di terze parti prima di eseguirli.
 - **Modelli e componenti software:** Modelli specializzati nella sintassi formale e nella programmazione di classe media (10B–16B parametri densi, o modelli MoE di pari capacità computazionale attiva); estensione *Continue.dev* integrata nell'editor *Visual Studio Code* oppure una chat grafica locale (*Open WebUI*).
 - **Risorse necessarie:** Un modello da 14B parametri quantizzato a 4 o 5 bit richiede circa 9–11 GB di memoria per i soli pesi, più la riserva per il contesto di codice.
@@ -45140,7 +45120,7 @@ Per la mappa di tutte le occorrenze, vedere: [▤ INDICE ANALITICO](#indice-anal
 
 #### Dashboard Myopia (Miopia da Dashboard)
 **Categoria:** Anti-pattern denominato dal manuale  
-**Definizione:** La tendenza fuorviante a valutare la salute di un sistema basandosi esclusivamente su cruscotti infrastrutturali aggregati (CPU, memoria, codici HTTP), assumendo indebitamente che l'assenza di crash corrisponda alla correttezza semantica della logica generata dall'LLM.  
+**Definizione:** La tendenza fuorviante a valutare la salute di un sistema basandosi esclusivamente su cruscotti (dashboard) infrastrutturali aggregati (CPU, memoria, codici HTTP), assumendo indebitamente che l'assenza di crash corrisponda alla correttezza semantica della logica generata dall'LLM.  
 *<u>Approfondimento nel manuale</u>: vedi Capitolo 26 (Observability), Sezione 11.1.*
 
 #### Dead Man's Switch / Heartbeat Monitoring
@@ -49575,7 +49555,7 @@ La presente bibliografia raccoglie le principali fonti tecniche, scientifiche e 
   — Riferimento teorico originario per la nozione di osservabilità nei sistemi dinamici (deducibilità dello stato interno iniziale `x(t_0)` a partire dalla storia delle uscite `y(t)`), utilizzato nel manuale come analogia concettuale per l'osservabilità software (Step 26).
 
 - Majors, C., Fong-Jones, L., Miranda, G. (2022). *Observability Engineering: Achieving Production Excellence*. O'Reilly Media. ISBN: 978-1-492-07685-8.  
-  — Riferimento primario per l'osservabilità moderna nei sistemi software complessi, l'impiego della telemetria ad alta cardinalità e il superamento dei cruscotti statici basati su medie aggregate (Step 26).
+  — Riferimento primario per l'osservabilità moderna nei sistemi software complessi, l'impiego della telemetria ad alta cardinalità e il superamento di dashboard statiche basate su medie aggregate (Step 26).
 
 - OpenTelemetry Authors. (2023). *OpenTelemetry Specification*. Cloud Native Computing Foundation (CNCF). opentelemetry.io/docs/specs/otel/.  
   — Standard industriale aperto di riferimento per la modellazione, raccolta e propagazione del contesto di tracce, metriche e log correlati (Step 26).
