@@ -37,7 +37,7 @@ Principi, Verifica, Evidenze e Governance**
 
 ### [PREMESSE](#premesse-manuale)
 
-- [➠ Nota terminologica](#nota-terminologica)
+- [≔ Nota terminologica](#nota-terminologica)
 - [◉ Quadro  Didattico: l'ecosistema dell'AI e la specificità degli LLM](#quadro-didattico)
 - [⛶ Guida di Lettura per Ruoli](#guida-per-ruoli)
 
@@ -161,7 +161,7 @@ I marchi citati (inclusi ISO, IEEE, MITRE ATLAS, OWASP, DO-178C) appartengono ai
 
 <a name="nota-terminologica"></a>
 
-## ➠ Nota Terminologica: ASSURANCE
+## ≔ Nota Terminologica: ASSURANCE
 
 > [!NOTE]
 > ✎ **Perché questa nota (e a chi serve)**  
@@ -22746,14 +22746,18 @@ Nell'ingegneria del software moderno, il termine è stato mutuato **per analogia
 
 ```text
 [SISTEMA SOFTWARE IN ESERCIZIO]
-Stato Interno s(t): [Memoria, Variabili, Scelte Algoritmiche LLM]
-                       |
-                       v  (Emissione di segnali esterni misurabili)
-Flusso di Uscita y(t): [Tracce, Metriche Semantiche, Eventi di Sonda]
-                       |
-                       v
-[VALUTATORE DI ASSURANCE]
-Deduce razionalmente se s(t) rispetta gli Invarianti Critici di specifica.
+      Stato Interno s(t):
+[Memoria, Variabili, Scelte Algoritmiche LLM]
+               |
+               | (Emissione di segnali esterni misurabili)
+               v
+     Flusso di Uscita y(t):
+[Tracce, Metriche Semantiche, Eventi di Sonda]
+               |
+               v
+   [VALUTATORE DI ASSURANCE]
+Deduce razionalmente se s(t) rispetta
+gli Invarianti Critici di specifica.
 ```
 
 #### 4.2 La Tassonomia Operativa MELT
@@ -22803,12 +22807,18 @@ L'LLM, addestrato su corpora testuali secondo criteri di verosimiglianza e compl
 - Produce strutture dati formalmente conformi allo schema, ma prive di coerenza logica reale.
 
 ```text
-[PROGRAMMATORE UMANO DUBBIOSO]                 [LLM SOTTO AMBIGUITÀ]
-Incertezza ---> Eccezione esplicita             Incertezza ---> Generazione di un valore plausibile
-      |                                              |
-      v                                              v
-Allarme Immediato (HTTP 500)                   Finto Successo (HTTP 200 con dato allucinato)
-Intercettato dal monitoraggio classico         Invisibile al monitoraggio classico
+  [PROGRAMMATORE UMANO DUBBIOSO]  
+Incertezza → Eccezione esplicita 
+      ⬇  
+Allarme Immediato (HTTP 500) 
+Intercettato dal monitoraggio classico
+
+
+    [LLM SOTTO AMBIGUITÀ]
+Incertezza → Generazione di un valore plausibile
+      ⬇
+Finto Successo (HTTP 200 con dato allucinato)
+Invisibile al monitoraggio classico
 ```
 
 L'osservabilità semantica interviene proprio su questa frattura: non si limita a verificare che l'esecuzione sia giunta al termine, ma **analizza continuamente se i dati prodotti rispettano le proprietà formali richieste**.
@@ -22817,9 +22827,8 @@ L'osservabilità semantica interviene proprio su questa frattura: non si limita 
 
 La formulazione rigorosa del principio cardine per l'osservabilità nel manuale è la seguente:
 
-| PRINCIPIO DELLE SONDE DI INVARIANTE |
-| :--- |
-| un invariante critica contribuisce all'assurance operativa solo nella misura in cui gli aspetti rilevanti del suo comportamento a runtime sono osservabili, la sonda è sufficientemente affidabile rispetto alla proprietà monitorata e le osservazioni raccolte possono essere interpretate secondo criteri espliciti. |
+**PRINCIPIO DELLE SONDE DI INVARIANTE**  
+Un invariante critica contribuisce all'assurance operativa solo nella misura in cui gli aspetti rilevanti del suo comportamento a runtime sono osservabili, la sonda è sufficientemente affidabile rispetto alla proprietà monitorata e le osservazioni raccolte possono essere interpretate secondo criteri espliciti.
 
 Questo principio impone di **rendere osservabili, quando tecnicamente e operativamente possibile, gli aspetti runtime rilevanti degli invarianti critici**. Non si tratta di monitorare in modo continuo ogni singola variabile di stato (approccio impraticabile che distruggerebbe le prestazioni), ma di garantire che le proprietà non negoziabili emettano segnali deterministici di conformità.
 
@@ -22904,9 +22913,7 @@ Per evitare trappole di interpretazione durante l'esercizio operativo, il valuta
 Sia S lo spazio degli stati logici interni del componente software, e sia `s(t) in S` lo stato del sistema all'istante t.  
 Sia Y lo spazio delle uscite telemetriche osservabili, e sia `y(t) in Y` il vettore telemetrico emesso:
 
-```text
-y(t) = [ MetricheSemantiche(t), TracceContext(t), EventiSonda(t) ]
-```
+`y(t) = [ MetricheSemantiche(t), TracceContext(t), EventiSonda(t) ]`
 
 Definiamo per analogia didattica il predicato di **Osservabilità Epistemica rispetto a un Invariante I**:
 
@@ -22922,8 +22929,8 @@ IsObservable(I, Y, [t_0, t_1]) =
 
 Durante una Canary Release (Step 25), l'osservabilità deve quantificare lo scostamento del Canary (`v_can`) rispetto alla Baseline (`v_base`).
 
-La scelta della metrica di divergenza Div(v_can, v_base) non è universale, ma **dipende strettamente dalla natura del segnale e della proprietà osservata**:
-- Per tassi di errore discreti: differenza assoluta o relativa dei tassi (Delta_error = Rate_can - Rate_base);
+La scelta della metrica di divergenza `Div(v_can, v_base)` non è universale, ma **dipende strettamente dalla natura del segnale e della proprietà osservata**:
+- Per tassi di errore discreti: differenza assoluta o relativa dei tassi (`Delta_error = Rate_can - Rate_base`);
 - Per tempi di risposta e latenze: scostamento sui percentili critici (`Delta_p99 = Latency_p99(v_can) - Latency_p99(v_base)`);
 - Per distribuzioni di valori continui (es. importi calcolati): test di divergenza statistica non parametrica (es. test di Kolmogorov-Smirnov o distanza di Wasserstein tra i campioni).
 
@@ -22957,77 +22964,89 @@ L'errore metodologico più insidioso consiste nel far coincidere la telemetria g
 
 ```text
 [CATENA DELLA TRASFORMAZIONE TELEMETRICA]
-SYSTEM (Esecuzione del codice nell'ambiente reale)
-    |
-    v
-INSTRUMENTATION (Sonde, decoratori, intercettori OpenTelemetry)
-    |
-    v
-TELEMETRY (Segnali grezzi emessi: log, metriche, span, eventi)
-    |
-    v
-OBSERVATION (Filtraggio, correlazione temporale e aggregazione dei segnali)
-    |
-    v
-INTERPRETATION (Confronto dell'osservato con il modello dell'invariante)
-    |
-    v
-EVIDENCE (Dato validato rispetto a qualita', provenienza e sufficienza)
-    |
-    v
-ASSURANCE DECISION (Promozione Canary, Allerta, Rollback o Escalation)
+
+       SYSTEM
+(Esecuzione del codice
+ nell'ambiente reale)
+         |
+         v
+    INSTRUMENTATION
+(Sonde, decoratori,
+ intercettori OpenTelemetry)
+         |
+         v
+      TELEMETRY
+(Segnali grezzi emessi:
+ log, metriche, span, eventi)
+         |
+         v
+     OBSERVATION
+(Filtraggio, correlazione temporale
+ e aggregazione dei segnali)
+         |
+         v
+   INTERPRETATION
+(Confronto dell'osservato con
+ il modello dell'invariante)
+         |
+         v
+      EVIDENCE
+(Dato validato rispetto a qualita',
+ provenienza e sufficienza)
+         |
+         v
+  ASSURANCE DECISION
+(Promozione Canary, Allerta,
+ Rollback o Escalation)
 ```
 
 Da questa catena discendono le seguenti **disuguaglianze vincolanti**:
 
-```text
-TELEMETRY           !=  OBSERVABILITY
+`TELEMETRY != OBSERVABILITY`  
 (Emettere dati non equivale a comprendere lo stato interno del sistema)
 
-OBSERVABILITY       !=  VERIFICATION
+`OBSERVABILITY != VERIFICATION`  
 (Poter osservare lo stato non equivale ad aver dimostrato che esso sia corretto)
 
-OBSERVATION         !=  EVIDENCE
+`OBSERVATION != EVIDENCE`  
 (Rilevare un fenomeno non equivale ad avere una prova qualificata per l'assurance)
 
-EVIDENCE            !=  PROOF
+`EVIDENCE != PROOF`  
 (Un'evidenza empirica a runtime non costituisce una dimostrazione matematica assoluta)
 
-NO ALERT            !=  NO FAILURE
+`NO ALERT != NO FAILURE`  
 (L'assenza di notifiche di allarme non prova l'assenza di malfunzionamenti latenti)
 
-DASHBOARD GREEN     !=  SYSTEM CORRECT
+`DASHBOARD GREEN != SYSTEM CORRECT`  
 (Un pannello con parametri nella norma non certifica la preservazione degli invarianti)
 
-MORE TELEMETRY      !=  MORE ASSURANCE
+`MORE TELEMETRY != MORE ASSURANCE`  
 (Aumentare a dismisura i log aumenta il rumore, non necessariamente la comprensione)
 
-HIGH CARDINALITY    !=  HIGH OBSERVABILITY
+`HIGH CARDINALITY != HIGH OBSERVABILITY`  
 (Moltiplicare le dimensioni senza indici o domande diagnostiche genera solo debito)
 
-HIGH DATA VOLUME    !=  HIGH EPISTEMIC VALUE
+`HIGH DATA VOLUME != HIGH EPISTEMIC VALUE`  
 (Terabyte di dati a bassa densita' informativa non hanno valore probatorio)
-```
 
 #### 8.2 Tracciabilità Bidirezionale dei Segnali
 
 L'osservabilità realizza la tracciabilità continua tra tempo di progettazione e tempo di esecuzione:
 
-```text
-TRACCIABILITÀ DIRETTA:
+***TRACCIABILITÀ DIRETTA:***  
 [REQUISITO DI SPECIFICA (Step 4)]
-    -> [INVARIANTE CRITICO (Step 6)]
-    -> [SONDA TELEMETRICA (Step 26)]
-    -> [DATO OSSERVATO (TraceID + Metadati)]
-    -> [EVIDENZA DI ASSURANCE]
+-  → [INVARIANTE CRITICO (Step 6)]
+-  → [SONDA TELEMETRICA (Step 26)]
+-  → [DATO OSSERVATO (TraceID + Metadati)]
+-  → [EVIDENZA DI ASSURANCE]
 
-TRACCIABILITÀ INVERSA:
+***TRACCIABILITÀ INVERSA:***  
 [EVIDENZA DI ANOMALIA A RUNTIME]
-    -> [ID DELLA SONDA: PROBE_LEDGER_CONSERVATION]
-    -> [CONTESTO DI TRACCIA: CommitHash + CanaryFlag + TenantID]
-    -> [APPROVATORE FORMALE (Step 24)]
-    -> [PROPRIETÀ DI DOMINIO VIOLATA (Step 6)]
-```
+-  → [ID DELLA SONDA: PROBE_LEDGER_CONSERVATION]
+-  → [CONTESTO DI TRACCIA: CommitHash + CanaryFlag + TenantID]
+-  → [APPROVATORE FORMALE (Step 24)]
+-  → [PROPRIETÀ DI DOMINIO VIOLATA (Step 6)]
+
 
 ---
 
@@ -23037,7 +23056,7 @@ Analizziamo uno scenario didattico: un microservizio di calcolo dei rimborsi spe
 - `INV_REIMBURSEMENT_BOUND`: L'importo del rimborso deve essere compreso tra 0.0 EUR e 5.000.0 EUR;
 - `INV_CURRENCY_CONSISTENCY`: L'importo non può essere ricalcolato a zero se il giustificativo presenta un valore positivo maggiore di zero.
 
-*Nota tecnica sulle fonti*: Il codice seguente adotta lo standard industriale documentato **OpenTelemetry** (per `Tracer`, `Meter` e attributi contestuali) integrando il costrutto didattico delle **Sonde di Invariante** introdotto dal manuale.
+*Nota tecnica sulle fonti*: Il codice seguente adotta lo standard industriale documentato *OpenTelemetry* (per `Tracer`, `Meter` e attributi contestuali) integrando il costrutto didattico delle **Sonde di Invariante** introdotto dal manuale.
 
 #### 9.1 Implementazione del Middleware di Invariante Semantico
 
@@ -23503,10 +23522,10 @@ def execute_wire_transfer(account_from, account_to, amount):
 **Esito a runtime**: Durante un picco di carico, la chiamata `database.commit()` va in timeout di rete e fallisce. Il database esegue il rollback interno. Ciononostante, il sistema di indicizzazione dei log registra milioni di messaggi: *"Bonifico eseguito con successo: 500 EUR..."*. Gli operatori umani, interrogando i log, rassicurano i clienti affermando che i bonifici sono stati completati, mentre i fondi non sono mai stati trasferiti.
 
 ```text
-[LOG GENERATO DALL'LLM]                 [STATO REALE DEL DATABASE]
-"Bonifico eseguito con successo"   !=   Commit fallito (Transazione annullata)
-                 \                                     /
-                  v                                   v
+    [LOG GENERATO DALL'LLM]      !=      [STATO REALE DEL DATABASE]
+"Bonifico eseguito con successo"     Commit fallito (Transazione annullata)
+                 \                                  /
+                  v                                v
            FALSA SICUREZZA TOTALE INDOTTA DAI LOG DEL MODELLO
 ```
 
@@ -23549,24 +23568,24 @@ Il tentativo disperato di ricostruire il comportamento del software analizzando 
 L'osservabilità può diventare fonte di falsa sicurezza (*False Assurance*) se non interpretata con disciplina critica:
 
 ```text
-                  [SISTEMA ASSISTITO DA LLM IN PRODUZIONE]
-                                     |
-             +-----------------------+-----------------------+
-             |                                               |
-             v                                               v
-   [LA TRAPPOLA DELLE MEDIE]                        [LA TRAPPOLA DEL PROTOCOLLO]
-   Latenza media p50 e p90 ottimale.               HTTP 200 su tutte le richieste.
-   La coda estrema subisce violazioni               Il dato calcolato nel corpo JSON
-   semantiche invisibili nel macro-dato.           è una pura allucinazione sintetica.
-             |                                               |
-             +-----------------------+-----------------------+
-                                     |
-                                     v
-                       [INTERFACCIA COMPLETAMENTE VERDE]
-                     Falsa Confidenza Operativa del Team
-                                     |
-                                     v
-                        [INCIDENTE IN ESERCIZIO]
+               [SISTEMA ASSISTITO DA LLM IN PRODUZIONE]
+                                  |
+            +---------------------+-----------------------+
+            |                                             |
+            v                                             v
+[LA TRAPPOLA DELLE MEDIE]                   [LA TRAPPOLA DEL PROTOCOLLO]
+Latenza media p50 e p90 ottimale.           HTTP 200 su tutte le richieste.
+La coda estrema subisce violazioni          Il dato calcolato nel corpo JSON
+semantiche invisibili nel macro-dato.       è una pura allucinazione sintetica.
+            |                                             |
+            +---------------------+-----------------------+
+                                  |
+                                  v
+                    [INTERFACCIA COMPLETAMENTE VERDE]
+                  Falsa Confidenza Operativa del Team
+                                  |
+                                  v
+                     [INCIDENTE IN ESERCIZIO]
 ```
 
 1. **La Scelta tra Medie e Percentili (p99/p99.9)**: Le statistiche non sono buone o cattive in assoluto, ma rispondono a domande differenti. La media aritmetica serve a stimare i costi infrastrutturali e il dimensionamento dei server; i percentili estremi (p99, p99.9) servono a catturare la sofferenza della coda. Nel software assistito da LLM, le allucinazioni semantiche si collocano spesso nella coda estrema: guardare solo la media equivale a nascondere il problema.
@@ -23587,9 +23606,11 @@ L'uso di un LLM a supporto dell'osservabilità è legittimo per compiti diagnost
 
 Nel modello di assurance di questo manuale vigono le seguenti regole di non-delega:
 
-| LIMITI DI NON-DELEGA NELL'OSSERVABILITÀ |
-| :--- |
-| **1.** Nessun LLM deve fungere da unico oracolo di rilevamento a runtime per stabilire se una transazione attiva violi un invariante critica. (Il rilevamento a runtime esige verifiche deterministiche a latenza prevedibile).<br />**2.** Nessun LLM deve possedere l'autorita' di sopprimere o silenziare avvisi telemetrici classificandoli autonomamente come 'falsi allarmi'.<br />**3.** La progettazione delle sonde semantiche può essere assistita da un LLM, ma la sonda risultante deve essere verificata deterministicamente da un umano.<br />**4.** L'accordo tra due LLM sulle cause di un'anomalia telemetrica costituisce un segnale diagnostico esplorativo, non una prova causale accertata. |
+***LIMITI DI NON-DELEGA NELL'OSSERVABILITÀ***
+1. Nessun LLM deve fungere da *unico oracolo di rilevamento* a runtime per stabilire se una transazione attiva violi un invariante critica. (Il rilevamento a runtime esige verifiche deterministiche a latenza prevedibile).
+2. Nessun LLM deve possedere *l'autorita' di sopprimere o silenziare avvisi* telemetrici classificandoli autonomamente come 'falsi allarmi'.
+3. La progettazione delle sonde semantiche può essere assistita da un LLM, ma la sonda risultante *deve essere verificata* deterministicamente da un umano.
+4. L'accordo tra due LLM sulle cause di un'anomalia telemetrica costituisce un segnale diagnostico esplorativo, *non una prova* causale accertata.
 
 ---
 
@@ -23597,9 +23618,14 @@ Nel modello di assurance di questo manuale vigono le seguenti regole di non-dele
 
 L'operatore di assurance non può limitarsi a guardare grafici senza comprenderne il significato:
 
-| COMPRENSIONE DIRETTA OBBLIGATORIA |
-| :--- |
-| **L'operatore DEVE comprendere direttamente e saper spiegare:**<br />**1.** Quale specifica proprietà logica o fisica rappresenta ciascuna metrica;<br />**2.** Quale invariante dello Step 6 è presidiato da ciascuna sonda telemetrica;<br />**3.** Perche' la media statistica può mascherare allucinazioni nella coda p99;<br />**4.** Come isolare tramite TraceID il contesto esatto dell'input anomalo.<br /><br />Non è ammesso delegare la diagnosi a una sintesi discorsiva di un LLM. |
+***COMPRENSIONE DIRETTA OBBLIGATORIA***  
+**L'operatore DEVE comprendere direttamente e saper spiegare:**
+1. Quale specifica proprietà logica o fisica rappresenta ciascuna metrica;
+2. Quale invariante dello Step 6 è presidiato da ciascuna sonda telemetrica;
+3. Perche' la media statistica può mascherare allucinazioni nella coda p99;
+4. Come isolare tramite TraceID il contesto esatto dell'input anomalo.
+
+*Non è ammesso delegare la diagnosi a una sintesi discorsiva di un LLM.*
 
 Se un operatore osserva una deviazione su un interfaccia e non sa spiegare quale invariante di business sia sotto stress, quell'operatore **non possiede la competenza per governare l'esercizio controllato**. In caso di incidente, la mancata comprensione impedirà qualsiasi decisione tempestiva di rollback (Step 28).
 
@@ -23609,9 +23635,8 @@ Se un operatore osserva una deviazione su un interfaccia e non sa spiegare quale
 
 Un principio cardine del manuale impone di non confondere la separazione fisica della strumentazione con l'effettiva indipendenza probatoria:
 
-| STRUMENTAZIONE SEPARATA != EVIDENZA INDIPENDENTE |
-| :--- |
-| Collocare una sonda telemetrica all'esterno del codice (es. in un middleware, in un sidecar o in un proxy) è una condizione necessaria, ma NON SUFFICIENTE a garantire l'Indipendenza Epistemica dell'evidenza. |
+**STRUMENTAZIONE SEPARATA != EVIDENZA INDIPENDENTE**  
+Collocare una sonda telemetrica all'esterno del codice (es. in un middleware, in un sidecar o in un proxy) è una condizione necessaria, ma NON SUFFICIENTE a garantire l'Indipendenza Epistemica dell'evidenza.
 
 La telemetria di una sonda non è indipendente se:
 - La sonda adotta la medesima espressione regolare malformata o la stessa specifica errata fornita all'LLM che ha generato il codice;
@@ -23661,7 +23686,7 @@ Un microservizio elabora centinaia di migliaia di eventi al secondo (es. telemet
 - *Problema*: Tracciare ogni singola operazione con identificatori univoci e log estesi comporterebbe un sovraccarico insostenibile;
 - *Risoluzione di Assurance*: **Campionamento Determinato dall'Invariante (*Tail-Based Sampling*)**. Il sistema calcola metriche aggregate leggere in memoria; le tracce dettagliate ad alta cardinalità vengono conservate ed emesse solo ed esclusivamente per le transazioni che violano l'invariante o superano la soglia di allerta.
 
-*(Chiarimento architetturale: nel campionamento a monte o Head-Based Sampling, il sistema decide se registrare o meno una richiesta al suo ingresso, prima di sapere se avra' successo o se fallira'; su flussi di 100.000 eventi al secondo, campionare l'1% significa avere il 99% di probabilita' di perdersi proprio l'unica transazione viziata da un'allucinazione rara. Nel campionamento a valle o Tail-Based Sampling, tutti gli eventi transitano in un buffer circolare volatile in RAM; solo le tracce che a posteriori manifestano un'eccezione, una latenza anomala o la rottura di una sonda semantica vengono trasferite e salvate stabilmente su disco, azzerando la perdita di evidenze forensi senza saturare lo storage).*
+*Chiarimento architetturale: nel campionamento a monte o Head-Based Sampling, il sistema decide se registrare o meno una richiesta al suo ingresso, prima di sapere se avra' successo o se fallira'; su flussi di 100.000 eventi al secondo, campionare l'1% significa avere il 99% di probabilita' di perdersi proprio l'unica transazione viziata da un'allucinazione rara. Nel campionamento a valle o **Tail-Based Sampling**, tutti gli eventi transitano in un buffer circolare volatile in RAM; solo le tracce che a posteriori manifestano un'eccezione, una latenza anomala o la rottura di una sonda semantica vengono trasferite e salvate stabilmente su disco, azzerando la perdita di evidenze forensi senza saturare lo storage.*
 
 #### Caso Limite 2: Dati Personali e Riservatezza (Minimizzazione e Retention)
 Un LLM elabora cartelle cliniche o dati anagrafici protetti da normative sulla privacy (es. GDPR / HIPAA).
@@ -23780,9 +23805,7 @@ Il lettore ha acquisito la piena padronanza delle competenze dello Step 26 se di
 
 1. **Distinguere Telemetria di Sistema da Telemetria Semantica**: Rifiutare l'idea che dashboard infrastrutturali verdi garantiscano la correttezza del software assistito da LLM, progettando metriche orientate agli invarianti di business.
 2. **Applicare la Catena della Trasformazione Telemetrica**: Governare i passaggi rigorosi che separano l'emissione dei dati dalla decisione di assurance:
-   ```text
-   SYSTEM -> INSTRUMENTATION -> TELEMETRY -> OBSERVATION -> INTERPRETATION -> EVIDENCE -> ASSURANCE DECISION
-   ```
+   `SYSTEM ​→ INSTRUMENTATION ​→ TELEMETRY ​→ OBSERVATION ​→ INTERPRETATION ​→ EVIDENCE ​→ ASSURANCE DECISION`
 3. **Padroneggiare le Disuguaglianze dell'Osservabilità**: Riconoscere che più dati non equivalgono a più assurance, che l'alta cardinalità comporta costi e richiede criteri espliciti, e che l'assenza di allarmi non prova l'assenza di difetti.
 4. **Progettare Sonde Esogene e Indipendenti**: Strutturare layer di intercettazione perimetrale disaccoppiati dall'algoritmo generato dall'LLM, evitando che la strumentazione condivida i failure mode del codice osservato.
 5. **Riconoscere e Sradicare gli Anti-Pattern di Telemetria**: Identificare ed eliminare costrutti patologici come *The Tautological Logger*, *The Drowned Dashboard*, *Dashboard Myopia* e *Self-Masking Instrumentation*.
