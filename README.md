@@ -34,7 +34,7 @@
 
 **PREMESSE**
 
-- ➠ Nota terminologica
+- ≔ Nota terminologica
 - ◉ Quadro  Didattico: l'ecosistema dell'AI e la specificità degli LLM
 - ⛶ Guida di Lettura per Ruoli
 
