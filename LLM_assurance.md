@@ -23907,31 +23907,49 @@ Un allarme non è una misura della telemetria, né un incidente, né una riparaz
 Per comprendere l'ingegneria operativa ed evitare confusioni tra segnali e interventi, l'intero capitolo si fonda sulla seguente catena operativa ed epistemica:
 
 ```text
-OBSERVATION (Misura telemetrica grezza: log, metrica, traccia)
-    |
-    v
-DETECTION RULE (Predicato logico valutato su finestra temporale)
-    |
-    v
-ALERT (Segnale asincrono di allarme emesso dal motore)
-    |
-    v
-CLASSIFICATION (Attribuzione di severità, priorità e raggio d'impatto)
-    |
-    v
-NOTIFICATION / ESCALATION (Instradamento al canale e al ruolo designato)
-    |
-    v
-RUNBOOK (Procedura operativa verificata associata all'allarme)
-    |
-    v
-AUTHORIZED ACTION (Intervento umano o supervisionato entro i permessi concessi)
-    |
-    v
-OBSERVATION OF EFFECT (Campionamento telemetrico successivo all'azione)
-    |
-    v
-DECISION (Chiusura incidente, fallback secondario o escalation gerarchica)
+        OBSERVATION
+(Misura telemetrica grezza:
+ log, metrica, traccia)
+              |
+              v
+       DETECTION RULE
+(Predicato logico valutato
+ su finestra temporale)
+              |
+              v
+            ALERT
+(Segnale asincrono di allarme
+ emesso dal motore)
+              |
+              v
+       CLASSIFICATION
+(Attribuzione di severità, priorità
+ e raggio d'impatto)
+              |
+              v
+ NOTIFICATION / ESCALATION
+(Instradamento al canale e
+ al ruolo designato)
+              |
+              v
+           RUNBOOK
+(Procedura operativa verificata
+ associata all'allarme)
+              |
+              v
+     AUTHORIZED ACTION
+(Intervento umano o supervisionato
+ entro i permessi concessi)
+              |
+              v
+    OBSERVATION OF EFFECT
+(Campionamento telemetrico
+ successivo all'azione)
+              |
+              v
+           DECISION
+(Chiusura incidente, fallback secondario
+ o escalation gerarchica)
 ```
 
 #### 4.2 Perché un allarme non è un'azione
@@ -23969,15 +23987,16 @@ Nel settore dell'ingegneria del software e dell'amministrazione dei sistemi non 
 Un'architettura robusta non collega mai direttamente la condizione di errore all'azione di modifica del sistema. Essa disarticola il ciclo di vita dell'allarme in cinque fasi distinte:
 
 ```text
-+---------------+    +--------------------+    +------------------------+
-| 1. RILEVAZIONE| -> | 2. CLASSIFICAZIONE | -> | 3. NOTIFICA/ESCALATION |
-+---------------+    +--------------------+    +------------------------+
-                                                              |
-                                                              v
-+---------------+                                +------------------------+
-| 5. RISPOSTA   | <----------------------------- | 4. ASSOCIAZIONE        |
-|    VERIFICATA |                                |    RUNBOOK             |
-+---------------+                                +------------------------+
++---------------+    +--------------------+    +---------------+
+| 1. RILEVAZIONE| -> | 2. CLASSIFICAZIONE | -> | 3. NOTIFICA / |
++---------------+    +--------------------+    |    ESCALATION |
+                                               +---------------+
+                                                       |
+                                                       v
+ +-----------------+                     +---------------------+
+ | 5. RISPOSTA     | <------------------ | 4. ASSOCIAZIONE     |
+ |    VERIFICATA   |                     |    RUNBOOK          |
+ +-----------------+                     +---------------------+
 ```
 
 1. **Rilevazione (*Detection*)**: Il motore di monitoraggio campiona la telemetria ed esegue il predicato logico. L'output è uno stato grezzo (`FIRING` o `OK`).
@@ -23997,6 +24016,8 @@ Una regola di allarme verificabile è composta da sette parametri formali obblig
 5. **Metadati e Contesto Diagnostico**: Informazioni contestuali allegate al messaggio (cluster, namespace, versione del deployment, URL della dashboard telemetrica).
 6. **Puntatore al Runbook Verificato**: Collegamento esplicito alla procedura operativa formalmente revisionata e testata.
 7. **Criterio di De-attivazione (*Clear Condition*)**: Regola che stabilisce quando la condizione anomala si considera estinta (eventualmente dotata di isteresi di valore per evitare oscillazioni attorno alla soglia).
+
+> ***L'isteresi** (dal greco hystéresis, «ritardo» o «mancanza») è la proprietà di un sistema fisico per cui il suo stato attuale dipende non solo dalle condizioni presenti, ma anche dalla storia delle sollecitazioni precedenti. In termini pratici, la risposta del sistema dipende dal percorso seguito durante la variazione della grandezza che lo sollecita.*
 
 > [!TIP]
 > **☼ Che cos'è l'isteresi e come previene l'oscillazione degli allarmi (Flapping)?**  
@@ -24075,73 +24096,55 @@ Si definiscono le quattro combinazioni canoniche:
 ##### Precisione dell'allarme (Indice di Azionabilità)
 La precisione esprime la probabilità che a una notifica emessa corrisponda una reale anomalia di sistema:
 
-```text
-Precision = TP / (TP + FP)
-```
+`Precision = TP / (TP + FP)`
 
-Un valore di `Precision < 0.5` certifica che oltre la metà degli allarmi inviati agli operatori sono falsi positivi, condizione primaria per la disattivazione progressiva dell'attenzione umana.
+Un valore di `Precision < 0.5` certifica che oltre la metà degli allarmi inviati agli operatori sono falsi positivi, condizione primaria per la *disattivazione progressiva dell'attenzione umana*.
 
 ##### Richiamo o Sensibilità dell'allarme (Indice di Copertura)
 Il richiamo esprime la frazione di guasti reali effettivamente intercettati dal sistema di alerting:
 
-```text
-Recall = TP / (TP + FN)
-```
+`Recall = TP / (TP + FN)`
 
 Un valore di `Recall < 1.0` dimostra l'esistenza di violazioni cieche (`FN > 0`). Nell'ingegneria di missione critica, massimizzare il richiamo per gli allarmi sintomatici ad alto impatto ha priorità sulla massimizzazione della precisione, a patto di confinare le notifiche ai soli canali dedicati.
 
 ##### Tasso di falsi allarmi (Fall-out)
 La probabilità che uno stato nominale del sistema attivi indebitamente una notifica:
 
-```text
-FPR = FP / (FP + TN)
-```
+`FPR = FP / (FP + TN)`
 
 #### 8.2 Modello matematico del Burn Rate (Consumo del budget di errore)
 
 Sia:
-- `SLO`: La frazione minima di eventi conformi richiesta in un orizzonte di riferimento P (es. P = 30 giorni = 720 ore). Esempio: `SLO = 0.999` (99.9%).
-- `ErrorBudget`: La quota complementare di eventi non conformi concessa nel medesimo periodo:
+- *SLO*: La frazione minima di eventi conformi richiesta in un orizzonte di riferimento P (es. P = 30 giorni = 720 ore). Esempio: `SLO = 0.999` (99.9%).
+- *ErrorBudget*: La quota complementare di eventi non conformi concessa nel medesimo periodo:
 
-```text
-ErrorBudget = 1.0 - SLO
-```
+`ErrorBudget = 1.0 - SLO`
 
 Nel caso `SLO = 0.999`, si ottiene `ErrorBudget = 0.001` (0.1% delle richieste totali ammesse come errate).
 
 Sia `ErrorRate(w)` la frazione di richieste fallite osservata empiricamente su una finestra temporale mobile w:
 
-```text
-ErrorRate(w) = ErrorEvents(w) / TotalEvents(w)
-```
+`ErrorRate(w) = ErrorEvents(w) / TotalEvents(w)`
 
 Il **Burn Rate** relativo alla finestra w è definito dal rapporto adimensionale:
 
-```text
-BurnRate(w) = ErrorRate(w) / ErrorBudget
-```
+`BurnRate(w) = ErrorRate(w) / ErrorBudget`
 
 Interpretazione analitica del modello:
 - Se `BurnRate(w) == 1.0`, il sistema sta consumando il budget di errore a una velocità tale da esaurirlo esattamente al termine dell'orizzonte P (es. 30 giorni).
 - Se `BurnRate(w) == 14.4`, il sistema sta consumando il budget a una velocità 14.4 volte superiore al nominale, esaurendo l'intero budget mensile in circa 50 ore:
 
-```text
-TempoAlConsumoTotale = P / BurnRate(w)
-```
+`TempoAlConsumoTotale = P / BurnRate(w)`
 
 Esempio di calcolo:
-Se P = 720 ore e `BurnRate = 14.4`:
+Se P = 720 ore e BurnRate = 14.4 :
 
-```text
-TempoAlConsumoTotale = 720 / 14.4 = 50 ore
-```
+`TempoAlConsumoTotale = 720 / 14.4 = 50 ore`
 
 ##### Modello a doppia finestra concorrente (Multi-Window Multi-Burn-Rate)
 Al fine di eliminare i falsi positivi senza introdurre ritardi inaccettabili nel rilevamento, il modello adotta una congiunzione logica tra due finestre di osservazione:
 
-```text
-CondizioneAllarmeP1 = (BurnRate(finestra_breve) >= Soglia_B) AND (BurnRate(finestra_lunga) >= Soglia_L)
-```
+`CondizioneAllarmeP1 = (BurnRate(finestra_breve) >= Soglia_B) AND (BurnRate(finestra_lunga) >= Soglia_L)`
 
 Configurazione didattica di riferimento:
 - Finestra breve w_1 = 5 minuti, con `Soglia_B = 14.4`
@@ -24152,9 +24155,13 @@ La notifica critica scatta solo se entrambe le condizioni sono verificate contem
 
 Si definisce l'impatto complessivo I accumulato da una sequenza di M incidenti operativi come costrutto didattico del manuale:
 
-```text
-I = sum(k=1 to M, TrafficVolume_k * ErrorRate_k * (MTTD_k + MTTR_k))
-```
+`I = sum(k=1 to M, TrafficVolume_k * ErrorRate_k * (MTTD_k + MTTR_k))`
+
+Dove:
+- `TrafficVolume_k`: Flusso medio di richieste per secondo durante l'incidente k.
+- `ErrorRate_k`: Quota media di richieste affette da errore o mancata elaborazione.
+- `MTTD_k`: Tempo intercorso fino alla generazione dell'allarme.
+- `MTTR_k`: Tempo impiegato dall'operatore per completare il runbook e ripristinare il servizio.
 
 > [!TIP]
 > **☼ L'equazione del danno operativo spiegata in modo intuitivo: perché il ritardo nell'allarme pesa più del guasto stesso**
@@ -24172,12 +24179,6 @@ I = sum(k=1 to M, TrafficVolume_k * ErrorRate_k * (MTTD_k + MTTR_k))
 > 
 > Se invece sono attivi allarmi precisi che avvisano in 2 minuti (MTTD = 2) e una procedura operativa verificata che consente di applicare una soluzione sicura in 3 minuti (MTTR = 3), il tempo totale si riduce a 5 minuti (3.000 operazioni impattate).  
 > **A parità di difetto nel codice, disporre di allarmi tempestivi e di procedure operative collaudate riduce l'impatto complessivo del disservizio di oltre il 95%.**  
-
-Dove:
-- `TrafficVolume_k`: Flusso medio di richieste per secondo durante l'incidente k.
-- `ErrorRate_k`: Quota media di richieste affette da errore o mancata elaborazione.
-- `MTTD_k`: Tempo intercorso fino alla generazione dell'allarme.
-- `MTTR_k`: Tempo impiegato dall'operatore per completare il runbook e ripristinare il servizio.
 
 Il modello dimostra che la minimizzazione del danno al servizio I non dipende unicamente dalla prevenzione del guasto a monte, ma dipende linearmente dalla somma `(MTTD + MTTR)`. Se una regola di allarme è mal calibrata (`MTTD` elevato) o se un runbook generato da LLM contiene comandi errati che disorientano l'operatore raddoppiando il tempo di mitigazione (`MTTR` elevato), l'impatto del disservizio scala proporzionalmente, consumando l'affidabilità del sistema.
 
@@ -24282,7 +24283,7 @@ curl -X POST -H "Authorization: Bearer $OPS_TOKEN" https://config.internal.corp/
 - **Effetto Atteso**: Le chiamate degli utenti restituiscono codice HTTP 202 (Accepted) anziché fallire con 500; blocco dell'impatto sul cliente finale.
 
 ### 6. Condizioni di Stop ed Escalation
-- Se entro 5 minuti dall'esecuzione del punto 5.1 il tasso di errore non scende sotto lo 0.5%, INTERROMPERE qualsiasi riavvio ulteriore (evitare crash-loop sistemico).
+- Se entro 5 minuti dall'esecuzione del punto 5.1 il tasso di errore non scende sotto lo 0.5%, INTERROMPERE qualsiasi riavvio ulteriore o(evitare crash-loop sistemico).
 - Notificare immediatamente l'Incident Commander:
   - Canale: `#incident-orders-sev1`
   - Reperibile Database: Telefono +39-02-XXXXXXX
@@ -24297,6 +24298,8 @@ curl -s -o /dev/null -w "%{http_code}\n" https://orders.internal.corp/health/rea
 
 2. La metrica dell'allarme `OrderProcessingFailureRateCritical` scende stabilmente sotto lo 0.2% per almeno 10 minuti continui.
 ````
+
+> *Lo schema formale JSON Schema (`runbook.schema.json`), i template riutilizzabili in formato YAML e Markdown (`runbook_template.yaml`, `runbook_template.md`) e i relativi test automatici di conformità per la CI/CD (`test_assurance_artifacts.py`) sono disponibili nel **[☰ Cookbook di Assurance](#appendice-cookbook)** (Sez. 6.2, punto 5).*
 
 > [!TIP]
 > **⌕ Focus di lettura per non programmatori (comandi del Runbook):** Non occorre conoscere i comandi da terminale per verificare che la procedura rispetti le sette dimensioni: i comandi `kubectl get`, `kubectl logs` e `nc -z` (Sezione 4) sono azioni di sola lettura (guardano lo stato dei contenitori, leggono i registri di errore e verificano se il database risponde sulla porta di rete senza modificare nulla); invece `kubectl rollout restart` (riavvio ordinato a turno) e `curl ... flags` (attivazione del percorso di emergenza) nella Sezione 5 sono le sole manovre di modifica controllata.
@@ -24436,21 +24439,30 @@ Perché un runbook redatto con ausilio di LLM possa essere dichiarato conforme a
 
 ```text
 LLM-GENERATED RUNBOOK
-        |
-        v
-HUMAN/EXPERT REVIEW (Revisione di uno specialista di sistema sui comandi)
-        |
-        v
-SIMULATION / DRY RUN / CONTROLLED TEST (Esecuzione a secco in ambiente clone)
-        |
-        v
-EVIDENCE (Rapporto di esecuzione privo di errori e con effetti verificati)
-        |
-        v
-APPROVAL (Firma formale di autorizzazione da parte del responsabile)
-        |
-        v
-OPERATIONAL USE (Inclusione nel catalogo di produzione attivo)
+         |
+         v
+ HUMAN/EXPERT REVIEW
+(Revisione di uno specialista
+ di sistema sui comandi)
+         |
+         v
+SIMULATION / DRY RUN / CONTROLLED TEST
+(Esecuzione a secco in ambiente clone)
+         |
+         v
+      EVIDENCE
+(Rapporto di esecuzione privo di errori
+ e con effetti verificati)
+         |
+         v
+      APPROVAL
+(Firma formale di autorizzazione
+ da parte del responsabile)
+         |
+         v
+   OPERATIONAL USE
+(Inclusione nel catalogo
+ di produzione attivo)
 ```
 
 Saltare anche solo uno dei passaggi di questa catena invalida l'assurance operativa e qualifica lo stato del sistema come **NO-GO**.
@@ -24732,14 +24744,11 @@ L'acquisizione della piena padronanza concettuale, metodologica ed epistemica de
 
 ## CAPITOLO 28 — Rollback, Fallback & Circuit Breakers (Ripristino, percorsi alternativi e interruttori di circuito)
 
-**Rollback**: Annullamento controllato / Ripristino della versione precedente.  
-Procedura controllata con cui si disattiva la versione corrente del software o della configurazione per riattivare la versione precedente considerata valida, affrontando i problemi di compatibilità con lo stato persistente.
-
-**Fallback**: Percorso alternativo / Degradazione controllata.  
-Ramo esecutivo secondario attivato a fronte dell'indisponibilità o del timeout del percorso primario, preposto a generare una risposta deterministica, parziale o differita.
-
-**Circuit Breakers**: Interruttori automatici di circuito.  
-Dispositivo logico distribuito che intercetta le comunicazioni verso una risorsa instabile e, al superamento di parametri critici di fallimento, transita in uno stato di apertura per interrompere preventivamente le chiamate future e mitigare il consumo di risorse.
+> ***Rollback**: Annullamento controllato / Ripristino della versione precedente.*  
+> 
+> ***Fallback**: Percorso alternativo / Degradazione controllata.*  
+> 
+> ***Circuit Breakers**: Interruzione preventiva delle chiamate / Protezione del sistema dalle dipendenze instabili*  
 
 ### Indice del Capitolo
 
@@ -24852,28 +24861,43 @@ In base a tale scelta, è preferibile rifiutare un'operazione (*Fail-Closed*) o 
 Per evitare la confusione tra l'esecuzione di un comando e la reale risoluzione dell'anomalia, l'intero processo deve essere compreso attraverso la seguente sequenza formale:
 
 ```text
-FAILURE / DEGRADATION (Insorgenza fisica dell'anomalia)
-        |
-        v
-DETECTION (Rilevamento telemetrico tramite allarme sintomatico)
-        |
-        v
-CONTAINMENT (Azione immediata di isolamento del danno: apertura circuito / fail-fast)
-        |
-        v
-RECOVERY STRATEGY (Selezione della strategia: fallback locale o rollback versione)
-        |
-        v
-EXECUTION (Esecuzione autorizzata della procedura verificata)
-        |
-        v
-OBSERVATION (Campionamento della telemetria successivo alla manovra)
-        |
-        v
-VERIFY RECOVERY (Controllo rigoroso sul ripristino delle proprietà critiche)
-        |
-        v
-UPDATED ASSURANCE STATE (Aggiornamento dello stato formale: PASS, PARTIAL, UNKNOWN, NO-GO)
+ FAILURE / DEGRADATION
+(Insorgenza fisica dell'anomalia)
+          |
+          v
+       DETECTION
+(Rilevamento telemetrico tramite
+ allarme sintomatico)
+          |
+          v
+      CONTAINMENT
+(Azione immediata di isolamento del danno:
+ apertura circuito / fail-fast)
+          |
+          v
+   RECOVERY STRATEGY
+(Selezione della strategia:
+ fallback locale o rollback versione)
+          |
+          v
+       EXECUTION
+(Esecuzione autorizzata della
+ procedura verificata)
+          |
+          v
+      OBSERVATION
+(Campionamento della telemetria
+ successivo alla manovra)
+          |
+          v
+    VERIFY RECOVERY
+(Controllo rigoroso sul ripristino
+ delle proprietà critiche)
+          |
+          v
+UPDATED ASSURANCE STATE
+(Aggiornamento dello stato formale:
+ PASS, PARTIAL, UNKNOWN, NO-GO)
 ```
 
 ---
@@ -24882,15 +24906,19 @@ UPDATED ASSURANCE STATE (Aggiornamento dello stato formale: PASS, PARTIAL, UNKNO
 
 Nel panorama ingegneristico coesistono definizioni parzialmente divergenti a seconda del contesto tecnologico. Di seguito vengono fissate le accezioni operative rigorose adottate in questo testo.
 
-- **Rollback — Tentativo di ripristino della versione precedente**: Procedura controllata con cui si disattiva la versione corrente del software (o della sua configurazione) e si tenta di riattivare la versione precedente considerata valida, affrontando esplicitamente i problemi di compatibilità con lo stato persistente generato nel frattempo.
-- **Fallback — Meccanismo di percorso alternativo / Degradazione**: Ramo esecutivo secondario attivato in caso di indisponibilità o timeout del percorso primario, preposto a generare una risposta deterministica, parziale o differita, la cui fedeltà rispetto alla proprietà critica deve essere formalmente valutata.
-- **Circuit Breaker — Interruttore automatico di circuito**: Dispositivo logico distribuito che intercetta le comunicazioni verso una risorsa esterna; al superamento di parametri critici di fallimento, transita in uno stato di apertura che interrompe preventivamente le chiamate future, mitigando il consumo di risorse locali e proteggendo la dipendenza.
+**Rollback — Tentativo di ripristino della versione precedente (annullamento controllato)**: Procedura controllata con cui si disattiva la versione corrente del software (o della sua configurazione) e si tenta di riattivare la versione precedente considerata valida, affrontando esplicitamente i problemi di compatibilità con lo stato persistente generato nel frattempo, inclusa la necessità di gestire eventuali modifiche ai dati e agli schemi persistenti introdotte dalla versione successiva.
+
+**Fallback — Meccanismo di percorso alternativo / Degradazione controllata**: Ramo esecutivo secondario attivato in caso di indisponibilità o timeout del percorso primario, preposto a generare una risposta deterministica, parziale o differita, la cui fedeltà rispetto alla proprietà critica deve essere formalmente valutata, anche in relazione alle garanzie di coerenza e correttezza della risposta alternativa.
+- **Poison Fallback — Fallback velenoso [Costrutto didattico]**: Meccanismo di ripiego che, pur di non restituire un codice di errore, eroga dati obsoleti, inconsistenti o arbitrari mascherandoli da risposte ordinarie, introducendo corruzione semantica nel dominio applicativo.
+
+**Circuit Breaker — Interruttore automatico di circuito**: Dispositivo logico distribuito che intercetta le comunicazioni verso una risorsa esterna; al superamento di parametri critici di fallimento, transita in uno stato di apertura (Open) che interrompe preventivamente le chiamate future, mitigando il consumo di risorse locali e proteggendo la dipendenza, prevedendo tipicamente una successiva fase di verifica (Half-Open) per valutare il ripristino della risorsa prima di consentire la ripresa delle comunicazioni (Closed).
 - **Closed State — Stato Chiuso**: Stato operativo nominale del circuit breaker in cui le richieste fluiscono regolarmente verso la risorsa e gli esiti vengono registrati in una finestra statistica.
 - **Open State — Stato Aperto**: Stato di isolamento protettivo in cui le chiamate verso la dipendenza vengono intercettate e rigettate istantaneamente (*fail-fast*) o dirottate sul fallback, senza impegnare risorse di rete.
 - **Half-Open State — Stato Semi-Aperto**: Stato transitorio di collaudo in cui un volume rigidamente controllato di traffico sentinella viene inoltrato alla risorsa per verificarne l'avvenuto ripristino.
-- **Thundering Herd — Tempesta di richieste concorrenti**: Fenomeno patologico in cui un volume elevato di richieste accumulate durante un'interruzione si riversa simultaneamente su una dipendenza non appena questa torna accessibile, causandone l'immediato nuovo collasso.
-- **Poison Fallback — Fallback velenoso [Costrutto didattico]**: Meccanismo di ripiego che, pur di non restituire un codice di errore, eroga dati obsoleti, inconsistenti o arbitrari mascherandoli da risposte ordinarie, introducendo corruzione semantica nel dominio applicativo.
-- **Pattern Expand/Contract (Parallel Run) — Schema a espansione e contrazione**: Tecnica architetturale di transizione per database e interfacce, in cui le modifiche vengono introdotte in modo puramente additivo (espansione), garantendo che la versione precedente e quella nuova possano operare contemporaneamente sui medesimi archivi, prima della rimozione differita dei vecchi costrutti (contrazione).
+
+**Expand/Contract Pattern (Parallel Run) — Schema a espansione e contrazione**: Tecnica architetturale di transizione per database e interfacce, in cui le modifiche vengono introdotte in modo puramente additivo (espansione), garantendo che la versione precedente e quella nuova possano operare contemporaneamente sui medesimi archivi, prima della rimozione differita dei vecchi costrutti (contrazione).
+
+**Thundering Herd — Tempesta di richieste concorrenti**: Fenomeno patologico in cui un volume elevato di richieste accumulate durante un'interruzione si riversa simultaneamente su una dipendenza non appena questa torna accessibile, causandone l'immediato nuovo collasso.
 
 > *(Per un elenco alfabetico dei termini utilizzati nel manuale, vedi: [❖&nbsp;GLOSSARIO](#glossario-manuale))*
 
@@ -24905,15 +24933,19 @@ Uno dei più gravi errori di assurance consiste nel trattare il rollback come un
 ```text
 CODE
   |
-  +--> Può essere riportato indietro in modo deterministico (stateless, versione git / immagine container)
+  +--> Può essere riportato indietro in modo deterministico
+  |    (stateless, versione git / immagine container)
   |
 DATA (DATABASE / STORAGE)
   |
-  +--> Non può essere riportato indietro banalmente (stateful, cumulativo, transazionale)
+  +--> Non può essere riportato indietro banalmente
+  |    (stateful, cumulativo, transazionale)
   |
 EXTERNAL SIDE EFFECTS
   |
-  +--> Spesso irreversibili nel mondo reale (email inviate, addebiti su carte di credito, chiamate a terzi)
+  +--> Spesso irreversibili nel mondo reale
+       (email inviate, addebiti su carte di credito,
+        chiamate a terzi)
 ```
 
 Da tale asimmetria discende una distinzione fondamentale:
@@ -24937,42 +24969,72 @@ La validità di un fallback deve essere giudicata in base alla sua **Fedeltà Se
 | STRATEGIA DI FALLBACK | MECCANISMO OPERATIVO | COMPROMESSO SULLE PROPRIETÀ |
 | :--- | :--- | :--- |
 | Valore Statico<br />Sicuro (Safe Default) | Restituisce un dato cablato,<br />certificato a priori. | Sacrifica la precisione specifica<br />per preservare la continuità. |
-| Cache Temporale<br />(Stale-While-Error) | Restituisce l'ultimo dato noto<br />memorizzato localmente. | Sacrifica la freschezza del dato;<br />introduce tolleranza al disallineo. |
+| Cache Temporale<br />(Stale-While-Error) | Restituisce l'ultimo dato noto<br />memorizzato localmente. | Sacrifica la freschezza del dato;<br />introduce tolleranza al disallineamento. |
 | Euristica Alternativa<br />(Degraded Algorithmic) | Invoca un algoritmo locale<br />rule-based invece di un LLM. | Sacrifica la profondità semantica;<br />garantisce determinismo di formato. |
 | Accodamento Asincrono<br />(Outbox Buffering) | Serializza la richiesta su coda<br />per elaborazione differita. | Sacrifica la sincronicità;<br />garantisce l'assenza di perdita. |
 
 ##### Obbligo di marcatura epistemica della risposta degradata
-Qualsiasi payload generato da un ramo di fallback deve includere metadati strutturati che ne dichiarino la natura all'utilizzatore:
+Qualsiasi payload generato da un ramo di fallback che produca una risposta degradata deve includere metadati strutturati che ne dichiarino esplicitamente la natura all'utilizzatore:
 - HTTP Header: `X-Service-Fidelity: degraded`
 - JSON Payload: `{"data": ..., "provenance": {"source": "local_cache", "is_stale": true}}`
 
-Omettere tale dichiarazione trasforma un legittimo meccanismo di resilienza in un generatore di informazione ingannevole, inducendo i consumatori a monte a considerare veritiero un dato che è soltanto approssimativo.
+O anche, più completo:
+```text
+X-Service-Fidelity: degraded
+X-Fallback-Reason: dependency_timeout
+```
+
+```json
+{
+  "data": {},
+  "provenance": {
+    "source": "local_cache",
+    "is_stale": true,
+    "data_age_seconds": 120,
+    "generated_at": "2026-12-04T17:00:00Z"
+  },
+  "service_status": {
+    "fidelity": "degraded",
+    "fallback_reason": "dependency_timeout",
+    "degradation_level": "partial"
+  }
+}
+```
+
+Dove:
+- `X-Service-Fidelity` e `X-Fallback-Reason` sono header applicativi personalizzati, non standard HTTP.
+- `is_stale: true` deve essere valorizzato solo quando i dati sono effettivamente obsoleti.
+- `data_age_seconds` è applicabile soprattutto a dati provenienti da cache.
+- `generated_at` dovrebbe indicare il momento di generazione del payload, non necessariamente quello di aggiornamento dei dati.
+- `degradation_level: partial` deve appartenere a un insieme di valori formalmente definito (ad esempio `partial`, `minimal`), evitando classificazioni arbitrarie.
+
+Omettere tale dichiarazione può trasformare un legittimo meccanismo di resilienza in una fonte di informazione potenzialmente ingannevole, inducendo i consumatori a monte a interpretare dati degradati come dati ordinari e affidabili.
 
 #### 6.3 Circuit Breakers: il modello canonico a tre stati e varianti implementative
 
 Il modello canonico introdotto da Michael Nygard formalizza il Circuit Breaker come una macchina a tre stati finiti:
 
 ```text
-       +-------------------------------------------------------------+
-       |                                                             |
-       v                                                             |
-  +----------+             Tasso Fallimenti > Soglia            +----------+
-  |          | -----------------------------------------------> |          |
-  |  CLOSED  |                                                  |   OPEN   |
-  |          | <----------------------------------------------- |          |
-  +----------+           Reset Timeout Decorso                  +----------+
-       ^                 (Transizione a Half-Open)                   |
-       |                                                             |
-       |                                                             |
-       |                   +---------------+                         |
-       |                   |               | <-----------------------+
-       +------------------ |   HALF-OPEN   |
-        Tutte le sonde     |               |
-        hanno successo     +---------------+
-                                   |
-                                   | Al primo fallimento
-                                   v
-                             (Ritorno a OPEN)
+     +----------------------------------------------------+
+     |                                                    |
+     v                                                    |
++----------+        Tasso Fallimenti > Soglia        +----------+
+|          | --------------------------------------> |          |
+|  CLOSED  |                                         |   OPEN   |
+|          | <-------------------------------------- |          |
++----------+        Reset Timeout Decorso            +----------+
+     ^              (Transizione a Half-Open)             |
+     |                                                    |
+     |                                                    |
+     |                 +---------------+                  |
+     |                 |               | <----------------+
+     +---------------- |   HALF-OPEN   |
+      Tutte le sonde   |               |
+      hanno successo   +---------------+
+                               |
+                               | Al primo fallimento
+                               v
+                         (Ritorno a OPEN)
 ```
 
 ##### Oltre il modello classico: varianti implementative reali
@@ -24986,18 +25048,22 @@ Nelle architetture industriali moderne, il modello elementare a tre stati viene 
 Per comprendere come un Circuit Breaker ben progettato rientri in esercizio senza abbattere nuovamente la dipendenza remota, analizziamo la dinamica dello stato `HALF-OPEN`:
 
 ```text
-                  DIPENDENZA ESTERNA IN CONVALESCENZA
-                                   ^
-                                   | (1 sola richiesta sentinella)
-+----------------------------------+----------------------------------+
-| ISTANZA 1 (Timer scaduto: 30.0s) -> Invia sonda 1 (In attesa di ACK)|
-|                                                                     |
-| ISTANZA 2 (Jitter applicato: 32.4s) -> Trattiene il traffico locale |
-| ISTANZA 3 (Jitter applicato: 34.1s) -> Trattiene il traffico locale |
-|                                                                     |
-| [Richieste ordinarie degli utenti]: Dirottate istantaneamente sul   |
-|                                     ramo di FALLBACK deterministico |
-+---------------------------------------------------------------------+
+            DIPENDENZA ESTERNA IN CONVALESCENZA
+                             ^
+                             | (1 sola richiesta sentinella)
++----------------------------+-------------------------------+
+| ISTANZA 1                                                  |
+| (Timer scaduto: 30.0s) -> Invia sonda 1 (In attesa di ACK) |
+|                                                            |
+| ISTANZA 2                                                  |
+| (Jitter applicato: 32.4s) -> Trattiene il traffico locale  |
+| ISTANZA 3                                                  |
+| (Jitter applicato: 34.1s) -> Trattiene il traffico locale  |
+|                                                            |
+| [Richieste ordinarie degli utenti]:                        |
+|  Dirottate istantaneamente sul                             |
+|  ramo di FALLBACK deterministico                           |
++------------------------------------------------------------+
 ```
 
 1. **La Sonda Sentinella Isolata:** Quando scade il tempo di attesa (`T_reset`), il circuito non si apre a tutto il traffico. Ammette una singola richiesta reale alla volta (o un numero piccolissimo e fisso K, es. `K=2`). Tutte le altre centinaia di richieste concorrenti continuano a essere deviate istantaneamente sul Fallback senza toccare la rete.
@@ -25034,44 +25100,33 @@ Le formalizzazioni illustrate in questo paragrafo costituiscono **un modello did
 
 Sia W una finestra mobile temporale discreta che raccoglie le ultime N invocazioni verso una dipendenza esterna:
 
-```text
-W = [ e_1, e_2, ..., e_N ]   con e_i appartenente a { SUCCESS, FAILURE, TIMEOUT }
-```
+`W = [ e_1, e_2, ..., e_N ]` con `e_i| appartenente a `{ SUCCESS, FAILURE, TIMEOUT }`
 
 Definiamo il tasso di errore empirico F(W) come:
 
-```text
-F(W) = ( conteggio(FAILURE) + conteggio(TIMEOUT) ) / N
-```
+`F(W) = ( conteggio(FAILURE) + conteggio(TIMEOUT) ) / N`
 
 La transizione dallo stato `CLOSED` allo stato `OPEN` avviene all'istante t se e solo se:
 
-```text
-Transizione_Closed_Open = (N >= N_min) AND (F(W) >= Theta_err)
-```
+`Transizione_Closed_Open = (N >= N_min) AND (F(W) >= Theta_err)`
 
 Dove:
 - `N_min`: Soglia minima di volume statistico campionario (es. 20 chiamate).
 - `Theta_err`: Soglia di tolleranza all'errore (es. 0.50, ovvero 50% di fallimenti).
 
-Sia t_open il momento di transizione in `OPEN`. La transizione a `HALF-OPEN` è determinata dal decorso del tempo di recupero prefissato `T_reset`:
+Sia `t_open` il momento di transizione in `OPEN`. La transizione a `HALF-OPEN` è determinata dal decorso del tempo di recupero prefissato `T_reset`:
 
-```text
-Transizione_Open_HalfOpen = (t_attuale - t_open) >= T_reset
-```
+`Transizione_Open_HalfOpen = (t_attuale - t_open) >= T_reset`
 
 Nello stato `HALF-OPEN`, l'automa consente il passaggio di un insieme finito di K chiamate sentinella isolate:
 
-```text
-Sonde = [ s_1, s_2, ..., s_K ]
-```
+`Sonde = [ s_1, s_2, ..., s_K ]`
 
 I predicati di transizione finale sono asimmetrici:
 
-```text
-Transizione_HalfOpen_Closed = per_ogni_i in {1..K} : (s_i == SUCCESS)
-Transizione_HalfOpen_Open   = esiste_un_i in {1..K} : (s_i != SUCCESS)
-```
+`Transizione_HalfOpen_Closed = per_ogni_i in {1..K} : (s_i == SUCCESS)`
+
+`Transizione_HalfOpen_Open   = esiste_un_i in {1..K} : (s_i != SUCCESS)`
 
 Questa asimmetria modella una condizione cautelativa: per dichiarare sanata la dipendenza occorre il successo unanime di tutte le sonde (K conferme), mentre un singolo fallimento è sufficiente a riaprire immediatamente il circuito.
 
@@ -25083,9 +25138,7 @@ Sia `C_fall` compresa nell'intervallo `[0.0, 1.0]` la copertura del fallback (la
 
 La **Disponibilità Apparente del Servizio** A_app vista dal client è:
 
-```text
-A_app = A_prim + (1.0 - A_prim) * C_fall * A_fall
-```
+`A_app = A_prim + (1.0 - A_prim) * C_fall * A_fall`
 
 *Scomposizione intuitiva della formula per non matematici:*  
 La formula quantifica matematicamente l'effetto del "paracadute di riserva":
@@ -25095,19 +25148,16 @@ La formula quantifica matematicamente l'effetto del "paracadute di riserva":
 - `A_fall`: E' l'affidabilita' autonoma del percorso di riserva stesso (anche il codice di fallback può andare in crash se non verificato!).
 - `A_app`: E' la disponibilità risultante complessiva percepita dall'utente.
 
-La formula dimostra un fatto fondamentale: un fallback ha valore solo se intercetta la richiesta quando il primario fallisce (`1.0 - A_prim`) E se la logica di fallback non cade nello stesso errore (`A_fall`). Se il fallback invoca a sua volta un servizio sovraccarico o non funzionante, il suo contributo al sistema è zero.
+La formula dimostra un fatto fondamentale: un fallback ha valore solo se intercetta la richiesta quando il primario fallisce (`1.0 - A_prim`) E se la logica di fallback non cade nello stesso errore (`A_fall`).  
+*Se il fallback invoca a sua volta un servizio sovraccarico o non funzionante, il suo contributo al sistema è zero.*
 
 Tuttavia, l'assurance rifiuta di assimilare l'output di un fallback a un successo nominale pieno. La risposta deve essere analizzata rispetto all'insieme delle proprietà critiche di specifica:
 
-```text
-Proprieta_Nominali = { P_1, P_2, P_3, ..., P_m }
-```
+`Proprieta_Nominali = { P_1, P_2, P_3, ..., P_m }`
 
 Ciascuna strategia di fallback comporta il rilassamento o la rinuncia a un sottoinsieme di tali proprietà:
 
-```text
-Proprieta_Preservate_Fallback = Proprieta_Nominali \ Proprieta_Rilassate
-```
+`Proprieta_Preservate_Fallback = Proprieta_Nominali \ Proprieta_Rilassate`
 
 Esempio analitico:
 - P_1: La risposta rispetta lo schema formale JSON (Preservata).
@@ -25123,9 +25173,7 @@ Sia `V_w` il volume di scritture eseguite al secondo durante l'intervallo tempor
 
 Il numero potenziale di record strutturalmente a rischio incoerenza N_rischio è modellato come:
 
-```text
-N_rischio = V_w * Delta_t_attivo * Incompatibilita(Schema_N, Record_scritti_da_N+1)
-```
+`N_rischio = V_w * Delta_t_attivo * Incompatibilita(Schema_N, Record_scritti_da_N+1)`
 
 Dove `Incompatibilita` vale 1 se la versione precedente N non è in grado di elaborare i dati scritti da N+1, e 0 se sussiste piena compatibilità a ritroso.
 
@@ -33678,7 +33726,8 @@ La licenza GNU Free Documentation License (GNU FDL), versione 1.3 o successiva, 
 3. **[MODULO SCHEMI, TEMPLATE E DECISION GATE (`.assurance/`)](#3-modulo-schemi-template-e-decision-gate-assurance)**
 4. **[MODULO GITHUB ACTIONS (`.github/workflows/`)](#4-modulo-github-actions-githubworkflows)**
 5. **[MODULO GITLAB CI (`.gitlab-ci.yml`)](#5-modulo-gitlab-ci-gitlab-ciyml)**
-6. **[Registro di Estendibilità per Contenuti Avanzati](#6-registro-di-estendibilità-per-contenuti-avanzati)** (OPA/Rego v1 + test, Seccomp + comando sandbox Docker, Dockerfile Sandbox Effimera + `.dockerignore`, Audit report, Test di validazione)
+6. **[Registro di Estendibilità per Contenuti Avanzati](#6-registro-di-estendibilità-per-contenuti-avanzati)**  
+   (OPA/Rego v1 + test, Seccomp + comando sandbox Docker, Dockerfile Sandbox Effimera + `.dockerignore`, Audit report, Runbook/Playbook Cap. 27, Test di validazione)
 7. **[Tailoring del rigore & Terminologia essenziale](#7-tailoring-del-rigore--terminologia-essenziale)**
 
 ---
@@ -33714,11 +33763,13 @@ RADICE_DEL_REPOSITORY/
 │   ├── schemas/                        # Schemi JSON Schema Draft 2020-12
 │   │   ├─ discrepancy.schema.json      # [Sez. 3.1.1] Schema anomalie (Step 22)
 │   │   ├─ risk_item.schema.json        # [Sez. 3.1.2] Schema voci di rischio (Step 30)
-│   │   └─ evidence_dossier.schema.json # [Sez. 3.1.3] Schema dossier evidenze (Step 23)
+│   │   ├─ evidence_dossier.schema.json # [Sez. 3.1.3] Schema dossier evidenze (Step 23)
+│   │   └─ runbook.schema.json          # [Sez. 6.2] Schema Runbook/Playbook (Step 27)
 │   │
 │   ├── templates/                      # Template precompilati conformi agli schemi
 │   │   ├─ discrepancy_template.json    # [Sez. 3.2.1] Modello discrepanza
-│   │   └─ risk_item_template.yaml      # [Sez. 3.2.2] Modello rischio
+│   │   ├─ risk_item_template.yaml      # [Sez. 3.2.2] Modello rischio
+│   │   └─ runbook_template.yaml        # [Sez. 6.2] Modello Runbook YAML (Step 27)
 │   │
 │   ├── policies/
 │   │   ├─ assurance-gate-policy.yaml   # [Sez. 3.3] Regole vincolanti del Decision Gate
@@ -33742,8 +33793,10 @@ RADICE_DEL_REPOSITORY/
 │   │   └─ .gitkeep                     # Mantiene tracciata la directory in Git per il Gate
 │   ├── risks/
 │   │   └─ .gitkeep                     # Mantiene tracciata la directory dei rischi in Git
-│   └── audits/
-│       └─ audit_report_template.md     # [Sez. 6.2] Verbale di audit periodico (Step 32)
+│   ├── audits/
+│   │   └─ audit_report_template.md     # [Sez. 6.2] Verbale di audit periodico (Step 32)
+│   └── runbooks/
+│       └─ runbook_template.md          # [Sez. 6.2] Modello Runbook Markdown (Step 27)
 │
 ├── ASSUMPTIONS.md                      # [Sez. 2.3] Registro assunzioni operative
 ├── SECURITY_AI.md                      # [Sez. 2.4] Disciplinare perimetrale AI
@@ -33800,7 +33853,7 @@ Eseguire i passaggi seguenti nell'ordine indicato alla prima adozione del Cookbo
 1. **Preparazione dell'albero, dei file segnaposto e di `.gitignore`:**
    ```bash
    mkdir -p .github/workflows .assurance/{schemas,templates,policies,seccomp,docker,bin} \
-     docs/assurance/{discrepancies,risks,audits} src tests/{contracts,invariants,assurance}
+     docs/assurance/{discrepancies,risks,audits,runbooks} src tests/{contracts,invariants,assurance}
    touch docs/assurance/discrepancies/.gitkeep docs/assurance/risks/.gitkeep
 
    cat << 'EOF' > .gitignore
@@ -34029,6 +34082,7 @@ Il file `CODEOWNERS` è collocato nella **radice del repository** (`/CODEOWNERS`
 
 # 5. Documentazione e Registri Ufficiali di Audit (Step 22, 30 & 32)
 /docs/assurance/                  @<ORGANIZZAZIONE>/compliance-leads
+/docs/assurance/runbooks/         @<ORGANIZZAZIONE>/team-assurance-leads @<ORGANIZZAZIONE>/team-devops-security
 ```
 
 ---
@@ -37755,12 +37809,766 @@ CMD ["-c", "import sys; print('ERRORE FAIL-CLOSED: specificare script o modulo P
 *Integrità del verbale:* generare un file sidecar separato dopo la chiusura del documento (`sha256sum <verbale>.md > <verbale>.md.sha256`).
 ```
 
-#### 5. Suite Deterministica di Validazione degli Artefatti (`tests/assurance/test_assurance_artifacts.py`)
+#### 5. Schema e Template Runbook/Playbook Verificabile (Step 27)
+
+Estensione operativa per l'esecuzione controllata degli incidenti ([Capitolo 27](#step-27-alerting-runbooks)): unisce la validazione formale su **JSON Schema Draft 2020-12** (`runbook.schema.json`), il modello dichiarativo **YAML** per CI/automazione supervisionata (`runbook_template.yaml`) e il modello **Markdown** per la lettura *on-call* sotto stress (`runbook_template.md`). In conformità alla Sez. 1.2, i template contengono dati d'esempio già validi per i controlli automatici; i parametri da adattare in fase di adozione sono segnalati con `# DA PERSONALIZZARE`.
+
+##### 5.1 Schema JSON Formale (`.assurance/schemas/runbook.schema.json`)
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assurance.internal/schemas/runbook.schema.json",
+  "title": "RunbookSchema",
+  "description": "Schema formale per Runbook/Playbook verificabili a 7 dimensioni (Step 27).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "metadata",
+    "assurance_gate",
+    "observability_context",
+    "dimensions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "runbook_id",
+        "title",
+        "version",
+        "status",
+        "service",
+        "environment",
+        "owner_team",
+        "severity",
+        "critical_invariant_ref",
+        "targets",
+        "repository_coupling"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "runbook_id": {
+          "type": "string",
+          "pattern": "^RB-[A-Z0-9_-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "NO-GO", "APPROVED_FOR_PROD"]
+        },
+        "service": {
+          "type": "string",
+          "minLength": 2
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 2
+        },
+        "owner_team": {
+          "type": "string",
+          "minLength": 2
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["P1", "P2", "P3", "P4"]
+        },
+        "critical_invariant_ref": {
+          "type": "string",
+          "minLength": 3
+        },
+        "targets": {
+          "type": "object",
+          "required": ["mttd", "mttr"],
+          "additionalProperties": false,
+          "properties": {
+            "mttd": {
+              "type": "string",
+              "pattern": "^(<=\\s*)?[0-9]+(s|m|h)$"
+            },
+            "mttr": {
+              "type": "string",
+              "pattern": "^(<=\\s*)?[0-9]+(s|m|h)$"
+            }
+          }
+        },
+        "repository_coupling": {
+          "type": "object",
+          "required": ["source_repo", "last_verified_commit", "independent_mirror_url"],
+          "additionalProperties": false,
+          "properties": {
+            "source_repo": { "type": "string", "minLength": 8 },
+            "last_verified_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{7,40}$"
+            },
+            "independent_mirror_url": { "type": "string", "minLength": 8 }
+          }
+        }
+      }
+    },
+    "assurance_gate": {
+      "type": "object",
+      "required": [
+        "authoring_mode",
+        "specialist_reviewer",
+        "dry_run",
+        "approval",
+        "last_gameday_date"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authoring_mode": {
+          "type": "string",
+          "enum": ["human", "llm_assisted"]
+        },
+        "specialist_reviewer": { "type": "string", "minLength": 3 },
+        "dry_run": {
+          "type": "object",
+          "required": ["date", "environment", "evidence_ref", "valid_until"],
+          "additionalProperties": false,
+          "properties": {
+            "date": { "type": "string", "format": "date" },
+            "environment": { "type": "string", "minLength": 2 },
+            "evidence_ref": { "type": "string", "minLength": 5 },
+            "valid_until": { "type": "string", "format": "date" }
+          }
+        },
+        "approval": {
+          "type": "object",
+          "required": ["approver", "approval_date"],
+          "additionalProperties": false,
+          "properties": {
+            "approver": { "type": "string", "minLength": 3 },
+            "approval_date": { "type": "string", "format": "date" }
+          }
+        },
+        "last_gameday_date": { "type": "string", "format": "date" }
+      }
+    },
+    "observability_context": {
+      "type": "object",
+      "required": [
+        "dashboard_url",
+        "telemetry_query_url",
+        "critical_dependencies",
+        "verified_cli_tools"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dashboard_url": { "type": "string", "minLength": 8 },
+        "telemetry_query_url": { "type": "string", "minLength": 8 },
+        "critical_dependencies": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "verified_cli_tools": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 2 }
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "dim_1_trigger",
+        "dim_2_preconditions",
+        "dim_3_authorizations",
+        "dim_4_triage_read_only",
+        "dim_5_mitigation_and_effects",
+        "dim_6_stop_and_escalation",
+        "dim_7_closure_criteria"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dim_1_trigger": {
+          "type": "object",
+          "required": [
+            "alert_name",
+            "alert_rule_path",
+            "alert_type",
+            "condition",
+            "hold_duration",
+            "clear_condition",
+            "inhibition_relations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "alert_name": { "type": "string", "minLength": 3 },
+            "alert_rule_path": { "type": "string", "minLength": 3 },
+            "alert_type": { "type": "string", "enum": ["symptom", "cause"] },
+            "condition": { "type": "string", "minLength": 3 },
+            "hold_duration": { "type": "string", "minLength": 2 },
+            "clear_condition": { "type": "string", "minLength": 3 },
+            "inhibition_relations": { "type": "string", "minLength": 2 }
+          }
+        },
+        "dim_2_preconditions": {
+          "type": "object",
+          "required": ["facts", "assumptions", "critical_unknowns_to_check"],
+          "additionalProperties": false,
+          "properties": {
+            "facts": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 3 }
+            },
+            "assumptions": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 3 }
+            },
+            "critical_unknowns_to_check": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 3 }
+            }
+          }
+        },
+        "dim_3_authorizations": {
+          "type": "object",
+          "required": ["read_only_role", "mitigation_role", "forbidden_actions_boundary"],
+          "additionalProperties": false,
+          "properties": {
+            "read_only_role": { "type": "string", "minLength": 3 },
+            "mitigation_role": { "type": "string", "minLength": 3 },
+            "forbidden_actions_boundary": { "type": "string", "minLength": 5 }
+          }
+        },
+        "dim_4_triage_read_only": {
+          "type": "object",
+          "required": ["steps", "decision_matrix"],
+          "additionalProperties": false,
+          "properties": {
+            "steps": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["step_id", "read_only", "purpose", "command", "expected_output"],
+                "additionalProperties": false,
+                "properties": {
+                  "step_id": { "type": "string", "minLength": 1 },
+                  "read_only": { "type": "boolean", "const": true },
+                  "purpose": { "type": "string", "minLength": 3 },
+                  "command": { "type": "string", "minLength": 2 },
+                  "expected_output": { "type": "string", "minLength": 3 }
+                }
+              }
+            },
+            "decision_matrix": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["observed_symptom", "diagnostic_hypothesis", "target"],
+                "additionalProperties": false,
+                "properties": {
+                  "observed_symptom": { "type": "string", "minLength": 3 },
+                  "diagnostic_hypothesis": { "type": "string", "minLength": 3 },
+                  "target": { "type": "string", "minLength": 2 }
+                }
+              }
+            }
+          }
+        },
+        "dim_5_mitigation_and_effects": {
+          "type": "object",
+          "required": ["cases"],
+          "additionalProperties": false,
+          "properties": {
+            "cases": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "case_id",
+                  "condition",
+                  "confirmed_hypothesis",
+                  "mechanism_type",
+                  "safety_properties",
+                  "action",
+                  "observation_of_effect"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "case_id": { "type": "string", "minLength": 1 },
+                  "condition": { "type": "string", "minLength": 3 },
+                  "confirmed_hypothesis": { "type": "string", "minLength": 3 },
+                  "mechanism_type": { "type": "string", "minLength": 3 },
+                  "safety_properties": {
+                    "type": "object",
+                    "required": ["idempotent", "reversible", "blast_radius"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "idempotent": { "type": "boolean" },
+                      "reversible": {
+                        "type": "string",
+                        "enum": ["automatica", "manuale", "non_reversibile"]
+                      },
+                      "blast_radius": { "type": "string", "minLength": 3 }
+                    }
+                  },
+                  "action": {
+                    "type": "object",
+                    "required": [
+                      "mutating",
+                      "command_timeout_seconds",
+                      "command",
+                      "rollback_command"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "mutating": { "type": "boolean", "const": true },
+                      "command_timeout_seconds": { "type": "integer", "minimum": 1 },
+                      "command": { "type": "string", "minLength": 2 },
+                      "rollback_command": { "type": "string", "minLength": 2 }
+                    }
+                  },
+                  "observation_of_effect": {
+                    "type": "object",
+                    "required": [
+                      "observation_window",
+                      "dashboard_url",
+                      "verify_command",
+                      "expected_effect"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "observation_window": { "type": "string", "minLength": 2 },
+                      "dashboard_url": { "type": "string", "minLength": 8 },
+                      "verify_command": { "type": "string", "minLength": 2 },
+                      "expected_effect": { "type": "string", "minLength": 3 }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "dim_6_stop_and_escalation": {
+          "type": "object",
+          "required": [
+            "max_mitigation_wait",
+            "abort_conditions",
+            "t_ack_timeout",
+            "escalation_contacts",
+            "out_of_band_channel"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "max_mitigation_wait": { "type": "string", "minLength": 2 },
+            "abort_conditions": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 3 }
+            },
+            "t_ack_timeout": { "type": "string", "minLength": 2 },
+            "escalation_contacts": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["level", "role", "channel", "contact"],
+                "additionalProperties": false,
+                "properties": {
+                  "level": { "type": "string", "minLength": 2 },
+                  "role": { "type": "string", "minLength": 2 },
+                  "channel": { "type": "string", "minLength": 2 },
+                  "contact": { "type": "string", "minLength": 3 }
+                }
+              }
+            },
+            "out_of_band_channel": { "type": "string", "minLength": 3 }
+          }
+        },
+        "dim_7_closure_criteria": {
+          "type": "object",
+          "required": [
+            "synthetic_healthcheck",
+            "telemetric_stability",
+            "invariant_verification",
+            "post_incident_rca_url"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "synthetic_healthcheck": {
+              "type": "object",
+              "required": ["command", "expected_output"],
+              "additionalProperties": false,
+              "properties": {
+                "command": { "type": "string", "minLength": 2 },
+                "expected_output": { "type": "string", "minLength": 1 }
+              }
+            },
+            "telemetric_stability": {
+              "type": "object",
+              "required": ["alert_name", "clear_condition", "observation_window"],
+              "additionalProperties": false,
+              "properties": {
+                "alert_name": { "type": "string", "minLength": 3 },
+                "clear_condition": { "type": "string", "minLength": 3 },
+                "observation_window": { "type": "string", "minLength": 2 }
+              }
+            },
+            "invariant_verification": { "type": "string", "minLength": 3 },
+            "post_incident_rca_url": { "type": "string", "minLength": 8 }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+##### 5.2 Template YAML Dichiarativo (`.assurance/templates/runbook_template.yaml`)
+
+```yaml
+# .assurance/templates/runbook_template.yaml
+# Riferimento: Step 27 (Alerting & Runbooks)
+# DA PERSONALIZZARE: sostituire i valori esempio con i dati reali del servizio/allarme.
+schema_version: "1.0"
+
+metadata:
+  runbook_id: "RB-ORD-500" # Pattern obbligatorio: RB-...
+  title: "Mitigazione Fallimento Elaborazione Ordini (Errori 5xx)"
+  version: "1.0.0"
+  status: "APPROVED_FOR_PROD" # DRAFT | NO-GO | APPROVED_FOR_PROD
+  service: "order-processor"
+  environment: "production-k8s-cluster"
+  owner_team: "team-checkout-platform"
+  severity: "P1" # P1 | P2 | P3 | P4
+  critical_invariant_ref: "INV-04: Nessun ordine pagato perso senza persistenza su ledger"
+  targets:
+    mttd: "<= 3m"
+    mttr: "<= 10m"
+  repository_coupling:
+    source_repo: "https://git.internal.corp/core/order-service"
+    last_verified_commit: "a94f12c8e7b10d43a94f12c8e7b10d43a94f12c8"
+    independent_mirror_url: "https://dr-docs.backup-cloud.net/runbooks/RB-ORD-500.html"
+
+assurance_gate:
+  authoring_mode: "llm_assisted" # human | llm_assisted
+  specialist_reviewer: "L. Bianchi (Principal Infrastructure Eng)"
+  dry_run:
+    date: "2026-11-18"
+    environment: "staging-k8s-clone"
+    evidence_ref: "https://ci.internal.corp/jobs/dryrun-rb-ord-500/842"
+    valid_until: "2027-02-18" # Oltre questa data lo stato operabile decade in NO-GO
+  approval:
+    approver: "M. Rossi (Head of SRE)"
+    approval_date: "2026-11-20"
+  last_gameday_date: "2026-11-28"
+
+observability_context:
+  dashboard_url: "https://monitoring.internal.corp/d/orders-overview"
+  telemetry_query_url: "https://logs.internal.corp/explore?service=order-processor&status=5xx"
+  critical_dependencies:
+    - "PostgreSQL payment-db.internal:5432"
+    - "Consul/Vault feature-flags"
+  verified_cli_tools:
+    - "kubectl v1.30.4"
+    - "curl 8.5.0"
+    - "nc (OpenBSD) 1.226"
+
+dimensions:
+  dim_1_trigger:
+    alert_name: "OrderProcessingFailureRateCritical"
+    alert_rule_path: "monitoring/alerts/order_processing.yaml"
+    alert_type: "symptom" # symptom | cause
+    condition: "Errori HTTP 5xx > 2% su finestre di 5m e 30m"
+    hold_duration: "2m"
+    clear_condition: "Errori HTTP 5xx < 0.2%"
+    inhibition_relations: "Inibito da DatabaseClusterDown; inibisce OrderLatencyHigh"
+
+  dim_2_preconditions:
+    facts:
+      - "Il servizio order-processor è esposto e riceve traffico dal bilanciatore di produzione."
+    assumptions:
+      - "Il bilanciatore drena il traffico dai pod in terminazione entro 10s da SIGTERM."
+    critical_unknowns_to_check:
+      - "Prima di qualsiasi failover DB, verificare che il nodo secondario abbia lag < 5s."
+
+  dim_3_authorizations:
+    read_only_role: "role/ops-order-triage"
+    mitigation_role: "role/ops-order-mitigator"
+    forbidden_actions_boundary: "Vietato accesso root ai nodi, kill -9 su PostgreSQL o cancellazione lock."
+
+  dim_4_triage_read_only:
+    steps:
+      - step_id: "4.1"
+        read_only: true
+        purpose: "Isolare lo stato dei pod applicativi nel namespace orders."
+        command: |
+          kubectl get pods -n orders -l app=order-processor -o wide
+        expected_output: "Pod in stato Running/Ready; escludere CrashLoopBackOff o OOMKilled."
+      - step_id: "4.2"
+        read_only: true
+        purpose: "Verificare errori 5xx recenti e connettività verso il DB pagamenti."
+        command: |
+          kubectl exec -n orders deploy/order-processor -c app -- /usr/bin/nc -z -v -w3 payment-db.internal 5432
+        expected_output: "Connessione TCP 5432 riuscita (succeeded) oppure timeout."
+    decision_matrix:
+      - observed_symptom: "Log mostrano ConnectionPoolTimeoutException e porta 5432 raggiungibile"
+        diagnostic_hypothesis: "Esaurimento transitorio del pool connessioni per query orfane"
+        target: "Caso A"
+      - observed_symptom: "Comando nc su payment-db.internal 5432 in timeout"
+        diagnostic_hypothesis: "Partizionamento di rete o indisponibilità cluster PostgreSQL"
+        target: "Caso B"
+
+  dim_5_mitigation_and_effects:
+    cases:
+      - case_id: "A"
+        condition: "ConnectionPoolTimeoutException nei log e connettività DB attiva"
+        confirmed_hypothesis: "Connessioni orfane trattenute dai worker correnti"
+        mechanism_type: "Rolling Restart controllato"
+        safety_properties:
+          idempotent: true
+          reversible: "automatica" # automatica | manuale | non_reversibile
+          blast_radius: "Solo deployment order-processor in namespace orders (maxUnavailable=0)."
+        action:
+          mutating: true
+          command_timeout_seconds: 120
+          command: |
+            kubectl rollout restart deployment/order-processor -n orders
+          rollback_command: |
+            kubectl rollout undo deployment/order-processor -n orders
+        observation_of_effect:
+          observation_window: "3m"
+          dashboard_url: "https://monitoring.internal.corp/d/orders-overview"
+          verify_command: |
+            kubectl rollout status deployment/order-processor -n orders --timeout=120s
+          expected_effect: "Rilascio connessioni orfane e azzeramento errori 5xx sotto 0.5%."
+
+      - case_id: "B"
+        condition: "Timeout di rete verso payment-db.internal:5432"
+        confirmed_hypothesis: "Interruzione o partizionamento del cluster PostgreSQL"
+        mechanism_type: "Feature Flag Fallback asincrono"
+        safety_properties:
+          idempotent: true
+          reversible: "manuale"
+          blast_radius: "Accettazione asincrona (HTTP 202 PENDING) limitata al checkout ordini."
+        action:
+          mutating: true
+          command_timeout_seconds: 30
+          command: |
+            curl -X POST -H "Authorization: Bearer $OPS_TOKEN" https://config.internal.corp/flags/orders/async_fallback -d '{"enabled": true}'
+          rollback_command: |
+            curl -X POST -H "Authorization: Bearer $OPS_TOKEN" https://config.internal.corp/flags/orders/async_fallback -d '{"enabled": false}'
+        observation_of_effect:
+          observation_window: "3m"
+          dashboard_url: "https://monitoring.internal.corp/d/orders-overview"
+          verify_command: |
+            curl -s https://config.internal.corp/flags/orders/async_fallback
+          expected_effect: "Gli ordini rispondono HTTP 202 Accepted senza errori 500 lato cliente."
+
+  dim_6_stop_and_escalation:
+    max_mitigation_wait: "5m"
+    abort_conditions:
+      - "Errori 5xx >= 0.5% dopo 5 minuti o comparsa di CrashLoopBackOff sui pod"
+    t_ack_timeout: "5m"
+    escalation_contacts:
+      - level: "L1"
+        role: "Incident Commander Checkout"
+        channel: "#incident-orders-sev1"
+        contact: "+39 02 0000 0001"
+      - level: "L2"
+        role: "Reperibile Database"
+        channel: "PagerDuty PD-DB-PRIMARY"
+        contact: "+39 02 0000 0002"
+    out_of_band_channel: "Ponte telefonico di crisi +39 06 0000 0000 PIN 4829#"
+
+  dim_7_closure_criteria:
+    synthetic_healthcheck:
+      command: |
+        curl -s -o /dev/null -w "%{http_code}\n" https://orders.internal.corp/health/ready
+      expected_output: "200"
+    telemetric_stability:
+      alert_name: "OrderProcessingFailureRateCritical"
+      clear_condition: "Errori HTTP 5xx < 0.2%"
+      observation_window: "10m"
+    invariant_verification: "INV-04: Nessun ordine pagato perso senza persistenza su ledger"
+    post_incident_rca_url: "https://incidents.internal.corp/rca/new?service=order-processor"
+```
+
+##### 5.3 Template Markdown Operativo (`docs/assurance/runbooks/runbook_template.md`)
+
+````markdown
+---
+# Riferimento: Step 27 (Alerting & Runbooks)
+# DA PERSONALIZZARE: mantenere i valori reali coerenti con il corrispondente file YAML.
+runbook_id: "RB-ORD-500"
+title: "Mitigazione Fallimento Elaborazione Ordini (Errori 5xx)"
+version: "1.0.0"
+status: "APPROVED_FOR_PROD" # DRAFT | NO-GO | APPROVED_FOR_PROD
+service: "order-processor"
+environment: "production-k8s-cluster"
+owner_team: "team-checkout-platform"
+severity: "P1"
+critical_invariant_ref: "INV-04: Nessun ordine pagato perso senza persistenza su ledger"
+target_mttd: "<= 3m"
+target_mttr: "<= 10m"
+
+repository_coupling:
+  source_repo: "https://git.internal.corp/core/order-service"
+  last_verified_commit: "a94f12c8e7b10d43a94f12c8e7b10d43a94f12c8"
+  independent_mirror_url: "https://dr-docs.backup-cloud.net/runbooks/RB-ORD-500.html"
+
+trigger_alert:
+  alert_name: "OrderProcessingFailureRateCritical"
+  alert_rule_path: "monitoring/alerts/order_processing.yaml"
+  alert_type: "symptom"
+
+assurance_gate:
+  authoring_mode: "llm_assisted"
+  specialist_reviewer: "L. Bianchi (Principal Infrastructure Eng)"
+  dry_run_date: "2026-11-18"
+  dry_run_environment: "staging-k8s-clone"
+  dry_run_evidence_ref: "https://ci.internal.corp/jobs/dryrun-rb-ord-500/842"
+  assurance_valid_until: "2027-02-18"
+  approver: "M. Rossi (Head of SRE)"
+  approval_date: "2026-11-20"
+  last_gameday_date: "2026-11-28"
+---
+
+# RUNBOOK: RB-ORD-500 — Mitigazione Fallimento Elaborazione Ordini (Errori 5xx)
+
+> [!CAUTION]
+> **STATO DI ASSURANCE:** `APPROVED_FOR_PROD` · **VALIDO FINO AL:** `2027-02-18`  
+> Utilizzabile in produzione **solo** con `status == APPROVED_FOR_PROD` e data odierna `<= 2027-02-18`; in caso contrario lo stato è **NO-GO** (attivare l'escalation in Sez. 6). Vietato il *live prompting* verso LLM durante un incidente attivo.
+
+## 0. Contesto Operativo e Telemetria (Step 26)
+- **Dashboard Primaria:** https://monitoring.internal.corp/d/orders-overview
+- **Query Log / Tracce:** https://logs.internal.corp/explore?service=order-processor&status=5xx
+- **Invariante Critico Protetto:** INV-04: Nessun ordine pagato perso senza persistenza su ledger
+- **Dipendenze Critiche:** PostgreSQL `payment-db.internal:5432`, Consul/Vault `feature-flags`
+- **Versioni CLI Verificate:** `kubectl v1.30.4`, `curl 8.5.0`, `nc (OpenBSD) 1.226`
+
+## 1. Trigger (Attivazione Biunivoca)
+- **Allarme Associato:** `OrderProcessingFailureRateCritical` (Tipo: `symptom`)
+- **Regola nel Repository:** `monitoring/alerts/order_processing.yaml`
+- **Condizione Logica:** Errori HTTP 5xx > 2% su finestre di 5m e 30m (persistenza `for: 2m`)
+- **Soglia di De-attivazione (*Clear Condition*):** Errori HTTP 5xx < 0.2%
+- **Relazioni di Inibizione:** Inibito da `DatabaseClusterDown`; inibisce `OrderLatencyHigh`
+
+## 2. Precondizioni e Qualificazione Epistemica
+- **FACT:** Il servizio `order-processor` è esposto e riceve traffico dal bilanciatore di produzione.
+- **ASSUMPTION:** Il bilanciatore drena il traffico dai pod in terminazione entro 10s da `SIGTERM`.
+- **UNKNOWN da verificare prima di mutazioni critiche:** Prima di qualsiasi failover DB, verificare che il nodo secondario abbia lag < 5s.
+
+## 3. Autorizzazioni e Perimetro di Minimo Privilegio
+- **Ruolo Triage (Sola Lettura):** `role/ops-order-triage`
+- **Ruolo Mitigazione (Mutazione Confinata):** `role/ops-order-mitigator`
+- **Divieti Espliciti:** Vietato accesso `root` ai nodi, `kill -9` su PostgreSQL o cancellazione manuale dei file di lock.
+
+## 4. Azioni di Triage (SOLA LETTURA — Divieto di Mutazione)
+> I comandi seguenti non alterano in alcun modo lo stato del sistema.
+
+### 4.1 Stato dei Pod Applicativi
+```sh
+kubectl get pods -n orders -l app=order-processor -o wide
+```
+- **Output atteso:** Pod in stato `Running/Ready`; escludere `CrashLoopBackOff` o `OOMKilled`.
+
+### 4.2 Connettività Verso Database Pagamenti
+```sh
+kubectl exec -n orders deploy/order-processor -c app -- /usr/bin/nc -z -v -w3 payment-db.internal 5432
+```
+- **Output atteso:** Connessione TCP 5432 riuscita (`succeeded`) oppure timeout di rete.
+
+### Matrice Decisionale
+| Sintomo Osservato (`FACT`) | Ipotesi (`HYPOTHESIS`) | Destinazione |
+| :--- | :--- | :--- |
+| Log con `ConnectionPoolTimeoutException`, porta 5432 OK | Esaurimento pool connessioni per query orfane | **Caso A (Sez. 5.1)** |
+| Comando `nc` su `payment-db.internal:5432` in timeout | Partizionamento rete o guasto PostgreSQL | **Caso B (Sez. 5.2)** |
+
+## 5. Azioni di Mitigazione ed Effetti Attesi (MUTAZIONI AUTORIZZATE)
+
+### 5.1 Caso A: `ConnectionPoolTimeoutException` e connettività DB attiva
+- **Ipotesi Confermata:** Connessioni orfane trattenute dai worker correnti.
+- **Meccanismo (Step 28):** Rolling Restart controllato.
+- **Profilo Sicurezza:** *Idempotente:* `true` · *Reversibilità:* `automatica` · *Blast Radius:* Solo `order-processor` (`maxUnavailable=0`).
+- **Comando Autorizzato (Timeout max: `120` secondi):**
+```sh
+kubectl rollout restart deployment/order-processor -n orders
+```
+- **Osservazione dell'Effetto (entro `3m`):** Verificare su dashboard e tramite:
+```sh
+kubectl rollout status deployment/order-processor -n orders --timeout=120s
+```
+  *Effetto atteso:* Rilascio connessioni orfane e calo errori 5xx sotto 0.5%.
+- **Rollback Manovra:**
+```sh
+kubectl rollout undo deployment/order-processor -n orders
+```
+
+### 5.2 Caso B: Timeout di rete verso `payment-db.internal:5432`
+- **Ipotesi Confermata:** Interruzione o partizionamento del cluster PostgreSQL.
+- **Meccanismo (Step 28):** Feature Flag Fallback asincrono.
+- **Profilo Sicurezza:** *Idempotente:* `true` · *Reversibilità:* `manuale` · *Blast Radius:* Accettazione asincrona (HTTP 202) sul solo checkout ordini.
+- **Comando Autorizzato (Timeout max: `30` secondi):**
+```sh
+curl -X POST -H "Authorization: Bearer $OPS_TOKEN" https://config.internal.corp/flags/orders/async_fallback -d '{"enabled": true}'
+```
+- **Osservazione dell'Effetto (entro `3m`):** Verificare stato flag e risposte HTTP:
+```sh
+curl -s https://config.internal.corp/flags/orders/async_fallback
+```
+  *Effetto atteso:* Gli ordini restituiscono HTTP 202 Accepted anziché 500.
+- **Rollback Manovra (se `non_reversibile`, indicare `N/A` ed escalation immediata):**
+```sh
+curl -X POST -H "Authorization: Bearer $OPS_TOKEN" https://config.internal.corp/flags/orders/async_fallback -d '{"enabled": false}'
+```
+
+## 6. Condizioni di Stop ed Escalation
+- **Hard Stop:** Se dopo `5m` dall'intervento gli errori 5xx restano `>= 0.5%` o compaiono pod in `CrashLoopBackOff`, **INTERROMPERE** ogni altro riavvio ed eseguire escalation immediata.
+- **Timeout Presa in Carico (*T_ack*):** `5m`.
+
+| Livello | Ruolo | Canale Primario | Contatto Diretto |
+| :--- | :--- | :--- | :--- |
+| L1 | Incident Commander Checkout | `#incident-orders-sev1` | `+39 02 0000 0001` |
+| L2 | Reperibile Database | `PagerDuty PD-DB-PRIMARY` | `+39 02 0000 0002` |
+
+- **Canale Out-of-Band:** Ponte telefonico di crisi `+39 06 0000 0000 PIN 4829#`.
+
+## 7. Criteri di Chiusura e Passaggio Post-Incidente (Step 29)
+1. **Controllo Sintetico (`expected: 200`):**
+```sh
+curl -s -o /dev/null -w "%{http_code}\n" https://orders.internal.corp/health/ready
+```
+2. **Stabilità Telemetrica:** L'allarme `OrderProcessingFailureRateCritical` rientra sotto `0.2%` per almeno `10m` continuativi.
+3. **Integrità Invariante:** Conferma che `INV-04` non presenta ordini pagati persi.
+4. **Registrazione RCA (Step 29):** Annotare `MTTD`, `MTTR` ed evidenze in `https://incidents.internal.corp/rca/new?service=order-processor`.
+````
+
+##### 5.4 Note sintetiche sui campi tipizzati da personalizzare
+- **`metadata.runbook_id` / `version` / `severity`:** rispettare i formati `RB-<ID>`, SemVer (`X.Y.Z`) e `P1`–`P4`.
+- **`assurance_gate.dry_run.valid_until`:** data ISO `YYYY-MM-DD` oltre la quale la CI/revisione deve riportare lo stato a `NO-GO`.
+- **`safety_properties.idempotent` e `action.command_timeout_seconds`:** nello YAML devono restare tipi nativi (`true`/`false` senza virgolette e intero in secondi, es. `120`).
+- **`safety_properties.reversible`:** ammette solo `"automatica"`, `"manuale"` o `"non_reversibile"` (in quest'ultimo caso valorizzare `rollback_command` con `# N/A - Manovra non reversibile: attivare escalation immediata` e procedere direttamente alla Sez. 6).
+- **`read_only: true` e `mutating: true`:** vincoli strutturali fissi imposti dallo schema per garantire la separazione tra triage diagnostico e azioni modificanti.
+
+#### 6. Suite Deterministica di Validazione degli Artefatti (`tests/assurance/test_assurance_artifacts.py`)
 
 ```python
 # tests/assurance/test_assurance_artifacts.py
 """Suite deterministica di validazione per schemi, template, guardrail e policy di assurance."""
 
+import copy
 import hashlib
 import importlib.util
 import json
@@ -37769,13 +38577,13 @@ import shutil
 import subprocess
 import sys
 import tomllib
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from types import ModuleType
 
 import pytest
 import yaml
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -37793,6 +38601,7 @@ def test_assurance_directories_and_codeowners_exist() -> None:
     assert (ROOT / "CODEOWNERS").is_file()
     assert (ROOT / "docs/assurance/discrepancies").is_dir()
     assert (ROOT / "docs/assurance/risks").is_dir()
+    assert (ROOT / "docs/assurance/runbooks").is_dir()
 
 
 def test_yaml_toml_and_mcp_configs_are_valid() -> None:
@@ -37800,6 +38609,7 @@ def test_yaml_toml_and_mcp_configs_are_valid() -> None:
         ROOT / ".pre-commit-config.yaml",
         ROOT / ".assurance/policies/assurance-gate-policy.yaml",
         ROOT / ".assurance/templates/risk_item_template.yaml",
+        ROOT / ".assurance/templates/runbook_template.yaml",
     ]:
         data = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
         assert isinstance(data, dict)
@@ -38142,6 +38952,55 @@ def test_validate_evidence_accepts_complete_valid_dossier(tmp_path: Path) -> Non
     assert proc.returncode == 0, f"Gate fallito:\n{proc.stdout}\n{proc.stderr}"
     assert "VERDETTO GATE : PASS" in proc.stdout
     assert json.loads(decision_out.read_text(encoding="utf-8"))["action"] == "ADMIT"
+
+def test_runbook_schema_and_templates_are_valid() -> None:
+    checker = FormatChecker()
+    assert "date" in checker.checkers
+
+    rb_schema = json.loads(
+        (ROOT / ".assurance/schemas/runbook.schema.json").read_text(encoding="utf-8")
+    )
+    validator = Draft202012Validator(rb_schema, format_checker=checker)
+
+    rb_yaml = yaml.safe_load(
+        (ROOT / ".assurance/templates/runbook_template.yaml").read_text(encoding="utf-8")
+    )
+    validator.validate(rb_yaml)
+
+    dry_run_dt = date.fromisoformat(rb_yaml["assurance_gate"]["dry_run"]["date"])
+    valid_until_dt = date.fromisoformat(rb_yaml["assurance_gate"]["dry_run"]["valid_until"])
+    approval_dt = date.fromisoformat(rb_yaml["assurance_gate"]["approval"]["approval_date"])
+    assert valid_until_dt > dry_run_dt
+    assert approval_dt >= dry_run_dt
+
+    # Verifica fail-closed: un comando di triage non read-only deve fallire lo schema
+    invalid_rb = copy.deepcopy(rb_yaml)
+    invalid_rb["dimensions"]["dim_4_triage_read_only"]["steps"][0]["read_only"] = False
+    with pytest.raises(ValidationError):
+        validator.validate(invalid_rb)
+
+    # Verifica del template Markdown (frontmatter + 7 dimensioni obbligatorie)
+    md_text = (ROOT / "docs/assurance/runbooks/runbook_template.md").read_text(encoding="utf-8")
+    parts = md_text.split("---\n", 2)
+    assert len(parts) == 3 and parts[0] == ""
+    frontmatter = yaml.safe_load(parts[1])
+    assert isinstance(frontmatter, dict)
+    assert frontmatter["status"] in {"DRAFT", "NO-GO", "APPROVED_FOR_PROD"}
+    assert "assurance_valid_until" in frontmatter["assurance_gate"]
+    for dim_num in range(1, 8):
+        assert f"## {dim_num}." in parts[2]
+
+    # Controllo automatico su eventuali runbook operativi reali aggiunti al repository
+    for rb_file in sorted((ROOT / "docs/assurance/runbooks").glob("*.yaml")):
+        if rb_file.name == "runbook_template.yaml":
+            continue
+        compiled = yaml.safe_load(rb_file.read_text(encoding="utf-8"))
+        validator.validate(compiled)
+        if compiled["metadata"]["status"] == "APPROVED_FOR_PROD":
+            exp_date = date.fromisoformat(compiled["assurance_gate"]["dry_run"]["valid_until"])
+            assert exp_date >= datetime.now(timezone.utc).date(), (
+                f"Runbook scaduto {rb_file.name}: valid_until={exp_date}"
+            )
 ```
 
 ---
@@ -38154,6 +39013,7 @@ Con l'adozione integrale di questo prontuario — integrato da *branch protectio
 2. **Gli oracoli e i report sono validati in modo fail-closed:** `validate_evidence.py` rifiuta dossier malformati, timestamp non conformi a RFC 3339, prove stantie su commit diversi, metadati degli oracoli scaduti, rischi residui non tollerabili, report mancanti o con impronta SHA-256 alterata, discrepanze attive fuori budget o claim obbligatori scoperti;
 3. **La filiera è verificata sui registri ufficiali anche a livello di versione:** `check_dependencies.py` ispeziona manifest e `package-lock.json` Python e JavaScript distinguendo errori di rete (`UNKNOWN`) da pacchetti o versioni recenti in quarantena o inesistenti (`NO-GO`);
 4. **Le pipeline integrano tutte le 7 prove nel Decision Gate:** sia GitHub Actions sia GitLab CI propagano analisi statica, secret scanning, *property-based testing*, *mutation testing*, audit della filiera, test OPA/Rego v1 e controllo anti-test tampering verso `validate_evidence.py`, bloccando il rilascio in caso di mancata conformità.
+5. **I runbook operativi seguono uno schema verificabile e non scaduto:** `runbook.schema.json` e `test_assurance_artifacts.py` garantiscono in CI che ogni procedura conservi le 7 dimensioni, il confine `read_only`/`mutating` e una validazione *dry-run* non scaduta.
 
 ---
 
