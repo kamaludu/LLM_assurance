@@ -26915,6 +26915,8 @@ la **Knowledge Base di Assurance (Base di Conoscenza)**: il repository istituzio
 
 Questo STEP non costituisce un esercizio burocratico di conformità formale (*compliance theater*). È la costruzione dell'apparato mnemonico ed epistemico senza il quale né l'analisi di impatto delle modifiche (STEP 31) né la revisione periodica (STEP 32) possono fondarsi su evidenze certe.
 
+Per evitare che l'iniezione di vincoli storici saturi a sua volta la finestra di contesto dell'LLM, il metodo seleziona nei prompt solo le regole pertinenti al compito corrente, delegando il controllo sistematico dell'intero archivio alle pipeline automatiche (come dettagliato nelle Sez. 8.3 e 10.1).
+
 ---
 
 ### 2. Profilo delle competenze necessarie e gap epistemici
@@ -26992,9 +26994,21 @@ La gestione dell'assurance richiede una tassonomia priva di ambiguità per evita
 
 **Risk Acceptance — Accettazione del Rischio**: la decisione formale ed esplicita con cui l'autorità designata (STEP 3) delibera che il rischio residuo è conforme alla tolleranza del sistema, assumendosi la responsabilità delle conseguenze operative.
 
-**Failure Mode — Modalità di Guasto**: il meccanismo logico o fisico specifico tramite cui un invariante viene violata (es. corruzione dello stack asincrono, deadlock per mancato ordinamento delle risorse, esaurimento dei descrittori di file).
+**Failure Mode — Modalità di Guasto**: il meccanismo logico o fisico specifico tramite cui un invariante viene violato (es. corruzione dello stack asincrono, deadlock per mancato ordinamento delle risorse, esaurimento dei descrittori di file).
 
 > *(Per un elenco alfabetico dei termini utilizzati nel manuale, vedi: [❖&nbsp;GLOSSARIO](#glossario-manuale))*
+
+#### 4.1 Mappa pratica: dove vivono gli strumenti e chi li usa
+
+Prima di entrare nei dettagli formali delle sezioni successive, questa tabella traduce i concetti di Risk Register e Knowledge Base negli artefatti concreti di un progetto reale (secondo l'organizzazione del [☰ Cookbook di Assurance](#appendice-cookbook)):
+
+| Strumento | Cos'è fisicamente nel progetto | Chi lo crea e lo aggiorna | Chi o cosa lo verifica prima del rilascio |
+|---|---|---|---|
+| **Risk Register** | Una cartella nel repository (`docs/assurance/risks/`) con un file strutturato (`.yaml`) per ogni rischio attivo, creato dal template ufficiale (`.assurance/templates/risk_item_template.yaml`). | Lo sviluppatore o il referente tecnico apre e aggiorna la scheda; il responsabile aziendale (es. Lead/Risk Owner) approva il rischio residuo. | In automatico: lo script `validate_evidence.py` nella pipeline CI/CD controlla formato, prove e tollerabilità. In revisione umana: i revisori indicati in `CODEOWNERS`. |
+| **Knowledge Base (KB)** | Un archivio di regole e lezioni apprese nel repository (es. `docs/assurance/knowledge/KB-*.yaml`, estensione coerente col Cookbook), collegato ai vincoli globali per l'AI (`SECURITY_AI.md`) e ai controlli automatici. | Chi analizza un bug, un incidente (STEP 29) o un errore ricorrente dell'LLM codifica *cosa è vietato* e *cosa è obbligatorio*. | In automatico: regole di analisi statica (`semgrep`, `ruff.toml`) e test congelati (`tests/invariants/`). Prima di scrivere codice: l'utente o l'IDE inserisce i vincoli della KB nel prompt dell'LLM. |
+
+> [!TIP]
+> **⌕ Per chi non programma:** non devi immaginare fogli Excel isolati o pagine wiki dimenticate in un portale esterno. Nel metodo di questo manuale, **rischi e regole vivono accanto al codice**, dentro la stessa cartella di progetto (il *repository*): se un rischio grave non è stato provato o una regola storica viene violata, i controlli automatici bloccano la modifica prima che possa arrivare agli utenti finali.
 
 ---
 
@@ -27222,13 +27236,21 @@ L'AUTOMA A STATI FINITI DEL RISCHIO (RISK LIFECYCLE)
 #### Descrizione degli stati del Risk Register:
 
 `NEW / IDENTIFIED`: il pericolo o l'ipotesi di guasto è emersa (da threat modeling, audit LLM o analisi post-deployment), ma non è ancora stata caratterizzata;
+
 `OPEN / UNDER EVALUATION`: l'analisi di contesto, severità e rilevabilità è in corso; i controlli non sono ancora definiti;
+
 `MITIGATED`: i controlli architetturali sono stati implementati e la loro efficacia è stata validata mediante evidenze indipendenti (`E_mitig > 0`);
+
 `ACCEPTED`: il profilo residuo è stato confrontato con la soglia di tolleranza di sistema ed è stato formalmente autorizzato dall'autorità designata (STEP 3);
+
 `TRANSFERRED`: l'onere economico o operativo del rischio è stato allocato a terzi attraverso accordi contrattuali vincolanti o assicurazioni (es. SLA infrastrutturali);
+
 `AVOIDED`: l'architettura è stata riconfigurata eliminando la funzionalità o la tecnologia scatenante per azzerare il pericolo alla radice;
+
 `MONITORED`: rischio non critico accettato, sottoposto a tracciamento telemetrico costante tramite alert dedicati;
+
 `REOPENED`: evidenze empiriche successive (es. un near miss in produzione o un aumento di scala) dimostrano che i controlli pregressi non sono più efficaci;
+
 `CLOSED`: il componente o l'interfaccia a cui il rischio afferiva è stata definitivamente rimossa dal sistema.
 
 #### Il ciclo parallelo della Knowledge Base:
@@ -27236,26 +27258,109 @@ L'AUTOMA A STATI FINITI DEL RISCHIO (RISK LIFECYCLE)
 ```text
 CICLO DI VITA DELLA KNOWLEDGE ENTRY
 
-KNOWLEDGE ENTRY EMESSA (Da Post-Mortem o Audit)
+KNOWLEDGE ENTRY EMESSA
+(Da Post-Mortem o Audit)
         |
         v
-SOURCE & PROVENANCE IDENTIFICATA (Commit SHA, Log immutabili, ID Incidente)
+SOURCE & PROVENANCE IDENTIFICATA
+(Commit SHA, Log immutabili, ID Incidente)
         |
         v
-VALIDATION STATUS (Esperimento controllato o riproduzione in staging)
+ VALIDATION STATUS
+(Esperimento controllato o riproduzione in staging)
         |
         v
-CONTEXT & ASSUMPTIONS (Vincoli ambientali, linguaggi, librerie affette)
+CONTEXT & ASSUMPTIONS
+(Vincoli ambientali, linguaggi, librerie affette)
         |
         v
-REUSE / ENFORCEMENT (Regola AST, linter CI/CD, invariante formale)
+REUSE / ENFORCEMENT
+(Regola AST, linter CI/CD, invariante formale)
 ```
+
+#### 8.1 Contesto operativo di riferimento (livello AL-2)
+
+I passaggi pratici delle sottosezioni seguenti assumono lo scenario standard del [☰ Cookbook di Assurance](#appendice-cookbook) (livello di rigore **AL-2**):
+- il codice e la documentazione risiedono in un repository **Git**;
+- ogni modifica passa attraverso una **proposta di integrazione** (*Pull Request / PR* su GitHub o *Merge Request / MR* su GitLab);
+- una pipeline **CI/CD** automatica esegue test, analisi statica e controlli prima di consentire l'integrazione nel ramo principale (`main`/`master`);
+- gli sviluppatori si avvalgono di un assistente **LLM** (via IDE o chat).
+
+*(Se lavori con altri strumenti o senza CI/CD completa, vedi la guida di adattamento nella Sez. 8.4).*
+
+---
+
+#### 8.2 Come si usa il Risk Register nella pratica (5 passi)
+
+Il ciclo di vita illustrato sopra si traduce in cinque operazioni concrete:
+
+1. **Passo 1 — Apertura del rischio (chi sviluppa / chi analizza):**  
+   Quando emerge un pericolo nuovo (da threat modeling, audit o incidente STEP 29), si copia `.assurance/templates/risk_item_template.yaml` dentro `docs/assurance/risks/` con un identificativo univoco (es. `RSK-PAY-2026-03.yaml`).  
+   - Si descrive lo scenario reale (`hazard_scenario`) e la gravità iniziale (`inherent_profile`).
+   - Si imposta `lifecycle_state: "OPEN"`, i controlli iniziali hanno `validity: 0`, `residual_risk_tolerable: false` e `governance_decision.decision: "NO-GO"`.
+2. **Passo 2 — Implementazione e verifica della prova (chi sviluppa / QA):**  
+   Si implementa la difesa nel codice e si scrive la verifica indicata in `evidence_reference` (es. un test di proprietà o un test di integrazione in `tests/`).  
+   - **Regola chiave:** solo *dopo* che la prova esiste ed è stata eseguita con esito positivo, si aggiorna `validity: 1`, si ricalcola `mitigation_effectiveness` (`E_mitig`), si aggiorna `residual_profile` e si sposta `lifecycle_state` a `"MITIGATED"`.
+3. **Passo 3 — Controllo automatico nella pipeline CI/CD:**  
+   Quando si apre la PR/MR, la pipeline (`.github/workflows/evidence-decision-gate.yml` su GitHub o `.gitlab-ci.yml` su GitLab) lancia `.assurance/bin/validate_evidence.py --risks-dir docs/assurance/risks/`.  
+   - Lo script verifica automaticamente che ogni scheda rispetti `.assurance/schemas/risk_item.schema.json` e che nessun rischio attivo (`lifecycle_state != "CLOSED"`) abbia `residual_risk_tolerable: false` o decisione `FAIL` / `NO-GO` / `UNKNOWN`. In caso contrario, **il rilascio è bloccato automaticamente**.
+4. **Passo 4 — Decisione di rilascio e firma formale (autorità designata):**  
+   Il file `CODEOWNERS` in radice (es. la regola su `/docs/assurance/`) impone che la PR/MR riceva la revisione umana del responsabile competente (STEP 3). Quest'ultimo verifica le evidenze allegate, conferma che il rischio residuo è accettabile, imposta `decision: "PASS"` e appone la propria firma crittografica in `formal_acceptance_signature` (es. `PGP:...` o `COSIGN:...`). Con prove e firma valide, il Decision Gate emette `PASS / ADMIT` (`exit 0`) e sblocca l'integrazione.
+5. **Passo 5 — Sorveglianza continua e riapertura:**  
+   Alla scadenza di `review_period_days` (STEP 32) o se un incidente in produzione (STEP 29) falsifica un'assunzione registrata in `ASSUMPTIONS.md`, la scheda viene aggiornata a `lifecycle_state: "REOPENED"`, `validity: 0` e `decision: "NO-GO"`, bloccando le modifiche successive finché non viene dimostrata una nuova contromisura.
+
+**TABELLA DEI RUOLI OPERATIVI SUL RISK REGISTER**
+
+| Ruolo | Cosa fa in pratica | Cosa NON può fare |
+|---|---|---|
+| **Sviluppatore / LLM** | Apre la bozza YAML, implementa i controlli tecnici, scrive i test. | Dichiarare `validity: 1` senza test eseguito o firmare l'accettazione del rischio. |
+| **Verificatore / QA** | Produce o verifica le prove indipendenti sui rischi maggiori/critici. | Accettare rischi residui fuori dalla propria delega aziendale. |
+| **Pipeline CI/CD (`validate_evidence.py`)** | Controlla formato, integrità dei report, budget e tollerabilità in modo *fail-closed*. | Compensare una prova mancante con un'altra metrica. |
+| **Autorità Designata (`CODEOWNERS`)** | Esamina il rischio residuo e firma formalmente il rilascio (`PASS` / `NO-GO`). | Delegare la firma o l'approvazione all'LLM. |
+
+---
+
+#### 8.3 Come si usa la Knowledge Base nella pratica (4 passi)
+
+1. **Passo 1 — Registrazione della lezione appresa:**  
+   Dopo un incidente (STEP 29) o la scoperta di un pattern pericoloso generato dall'AI, si crea una scheda strutturata (es. `docs/assurance/knowledge/KB-<AREA>-<NUM>.yaml`, estensione pratica coerente con l'albero del Cookbook) in cui vengono affiancati il `prohibited_pattern` (esempio di codice vietato) e l'`enforced_pattern` (soluzione sicura richiesta).
+2. **Passo 2 — Traduzione in blocco automatico (CI/CD e oracoli):**  
+   Per evitare che la KB resti un archivio passivo:
+   - si aggiunge la regola di analisi statica (`automated_guardrail`, ad esempio una regola `semgrep` con `CI_HARD_GATE` oppure una regola in `ruff.toml`) che fallisce la build se il pattern vietato ricompare;
+   - si aggiunge un test di non regressione (`test_oracle`) dentro `tests/invariants/`, protetto contro manomissioni dallo script `.assurance/bin/freeze_guard.py`;
+   - se il divieto riguarda tutto il progetto (es. divieto di `float` su importi monetari), lo si riporta anche in `SECURITY_AI.md`.
+3. **Passo 3 — Uso preventivo nei prompt dell'LLM:**  
+   Prima di chiedere all'LLM nuovo codice o refactoring, si includono nel contesto del prompt **solo i vincoli della KB pertinenti al modulo toccato** (insieme alle regole sintetiche di `SECURITY_AI.md`), evitando di caricare l'intero archivio e impedendo al modello di riproporre i difetti noti dell'area specifica (vedi gli esempi pratici e le regole sul budget di contesto nella Sez. 10.1).
+4. **Passo 4 — Controllo prima delle modifiche (ponte con lo STEP 31):**  
+   Prima di approvare una nuova PR/MR, chi sviluppa e chi revisiona verificano (anche tramite la checklist di `.github/PULL_REQUEST_TEMPLATE.md`) che il cambiamento non violi nessuna regola storica della KB né le assunzioni in `ASSUMPTIONS.md`.
+
+---
+
+#### 8.4 E se lavori in un ambiente diverso? (Equivalenza operativa)
+
+I principi e i file del Risk Register e della Knowledge Base restano invariati anche fuori da GitHub o GitLab; cambia solo lo strumento che esegue i controlli automatici:
+
+- **Altre piattaforme Git/CI (Bitbucket, Azure DevOps, Jenkins):**  
+  I file YAML/JSON (`docs/assurance/risks/`, `docs/assurance/knowledge/`), le regole di test e lo script `.assurance/bin/validate_evidence.py` restano identici. Cambia unicamente il file di pipeline che avvia i controlli prima del merge e la configurazione delle regole di approvazione del ramo principale.
+- **Ambiente minimo / lavoro in locale (senza server CI completo, es. fase prototipale AL-0/AL-1):**  
+  È possibile usare lo stesso flusso eseguendo i controlli **manualmente da terminale** (o tramite `.pre-commit-config.yaml` prima di ogni commit: `ruff`, `pytest`, `freeze_guard.py`, `validate_evidence.py`) e registrando l'approvazione nel verbale di revisione.  
+  *Attenzione al limite di assurance:* senza un blocco automatico condiviso sul server, la tenuta delle regole dipende esclusivamente dalla disciplina individuale ed è insufficiente per sistemi critici.
+- **Uso dell'LLM (IDE/Agente integrato vs Chat web nel browser):**  
+  - *In un IDE o agente integrato* (es. Cursor, Claude Code, Windsurf): i vincoli di `SECURITY_AI.md` e delle voci KB possono essere caricati selettivamente tramite regole di progetto legate a specifiche cartelle o linguaggi (mantenendo il perimetro confinato su `src/` come in `.mcp.json`).
+  - *In una chat web* (es. ChatGPT, Claude, Gemini): "iniettare la KB nel prompt" non significa incollare tutto il repository, ma copiare e incollare solo i blocchi `prohibited_pattern` / `enforced_pattern` pertinenti al compito insieme alla richiesta iniziale.
 
 ---
 
 ### 9. Schemi strutturati di Risk Item e Knowledge Entry
 
 Affinché le informazioni sul rischio e sulla conoscenza siano azionabili dalle pipeline di continuous integration, dagli analizzatori statici e dagli agenti di verifica, esse devono essere memorizzate in formati strutturati e versionati nel repository del codice.
+
+> [!NOTE]
+> **✎ Dove salvare questi file e come verificarli subito nel repository**  
+> - **Risk Register:** ogni voce va salvata come file singolo in `docs/assurance/risks/RSK-*.yaml` partendo dal modello `.assurance/templates/risk_item_template.yaml` e rispettando lo schema formale `.assurance/schemas/risk_item.schema.json` (vedi [☰ Cookbook di Assurance, Sez. 1.1, 3.1.2 e 3.2.2](#appendice-cookbook)).  
+> - **Knowledge Base:** nei listati di questo capitolo trovi schede sia in JSON (Sez. 9.2) sia in YAML (Sez. 12 e 19): entrambi i formati sono validi purché strutturati e leggibili da script. Nei progetti basati sul Cookbook — che non prevede una cartella separata per la KB ma gestisce i vincoli AI tramite `SECURITY_AI.md`, `ruff.toml`, `.mcp.json` e `tests/invariants/` — si consiglia per uniformità operativa di affiancare una cartella dedicata `docs/assurance/knowledge/KB-*.yaml` (estensione pratica coerente con `docs/assurance/risks/`) e di collegare ogni voce alle regole di analisi statica e ai test.  
+> - **Collaudo rapido in locale:** prima ancora di aprire una PR/MR, puoi verificare la validità sintattica degli artefatti eseguendo da terminale:  
+>   `pytest tests/assurance/test_assurance_artifacts.py` *(controlla template e configurazioni)* e il comando `validate_evidence.py` indicato nel [☰ Cookbook, Sez. 1.5.B](#appendice-cookbook).
 
 #### 9.1 Schema formale di un elemento del Risk Register (YAML)
 
@@ -27368,34 +27473,43 @@ governance_decision:
 }
 ```
 
+#### 9.3 Guida rapida alla compilazione dei campi critici
+
+Per chi crea o revisiona una scheda per la prima volta, ecco il significato pratico dei campi più delicati degli schemi visti sopra:
+
+| Campo (Risk o KB) | Cosa scrivere nella pratica | Errore comune da evitare |
+|---|---|---|
+| `lifecycle_state` (Risk) | Indicare lo stato esatto del ciclo di vita. **Nota operativa:** nello schema JSON del Cookbook (`risk_item.schema.json`) i valori ammessi sono stringhe secche (`"NEW"`, `"OPEN"`, `"MITIGATED"`, `"ACCEPTED"`, `"TRANSFERRED"`, `"AVOIDED"`, `"MONITORED"`, `"REOPENED"`, `"CLOSED"`). | Scrivere `"NEW / IDENTIFIED"` o `"OPEN / UNDER EVALUATION"` nel file YAML reale: la validazione automatica dello schema fallirebbe. |
+| `inherent_profile` vs `residual_profile` (Risk) | Il primo descrive quanto sarebbe grave il problema *senza nessuna difesa*; il secondo descrive ciò che resta *dopo* che i controlli sono stati provati. | Copiare i valori bassi nel profilo residuo quando i controlli hanno ancora `validity: 0`. |
+| `weight`, `evidence_weight` e `validity` (Risk) | `weight` divide il contributo tra i controlli (la somma deve fare `1.0`); `evidence_weight` pesa l'affidabilità della prova (es. `1.0` per test di proprietà/chaos, `0.2` per unit test con mock); `validity` vale `0` finché la prova citata in `evidence_reference` non è stata eseguita e superata (`1`). | Mettere `validity: 1` "sulla parola" prima che il test esista nel repository. |
+| `residual_risk_tolerable` e `decision` (Risk) | `true` / `"PASS"` solo quando l'autorità competente ha verificato le prove e accetta il rischio residuo. In bozza vanno lasciati a `false` e `"NO-GO"` (o `"UNKNOWN"`). | Lasciare `PASS` copiato dal template su un rischio ancora aperto. |
+| `formal_acceptance_signature` (Risk) | Firma crittografica reale del responsabile (`PGP:...`, `COSIGN:...`, `KMS:...` o `SSH:...`, conforme allo schema del Cookbook), eventualmente affiancata dal file di firma in `signature_artifact_ref`. | Scrivere `"PENDING"` o il solo nome testuale in un file pronto per il rilascio: lo schema rifiuta qualsiasi firma priva di prefisso crittografico valido. |
+| `prohibited_pattern` / `enforced_pattern` (KB) | Due frammenti di codice concreti: l'anti-pattern da vietare e l'alternativa obbligatoria da usare al suo posto. | Scrivere solo frasi generiche ("fare attenzione ai lock") senza mostrare il costrutto vietato e quello corretto. |
+| `automated_guardrail` e `test_oracle` (KB) | Il riferimento al file della regola automatica (`semgrep`, `ruff.toml`) con livello `CI_HARD_GATE` e al test automatico che dimostra la prevenzione del difetto. | Creare la voce KB senza collegarla né a un linter né a un test: in poche settimane verrà dimenticata (*Knowledge Base as Wiki*). |
+
+> [!IMPORTANT]
+> **⚑ Cosa controlla davvero la CI/CD su questi file (`validate_evidence.py`)**  
+> Quando la pipeline di verifica gira su una proposta di modifica, il motore deterministico `.assurance/bin/validate_evidence.py` (Cookbook, Sez. 3.4.1) legge tutti i file `.yaml` in `docs/assurance/risks/` ed esegue quattro verifiche rigide:
+> 1. **Validità formale:** se anche un solo campo obbligatorio manca o non rispetta `risk_item.schema.json` (incluso il formato della firma), emette **`NO-GO / ESCALATE` (`exit 2`)**.
+> 2. **Tollerabilità dei rischi attivi:** per ogni rischio con `lifecycle_state` diverso da `"CLOSED"`, se `residual_risk_tolerable` è `false`, emette **`FAIL / BLOCK` (`exit 2`)**.
+> 3. **Decisione di governance:** se `governance_decision.decision` è `"FAIL"` o `"NO-GO"`, emette **`FAIL / BLOCK` (`exit 2`)**; se è `"UNKNOWN"`, emette **`UNKNOWN / BLOCK` (`exit 1`)**.
+> 4. **Allineamento col commit corrente:** il dossier delle prove tecniche (SAST, test di proprietà, mutazione, anti-tampering) deve riferirsi esattamente al commit che si sta provando a rilasciare.
+
 ---
 
 ### 10. Ruolo, supporto e limiti degli LLM nella gestione del rischio e della conoscenza
 
 L'adozione di un LLM all'interno dello STEP 30 può velocizzare compiti tassonomici e sintattici, ma introduce rischi sistemici se non confinata entro rigorosi limiti funzionali.
 
-```text
-MATRICE DELLE ATTIVITÀ: COSA PUÒ E COSA NON DEVE FARE L'LLM
+**MATRICE DELLE ATTIVITÀ: COSA PUÒ E COSA NON DEVE FARE L'LLM**
 
-Attività nello STEP 30         Supporto consentito (LLM)                     Cosa richiede supervisione e autorità umana
--------------------------------------------------------------------------------------------------------------------------
-Clustering Semantico           Raggruppare 200 issue storiche o log           Verificare che incidenti rari ma critici non
-                               identificando correlazioni tematiche ricorrenti. vengano scartati come "outlier statistici".
-
-Bozza di Schede di Rischio     Generare la prima stesura YAML di un rischio   Verificare la veridicità di assunzioni, scenari
-                               partendo da un verbale discorsivo di incidente. e dipendenze prima di ammetterle nel registro.
-
-Query sulla Knowledge Base     Interrogare l'archivio per verificare se un    Stabilire se la corrispondenza rilevata dal
-                               nuovo codice viola una Knowledge Entry passata. modello costituisce una reale violazione di vincolo.
-
-Stima della Probabilità        NON CONSENTITO                                DECISIONE FORMALE UMANA: richiede dati di
-e dell'Esposizione             (Il modello inventa valori plausibili privi    telemetria operativa, modelli di business e
-                               di correlazione con il mondo fisico reale).   comprensione dei costi di fallimento.
-
-Approvazione del Rischio       ASSOLUTAMENTE INTERDETTO                      ATTO GIURIDICO E DI GOVERNANCE NON DELEGABILE:
-Residuo (Risk Acceptance)      (L'LLM non possiede personalità giuridica,     richiede la firma dell'autorità competente
-                               budget né responsabilità decisionale).        stabilita nello STEP 3.
-```
+| Attività nello STEP 30 | Supporto consentito (LLM) | Cosa richiede supervisione e autorità umana |
+|---|---|---|
+| Clustering Semantico | Raggruppare 200 issue storiche o log identificando correlazioni tematiche ricorrenti. | Verificare che incidenti rari ma critici non vengano scartati come "outlier statistici". |
+| Bozza di Schede di Rischio | Generare la prima stesura YAML di un rischio partendo da un verbale discorsivo di incidente. | Verificare la veridicità di assunzioni, scenari e dipendenze prima di ammetterle nel registro. |
+| Query sulla Knowledge Base | Interrogare l'archivio per verificare se un nuovo codice viola una Knowledge Entry passata. | Stabilire se la corrispondenza rilevata dal modello costituisce una reale violazione di vincolo. |
+| Stima della Probabilità e dell'Esposizione | NON CONSENTITO (Il modello inventa valori plausibili privi di correlazione con il mondo fisico reale). | DECISIONE FORMALE UMANA: richiede dati di telemetria operativa, modelli di business e comprensione dei costi di fallimento. |
+| Approvazione del Rischio Residuo (Risk Acceptance) | ASSOLUTAMENTE INTERDETTO (L'LLM non possiede personalità giuridica, budget né responsabilità decisionale). | ATTO GIURIDICO E DI GOVERNANCE NON DELEGABILE: richiede la firma dell'autorità competente stabilita nello STEP 3. |
 
 #### Perché un LLM non può stimare il rischio reale
 
@@ -27406,6 +27520,68 @@ non conosce il tasso di transazioni al secondo, la configurazione dei filtri di 
 
 Un'asserzione di rischio generata da un LLM è una **ipotesi linguistica** (`HYPOTHESIS`), non una valutazione oggettiva (`FACT`). Trattarla come valutazione convalidata senza prove indipendenti è una rinuncia all'assurance.
 
+#### 10.1 Ricettario pratico: come usare i prompt con Risk Register e Knowledge Base
+
+Per evitare che l'LLM reintroduca errori già risolti o inventi valutazioni di rischio arbitrarie, il modello va guidato con prompt vincolati agli artefatti del repository.
+
+> [!IMPORTANT]
+> **⚑ Budget di contesto: cosa entra nel prompt e cosa resta fuori**  
+> Inserire l'intero Risk Register o tutte le schede della Knowledge Base in ogni prompt saturerebbe la finestra di contesto dell'LLM e ne degraderebbe l'attenzione sui vincoli critici. Il metodo evita questo problema separando i piani:
+> - **Fuori dal prompt (zero token):** l'intero Risk Register (`docs/assurance/risks/*.yaml`) e le regole ripetitive tradotte in analisi statica (`semgrep`, `ruff.toml`) o test (`tests/invariants/`) vengono verificati automaticamente in CI/CD, non nel prompt.
+> - **Dentro il prompt (contesto minimo mirato):** entrano soltanto le regole globali compatte (`SECURITY_AI.md`) e **le 1–3 Knowledge Entry pertinenti al modulo o al diff corrente** (o un singolo post-mortem nel caso del Prompt 2).
+> - **Su progetti estesi:** la selezione avviene caricando regole IDE filtrate per percorso/linguaggio oppure tramite recupero selettivo sui tag della KB prima di avviare la generazione.
+
+##### Prompt 1 — Generare codice vincolato dalla Knowledge Base (Prevenzione)
+Da usare *prima* di far scrivere o modificare codice critico (in chat web o nelle istruzioni di progetto dell'IDE):
+
+```text
+CONTESTO E VINCOLI OBBLIGATORI (dalla Knowledge Base del progetto e da SECURITY_AI.md):
+1. Regola KB-PAT-092 (Dual-Write vietato):
+   - NON pubblicare eventi su Kafka/RabbitMQ dentro la transazione DB prima del commit.
+   - USA sempre il Transactional Outbox Pattern (scrittura in `outbox_events` nella stessa transazione atomica).
+2. Regole generali: niente `except Exception: pass`, niente `float` su importi monetari, fail-fast esplicito.
+
+COMPITO:
+Implementa la funzione `process_refund(...)` rispettando rigorosamente i vincoli sopra.
+Prima di scrivere il codice, elenca in 3 righe quali invarianti garantisci.
+```
+*Cosa verificare dopo:* non fidarsi della sola dichiarazione dell'LLM; eseguire i test e il controllo statico (`semgrep` / `ruff`).
+
+##### Prompt 2 — Creare la bozza YAML di un Risk Item da un post-mortem (Supporto sintattico)
+Da usare per accelerare la compilazione iniziale di `docs/assurance/risks/RSK-*.yaml` partendo da un verbale di incidente, **impedendo al modello di falsificare controlli o firme**:
+
+```text
+Trasforma il seguente report di incidente in una bozza YAML conforme allo schema di
+`.assurance/templates/risk_item_template.yaml`.
+
+VINCOLI RIGIDI DI COMPILAZIONE:
+- Imposta `lifecycle_state: "OPEN"`.
+- Imposta `validity: 0` su tutti i controlli proposti (nessun test è ancora stato eseguito).
+- Imposta `residual_risk_tolerable: false` e `governance_decision.decision: "NO-GO"`.
+- NON stimare probabilità numeriche né scrivere firme reali: usa `formal_acceptance_signature: "DA_FIRMARE_DA_AUTHORITY"` come promemoria esplicito di revisione umana.
+- Segnala con `[DA VERIFICARE]` qualsiasi assunzione non presente esplicitamente nel report.
+
+REPORT INCIDENTE:
+<incolla qui i fatti verificati dallo STEP 29>
+```
+*Cosa verificare dopo:* controllare ogni riga rispetto al sistema reale, completare i campi `affected_assets` e `violated_properties` e ricordare che il file resta bloccante in CI finché non ci sono prove (`validity: 1`) e firma crittografica reale.
+
+##### Prompt 3 — Pre-controllo di una modifica contro la Knowledge Base (Prima della PR/MR)
+Da usare come filtro semantico rapido prima di avviare la pipeline automatica:
+
+```text
+Confronta la diff seguente con le Knowledge Entry attive riportate sotto.
+Segnala solo se il codice proposto ricade in uno dei `prohibited_pattern` o aggira l'`enforced_pattern`.
+Se rilevi un dubbio, rispondi `UNKNOWN` indicando la riga esatta; non dichiarare il codice "sicuro".
+
+KNOWLEDGE ENTRIES:
+<incolla KB-PAT-092, KB-ASYNC-028, ...>
+
+DIFF DA VERIFICARE:
+<incolla `git diff`>
+```
+*Cosa verificare dopo:* questo controllo accelera l'individuazione di errori logici, ma non sostituisce mai l'esecuzione in CI di `semgrep`, `ruff` e dei test in `tests/invariants/`.
+
 ---
 
 ### 11. Meccanismi di False Assurance e bias cognitivi nella catalogazione del rischio
@@ -27415,56 +27591,87 @@ L'utilizzo di registri dei rischi e basi di conoscenza introduce patologie cogni
 ```text
 PATOLOGIE DELLA GOVERNANCE DEL RISCHIO ASSISTITA DA LLM
 
-     [Esigenza di Assurance sul Rischio]
-                      |
-                      v
-   (Richiesta all'LLM: "Genera il Risk Register")
-                      |
-                      v
-   +------------------------------------------------------+
-   | L'LLM genera una tabella con 50 rischi impeccabili   |
-   +------------------------------------------------------+
-                      |
-                      +-----------------------------------+
-                      |                                   |
-                      v                                   v
-       [Risk Register Completeness          [Compliance Theater &
-                 Illusion]                     Inventory Fallacy]
-     (Il registro è visivamente ricco;     (Aver catalogato i rischi
-      si assume che tutti i pericoli        viene confuso con l'averli
-      del sistema siano coperti)            effettivamente mitigati)
-                      |                                   |
-                      +-----------------+-----------------+
-                                        |
-                                        v
-                                 [Prompt Amnesia]
-                         (L'LLM rigenera nuovo codice
-                          senza i vincoli della KB,
-                          reintroducendo il difetto)
-                                        |
-                                        v
-                 [FALSA ASSURANCE: "IL SISTEMA È TOTALMENTE PROTETTO"]
-                                        |
-                                        v
-                 [Collasso operativo per un pericolo già schedato]
+  [Esigenza di Assurance sul Rischio]
+                  |
+                  v
+(Richiesta all'LLM: "Genera il Risk Register")
+                  |
+                  v
++----------------------------------------------------+
+| L'LLM genera una tabella con 50 rischi impeccabili |
++----------------------------------------------------+
+                  |
+         +--------+------------------------------+
+         |                                       |
+         v                                       |
+[Risk Register Completeness Illusion]            |
+(Il registro è visivamente ricco; si assume che  |
+tutti i pericoli del sistema siano coperti)      |
+         |                                       |
+         |                                       v
+         |     [Compliance Theater & Inventory Fallacy]
+         |      (Aver catalogato i rischi viene confuso
+         |        con l'averli effettivamente mitigati)
+         |                                       |
+         +-------------------+-------------------+
+                             |
+                             v
+                      [Prompt Amnesia]
+                (L'LLM rigenera nuovo codice
+                 senza i vincoli della KB,
+                 reintroducendo il difetto)
+                             |
+                             v
+[FALSA ASSURANCE: "IL SISTEMA È TOTALMENTE PROTETTO"]
+                             |
+                             v
+  [Collasso operativo per un pericolo già schedato]
 ```
 
 #### Analisi dettagliata delle trappole cognitive:
 
-**Risk Register Completeness Illusion (Illusione di completezza del registro)**:
+**Risk Register Completeness Illusion (Illusione di completezza del registro)**:  
   La convinzione che un catalogo contenente decine di schede dettagliate copra l'intero panorama di rischio del software (`Risk Register Complete == Risk Landscape Complete`). Gli incidenti reali originano quasi invariabilmente da assunzioni implicite non identificate, interazioni emergenti non modellate o corner-case ignorati sia dal team che dall'LLM.
-**The Inventory Fallacy (La fallacia dell'inventario)**:
+
+**The Inventory Fallacy (La fallacia dell'inventario)**:  
   L'errore cognitivo di confondere la *catalogazione* con il *controllo*. Un team elenca una voce critica (`"Rischio di saturazione memoria per prompt giganti"`), descrive la mitigazione teorica (`"Implementare chunking"`), ma non scrive né il codice né il test. Il registro è verde, ma il sistema collasserà al primo payload esteso.
-**Compliance Theater (Teatro della conformità)**:
+
+**Compliance Theater (Teatro della conformità)**:  
   Considerare il Risk Register come un documento destinato unicamente a soddisfare requisiti formali di audit esterni o certificazioni ISO/IEC. Le celle vengono compilate per apparire conformi, senza che il registro abbia alcuna influenza sul flusso di rilascio del software.
-**Prompt Amnesia (Amnesia da prompt)**:
-  Ritenere che l'LLM "ricordi" la correzione concordata nella sessione di ieri. Ogni nuova sessione ripristina la tabula rasa statistica del modello: se la Knowledge Base non viene forzata programmaticamente nel prompt di sistema o applicata come regola di analisi statica nei gate, l'LLM proporrà nuovamente il codice fallace.
+
+**Prompt Amnesia (Amnesia da prompt)**:  
+  Ritenere che l'LLM "ricordi" la correzione concordata nella sessione di ieri. Ogni nuova sessione ripristina la tabula rasa statistica del modello: se i vincoli pertinenti della Knowledge Base non vengono iniettati selettivamente nel contesto (senza saturarlo) e presidiati in CI/CD come regole di analisi statica nei gate, l'LLM proporrà nuovamente il codice fallace.
 
 ---
 
 ### 12. Esempi tecnici dettagliati
 
 Esaminiamo due applicazioni concrete: la gestione di un rischio algoritmico generato da LLM e la strutturazione di una Knowledge Entry scaturita da un fallimento transazionale.
+
+#### Case Study Guidato: dalla scoperta del difetto al rilascio sbloccato (3 fotogrammi)
+
+Gli Scenari A e B più avanti mostrano le schede già completate. Per vedere invece come Risk Register e Knowledge Base interagiscono **nella pratica giorno per giorno** — tra codice, pipeline CI/CD e decisione di rilascio — seguiamo una modifica reale su un servizio pagamenti dal Giorno 1 al Giorno 3.
+
+##### Fotogramma 1 (Giorno 1): Rischio aperto e PR/MR bloccata automaticamente
+Un team usa un LLM per aggiungere una nuova chiamata di addebito. In revisione si accorge che, se la rete cade e il client riprova la richiesta, l'utente viene addebitato due volte (*mancanza di chiave di idempotenza*).
+1. **Azione tecnica:** lo sviluppatore crea `docs/assurance/risks/RSK-PAY-2026-03.yaml` partendo dal template ufficiale, con:
+   - `lifecycle_state: "OPEN"`
+   - controllo previsto ("Verifica chiave idempotenza su DB") con `validity: 0` (il test non esiste ancora)
+   - `residual_risk_tolerable: false`, `decision: "NO-GO"`, nessuna firma valida.
+2. **Esito in CI/CD:** aprendo la PR/MR (e compilando la checklist in `.github/PULL_REQUEST_TEMPLATE.md`), `validate_evidence.py` scansiona `docs/assurance/risks/`, rileva il rischio aperto privo di prove/firma valide e **blocca l'integrazione (`NO-GO / ESCALATE` o `FAIL / BLOCK`, exit `2`)**.
+
+> [!TIP]
+> **⌕ Focus per non programmatori (Giorno 1):** questo blocco automatico è il contrario della burocrazia: impedisce che qualcuno integri il codice promettendo *"scriveremo il test la prossima settimana"* (disinnescando l'**Inventory Fallacy** della Sez. 11). Finché non esiste una prova verificata, per il sistema di rilascio la protezione vale zero.
+
+##### Fotogramma 2 (Giorno 2): Fix, prova verificata e regola nella Knowledge Base
+Lo sviluppatore implementa il controllo di idempotenza nel codice e costruisce due protezioni permanenti:
+1. **Prova per il Risk Register:** aggiunge un test di proprietà/integrazione in `tests/invariants/test_payment_idempotency.py` (protetto da `freeze_guard.py` contro modifiche opportunistiche). Dopo che il test passa, aggiorna `RSK-PAY-2026-03.yaml` portando `validity: 1`, `mitigation_effectiveness: 1.0`, `lifecycle_state: "MITIGATED"`, `residual_risk_tolerable: true`.
+2. **Memoria nella Knowledge Base:** crea `docs/assurance/knowledge/KB-PAY-011.yaml` documentando che tutte le API di addebito devono richiedere `Idempotency-Key`, vieta il pattern privo di chiave tramite una regola automatica in CI (`semgrep` / `ruff.toml`) e aggiunge la regola alle istruzioni di progetto per i prompt futuri.
+
+##### Fotogramma 3 (Giorno 3): Revisione umana, firma e via libera al rilascio
+1. **Controlli tecnici verdi:** in CI/CD passano analisi statica, test congelati, mutation testing e regola KB.
+2. **Controllo di governance (`CODEOWNERS`):** la piattaforma chiede obbligatoriamente l'approvazione del responsabile designato su `/docs/assurance/` (es. Lead Architect / Compliance Lead). Il responsabile verifica i report di test, conferma che il rischio residuo è accettabile, imposta `decision: "PASS"`, inserisce la propria firma crittografica (`PGP:...` o `COSIGN:...`) e approva la PR/MR.
+3. **Esito finale:** `validate_evidence.py` restituisce **`PASS / ADMIT` (`exit 0`)**. La modifica viene integrata nel ramo principale e la Knowledge Base resta attiva per bloccare ricadute nei prompt e nelle PR future (disinnescando **Compliance Theater** e **Prompt Amnesia**).
 
 #### Scenario A: Rischio di complessità quadratica in un motore di pricing
 
@@ -27603,7 +27810,8 @@ knowledge_entry:
 ```
 
 > [!TIP]
-> **⌕ Focus di lettura per non programmatori (*Dual-Write* vs *Outbox*):** Nel modello vietato, il programma spedisce subito un avviso su Kafka *prima* di aver confermato la scrittura nella cassaforte del database (`commit`): se l'altro programma legge l'avviso un millisecondo prima che il salvataggio si chiuda (o se la scrittura fallisce), agisce su un dato inesistente. Nel modello conforme (*Transactional Outbox*), l'avviso viene annotato in una tabella di uscita dentro la stessa identica transazione del database, così può partire solo dopo la conferma definitiva.
+> **⌕ Focus di lettura per non programmatori (*Dual-Write* vs *Outbox*):**  
+> Nel modello vietato, il programma spedisce subito un avviso su Kafka *prima* di aver confermato la scrittura nella cassaforte del database (`commit`): se l'altro programma legge l'avviso un millisecondo prima che il salvataggio si chiuda (o se la scrittura fallisce), agisce su un dato inesistente. Nel modello conforme (*Transactional Outbox*), l'avviso viene annotato in una tabella di uscita dentro la stessa identica transazione del database, così può partire solo dopo la conferma definitiva.
 
 ---
 
@@ -27623,8 +27831,11 @@ un cliente accede per errore ai dati contabili di un altro tenant mediante un pa
 
 ##### Diagnosi epistemica:
 L'organizzazione ha confuso la formalizzazione del rischio con il controllo del sistema:
+
 `Validity(c_k) = 0`;
+
 `E_mitig = 0.0`;
+
 `ResidualProfile == InherentProfile`.
 
 Il Risk Register era un reperto morto. Compilare una cella con la parola *"Mitigato"* non produce alcuna protezione nel mondo reale senza un test o un invariante che ne certifichi l'applicazione.
@@ -27646,26 +27857,15 @@ La conoscenza acquisita nel primo incidente è evaporata. L'assenza di una Knowl
 
 Nella pratica dello STEP 30 si manifestano pattern disfunzionali ricorrenti:
 
-```text
-CATALOGO DEGLI ANTI-PATTERN NELLA GESTIONE DEL RISCHIO E DELLA CONOSCENZA
+**CATALOGO DEGLI ANTI-PATTERN NELLA GESTIONE DEL RISCHIO E DELLA CONOSCENZA**
 
-Anti-Pattern                   Descrizione operativa                          Conseguenza sull'assurance
--------------------------------------------------------------------------------------------------------------------------
-"Prompt-Generated Register"    Chiedere a un LLM di compilare l'intero        Falsa completezza: il registro contiene rischi
-                               registro senza verifica empirica o di dominio. generici e ignora le specifiche fragilità reali.
-
-"Unassigned Acceptance"        Dichiarare un rischio come "Accettato" senza   Deresponsabilizzazione: nessuno risponde delle
-                               la firma formale dell'autorità dello STEP 3.   conseguenze del collasso in produzione.
-
-"Orphan Risk Item"             Mantenere schede di rischio prive di legami    Impossibilità di tracciabilità: non si può
-                               con requisiti, oracoli di test o commit.       verificare se la mitigazione è ancora attiva.
-
-"Static Severity Bias"         Mantenere inalterata la severità di un         Rischio sottostimato: un degrado trascurabile
-                               rischio al crescere della scala operativa.     con 50 utenti diventa disastroso a 100.000 utenti.
-
-"Knowledge Base as Wiki"       Conservare le lezioni apprese in pagine di     Inutilità tecnica: la conoscenza non viene letta
-                               testo prolisso non indicizzato e non azionabile. né applicata automaticamente nei controlli di CI/CD.
-```
+| Anti-Pattern | Descrizione operativa | Conseguenza sull'assurance |
+|---|---|---|
+| "Prompt-Generated Register" | Chiedere a un LLM di compilare l'intero registro senza verifica empirica o di dominio. | Falsa completezza: il registro contiene rischi generici e ignora le specifiche fragilità reali. |
+| "Unassigned Acceptance" | Dichiarare un rischio come "Accettato" senza la firma formale dell'autorità dello STEP 3. | Deresponsabilizzazione: nessuno risponde delle conseguenze del collasso in produzione. |
+| "Orphan Risk Item" | Mantenere schede di rischio prive di legami con requisiti, oracoli di test o commit. | Impossibilità di tracciabilità: non si può verificare se la mitigazione è ancora attiva. |
+| "Static Severity Bias" | Mantenere inalterata la severità di un rischio al crescere della scala operativa. | Rischio sottostimato: un degrado trascurabile con 50 utenti diventa disastroso a 100.000 utenti. |
+| "Knowledge Base as Wiki" | Conservare le lezioni apprese in pagine di testo prolisso non indicizzato e non azionabile. | Inutilità tecnica: la conoscenza non viene letta né applicata automaticamente nei controlli di CI/CD. |
 
 ---
 
@@ -27676,13 +27876,17 @@ La convalida delle voci di rischio e delle relative mitigazioni deve rispettare 
 #### 15.1 Proporzionalità dell'indipendenza richiesta
 
 Non tutte le voci di rischio esigono lo stesso livello di disaccoppiamento probatorio:
+
 **Pericoli a severità MINOR / MODERATE**: la validazione del controllo può essere effettuata tramite unit test o code review eseguita all'interno dello stesso team di sviluppo;
+
 **Pericoli a severità MAJOR / CRITICAL / CATASTROPHIC**: la validazione della mitigazione esige **indipendenza forte**. L'oracolo deve consistere in un test eseguito da una pipeline di verifica terza, da un esperimento di caos engineering o da un'analisi statica formale disaccoppiata dall'autore del codice.
 
 #### 15.2 La fallacia del consenso tra modelli (*Model Agreement Fallacy*)
 
 Un rischio grave non può essere considerato validato o mitigato semplicemente perché:
+
 *"Un secondo LLM ha confermato che la mitigazione è corretta"*;
+
 *"Due sviluppatori appartenenti allo stesso team concordano sulla stima"*.
 
 Più LLM possono condividere le stesse lacune di addestramento, gli stessi bias semantici e la medesima propensione all'ottimismo. Analogamente, un team sottoposto a pressione di rilascio tende al *groupthink*. L'accordo tra soggetti non indipendenti è un mero segnale di plausibilità sociale, non una prova di correttezza. L'unica validazione valida per l'assurance è l'**evidenza empirica falsificabile**.
@@ -27693,37 +27897,43 @@ Più LLM possono condividere le stesse lacune di addestramento, gli stessi bias 
 
 Ogni informazione inserita nel Risk Register o nella Knowledge Base deve essere etichettata secondo il modello epistemico del manuale:
 
-```text
-Applicazione dello Statuto Epistemico alle Voci del Risk Register
+*Applicazione dello Statuto Epistemico alle Voci del Risk Register*
 
-Stato Epistemico        Esempio pratico
--------------------------------------------------------------------------------------------------------------------------
-FACT                   "In data 18/09 il connection pool ha raggiunto
-                        la saturazione di 100 connessioni simultanee."
-
-HYPOTHESIS             "Si ipotizza che l'aumento di latenza dipenda
-                        da un ciclo di garbage collection non ottimizzato."
-
-ASSUMPTION             "Si assume che il fornitore cloud rispetti lo SLA
-                        di latenza di rete inferiore a 10ms nell'area UE."
-
-UNKNOWN                "Non è noto il comportamento del parser JSON
-                        a fronte di payload superiori a 50MB."
-
-RECOMMENDATION         "Sostituire la serializzazione standard con
-                        uno schema binario tipizzato e validato a monte."
-```
+| Stato Epistemico | Esempio pratico |
+|---|---|
+| FACT | "In data 18/09 il connection pool ha raggiunto la saturazione di 100 connessioni simultanee." |
+| HYPOTHESIS | "Si ipotizza che l'aumento di latenza dipenda da un ciclo di garbage collection non ottimizzato." |
+| ASSUMPTION | "Si assume che il fornitore cloud rispetti lo SLA di latenza di rete inferiore a 10ms nell'area UE." |
+| UNKNOWN | "Non è noto il comportamento del parser JSON a fronte di payload superiori a 50MB." |
+| RECOMMENDATION | "Sostituire la serializzazione standard con uno schema binario tipizzato e validato a monte." |
 
 #### Stati decisionali di Assurance derivati dal Risk Register
 
 L'ammissibilità di un rilascio ai gate decisionali (STEP 23) dipende dallo stato dell'intero Risk Register:
 
 **PASS**: tutti i rischi identificati per il componente si trovano negli stati `MITIGATED`, `ACCEPTED` o `AVOIDED`. I controlli attivi possiedono evidenze valide (`Validity = 1`) e il profilo residuo è inferiore alla soglia di tolleranza di sistema (`T_risk`). Nessuna voce critica permane in `OPEN` o `REOPENED`.
+
 **PARTIAL**: esistono rischi con mitigazioni implementate la cui validità non è ancora pienamente verificata empiricamente (es. test di carico massivo ancora in corso), ma sono attivi circuit breaker o feature flag che confinano rigorosamente il blast radius a un perimetro non critico.
+
 **UNKNOWN**: sono presenti elementi di rischio ad alta severità in cui la probabilità, il failure mode o l'invariante di business non sono definibili con i dati correnti. Il passaggio attraverso il gate è formalmente sospeso.
+
 **FAIL**: una proprietà critica di sistema è esposta a un pericolo noto privo di controlli efficaci, oppure un'assunzione fondamentale è risultata falsificata senza che siano state introdotte mitigazioni.
+
 **NOT APPLICABLE**: elementi di rischio relativi a minacce o scenari operativi formalmente esclusi dal modello di rischio e dalle assunzioni di contesto approvate.
+
 **NO-GO**: condizione bloccante inderogabile. È presente almeno un rischio nello stato `OPEN` o `REOPENED` con severità `CRITICAL` o `CATASTROPHIC`. Qualsiasi operazione di rilascio è interdetta.
+
+#### Dalla valutazione del Risk Register alla decisione operativa di rilascio
+
+Nel motore automatico del Decision Gate (`.assurance/bin/validate_evidence.py`, [☰ Cookbook, Sez. 3.4.1](#appendice-cookbook)), gli stati descritti sopra si traducono in azioni concrete e codici di uscita della pipeline CI/CD:
+
+| Stato nel Capitolo | Azione del Decision Gate (Cookbook) | Codice uscita CI | Effetto pratico sul rilascio (cosa succede davvero) |
+|---|---|---|---|
+| **PASS** | `ADMIT` | `0` | Tutte le prove sono valide (`Validity = 1`), le firme dei rischi attivi sono presenti e il residuo è tollerabile. Il merge / rilascio è consentito (previa approvazione umana di `CODEOWNERS`). |
+| **PARTIAL** | `HOLD` | `1` | Ammesso solo nei livelli dove è consentito (es. **AL-2** in `assurance-gate-policy.yaml`, **vietato in AL-3**): blocca il rilascio pieno su `main` e confina l'esposizione a un rollout *canary* controllato (al massimo il **2%** del traffico). |
+| **UNKNOWN** | `BLOCK` | `1` | Mancano prove valide, i metadati degli oracoli sono scaduti (> 90 giorni) oppure un rischio attivo ha decisione `UNKNOWN`. Il rilascio è sospeso finché non si colma la lacuna. |
+| **FAIL** | `BLOCK` | `2` | Una prova ha fallito, un report è alterato, oppure un rischio attivo ha `residual_risk_tolerable: false` / `decision: FAIL` o `NO-GO`. Integrazione bloccata. |
+| **NO-GO** | `ESCALATE` | `2` | Violazione strutturale o critica bloccante (es. scheda di rischio non conforme allo schema, firma mancante/invalida, manomissione test o anomalia critica aperta). Blocco immediato ed escalation ai responsabili. |
 
 ---
 
@@ -27768,9 +27978,9 @@ DIREZIONE TOP-DOWN (Dal vincolo all'implementazione)
 
 #### La navigazione a ritroso come test di consistenza
 Qualsiasi frammento di codice critico o controllo implementato deve essere tracciabile a ritroso:
-```text
-CONTROLLO NEL CODICE  ->  EVIDENZA DI TEST  ->  VOCE RISK REGISTER  ->  REQUISITO DI DOMINIO
-```
+
+`CONTROLLO NEL CODICE → EVIDENZA DI TEST → VOCE RISK REGISTER → REQUISITO DI DOMINIO`
+
 Se un controllo non traccia ad alcun rischio catalogato, esso rappresenta una complessità accidentale ingiustificata o un'assunzione implicita non dichiarata.
 
 ---
@@ -27820,7 +28030,7 @@ Un sistema di gestione documentale archivia contratti digitali firmati su storag
 `Inherent Severity: CRITICAL` (Perdita di valore legale del documento firmato)
 `Inherent Likelihood: OCCASIONAL`
 `Inherent Detectability: DIFFICULT` (La corruzione si rileva solo all'atto dell'apertura del PDF)
-`Soglia di tolleranza massima: T_risk = TOLERANCE_LOW` (Richiede controlli con efficacia E_mitig >= 0.90 e validità verificata)
+`Soglia di tolleranza massima: T_risk = TOLERANCE_LOW` (Richiede controlli con efficacia E_mitig >= 0.75 e validità verificata)
 
 Vengono proposte tre misure di mitigazione:
 1. Controllo di integrità tramite hash SHA-256 ricalcolato e confrontato prima e dopo il salvataggio (`Peso w_1 = 0.50`, test di mutazione con `EvidenceWeight = 1.0`, verificato con successo: `Validity = 1`).
@@ -27833,6 +28043,20 @@ Vengono proposte tre misure di mitigazione:
 3. Assegnare lo stato decisionale di Assurance risultante (`PASS`, `PARTIAL`, `UNKNOWN`, `FAIL`, `NO-GO`), motivando la risposta.
 
 ---
+
+#### Esercizio 4: Simulazione operativa di una Pull Request / Merge Request bloccata
+Un team usa un assistente LLM per implementare il calcolo degli interessi moratori su fatture aziendali. Prima di rilasciare, lo sviluppatore apre una PR/MR sul repository includendo:
+1. Nel codice Python (`src/billing/interest.py`): usa il tipo nativo `float` per calcolare importi e interessi, violando la regola del progetto sugli importi monetari (`SECURITY_AI.md` e la relativa Knowledge Entry sui tipi esatti).
+2. Nel Risk Register (`docs/assurance/risks/RSK-FIN-2026-07.yaml`):
+   - `lifecycle_state: "OPEN"`
+   - `controls`: un controllo `"Validazione arrotondamento"` con `validity: 0` (test non ancora scritto)
+   - `residual_profile`: `residual_risk_tolerable: false`
+   - `governance_decision`: `decision: "NO-GO"`, `formal_acceptance_signature: "PENDING"`
+
+**Domanda per il lettore** *(per chi sviluppa e per chi governa i rilasci)*:
+1. Quali **tre barriere distinte** bloccano l'integrazione di questa PR/MR?
+2. Quali file e campi vanno aggiornati, e in **quale ordine operativo** (tra codice, test, Risk Register, Knowledge Base e firma del responsabile) per sbloccare il rilascio?
+3. Perché lasciare `formal_acceptance_signature: "PENDING"` nel file YAML produce immediatamente un blocco `NO-GO / ESCALATE` da parte di `validate_evidence.py`?
 
 *(Si raccomanda di elaborare autonomamente le risposte prima di consultare la sezione successiva).*
 
@@ -27872,11 +28096,11 @@ knowledge_entry:
 
   prohibited_pattern: |
     # PATTERN VIETATO (Rilascio non deterministico)
-    async def get_stream(query):
+    async def stream_records(query):
         conn = await pool.acquire()
         try:
-            async for row in conn.cursor(query):
-                yield row
+            async for record in conn.cursor(query):
+                yield record
         finally:
             await pool.release(conn)
 
@@ -27894,7 +28118,7 @@ knowledge_entry:
 
     # L'uso obbliga il consumatore a vincolare la durata dello stream:
     # async with safe_stream_scope() as conn:
-    #     async for row in conn.cursor(query): ...
+    #     async for record in conn.cursor(query): ...
 
   automated_guardrail:
     tool: "semgrep"
@@ -27921,11 +28145,29 @@ knowledge_entry:
    `E_mitig = 0.50 + 0.00 + 0.00 = 0.50`.
 
 2. **Stato del rischio nel Risk Register**:
-   `lifecycle_state: OPEN / UNDER EVALUATION`. Non può transitare a `MITIGATED` poiché l'efficacia richiesta (`>= 0.90`) non è stata raggiunta con evidenze valide.
+   `lifecycle_state: OPEN`. Non può transitare a `MITIGATED` poiché l'efficacia richiesta (`>= 0.75`) non è stata raggiunta con evidenze valide.
 
 3. **Determinazione dello stato decisionale di Assurance**:
    **Stato risultante: NO-GO** (oppure **FAIL** durante un audit di sistema).
-   **Motivazione**: la severità intrinseca è `CRITICAL` e l'efficacia verificata (`0.50`) è ampiamente inferiore al vincolo di tolleranza di sistema (`0.90`). La metà delle contromisure dichiarate non possiede alcuna prova oggettiva di funzionamento (validità zero). Il rilascio in produzione è bloccato finché non viene fornito un oracolo deterministico di ripristino automatico per il backup secondario.
+   **Motivazione**: la severità intrinseca è `CRITICAL` e l'efficacia verificata (`0.50`) è ampiamente inferiore al vincolo di tolleranza di sistema (`0.75`). La metà delle contromisure dichiarate non possiede alcuna prova oggettiva di funzionamento (validità zero). Il rilascio in produzione è bloccato finché non viene fornito un oracolo deterministico di ripristino automatico per il backup secondario.
+
+---
+
+#### Soluzione Esercizio 4
+
+1. **Le tre barriere che bloccano la PR/MR:**
+   - **Guardrail di Knowledge Base / Analisi Statica:** l'uso di `float` su calcoli monetari viola `SECURITY_AI.md` e la regola di KB associata (intercettato dalla regola statica `semgrep`/linter in CI e dalla revisione del diff prevista in `PULL_REQUEST_TEMPLATE.md`).
+   - **Decision Gate su Risk Register (`validate_evidence.py`):** blocca con `NO-GO / ESCALATE` (`exit 2`) perché `formal_acceptance_signature: "PENDING"` non rispetta il formato crittografico richiesto da `risk_item.schema.json`; inoltre, il rischio è aperto con `validity: 0`, `residual_risk_tolerable: false` e `decision: "NO-GO"`.
+   - **Governance umana (`CODEOWNERS`):** anche se tutti i test tecnici passassero, la modifica in `docs/assurance/risks/` richiede l'approvazione formale dei revisori designati prima del merge sul ramo principale.
+
+2. **Ordine operativo corretto per sbloccare il rilascio:**
+   - **Passo 1 (Codice + Test oracolo):** sostituire `float` con `Decimal` o interi in unità minime (centesimi) in `src/billing/interest.py` e scrivere un test deterministico/di proprietà in `tests/invariants/` che dimostri l'assenza di errori di arrotondamento.
+   - **Passo 2 (Aggiornamento Risk Register):** una volta superati i test in locale e in CI, aggiornare `docs/assurance/risks/RSK-FIN-2026-07.yaml` impostando `validity: 1`, `mitigation_effectiveness` aggiornato, `lifecycle_state: "MITIGATED"` e `residual_risk_tolerable: true`.
+   - **Passo 3 (Prevenzione nella Knowledge Base):** verificare che esista una Knowledge Entry aggiornata (es. `docs/assurance/knowledge/KB-FIN-004.yaml`) collegata a una regola automatica in CI (`CI_HARD_GATE`) e includere il divieto di `float` monetari nei prompt futuri per l'LLM.
+   - **Passo 4 (Revisione e Firma dell'autorità):** il responsabile designato in `CODEOWNERS` verifica l'evidenza del test, imposta `decision: "PASS"`, sostituisce `"PENDING"` con la propria firma crittografica valida (es. `PGP:...` o `COSIGN:...`) e approva la PR/MR. Solo allora `validate_evidence.py` restituisce **`PASS / ADMIT` (`exit 0`)**.
+
+3. **Perché `"PENDING"` causa un blocco immediato:**  
+   Lo schema formale `.assurance/schemas/risk_item.schema.json` (Cookbook, Sez. 3.1.2) impone per `formal_acceptance_signature` il pattern `^(PGP|COSIGN|KMS|SSH):[A-Za-z0-9._:=+/-]{12,}$`. In questo modo il sistema è *fail-closed* per costruzione: nessun file provvisorio o non firmato da un'autorità reale può superare inavvertitamente il controllo di rilascio.
 
 ---
 
@@ -27933,23 +28175,14 @@ knowledge_entry:
 
 L'impianto metodologico del Risk Register e della Knowledge Base possiede validità invariante, ma la sua implementazione deve essere adattata alle costrizioni fisiche e computazionali dei diversi contesti tecnologici.
 
-```text
-ADATTAMENTO DELLA MEMORIA TECNICA TRA DOMINI TECNOLOGICI
+**ADATTAMENTO DELLA MEMORIA TECNICA TRA DOMINI TECNOLOGICI**
 
-Dimensione                     Sistemi Web e Cloud Nativo                    Sistemi Embedded e Cyber-Fisici              Agenti Autonomi e Applicazioni LLM
--------------------------------------------------------------------------------------------------------------------------------------------------------------
-Oggetto del Rischio Primario   Contesa transazionale, saturazione pool,      Violazione dei vincoli temporali (WCET),     Jailbreak semantico, prompt injection
-                               perdita di idempotenza nelle chiamate HTTP.   overflow dello stack, deadlock di interrupt. indiretta, allucinazione con tool calling.
-
-Artefatto di Knowledge Base    Regole Semgrep AST, policy di circuit         Vincoli MISRA-C/C++, modelli formali di      Regole di sanitizzazione dell'input, policy
-                               breaker, schemi OpenTelemetry strutturati.    allocazione statica della memoria.           IAM di minimo privilegio per l'agente.
-
-Tipologia di Evidenza          Chaos testing in staging, test di carico      Hardware-in-the-Loop (HIL), verifica statica Benchmark avversariali (Red Teaming),
-richiesta per validità (E=1)   distribuito, mutazione di query di database.  formale con model checker (es. UPPAAL).      valutazione deterministica su dataset blind.
-
-Dinamica di Revisione         Aggiornamento settimanale a ogni sprint       Revisione formale a ogni modifica di schede  Revisione continua a fronte di ogni cambio
-                               o post-mortem operativo.                      hardware o release di firmware critico.      del modello di fondazione o del system prompt.
-```
+| Dimensione | Sistemi Web e Cloud Nativo | Sistemi Embedded e Cyber-Fisici | Agenti Autonomi e Applicazioni LLM |
+|---|---|---|---|
+| Oggetto del Rischio Primario | Contesa transazionale, saturazione pool, perdita di idempotenza nelle chiamate HTTP. | Violazione dei vincoli temporali (WCET), overflow dello stack, deadlock di interrupt. | Jailbreak semantico, prompt injection indiretta, allucinazione con tool calling. |
+| Artefatto di Knowledge Base | Regole Semgrep AST, policy di circuit breaker, schemi OpenTelemetry strutturati. | Vincoli MISRA-C/C++, modelli formali di allocazione statica della memoria. | Regole di sanitizzazione dell'input, policy IAM di minimo privilegio per l'agente. |
+| Tipologia di Evidenza richiesta per validità (E=1) | Chaos testing in staging, test di carico distribuito, mutazione di query di database. | Hardware-in-the-Loop (HIL), verifica statica formale con model checker (es. UPPAAL). | Benchmark avversariali (Red Teaming), valutazione deterministica su dataset blind. |
+| Dinamica di Revisione | Aggiornamento settimanale a ogni sprint o post-mortem operativo. | Revisione formale a ogni modifica di schede hardware o release di firmware critico. | Revisione continua a fronte di ogni cambio del modello di fondazione o del system prompt. |
 
 #### Invarianza concettuale del metodo
 A prescindere dall'infrastruttura:
@@ -27963,29 +28196,16 @@ l'accettazione del rischio è un atto formale di responsabilità umana, mai un v
 
 Il lettore dimostra di aver acquisito la piena padronanza di questo STEP quando manifesta in modo osservabile le seguenti capacità:
 
-```text
-MATRICE DEI CRITERI DI PADRONANZA OPERATIVA ED EPISTEMICA
+**MATRICE DEI CRITERI DI PADRONANZA OPERATIVA ED EPISTEMICA**
 
-Capacità                        Comportamento osservabile conforme
--------------------------------------------------------------------------------------------------------------------------
-Decostruzione delle illusioni   Rifiuta attivamente cataloghi di rischio generati da LLM privi di correlazione con
-                                l'architettura reale, smascherando l'illusione di completezza del registro.
-
-Formalizzazione rigorosa        Redige schede di rischio conformi allo schema YAML, distinguendo pericolo, scenario,
-                                proprietà violata, assunzioni sottostanti e grado di incertezza epistemica.
-
-Calcolo probatorio dell'efficacia Rifiuta di considerare mitigate le voci prive di evidenze empiriche verificabili,
-                                azzerando il valore di contromisure puramente verbali o burocratiche.
-
-Istituzionalizzazione della KB  Traduce un post-mortem di incidente o un difetto generato da LLM in una Knowledge Entry
-                                azionabile, vincolandola a una regola di linter o a un test automatico di CI/CD.
-
-Governo del ciclo di vita       Governa l'automa a stati finiti del rischio, riaprendo formalmente le voci accettate
-                                qualora la telemetria post-deployment evidenzi la falsificazione delle assunzioni originarie.
-
-Presidio dei gate decisionali   Assegna lo stato NO-GO in presenza di rischi critici aperti o mitigazioni non verificate,
-                                subordinando l'approvazione formale all'autorità designata dello STEP 3.
-```
+| Capacità | Comportamento osservabile conforme |
+|---|---|
+| Decostruzione delle illusioni | Rifiuta attivamente cataloghi di rischio generati da LLM privi di correlazione con l'architettura reale, smascherando l'illusione di completezza del registro. |
+| Formalizzazione rigorosa | Redige schede di rischio conformi allo schema YAML, distinguendo pericolo, scenario, proprietà violata, assunzioni sottostanti e grado di incertezza epistemica. |
+| Calcolo probatorio dell'efficacia | Rifiuta di considerare mitigate le voci prive di evidenze empiriche verificabili, azzerando il valore di contromisure puramente verbali o burocratiche. |
+| Istituzionalizzazione della KB | Traduce un post-mortem di incidente o un difetto generato da LLM in una Knowledge Entry azionabile, vincolandola a una regola di linter o a un test automatico di CI/CD. |
+| Governo del ciclo di vita | Governa l'automa a stati finiti del rischio, riaprendo formalmente le voci accettate qualora la telemetria post-deployment evidenzi la falsificazione delle assunzioni originarie. |
+| Presidio dei gate decisionali | Assegna lo stato NO-GO in presenza di rischi critici aperti o mitigazioni non verificate, subordinando l'approvazione formale all'autorità designata dello STEP 3. |
 
 ---
 
@@ -28038,9 +28258,8 @@ La **Knowledge Base di Assurance** conserva i fatti accertati, i failure mode di
 La formula classica `Rischio = Probabilita * Impatto` è un **modello parametrico limitato**: non governa gli eventi rari a impatto catastrofico, maschera l'incertezza epistemica e ignora la rilevabilità del guasto.
 Gli LLM sono preziosi assistenti per compiti di clustering, estrazione sintattica e normalizzazione di formati; **non possono calcolare probabilità reali né assumersi l'autorità formale di accettazione del rischio residuo**.
 Il flusso operativo dell'assurance trasforma l'evidenza sul campo in protezione permanente attraverso il macro-circuito:
-  ```text
-  POST-DEPLOYMENT EVIDENCE (29) -> KNOWLEDGE & RISK UPDATE (30) -> CHANGE IMPACT ANALYSIS (31)
-  ```
+
+`POST-DEPLOYMENT EVIDENCE (29) → KNOWLEDGE & RISK UPDATE (30) → CHANGE IMPACT ANALYSIS (31)`
 
 ---
 <div class="pagebreak"></div>
