@@ -4157,19 +4157,18 @@ La specifica non descrive la fisica del reattore (pertinenza di `W`), né descri
 Una specifica rigorosa adotta la logica di Hoare (*Design by Contract*).  
 
 Il comportamento di qualsiasi modulo o funzione è definito mediante la terna:
-```text
-{ Pre } C { Post }
-```
+
+`{ Pre } C { Post }`
+
 - **Precondizione (`Pre`)**: Predicato sullo stato del sistema e sugli ingressi che deve essere garantito come VERO dall'ambiente chiamante prima dell'invocazione. Se `Pre == FALSE`, la Macchina non è vincolata ad alcun comportamento garantito.
 - **Postcondizione (`Post`)**: Predicato sullo stato risultante e sulle uscite che la Macchina garantisce essere VERO al termine dell'elaborazione, a condizione che `Pre` fosse vera all'inizio.
 - **Invariante di Sicurezza (`Inv`)**: Predicato che deve risultare VERO in ogni stato stabile del sistema:
-  ```text
-  FORALL s in States_Reachable: Inv(s) == TRUE
-  ```
+
+`FORALL s in States_Reachable: Inv(s) == TRUE`
 
 > [!NOTE]
 > ✎ **Comprensione intuitiva della Tripla di Hoare e del Contratto Software**  
-> Per visualizzare la terna `{ Pre } C { Post }` senza farsi intimidire dalla notazione formale, si pensi a una comune compravendita immobiliare:
+> Per visualizzare la `{ Pre } C { Post }` senza farsi intimidire dalla notazione formale, si pensi a una comune compravendita immobiliare:
 > 1. **La Precondizione (`Pre`) è l'obbligo a carico dell'acquirente:** ad esempio "aver depositato il denaro sul conto corrente prima della firma". Se l'acquirente non rispetta questo patto (`Pre == FALSE`), il notaio non ha alcun obbligo di stipulare l'atto.
 > 2. **Il Comando (`C`) è l'azione tecnica:** la sequenza di istruzioni informatiche o clausole legali eseguita dal programma.
 > 3. **La Postcondizione (`Post`) è la garanzia fornita dalla macchina:** ad esempio "la proprietà dell'immobile viene trasferita all'acquirente e il denaro viene accreditato al venditore". Questa garanzia vale se e solo se la precondizione di partenza era soddisfatta.
@@ -4298,33 +4297,32 @@ Un elaboratore o un analizzatore automatico non possono verificare la correttezz
 Questa suddivisione in otto scomparti logici distinti costituisce la tupla formale di specifica:
 
 Definiamo formalmente una Specifica Software `S` come una tupla strutturata:
-```text
-S = < I, O, Sigma, Init, Pre, Post, Inv, Delta >
-```
+
+`S = < I, O, Sigma, Init, Pre, Post, Inv, Delta >`
+
 Dove:
 - `I`: Insieme delle variabili di ingresso osservabili (dominio dei fenomeni condivisi controllati dall'ambiente);
 - `O`: Insieme delle variabili di uscita controllabili (dominio dei fenomeni condivisi controllati dalla macchina);
 - `Sigma`: Insieme degli stati astratti ammissibili del componente;
 - `Init`: Predicato di inizializzazione che definisce gli stati ammissibili all'accensione:
-  ```text
-  Init: Sigma -> { TRUE, FALSE }
-  ```
+
+`Init: Sigma -> { TRUE, FALSE }`
+
 - `Pre`: Famiglia di predicati di precondizione parametrizzati su ingressi e stati:
-  ```text
-  Pre: (I x Sigma) -> { TRUE, FALSE }
-  ```
+
+`Pre: (I x Sigma) -> { TRUE, FALSE }`
+
 - `Post`: Famiglia di predicati di postcondizione che legano ingressi, stato iniziale, uscite e stato finale:
-  ```text
-  Post: (I x Sigma x O x Sigma) -> { TRUE, FALSE }
-  ```
+
+`Post: (I x Sigma x O x Sigma) -> { TRUE, FALSE }`
+
 - `Inv`: Insieme degli invarianti di sicurezza che devono valere universalmente:
-  ```text
-  Inv = { inv_1, inv_2, ..., inv_k } dove inv_i: Sigma -> { TRUE, FALSE }
-  ```
+
+`Inv = { inv_1, inv_2, ..., inv_k } dove inv_i: Sigma -> { TRUE, FALSE }`
+
 - `Delta`: Relazione di transizione di stato:
-  ```text
-  Delta subset_of (Sigma x I) x (Sigma x O)
-  ```
+
+`Delta subset_of (Sigma x I) x (Sigma x O)`
 
 > [!NOTE]
 > ✎ **Decodifica visiva della tupla S: la metafora dell'album fotografico**  
@@ -4339,9 +4337,9 @@ Una specifica è ben formata se e solo se l'applicazione di `Delta` a partire da
 Una specifica non ha valore isolato: la sua funzione è soddisfare i requisiti del Mondo (`R`) appoggiandosi sulle assunzioni ambientali (`W`).
 
 Il Teorema di Adeguatezza impone di dimostrare per via deduttiva o model checking la relazione:
-```text
-(W_assumptions AND S) |= R_requirements
-```
+
+`(W_assumptions AND S) |= R_requirements`
+
 Se questa relazione non sussiste:
 - O la specifica `S` è insufficiente (non implementa abbastanza controlli per contrastare i pericoli dell'ambiente);
 - O le assunzioni `W` sono irrealistiche o troppo deboli;
@@ -4362,9 +4360,8 @@ Prima di passare alla fase di implementazione del codice, la specifica deve esse
    Si divide lo spazio degli ingressi `I` in classi di equivalenza esaustive. Si verifica che per ogni classe esista una clausola esplicita di comportamento e che l'intersezione tra le classi di uscita sia deterministica.
 3. **Analisi di Raggiungibilità di Stati Vietati (Reachability Analysis)**:
    Si impiega il model checking per esplorare lo spazio degli stati `Sigma` a partire da `Init` mediante `Delta`. Si dimostra che:
-   ```text
-   NOT (EXISTS s in Reachable_States: Inv(s) == FALSE)
-   ```
+
+`NOT (EXISTS s in Reachable_States: Inv(s) == FALSE)`
 
 > *(Per una guida pratica all'uso di Alloy 6 e dei solver SAT come filtro formale delle specifiche generate da LLM, vedi l'appendice: [◈ Alloy e SAT per il Controllo delle Specifiche](#appendice-alloy))*
 
@@ -4558,7 +4555,7 @@ Un team di sviluppo incarica un LLM avanzato di "generare la specifica formale e
 L'LLM riceve in ingresso il codice Python implementato dal team. Il codice contiene un grave bug logico: usa l'approssimazione a terra piatta per distanze superiori a 1000 km, causando un errore di rotta del 14%.
 
 L'LLM esamina il codice sorgente ed estrae la seguente specifica formale:
-```
+```text
 { Pre: Distance > 1000 } 
 Compute_Trajectory() 
 { Post: Trajectory == Flat_Earth_Approximation(Distance) }
@@ -4567,17 +4564,17 @@ L'LLM genera poi una suite di property-based test derivati da questa specifica. 
 Esito: **100% PASS**.
 
 ```text
-   CODICE SBAGLIATO (Implementa approssimazione piana errata)
-              |
-              v (LLM fa reverse engineering)
-   SPECIFICA TAUTOLOGICA (Prescrive l'approssimazione piana errata)
-              |
-              v (LLM genera test dalla specifica)
-   TEST SUITE CORRELATA (Testa se il codice implementa l'errore)
-              |
-              v
-   RISULTATO: 100% PASS (FALSA ASSURANCE TOTALE)
-   Il satellite manca l'orbita e si perde nello spazio.
+ CODICE SBAGLIATO (Implementa approssimazione piana errata)
+            |
+            v (LLM fa reverse engineering)
+ SPECIFICA TAUTOLOGICA (Prescrive l'approssimazione piana errata)
+            |
+            v (LLM genera test dalla specifica)
+ TEST SUITE CORRELATA (Testa se il codice implementa l'errore)
+            |
+            v
+ RISULTATO: 100% PASS (FALSA ASSURANCE TOTALE)
+ Il satellite manca l'orbita e si perde nello spazio.
 ```
 
 ##### Analisi della Fallacia
@@ -4591,7 +4588,7 @@ Un ingegnere specifica un regolatore di portata d'aria per motori aeronautici:
 > *"Se la temperatura dell'aria è compresa tra -40 C e +50 C, la valvola deve aprirsi proporzionalmente da 0% a 100%."*
 
 L'LLM trasforma questo requisito in un contratto software apparentemente rigoroso:
-```
+```text
 Pre: Air_Temp >= -40 AND Air_Temp <= 50
 Post: Valve_Open == (Air_Temp + 40) / 90 * 100
 ```
@@ -5279,9 +5276,7 @@ Siano:
 
 La forma logica dell'argomentazione di assurance e:
 
-```text
-( F and A and E and M ) -> P
-```
+`( F and A and E and M ) -> P`
 
 Questa formulazione matematica elementare evidenzia una verità epistemica immediata: l'implicazione logica e valida solo se la congiunzione delle premesse e vera. 
 
@@ -45595,7 +45590,7 @@ Per la mappa di tutte le occorrenze, vedere: [▤ INDICE ANALITICO](#indice-anal
 - [Tassonomia (Taxonomy)](#tassonomia-taxonomy)
 - [Tautological Oracle / Tautological Test](#tautological-oracle--tautological-test)
 - [Telemetry (Telemetria di Sistema)](#telemetry-telemetria-di-sistema)
-- [Tripla di Hoare (Hoare Triple)](#terna-di-hoare-hoare-triple)
+- [Tripla di Hoare (Hoare Triple)](#tripla-di-hoare-hoare-triple)
 - [Thread (Flusso di esecuzione concorrente)](#thread-flusso-di-esecuzione-concorrente)
 - [Threat (Minaccia)](#threat-minaccia)
 - [Threat Modeling (Modellazione delle Minacce)](#threat-modeling-modellazione-delle-minacce)
