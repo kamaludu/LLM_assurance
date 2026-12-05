@@ -96,7 +96,7 @@ Principi, Verifica, Evidenze e Governance**
 - [※ Concetti di Psicologia Cognitiva e Fattori Umani](#appendice-psico)
 - [✦ Valutazione della Diversità tra Modelli Linguistici e Protocolli di Audit](#appendice-diversita-llm)
 - [⌨ Prompt Engineering Contrattuale e Difensivo](#appendice-prompt-eng)
-- [❯ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)
+- [⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)
 - [⬡ Strumenti per la verifica e l’assurance del software assistito da LLM](#appendice-sw)
 - [☰ Cookbook di Assurance](#appendice-cookbook)
 - [⊞ Architettura di un Ecosistema AI Locale: Il Moltiplicatore Personale](#appendice-moltiplicatore-personale)
@@ -992,7 +992,7 @@ Leggere attentamente quest'opera senza pretese di memorizzazione tecnica produce
 
 > [!TIP]
 > ☞ **Per chi non sa programmare ma deve verificare o approvare il codice**, consulta l'appendice pratica:  
-> **[❯ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)**.  
+> **[⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)**.  
 > Ti insegnerà il *Modello Mentale Unico in 3 Passaggi (Source ➔ Trasformazione ➔ Sink)*, la caccia alle parole-ancora con Ctrl+F e il metodo per individuare a occhio nudo le trappole più comuni dell'AI (botole che nascondono errori, chiamate di rete senza limiti di tempo, calcoli con virgola mobile e cancellazioni non protette) in Python, JavaScript, Bash e PowerShell.
 
 ---
@@ -1007,7 +1007,7 @@ Leggere attentamente quest'opera senza pretese di memorizzazione tecnica produce
 - **Parte I - Fondamenti:** definizione precisa del problema, classificazione del rischio, ampiezza degli effetti di un possibile incidente e responsabilita' umana.
 - **Parte II - Verifica:** indipendenza delle verifiche, criteri per autorizzare o bloccare una fase e responsabilita' delle approvazioni.
 - **Parte IV - Governance nel tempo:** gestione degli incidenti, registro dei rischi, verifiche periodiche, aggiornamento rispetto ai cambiamenti normativi e conservazione delle evidenze.
-- **Appendici Operative:** [❯ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice) per verificare visivamente i contratti software, i perimetri di accesso e la tenuta delle guardie senza dover imparare la sintassi dei linguaggi.
+- **Appendici Operative:** [⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice) per verificare visivamente i contratti software, i perimetri di accesso e la tenuta delle guardie senza dover imparare la sintassi dei linguaggi.
 
 **Come leggere gli esempi tecnici:**  
 Non è necessario conoscere in dettaglio il codice Python o C++ presente nel manuale. Concentratevi su cio' che l'esempio dimostra: **quale requisito viene tradotto in una regola verificabile e quali evidenze ne dimostrano il rispetto**.
@@ -1028,7 +1028,7 @@ Non è necessario conoscere in dettaglio il codice Python o C++ presente nel man
 - **Parte I - Fondamenti:** proprietà critiche, limiti delle competenze disponibili e determinazione del livello di Assurance necessario.
 - **Parte II - Costruzione:** architetture verificabili, sviluppo assistito da LLM e verifica indipendente delle soluzioni generate.
 - **Parte III - Esercizio:** rilascio progressivo, controllo dell'impatto delle modifiche, rollback e meccanismi per limitare rapidamente un problema.
-- **Appendici Operative:** [❯ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice) per condurre revisioni a campione su script e automazioni prodotte dai team con LLM prima di autorizzarne il rilascio.
+- **Appendici Operative:** [⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice) per condurre revisioni a campione su script e automazioni prodotte dai team con LLM prima di autorizzarne il rilascio.
 
 **Principio da tenere presente:**  
 L'intensita' delle verifiche deve essere proporzionata alle conseguenze di un possibile errore. Un componente che può incidere su denaro, dati riservati o sicurezza fisica richiede evidenze più solide di un componente a basso impatto.
@@ -7713,7 +7713,7 @@ Il *rubber-stamping* è l'atto di approvare formalmente un artefatto tecnico (ap
 > [!TIP]
 > ☞ **Come colmare il divario di ispezione se non sei uno sviluppatore**  
 > Per evitare che l'incapacità di programmare si trasformi in approvazione passiva (*rubber-stamping*), l'analista può applicare il protocollo di decodifica visiva illustrato nell'appendice:  
-> **[❯ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)**.  
+> **[⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)**.  
 > La guida fornisce la «Stele di Rosetta» comparativa a 4 linguaggi e la checklist di falsificazione in 5 domande per individuare a vista botole che nascondono errori, concatenazioni non sicure e assunzioni di rete ottimistiche.
 
 #### 3.4 La Delega Acritica della Verifica (Falso Sostituto di Controllo)
@@ -8196,7 +8196,7 @@ Elena si rifiuta. Il CEO firma personalmente l'approvazione del software come "R
 ##### 1. Diagnosi dei Gap di Competenza:
 - **Gap di Comprensione Evidente:** Marco possiede una seniority formale generica, ma soffre di un marcato disallineamento di dominio (*Competence Mismatch*). Il calcolo distribuito tollerante ai guasti non richiede competenze di indicizzazione SQL, ma la padronanza della teoria della sincronizzazione asincrona e dei teoremi di impossibilità (es. teorema FLP).
 - **Gap di Verifica:** 25 minuti sono un tempo matematicamente insufficiente per analizzare 1.200 righe di logica distribuita multithread. L'assenza di strumenti di iniezione di guasti di rete (Jepsen-like testing) dimostra che Marco non possedeva gli oracoli per verificare la proprietà di sicurezza del consenso.
-- **Manifestazione di Rubber-Stamping:** L'azione di correggere refusi di logging e ignorare la logica delle corse critiche è la firma comportamentale tipica dell'Automation Bias: il revisore agisce dove si sente sicuro (forma e stile) abdicando alla verifica della sostanza.
+- **Manifestazione di Rubber-Stamping:** L'azione di correggere refusi di logging e ignorare la logica delle race conditions è la firma comportamentale tipica dell'Automation Bias: il revisore agisce dove si sente sicuro (forma e stile) abdicando alla verifica della sostanza.
 
 ##### 2. Illusione della Copertura al 94%:
 Il 94% di line coverage dimostra unicamente che i test generati dall'LLM hanno percorso i cammini d'esecuzione nominali su una rete locale perfetta priva di partizionamenti (*Hollow Tests* - Step 7). Nei sistemi distribuiti, i bug di consenso risiedono nei percorsi di interleaving asincrono e partizionamento intermittente (Split-Brain scenarios), che non possono essere campionati casualmente da unit test statici.
@@ -11541,7 +11541,7 @@ Questa separazione neutralizza la tendenza degli LLM a mescolare costrutti I/O a
 > [!NOTE]
 > ✎ **Il modello 'Source ➔ Trasformazione Pura ➔ Sink' per non programmatori**  
 > La separazione architetturale tra *Functional Core* e *Imperative Shell* trova la sua declinazione pratica per i revisori non tecnici nella Sezione 1 dell'appendice:  
-> **[❯ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)**, dove l'intero flusso del software viene ricondotto ai tre momenti fondamentali: da dove entra il dato (*Source*), come viene elaborato in memoria senza effetti collaterali (*Trasformazione pura*), e dove impatta il mondo esterno (*Sink*).
+> **[⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)**, dove l'intero flusso del software viene ricondotto ai tre momenti fondamentali: da dove entra il dato (*Source*), come viene elaborato in memoria senza effetti collaterali (*Trasformazione pura*), e dove impatta il mondo esterno (*Sink*).
 
 #### 4.3. Design by Contract (Progettazione per Contratto)
 
@@ -13801,7 +13801,7 @@ Identifichiamo gli schemi fallimentari tipici dello sviluppo assistito:
 > [!TIP]
 > ☞ **Riconoscere i Red Flag del codice generato da LLM a colpo d'occhio**  
 > Per identificare visivamente le trappole tipiche introdotte dai modelli linguistici (botole che silenziano le eccezioni con `except: pass`, concatenazioni esposte a iniezione, assunzioni di rete senza timeout, controlli non atomici e fallback velenosi) consulta la Sezione 4 dell'appendice:  
-> **[❯ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)**.
+> **[⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)**.
 
 ---
 
@@ -15811,7 +15811,7 @@ L'assegnazione dello stato decisionale all'interno del gate dello Step 17 non se
 
 L'operatore di assurance deve riconoscere i limiti metodologici che permangono anche a valle di una scansione statica con esito impeccabile:
 1. **Limiti semantici da indecidibilità**: per il Teorema di Rice, nessuna combinazione di regole statiche può coprire tutte le violazioni a runtime senza generare falsi positivi o falsi negativi.
-2. **Cecità rispetto allo stato a runtime**: l'analisi statica valuta il codice come testo e grafo astratto; non misura l'esaurimento della memoria fisica, la saturazione delle risorse di rete, i timeout di connessione o le corse critiche (*race conditions*) legate allo scheduling del sistema operativo.
+2. **Cecità rispetto allo stato a runtime**: l'analisi statica valuta il codice come testo e grafo astratto; non misura l'esaurimento della memoria fisica, la saturazione delle risorse di rete, i timeout di connessione o le race conditions legate allo scheduling del sistema operativo.
 3. **Mancanza di oracolo per la logica di business**: un tool SAST non sa se un utente con ruolo "Operatore" debba poter visualizzare i dati del cliente "X"; rileva violazioni di flusso dei dati generiche, non la correttezza delle regole economiche o legali del dominio applicativo.
 
 ---
@@ -21149,7 +21149,7 @@ Il metodo prescritto da questo manuale è l'**Ispezione Inversa Epistemica**:
 > [!IMPORTANT]
 > ⚑ **Prontuario operativo di Ispezione Inversa a 4 linguaggi**  
 > L'applicazione pratica dell'Ispezione Inversa (*Uscita ➔ Punti di Impatto ➔ Guardie ➔ Calcolo*) su codice reale in Python, JavaScript/Node.js, Bash e PowerShell — corredata da quattro laboratori d'ispezione guidata a doppia colonna e dal template del verbale di rifiuto/ammissione — è consultabile nell'appendice:  
-> **[❯ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)**.
+> **[⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice)**.
 
 #### 5.4 Natura dell'Atto Formale di Approvazione
 
@@ -25446,38 +25446,42 @@ Consideriamo un caso didattico in cui il codice generato da un LLM debba evolver
 La procedura rigorosa che assicura la piena compatibilità a ritroso in caso di rollback si articola in quattro rilasci indipendenti:
 
 ```text
-====================================================================================
+================================================================================
 FASE 1: EXPAND (Migrazione di schema puramente additiva)
-====================================================================================
-1. Applica migrazione SQL: aggiungi 'first_name' (NULLABLE) e 'last_name' (NULLABLE).
+================================================================================
+1. Applica migrazione SQL: 
+   aggiungi 'first_name' (NULLABLE) e 'last_name' (NULLABLE).
 2. Mantieni inalterata la colonna 'full_name'.
 3. Deploy Codice Versione N+1:
-   - Scrittura: Scrive contemporaneamente sia su 'full_name' sia su 'first_name'/'last_name'.
+   - Scrittura: Scrive contemporaneamente sia su 'full_name' 
+     sia su 'first_name'/'last_name'.
    - Lettura: Continua a leggere dal campo originario 'full_name'.
 4. VERIFICA DI ROLLBACK: Se N+1 fallisce, si esegue il rollback del codice a N.
-   La Versione N ignora le due nuove colonne e legge/scrive regolarmente su 'full_name'.
+   La Versione N ignora le due nuove colonne 
+   e legge/scrive regolarmente su 'full_name'.
    Esito rollback: N_rischio == 0.
 
-====================================================================================
+================================================================================
 FASE 2: BACKFILL (Allineamento dei dati storici)
-====================================================================================
+================================================================================
 1. Esecuzione di job asincrono idempotente che popola 'first_name' e 'last_name'
    per tutti i record storici precedenti al deploy della Fase 1.
 2. La Versione N e la Versione N+1 restano entrambe pienamente compatibili.
 
-====================================================================================
+================================================================================
 FASE 3: SWITCH (Commutazione della lettura)
-====================================================================================
+================================================================================
 1. Deploy Codice Versione N+2:
    - Scrittura: Continua a scrivere su entrambi i formati.
    - Lettura: Commuta la lettura sulle nuove colonne 'first_name'/'last_name'.
-2. VERIFICA DI ROLLBACK: Se la logica di lettura di N+2 evidenzia bug, il rollback
-   a N+1 ripristina la lettura da 'full_name' senza perdita di dati.
+2. VERIFICA DI ROLLBACK: Se la logica di lettura di N+2 evidenzia bug, 
+   il rollback a N+1 ripristina la lettura da 'full_name' senza perdita di dati.
 
-====================================================================================
+================================================================================
 FASE 4: CONTRACT (Rimozione controllata differita)
-====================================================================================
-1. Trascorsi giorni di consolidamento ed escluso qualsiasi rollback verso N o N+1:
+================================================================================
+1. Trascorsi giorni di consolidamento 
+   ed escluso qualsiasi rollback verso N o N+1:
 2. Deploy Codice Versione N+3: Cessa ogni scrittura su 'full_name'.
 3. Applica migrazione SQL: Rimuovi la colonna obsoleta 'full_name'.
 ```
@@ -25512,7 +25516,7 @@ kubectl rollout undo deployment/payment-service
 - Il team ha scambiato il ripristino del container per il recupero del servizio: la procedura ha reso l'intero archivio illeggibile al vecchio codice, amplificando il disservizio e costringendo a un blocco totale per bonificare il database.
 
 > [!NOTE]
-> **⚓︎ Che cos'è un `ORM` e perché va in errore?** Un *ORM* è il traduttore automatico tra gli oggetti usati nel programma e le righe salvate nelle tabelle del database. Se la vecchia versione del programma si aspetta di leggere testi (`"PENDING"`) e trova i numeri scritti dalla versione nuova (`1`), il traduttore si blocca su ogni singola operazione di lettura (`DeserializationError`).
+> **⚓︎ Che cos'è un `ORM` e perché va in errore?** Un *ORM (Object-Relational Mapping = mappatura oggetto-relazionale)* è il traduttore automatico tra gli oggetti usati nel programma e le righe salvate nelle tabelle del database. Se la vecchia versione del programma si aspetta di leggere testi (`"PENDING"`) e trova i numeri scritti dalla versione nuova (`1`), il traduttore si blocca su ogni singola operazione di lettura (`DeserializationError`).
 
 #### 10.2 Il Circuit Breaker mal calibrato: tempesta di richieste concorrenti in Half-Open
 
@@ -25530,20 +25534,20 @@ Poiché le richieste di prova non sono contingentate e non vi è alcuna dispersi
 > *(La **garbage collection** è la pulizia periodica automatica con cui il runtime libera la memoria occupata da dati ormai inutilizzati, operazione durante la quale il programma può rallentare temporaneamente).*
 
 ```text
-               +-------------------------------------------+
-               |  3.000 richieste concorrenti istantanee   |
-               |  scaricate sul nodo in stato HALF-OPEN    |
-               +-------------------------------------------+
-                                     |
-                                     v
-               +-------------------------------------------+
-               |   CRASH IMMEDIATO DEL SERVIZIO FISCALE    |
-               +-------------------------------------------+
-                                     |
-                                     v
-               +-------------------------------------------+
-               |  Tutti i breaker tornano a OPEN (Flapping)|
-               +-------------------------------------------+
++-------------------------------------------+
+|  3.000 richieste concorrenti istantanee   |
+|  scaricate sul nodo in stato HALF-OPEN    |
++-------------------------------------------+
+                     |
+                     v
++-------------------------------------------+
+|   CRASH IMMEDIATO DEL SERVIZIO FISCALE    |
++-------------------------------------------+
+                     |
+                     v
++-------------------------------------------+
+|  Tutti i breaker tornano a OPEN (Flapping)|
++-------------------------------------------+
 ```
 
 ##### Perché costituisce un fallimento di assurance:
@@ -25615,28 +25619,35 @@ L'impiego dei modelli linguistici nello STEP 28 deve essere rigidamente discipli
 
 #### 13.1 Le tre categorie di limite dell'LLM
 1. **Limiti Epistemici**: Il modello non possiede consapevolezza dell'infrastruttura reale, non conosce le latenze fisiche dei collegamenti geografici e non può attestare se due dipendenze esteriormente distinte condividano la medesima infrastruttura cloud.
-2. **Limiti Operativi**: L'LLM non ha la capacità di percepire né governare le conseguenze di una corsa critica (*race condition*) tra una migrazione di database in corso e le scritture concorrenti dei client.
+2. **Limiti Operativi**: L'LLM non ha la capacità di percepire né governare le conseguenze di una race condition tra una migrazione di database in corso e le scritture concorrenti dei client.
 3. **Limiti di Sufficienza**: La plausibilità lessicale o l'eleganza con cui un LLM commenta un blocco di fallback non fornisce alcuna evidenza empirica che tale codice preserverà la consistenza transazionale del sistema sotto carico.
 
 #### 13.2 Catena di verifica obbligatoria per codice di recupero generato da LLM
 
 ```text
-LLM-GENERATED RESILIENCE CODE
+ LLM-GENERATED RESILIENCE CODE
                |
                v
-HUMAN/EXPERT REVIEW (Analisi dei vincoli di consistenza e delle corse critiche)
+      HUMAN/EXPERT REVIEW
+(Analisi dei vincoli di consistenza
+ e delle race conditions)
                |
                v
-FAULT INJECTION / CHAOS TESTING (Iniezione forzata di guasti in ambiente clone)
+FAULT INJECTION / CHAOS TESTING
+(Iniezione forzata di guasti in ambiente clone)
                |
                v
-EMPIRICAL RECOVERY EVIDENCE (Raccolta evidenze: tempi, integrità, assenza leak)
+  EMPIRICAL RECOVERY EVIDENCE
+(Raccolta evidenze: tempi, integrità, assenza leak)
                |
                v
-FORMAL APPROVAL (Firma formale di autorizzazione da parte del responsabile)
+        FORMAL APPROVAL
+(Firma formale di autorizzazione
+ da parte del responsabile)
                |
                v
-OPERATIONAL PRODUCTION USE (Abilitazione controllata con telemetria attiva)
+   OPERATIONAL PRODUCTION USE
+(Abilitazione controllata con telemetria attiva)
 ```
 
 ---
@@ -25859,13 +25870,13 @@ L'acquisizione della padronanza concettuale ed esecutiva dello STEP 28 si consid
 
 ### 23. Sintesi concettuale
 
-- **Principi fondamentali e condizioni di validità**:
-  - *La disponibilità non deve corrompere la consistenza*: Un meccanismo che preserva la risposta al client inventando dati o distruggendo lo stato viola i principi base dell'assurance.
-  - *Il Rollback è un problema di dati, non di codice*: Sostituire un container è un'operazione immediata; garantire che i dati memorizzati durante l'anomalia siano leggibili e coerenti richiede una rigida disciplina additiva dello schema (Expand/Contract).
-  - *L'interruttore automatico protegge le risorse locali*: Il Circuit Breaker serve a prevenire l'esaurimento di memoria e thread del chiamante, evitando che il rallentamento di una dipendenza abbatta l'intero sistema.
-  - *La trasparenza della degradazione è doverosa*: Qualsiasi risposta generata da un fallback deve dichiarare esplicitamente il proprio livello di fedeltà semantica, consentendo ai consumatori di adattare le proprie decisioni.
-  - *Nessuna fiducia senza verifica dinamica*: Un meccanismo di recupero non collaudato tramite iniezione controllata di guasti rappresenta una mera assunzione teorica.
-  - *La responsabilità non è delegabile all'LLM*: Il modello linguistico non può decidere autonomamente il bilanciamento tra consistenza e disponibilità, né può assumere la responsabilità della sicurezza transazionale del dominio.
+**Principi fondamentali e condizioni di validità**:
+- *La disponibilità non deve corrompere la consistenza*: Un meccanismo che preserva la risposta al client inventando dati o distruggendo lo stato viola i principi base dell'assurance.
+- *Il Rollback è un problema di dati, non di codice*: Sostituire un container è un'operazione immediata; garantire che i dati memorizzati durante l'anomalia siano leggibili e coerenti richiede una rigida disciplina additiva dello schema (Expand/Contract).
+- *L'interruttore automatico protegge le risorse locali*: Il Circuit Breaker serve a prevenire l'esaurimento di memoria e thread del chiamante, evitando che il rallentamento di una dipendenza abbatta l'intero sistema.
+- *La trasparenza della degradazione è doverosa*: Qualsiasi risposta generata da un fallback deve dichiarare esplicitamente il proprio livello di fedeltà semantica, consentendo ai consumatori di adattare le proprie decisioni.
+- *Nessuna fiducia senza verifica dinamica*: Un meccanismo di recupero non collaudato tramite iniezione controllata di guasti rappresenta una mera assunzione teorica.
+- *La responsabilità non è delegabile all'LLM*: Il modello linguistico non può decidere autonomamente il bilanciamento tra consistenza e disponibilità, né può assumere la responsabilità della sicurezza transazionale del dominio.
 
 ---
 
@@ -25984,23 +25995,14 @@ L'analisi post-deployment trasforma l'esperienza operativa in evidenza formale. 
 
 L'analisi post-deployment richiede una costellazione di competenze eterogenee che spesso superano le capacità di chi si limita a generare codice tramite prompt e a incollarlo nel proprio ambiente di sviluppo.
 
-```text
-MATRICE DELLE COMPETENZE RICHIESTE NELL'ANALISI POST-DEPLOYMENT
+**MATRICE DELLE COMPETENZE RICHIESTE NELL'ANALISI POST-DEPLOYMENT**
 
-Competenza                     Cosa permette di fare                          Rischio di delega acritica all'LLM
--------------------------------------------------------------------------------------------------------------------------
-Sistemistica / Infrastrutturale Isolare anomalie di rete, allocazione kernel, Accettare spiegazioni allucinate basate
-                                deadlock di I/O, corruzione thread pool.      su errori logici di codice inesistenti.
-
-Epistemica / Investigativa      Distinguere correlazione da causalità;        Fermarsi al primo trigger superficiale
-                                risalire dalla manifestazione alla causa.      proposto senza toccare il problema sistemico.
-
-Logica di Dominio              Valutare la correttezza dell'invariante di     Approvare correzioni che silenziano l'allarme
-                                business violata durante l'evento.             ma corrompono lo stato semantico dei dati.
-
-Conservazione Forense          Garantire integrità, tracciabilità e catena    Manipolare i log inviandoli all'LLM senza
-                                di custodia di log, dump e metriche.           preservarne immutabilità, contesto o privacy.
-```
+| Competenza | Cosa permette di fare | Rischio di delega acritica all'LLM |
+|---|---|---|
+| Sistemistica / Infrastrutturale | Isolare anomalie di rete, allocazione kernel, deadlock di I/O, corruzione thread pool. | Accettare spiegazioni allucinate basate su errori logici di codice inesistenti. |
+| Epistemica / Investigativa | Distinguere correlazione da causalità; risalire dalla manifestazione alla causa. | Fermarsi al primo trigger superficiale proposto senza toccare il problema sistemico. |
+| Logica di Dominio | Valutare la correttezza dell'invariante di business violata durante l'evento. | Approvare correzioni che silenziano l'allarme ma corrompono lo stato semantico dei dati. |
+| Conservazione Forense | Garantire integrità, tracciabilità e catena di custodia di log, dump e metriche. | Manipolare i log inviandoli all'LLM senza preservarne immutabilità, contesto o privacy. |
 
 #### Riconoscimento del gap di competenza
 
@@ -26042,38 +26044,27 @@ Per affrontare questo capitolo, il lettore deve possedere la piena comprensione 
 
 L'analisi post-deployment non può essere ridotta alla sola gestione degli incidenti conclamati. Essa deve comprendere l'intera fenomenologia degli eventi operativi.
 
-```text
-TASSONOMIA DEGLI EVENTI OPERATIVI POST-DEPLOYMENT
+**TASSONOMIA DEGLI EVENTI OPERATIVI POST-DEPLOYMENT**
 
-Tipo di Evento                 Definizione operativa                          Significato per l'Assurance
--------------------------------------------------------------------------------------------------------------------------
-Incident (Incidente)           Evento non pianificato che ha interrotto o     Falsificazione manifesta di una proprietà
-                               degradato gravemente una funzione critica.     o di un'assunzione di sistema.
-
-Degradation (Degrado)          Erosione misurabile dei margini di sicurezza   Segnale premonitore: la proprietà è ancora
-                               o di prestazione (es. latenza P99 raddoppiata). formalmente rispettata ma vicina al limite.
-
-Near Miss (Quasi-incidente)    Condizione critica in cui il guasto catastro-  Evidenza preziosa: il sistema è sopravvissuto
-                               fico è stato evitato solo per una contingenza. solo per caso; il difetto latente è presente.
-
-Anomaly (Anomalia)             Comportamento divergente rispetto al modello   Unknown potenziale: indica che il modello
-                               nominale atteso, senza impatto immediato.      concettuale del sistema non è completo.
-
-Expected Operation             Esecuzione nominale entro tutti i vincoli      Evidenza positiva: convalida empirica delle
-(Operatività nominale)         di specifica e sotto carico previsto.          assunzioni progettuali entro il dominio noto.
-
-Absence of Expected Signal     Mancanza anomala di eventi o telemetria che    Silenziamento diagnostico: possibile blocco
-(Assenza di segnale atteso)    dovrebbero essere fisiologicamente presenti.   del sistema di rilevamento o del middleware.
-```
+| Tipo di Evento | Definizione operativa | Significato per l'Assurance |
+|---|---|---|
+| Incident (Incidente) | Evento non pianificato che ha interrotto o degradato gravemente una funzione critica. | Falsificazione manifesta di una proprietà o di un'assunzione di sistema. |
+| Degradation (Degrado) | Erosione misurabile dei margini di sicurezza o di prestazione (es. latenza P99 raddoppiata). | Segnale premonitore: la proprietà è ancora formalmente rispettata ma vicina al limite. |
+| Near Miss (Quasi-incidente) | Condizione critica in cui il guasto catastrofico è stato evitato solo per una contingenza. | Evidenza preziosa: il sistema è sopravvissuto solo per caso; il difetto latente è presente. |
+| Anomaly (Anomalia) | Comportamento divergente rispetto al modello nominale atteso, senza impatto immediato. | Unknown potenziale: indica che il modello concettuale del sistema non è completo. |
+| Expected Operation (Operatività nominale) | Esecuzione nominale entro tutti i vincoli di specifica e sotto carico previsto. | Evidenza positiva: convalida empirica delle assunzioni progettuali entro il dominio noto. |
+| Absence of Expected Signal (Assenza di segnale atteso) | Mancanza anomala di eventi o telemetria che dovrebbero essere fisiologicamente presenti. | Silenziamento diagnostico: possibile blocco del sistema di rilevamento o del middleware. |
 
 #### Glossario specialistico
 
 - **Incident — Incidente**: qualsiasi evento operativo che ha violato una proprietà critica, un invariante di sicurezza o un Service Level Objective (SLO), richiedendo un intervento di contenimento o ripristino.
-- **Contributing Factors — Fattori contribuenti**: l'insieme delle condizioni concomitanti (decisioni architetturali, lacune nei test pre-deployment, assunzioni LLM fallaci, configurazioni errate, carichi non previsti) la cui convergenza ha reso possibile l'evento. Sostituisce il concetto riduttivo di "causa radice singola".
+- **Contributing Factors — Fattori contribuenti**: l'insieme delle condizioni concomitanti (decisioni architetturali, lacune nei test pre-deployment, assunzioni LLM fallaci, configurazioni errate, carichi non previsti) la cui convergenza ha reso possibile l'evento. *Sostituisce il concetto riduttivo di "causa radice singola"*.
 - **Blameless Post-Mortem — Analisi post-evento non colpevolizzante**: pratica metodologica orientata all'analisi sistematica di vulnerabilità, decisioni, controlli e difetti architetturali, escludendo l'attribuzione di colpa psicologica o punitiva agli individui, ma preservando rigorosamente la responsabilità decisionale e di governance.
 - **Telemetry Distortion — Distorsione telemetrica**: discrepanza tra lo stato interno reale del software e lo stato rappresentato dalla telemetria, dovuta a ritardi di trasmissione (*flushing delay*), campionamento aggressivo, log dropped per contesa di risorse o fallimenti nel sottosistema di osservabilità.
 - **Latent Defect — Difetto latente**: vulnerabilità strutturale o logica presente nel codice (spesso generata da assunzioni erronee del modello), rimasta inattiva finché specifiche condizioni di concorrenza, volume o forma del dato non l'hanno innescata.
 - **Audit Trail — Traccia di audit**: registrazione cronologica, immutabile e verificabile di tutti gli eventi significativi, comandi eseguiti, transizioni di stato e modifiche di configurazione all'interno del sistema.
+
+> *(Per un elenco alfabetico dei termini utilizzati nel manuale, vedi: [❖&nbsp;GLOSSARIO](#glossario-manuale))*
 
 ---
 
@@ -26091,15 +26082,15 @@ Oracle(input, actual_output, specification) -> {PASS, FAIL}
 
 La realtà operativa non possiede una specifica interna e non valuta nulla. La realtà operativa si limita a eseguire istruzioni fisiche e computazionali all'interno di un ambiente non controllato. Essa genera **fatti, transizioni ed evidenze empiriche grezze**, ma non emette verdetti semantici.
 
-```text
-DIFFERENZA STRUTTURALE TRA ORACOLO E REALTÀ OPERATIVA
+**DIFFERENZA STRUTTURALE TRA ORACOLO E REALTÀ OPERATIVA**
 
-ORACLE (Concetto logico-epistemico)             REALTÀ OPERATIVA (Ambiente fisico-computazionale)
-- Valuta se il comportamento è corretto         - Esegue il software e produce transizioni di stato
-- Conosce l'intento della specifica             - Non conosce l'intento né la specifica
-- Restituisce un verdetto semantico             - Genera segnali telemetrici grezzi e modifiche di stato
-- Può dichiarare un errore anche se nulla crasha - Può corrompere i dati senza manifestare crash visibili
-```
+| ORACLE (Concetto logico-epistemico) | REALTÀ OPERATIVA (Ambiente fisico-computazionale) |
+|---|---|
+| - Valuta se il comportamento è corretto | - Esegue il software e produce transizioni di stato |
+| - Conosce l'intento della specifica | - Non conosce l'intento né la specifica |
+| - Restituisce un verdetto semantico | - Genera segnali telemetrici grezzi e modifiche di stato |
+| - Può dichiarare un errore anche se nulla crasha | - Può corrompere i dati senza manifestare crash visibili |
+
 
 Considerare la produzione un oracolo genera due fallimenti critici:
 - **Il bias del silenzio (False Complacency)**: se il sistema in produzione non emette allarmi e non va in crash, si deduce erroneamente che il software sia corretto. In realtà, il sistema potrebbe eseguire calcoli errati, corrompere tabelle nel database o omettere controlli di sicurezza fondamentali senza che alcun alert venga innescato. L'assenza di un crash operativo non costituisce evidenza di conformità alla specifica.
@@ -26107,31 +26098,39 @@ Considerare la produzione un oracolo genera due fallimenti critici:
 
 La produzione deve quindi essere formalmente intesa come una **fonte di evidenza post-deployment**, i cui dati grezzi devono essere sottoposti a un processo di interpretazione basato su oracoli e modelli di verifica indipendenti.
 
-```text
-MODELLO DI RICONCILIAZIONE EPISTEMICA POST-DEPLOYMENT
+**MODELLO DI RICONCILIAZIONE EPISTEMICA POST-DEPLOYMENT**
 
-REAL-WORLD OPERATION
-        |
-        v
-OBSERVATIONS & TELEMETRY (Segnali grezzi, metriche, tracce)
-        |
-        v
-POST-DEPLOYMENT EVIDENCE (Fatti conservati e verificati)
-        |
-        v
-ANALYSIS & DISCREPANCY EVALUATION (Identificazione dello scostamento)
-        |
-        v
-CAUSAL HYPOTHESIS (Modelli esplicativi generati da team o LLM)
-        |
-        v
-INDEPENDENT / SUFFICIENT EVIDENCE (Verifica sperimentale dell'ipotesi)
-        |
-        v
-VERIFIED FINDING (Causa o fattore contribuente accertato)
-        |
-        v
-ASSURANCE UPDATE (Aggiornamento di proprietà, test e modelli di rischio)
+```text
+ REAL-WORLD OPERATION
+         |
+         v
+OBSERVATIONS & TELEMETRY
+(Segnali grezzi, metriche, tracce)
+         |
+         v
+POST-DEPLOYMENT EVIDENCE
+(Fatti conservati e verificati)
+         |
+         v
+ANALYSIS & DISCREPANCY EVALUATION
+(Identificazione dello scostamento)
+         |
+         v
+ CAUSAL HYPOTHESIS
+(Modelli esplicativi generati da team o LLM)
+         |
+         v
+INDEPENDENT / SUFFICIENT EVIDENCE
+(Verifica sperimentale dell'ipotesi)
+         |
+         v
+  VERIFIED FINDING
+(Causa o fattore contribuente accertato)
+         |
+         v
+  ASSURANCE UPDATE
+(Aggiornamento di proprietà, test
+ e modelli di rischio)
 ```
 
 ---
@@ -26140,39 +26139,17 @@ ASSURANCE UPDATE (Aggiornamento di proprietà, test e modelli di rischio)
 
 Per evitare inferenze errate durante l'analisi post-deployment, è necessario mantenere rigorosamente separate le seguenti nozioni:
 
-```text
-DISTINZIONI EPISTEMICHE CRITICHE NELL'ANALISI POST-DEPLOYMENT
+**DISTINZIONI EPISTEMICHE CRITICHE NELL'ANALISI POST-DEPLOYMENT**
 
-Concetto A                     Concetto B                    Perché confonderli invalida l'assurance
--------------------------------------------------------------------------------------------------------------------------
-Trigger (Innesco)              Root Cause (Fattore sistemico) Confondere il payload specifico che ha fatto scattare il
-                                                             guasto con la debolezza architetturale porta a filtrare solo
-                                                             quell'input, lasciando esposta la vulnerabilità generale.
-
-Osservazione dell'incidente    Causa dimostrata               Rilevare che il servizio è andato in errore HTTP 500
-                                                             descrive la manifestazione fenomenologica, non spiega né
-                                                             dimostra il meccanismo logico che lo ha generato.
-
-Assenza di incidente           Assenza di rischio             Il fatto che un difetto latente non si sia manifestato
-                                                             durante un intervallo operativo indica solo che le condizioni
-                                                             scatenanti non si sono ancora verificate.
-
-Post-Mortem documentato        Prova di correttezza           Scrivere un documento post-incidente persuasivo dimostra
-                                                             solo che l'evento è stato verbalizzato, non che il sistema sia
-                                                             ora privo di difetti analoghi.
-
-Symptom (Sintomo)              Defect (Difetto)              Aumentare la memoria per mitigare un Out-Of-Memory risolve
-                                                             il sintomo immediato ma preserva intatto il memory leak
-                                                             prodotto da un costrutto difettoso generato dall'LLM.
-
-Blameless (Non colpevole)      Unaccountable (Deresponsabil.) Rimuovere la punizione individuale serve a scoprire la verità;
-                                                             non elimina la responsabilità di chi progetta, convalida,
-                                                             approva e gestisce il sistema.
-
-Correlation (Correlazione)     Causation (Causalità)         Due eventi concomitanti (es. nuovo prompt deployato e
-                                                             incremento latenza) possono derivare entrambi da una terza
-                                                             variabile non osservata (es. degrado del provider cloud).
-```
+| Concetto A | Concetto B | Perché confonderli invalida l'assurance |
+|---|---|---|
+| Trigger (Innesco) | Root Cause (Fattore sistemico) | Confondere il payload specifico che ha fatto scattare il guasto con la debolezza architetturale porta a filtrare solo quell'input, lasciando esposta la vulnerabilità generale. |
+| Osservazione dell'incidente | Causa dimostrata | Rilevare che il servizio è andato in errore HTTP 500 descrive la manifestazione fenomenologica, non spiega né dimostra il meccanismo logico che lo ha generato. |
+| Assenza di incidente | Assenza di rischio | Il fatto che un difetto latente non si sia manifestato durante un intervallo operativo indica solo che le condizioni scatenanti non si sono ancora verificate. |
+| Post-Mortem documentato | Prova di correttezza | Scrivere un documento post-incidente persuasivo dimostra solo che l'evento è stato verbalizzato, non che il sistema sia ora privo di difetti analoghi. |
+| Symptom (Sintomo) | Defect (Difetto) | Aumentare la memoria per mitigare un Out-Of-Memory risolve il sintomo immediato ma preserva intatto il memory leak prodotto da un costrutto difettoso generato dall'LLM. |
+| Blameless (Non colpevole) | Unaccountable (Senza responsabilità) | Rimuovere la punizione individuale serve a scoprire la verità; non elimina la responsabilità di chi progetta, convalida, approva e gestisce il sistema. |
+| Correlation (Correlazione) | Causation (Causalità) | Due eventi concomitanti (es. nuovo prompt deployato e incremento latenza) possono derivare entrambi da una terza variabile non osservata (es. degrado del provider cloud). |
 
 ---
 
@@ -26190,21 +26167,15 @@ Sia `S_fail = S \ S_valid` lo spazio degli stati non conformi o di guasto.
 
 La telemetria campiona il sistema agli istanti `t_0, t_1, ..., t_k`, producendo una traiettoria operativa osservata:
 
-```text
-sigma = [ s(t_0), s(t_1), s(t_2), ..., s(t_k) ]
-```
+`sigma = [ s(t_0), s(t_1), s(t_2), ..., s(t_k) ]`
 
 Un evento critico corrisponde all'esistenza di un istante `t_crit` tale per cui:
 
-```text
-s(t_crit) in S_fail
-```
+`s(t_crit) in S_fail`
 
 Tuttavia, l'analisi deve risalire al punto di prima divergenza latente `t_div <= t_crit`:
 
-```text
-t_div = min { t_i | s(t_i) != s_nominal(t_i) }
-```
+`t_div = min { t_i | s(t_i) != s_nominal(t_i) }`
 
 Spesso `s(t_div) in S_valid`: il sistema transita in uno stato formalmente concesso dalle invarianti immediate (es. una coda accumula messaggi più velocemente del normale), ma la dinamica lo condurrà inevitabilmente in `S_fail` se non interrotta.
 
@@ -26212,42 +26183,36 @@ Spesso `s(t_div) in S_valid`: il sistema transita in uno stato formalmente conce
 
 Dato un evento operativo `E`, la sua caratterizzazione formale è data dalla tupla:
 
-```text
-M(E) = ( Sev(E), BR(E), W_exp(E), TTD(E), V_prop(E) )
-```
+`M(E) = ( Sev(E), BR(E), W_exp(E), TTD(E), V_prop(E) )`
 
 Dove:
 
 1. **Severità intrinseca — `Sev(E)`**:
    Indice discreto o continuo dell'impatto sul dominio di applicazione (es. violazione della confidenzialità dei dati, perdita monetaria, degrado del throughput):
-   ```text
-   Sev(E) in { LOW, MEDIUM, HIGH, CRITICAL }
-   ```
+   
+   `Sev(E) in { LOW, MEDIUM, HIGH, CRITICAL }`
 
 2. **Raggio di danno (*Blast Radius*) — `BR(E)`**:
    Rapporto tra le entità coinvolte (utenti, transazioni, nodi) `N_affected` e il volume totale operativo `N_total` durante la finestra dell'evento:
-   ```text
-   BR(E) = N_affected / N_total,    con 0 <= BR(E) <= 1
-   ```
+   
+   `BR(E) = N_affected / N_total,    con 0 <= BR(E) <= 1`
 
 3. **Finestra di esposizione temporale — `W_exp(E)`**:
    Intervallo di tempo intercorso tra l'innesco del difetto latente `t_activation` e il momento del suo effettivo contenimento `t_mitigation`:
-   ```text
-   W_exp(E) = t_mitigation - t_activation
-   ```
+
+   `W_exp(E) = t_mitigation - t_activation`
 
 4. **Tempo di rilevamento (*Time To Detect*) — `TTD(E)`**:
    Tempo intercorso tra l'attivazione della deviazione e l'emissione del primo allarme verificato `t_alert`:
-   ```text
-   TTD(E) = t_alert - t_activation
-   ```
+
+   `TTD(E) = t_alert - t_activation`
+   
    Se `TTD(E) > W_exp(E)`, l'incidente è stato scoperto tramite segnalazione esterna (es. utenti o clienti) prima che i sistemi di monitoraggio interni ne rilevassero la presenza.
 
 5. **Invariante violata — `V_prop(E)`**:
    L'insieme formale delle proprietà critiche definite nei capitoli precedenti che sono risultate violate:
-   ```text
-   V_prop(E) = { P_1, P_2, ..., P_m | P_j è risultata FALSA in s(t) per t in [t_activation, t_mitigation] }
-   ```
+   
+   `V_prop(E) = { P_1, P_2, ..., P_m | P_j` è risultata FALSA in `s(t)` per `t` in `[t_activation, t_mitigation] }`
 
 #### 7.3 Cosa questa formalizzazione NON dimostra
 
@@ -26261,22 +26226,18 @@ La metodologia del *Blameless Post-Mortem* (analisi post-evento non colpevolizza
 
 #### La distinzione tra assenza di colpa e assenza di responsabilità
 
-```text
-BLAMELESS != DERESPONSABILIZZAZIONE
+**`BLAMELESS != DERESPONSABILIZZAZIONE`**
 
-CULTURA DELLA COLPA (Tossica ed epistemologicamente cieca)
+*CULTURA DELLA COLPA (Tossica ed epistemologicamente cieca)*
 - Domanda: "Chi ha sbagliato?"
 - Azione: Punire o rimuovere l'operatore che ha digitato il comando o deployato il codice.
 - Effetto: Gli operatori nascondono gli errori, manipolano i log, non dichiarano i near miss.
 - Risultato per l'Assurance: L'organizzazione perde l'accesso all'evidenza empirica; i difetti sistemici rimangono intatti.
 
-CULTURA BLAMELESS CON RESPONSABILITÀ SISTEMICA (Ingegneristicamente rigorosa)
+*CULTURA BLAMELESS CON RESPONSABILITÀ SISTEMICA (Ingegneristicamente rigorosa)*
 - Domanda: "Quali condizioni sistemiche hanno reso possibile l'errore?"
-- Azione: Esaminare perché gli strumenti hanno permesso quell'azione, perché i test pre-deployment
-  hanno dato PASS e perché i controlli di gate non hanno intercettato il difetto generato dall'LLM.
-- Presidio di Responsabilità: Chi possedeva l'autorità formale (STEP 3) di validare la specifica e approvare
-  il rilascio (STEP 24) mantiene intatta la propria responsabilità decisionale e di governance.
-```
+- Azione: Esaminare perché gli strumenti hanno permesso quell'azione, perché i test pre-deployment hanno dato PASS e perché i controlli di gate non hanno intercettato il difetto generato dall'LLM.
+- Presidio di Responsabilità: Chi possedeva l'autorità formale (STEP 3) di validare la specifica e approvare il rilascio (STEP 24) mantiene intatta la propria responsabilità decisionale e di governance.
 
 Se un operatore esegue un comando errato suggerito da un LLM, la colpa punitiva individuale non serve a migliorare il sistema. La domanda di assurance è:
 - Perché il sistema consentiva a una singola persona di eseguire quel comando distruttivo senza doppio controllo?
@@ -26348,15 +26309,11 @@ Un errore concettuale diffuso consiste nel ritenere che la memorizzazione dei lo
 
 L'immutabilità garantisce esclusivamente che il dato non è stato modificato dopo la sua scrittura:
 
-```text
-Log_registrato == Log_memorizzato
-```
+`Log_registrato == Log_memorizzato`
 
 Essa non garantisce in alcun modo la veridicità di quanto scritto:
 
-```text
-Stato_reale_del_software != Log_registrato
-```
+`Stato_reale_del_software != Log_registrato`
 
 Se il codice generato dall'LLM contiene un blocco `try-except` mal concepito:
 
@@ -26381,27 +26338,15 @@ L'evidenza telemetrica non deve mai essere scambiata per la realtà del dominio 
 
 Gli LLM possono essere impiegati per compiti esplorativi e di aggregazione durante l'analisi post-deployment, ma la loro integrazione deve essere regolata con estremo rigore per evitare che generino allucinazioni diagnostiche presentate con tono assertivo.
 
-```text
-MATRICE DELLE ATTIVITÀ: COSA PUÒ E COSA NON DEVE FARE L'LLM
+**MATRICE DELLE ATTIVITÀ: COSA PUÒ E COSA NON DEVE FARE L'LLM**
 
-Attività post-deployment       Compito demandabile all'LLM (Supporto)        Cosa richiede oracolo o verifica esterna
--------------------------------------------------------------------------------------------------------------------------
-Normalizzazione e Parsing      Raggruppare 50.000 righe di log eterogenee,   Verificare che le eccezioni rare o i codici
-                               estrarre strutture JSON e isolare parametri.  anomali non siano stati eliminati come rumore.
-
-Formulazione di Ipotesi        Suggerire una lista di scenari architetturali Verificare empiricamente le ipotesi formulate
-                               plausibili che collegano i sintomi descritti. tramite query mirate e riproduzione in staging.
-
-Costruzione di Script          Generare query analitiche (SQL, PromQL) o     Eseguire una revisione formale della query
-                               script bash per estrarre metriche storiche.   prima dell'esecuzione in produzione.
-
-Redazione preliminare          Formattare le note tecniche sparse del team   Validare punto per punto timestamp, asserzioni
-della timeline                 in una tabella cronologica ordinata.          e metriche prima di approvare il documento.
-
-Determinazione causale finale  INTERDETTO IN AUTONOMIA                       DECISIONE UMANA FORMALE: richiede autorità,
-                               (Tendenza intrinseca alla spiegazione         competenza specifica e responsabilità
-                               linguistica più standard e rassicurante).     epistemica non delegabile a un modello.
-```
+| Attività post-deployment | Compito demandabile all'LLM (Supporto) | Cosa richiede oracolo o verifica esterna |
+|---|---|---|
+| Normalizzazione e Parsing | Raggruppare 50.000 righe di log eterogenee, estrarre strutture JSON e isolare parametri. | Verificare che le eccezioni rare o i codici anomali non siano stati eliminati come rumore. |
+| Formulazione di Ipotesi | Suggerire una lista di scenari architetturali plausibili che collegano i sintomi descritti. | Verificare empiricamente le ipotesi formulate tramite query mirate e riproduzione in staging. |
+| Costruzione di Script | Generare query analitiche (SQL, PromQL) o script bash per estrarre metriche storiche. | Eseguire una revisione formale della query prima dell'esecuzione in produzione. |
+| Redazione preliminare della timeline | Formattare le note tecniche sparse del team in una tabella cronologica ordinata. | Validare punto per punto timestamp, asserzioni e metriche prima di approvare il documento. |
+| Determinazione causale finale | ***INTERDETTO IN AUTONOMIA*** (Tendenza intrinseca alla spiegazione linguistica più standard e rassicurante). | DECISIONE UMANA FORMALE: richiede autorità, competenza specifica e responsabilità epistemica non delegabile a un modello. |
 
 #### Spiegazione generata != Causa verificata
 
@@ -26431,9 +26376,9 @@ PATOLOGIE EPISTEMICHE NELL'ANALISI POST-DEPLOYMENT ASSISTITA DA LLM
   (Formulazione Prompt con log parziali)
                |
                v
-+--------------------------------------------------------------+
-| LLM genera una spiegazione plausibile e una patch immediata  |
-+--------------------------------------------------------------+
++-------------------------------------------------------------+
+| LLM genera una spiegazione plausibile e una patch immediata |
++-------------------------------------------------------------+
                |
                +-----------------------------------+
                |                                   |
@@ -26644,31 +26589,15 @@ L'LLM ha proposto una narrazione plausibile legata ai pattern più frequenti del
 
 Nella gestione post-deployment si riscontrano pattern operativi errati che distruggono la validità dell'assurance:
 
-```text
-CATALOGO DEGLI ANTI-PATTERN DI POST-DEPLOYMENT
+**CATALOGO DEGLI ANTI-PATTERN DI POST-DEPLOYMENT**
 
-Anti-Pattern                   Descrizione operativa                          Conseguenza sull'assurance
--------------------------------------------------------------------------------------------------------------------------
-"Incident -> Patch -> Done"    Considerare l'incidente chiuso non appena      Il debito epistemico si accumula; la catena
-                               il codice modificato compila e non emette più  di assurance non viene aggiornata e lo stesso
-                               l'errore manifesto.                            difetto sistemico si ripresenterà altrove.
-
-"Reboot and Forget"            Riavviare immediatamente i container o i       I reperti volatili essenziali (core dump, heap
-                               processi appena scatta l'allarme, senza prima  dump, socket table, log locali) vengono persi
-                               preservare l'evidenza di stato in memoria.     per sempre; la causa rimane ignota (UNKNOWN).
-
-"Blind Blame to Dependencies"  Attribuire immediatamente l'incidente a una    Mancanza di resilienza. Se una dipendenza cade
-                               terza parte (cloud provider, API esterna)      e fa collassare il nostro servizio, il difetto
-                               senza indagare la fragilità interna.           è nell'assenza di circuit breaker o fallback.
-
-"Post-Mortem as Bureaucracy"   Redigere documenti lunghi e formali che        Spreco operativo. Il documento è fine a se
-                               non contengono azioni correttive verificabili  stesso e non modifica i vincoli o gli oracoli
-                               o che non aggiornano i requisiti formali.      delle pipeline di verifica pre-deployment.
-
-"Prompt-Only Debugging"        Incollare stack trace complessi direttamente   Allucinazione diagnostica, fuga di informazioni
-                               in chat pubbliche o LLM senza contesto         riservate (PII nei log) e accettazione di fix
-                               infrastrutturale o storico delle versioni.     superficiali non verificati empiricamente.
-```
+| Anti-Pattern | Descrizione operativa | Conseguenza sull'assurance |
+|---|---|---|
+| "Incident ​→ Patch ​→ Done" | Considerare l'incidente chiuso non appena il codice modificato compila e non emette più l'errore manifesto. | Il debito epistemico si accumula; la catena di assurance non viene aggiornata e lo stesso difetto sistemico si ripresenterà altrove. |
+| "Reboot and Forget" | Riavviare immediatamente i container o i processi appena scatta l'allarme, senza prima preservare l'evidenza di stato in memoria. | I reperti volatili essenziali (core dump, heap dump, socket table, log locali) vengono persi per sempre; la causa rimane ignota (UNKNOWN). |
+| "Blind Blame to Dependencies" | Attribuire immediatamente l'incidente a una terza parte (cloud provider, API esterna) senza indagare la fragilità interna. | Mancanza di resilienza. Se una dipendenza cade e fa collassare il nostro servizio, il difetto è nell'assenza di circuit breaker o fallback. |
+| "Post-Mortem as Bureaucracy" | Redigere documenti lunghi e formali che non contengono azioni correttive verificabili o che non aggiornano i requisiti formali. | Spreco operativo. Il documento è fine a se stesso e non modifica i vincoli o gli oracoli delle pipeline di verifica pre-deployment. |
+| "Prompt-Only Debugging" | Incollare stack trace complessi direttamente in chat pubbliche o LLM senza contesto infrastrutturale o storico delle versioni. | Allucinazione diagnostica, fuga di informazioni riservate (PII nei log) e accettazione di fix superficiali non verificati empiricamente. |
 
 ---
 
@@ -26698,26 +26627,15 @@ L'evidenza post-deployment non è automaticamente indipendente solo perché prov
 
 In conformità con il modello epistemico del manuale, ogni asserzione e conclusione formulata durante l'analisi deve essere classificata formalmente per separare i fatti oggettivi dalle congetture.
 
-```text
-Esempi di Qualificazione delle Evidenze Forensi Post-Incidente
+*Esempi di Qualificazione delle Evidenze Forensi Post-Incidente*
 
-Stato Epistemico        Esempio pratico
--------------------------------------------------------------------------------------------------------------------------
-FACT                   "Alle 11:20:04 UTC la CPU del nodo auth-2
-                        ha raggiunto il 100% per 320 secondi."
-
-HYPOTHESIS             "L'aumento di CPU è stato scatenato da una
-                        regex con backtracking esponenziale su email lunghe."
-
-ASSUMPTION             "Si assumeva che il campo email non superasse
-                        mai i 254 caratteri previsti dallo standard RFC."
-
-UNKNOWN                "Non è noto lo stato della memoria alle 11:19 UTC
-                        perché l'agent era in fase di riavvio."
-
-RECOMMENDATION         "Sostituire la regex con un parser lineare e
-                        aggiungere un vincolo a monte sulla lunghezza stringa."
-```
+| Stato Epistemico | Esempio pratico |
+|---|---|
+| FACT | "Alle 11:20:04 UTC la CPU del nodo auth-2 ha raggiunto il 100% per 320 secondi." |
+| HYPOTHESIS | "L'aumento di CPU è stato scatenato da una regex con backtracking esponenziale su email lunghe." |
+| ASSUMPTION | "Si assumeva che il campo email non superasse mai i 254 caratteri previsti dallo standard RFC." |
+| UNKNOWN | "Non è noto lo stato della memoria alle 11:19 UTC perché l'agent era in fase di riavvio." |
+| RECOMMENDATION | "Sostituire la regex con un parser lineare e aggiungere un vincolo a monte sulla lunghezza stringa." |
 
 #### Stati decisionali di Assurance post-evento
 
@@ -26742,28 +26660,28 @@ PROPAGAZIONE SISTEMICA DELL'ANALISI POST-DEPLOYMENT
 [EVENTO OPERATIVO: Incident, Degradation, Near Miss, Anomaly]
        |
        v
-[DISCREPANCY ANALYSIS (STEP 22)] ---> Confronto tra stato atteso e stato empirico
+[DISCREPANCY ANALYSIS (STEP 22)] → Confronto tra stato atteso e stato empirico
        |
        v
-[CAUSAL HYPOTHESIS] ---> Generazione e confutazione sperimentale di modelli
+[CAUSAL HYPOTHESIS] → Generazione e confutazione sperimentale di modelli
        |
        v
-[EVIDENCE COLLECTION] ---> Acquisizione di dati indipendenti (log, dump, trace)
+[EVIDENCE COLLECTION] → Acquisizione di dati indipendenti (log, dump, trace)
        |
        v
-[VERIFIED FINDING] ---> Convalida formale della causa o del fattore contribuente
+[VERIFIED FINDING] → Convalida formale della causa o del fattore contribuente
        |
        v
-[ASSURANCE UPDATE] ---> Aggiornamento dei requisiti, degli invarianti e degli oracoli
+[ASSURANCE UPDATE] → Aggiornamento dei requisiti, degli invarianti e degli oracoli
        |
        v
-[POST-DEPLOYMENT EVIDENCE -> UPDATED KNOWLEDGE] (Lezione appresa codificata)
+[POST-DEPLOYMENT EVIDENCE → UPDATED KNOWLEDGE] (Lezione appresa codificata)
        |
        v
-[UPDATED RISK REGISTER (STEP 30)] ---> Inserimento della nuova classe di fallimento
+[UPDATED RISK REGISTER (STEP 30)] → Inserimento della nuova classe di fallimento
        |
        v
-[CHANGE IMPACT ANALYSIS (STEP 31)] ---> Valutazione degli effetti del correttivo
+[CHANGE IMPACT ANALYSIS (STEP 31)] → Valutazione degli effetti del correttivo
 ```
 
 Se questo anello di tracciabilità viene interrotto prima di raggiungere lo STEP 30 e lo STEP 31, l'intervento correttivo rimane una patch isolata: la conoscenza acquisita non entra nel patrimonio formale del sistema, lasciando l'organizzazione esposta al ripetersi della medesima patologia.
@@ -26861,23 +26779,14 @@ Analizzare le seguenti affermazioni estratte dalla bozza di post-mortem di un si
 
 L'approccio epistemico alla post-deployment analysis deve essere declinato tenendo conto delle peculiarità strutturali del dominio tecnologico e del modello di calcolo.
 
-```text
-TRASFERIMENTO METODOLOGICO TRA DOMINI INGEGNERISTICI
+**TRASFERIMENTO METODOLOGICO TRA DOMINI INGEGNERISTICI**
 
-Dimensione di analisi          Sistemi Distribuiti Web / Cloud               Dispositivi Embedded / IoT Industriali       Sistemi Data / Machine Learning
--------------------------------------------------------------------------------------------------------------------------------------------------------------
-Fonte primaria di evidenza     Tracce distribuite (OpenTelemetry), log       Dump hardware, registri di stato dei micro-  Metriche di deriva distributiva (drift),
-                               strutturati aggregati, metriche APM.          controllori, catture con oscilloscopio.      matrici di confusione operative, log di scoring.
-
-Natura tipica del guasto       Contesa concorrente, saturazione risorse,     Deriva temporale del clock, corruzione per   Degrado qualitativo silente, allucinazioni
-                               timeout di rete asincroni, deadlock logici.   interferenza termica, esaurimento bus CAN.   su dati out-of-distribution, prompt injection.
-
-Conservazione reperti          Storage distribuito, bucket WORM, aggregatori  Memoria flash non volatile interna,          Data lake immutabile con versionamento
-                               centralizzati protetti da crittografia.       registratori di volo (*black box*) su bus.   dei dataset di input (DVC, delta tables).
-
-Tipologia di Near Miss         Intervento frequente di circuit breaker       Reset del microcontrollore gestito dal       Lieve variazione statistica nei token
-frequente                      o ritardi vicini alla soglia di timeout.      watchdog hardware senza arresto del macchinario. generati che non attiva i filtri di moderazione.
-```
+| Dimensione di analisi | Sistemi Distribuiti Web / Cloud | Dispositivi Embedded / IoT Industriali | Sistemi Data / Machine Learning |
+|---|---|---|---|
+| Fonte primaria di evidenza | Tracce distribuite (OpenTelemetry), log strutturati aggregati, metriche APM. | Dump hardware, registri di stato dei microcontrollori, catture con oscilloscopio. | Metriche di deriva distributiva (drift), matrici di confusione operative, log di scoring. |
+| Natura tipica del guasto | Contesa concorrente, saturazione risorse, timeout di rete asincroni, deadlock logici. | Deriva temporale del clock, corruzione per interferenza termica, esaurimento bus CAN. | Degrado qualitativo silente, allucinazioni su dati out-of-distribution, prompt injection. |
+| Conservazione reperti | Storage distribuito, bucket WORM, aggregatori centralizzati protetti da crittografia. | Memoria flash non volatile interna, registratori di volo (black box) su bus. | Data lake immutabile con versionamento dei dataset di input (DVC, delta tables). |
+| Tipologia di Near Miss frequente | Intervento frequente di circuit breaker o ritardi vicini alla soglia di timeout. | Reset del microcontrollore gestito dal watchdog hardware senza arresto del macchinario. | Lieve variazione statistica nei token generati che non attiva i filtri di moderazione. |
 
 #### Principio di invarianza concettuale del metodo
 Qualunque sia il dominio tecnologico:
@@ -26891,32 +26800,17 @@ Qualunque sia il dominio tecnologico:
 
 Il lettore ha acquisito la piena padronanza di questo STEP quando è in grado di dimostrare empiricamente le seguenti capacità analitiche e metodologiche:
 
-```text
-MATRICE DEI CRITERI DI PADRONANZA OPERATIVA ED EPISTEMICA
+**MATRICE DEI CRITERI DI PADRONANZA OPERATIVA ED EPISTEMICA**
 
-Capacità                        Comportamento osservabile conforme
--------------------------------------------------------------------------------------------------------------------------
-Distinzione di oracolo          Spiega con precisione perché la realtà operativa produce evidenze empiriche e non
-                                verdetti di correttezza, confutando il mito della produzione come "oracolo finale".
-
-Riconoscimento dell'assenza     Identifica come anomalia grave l'assenza di segnali attesi o il silenziamento dei
-di segnale                      log, rifiutando di considerare il silenzio operativo come una dimostrazione di conformità.
-
-Resistenza ai bias dell'LLM     Isola e rigetta spiegazioni generate da LLM basate su semplificazioni plausibili,
-                                pretendendo prove empiriche indipendenti prima di convalidare una causa sistemica.
-
-Analisi multidimensionale       Formalizza l'impatto di un evento correlando severità, raggio di danno (*blast radius*),
-                                finestra di esposizione, tempo di rilevamento e invarianti violate.
-
-Preservazione forense           Definisce e applica procedure per garantire immutabilità, integrità semantica,
-                                provenienza e riservatezza dell'evidenza telemetrica prima di qualsiasi manipolazione.
-
-Rigore epistemico decisionale   Assegna e argomenta correttamente gli stati PASS, PARTIAL, UNKNOWN, FAIL,
-                                NOT APPLICABLE e NO-GO, evitando di declassare un'assenza di evidenza a un falso successo.
-
-Chiusura della tracciabilità    Traduce un evento operativo in una lezione appresa formale, aggiornando la specifica,
-                                il catalogo dei rischi (STEP 30) e i test pre-deployment per prevenire l'intera classe di fallimento.
-```
+| Capacità | Comportamento osservabile conforme |
+|---|---|
+| Distinzione di oracolo | Spiega con precisione perché la realtà operativa produce evidenze empiriche e non verdetti di correttezza, confutando il mito della produzione come "oracolo finale". |
+| Riconoscimento dell'assenza di segnale | Identifica come anomalia grave l'assenza di segnali attesi o il silenziamento dei log, rifiutando di considerare il silenzio operativo come una dimostrazione di conformità. |
+| Resistenza ai bias dell'LLM | Isola e rigetta spiegazioni generate da LLM basate su semplificazioni plausibili, pretendendo prove empiriche indipendenti prima di convalidare una causa sistemica. |
+| Analisi multidimensionale | Formalizza l'impatto di un evento correlando severità, raggio di danno (blast radius), finestra di esposizione, tempo di rilevamento e invarianti violate. |
+| Preservazione forense | Definisce e applica procedure per garantire immutabilità, integrità semantica, provenienza e riservatezza dell'evidenza telemetrica prima di qualsiasi manipolazione. |
+| Rigore epistemico decisionale | Assegna e argomenta correttamente gli stati PASS, PARTIAL, UNKNOWN, FAIL, NOT APPLICABLE e NO-GO, evitando di declassare un'assenza di evidenza a un falso successo. |
+| Chiusura della tracciabilità | Traduce un evento operativo in una lezione appresa formale, aggiornando la specifica, il catalogo dei rischi (STEP 30) e i test pre-deployment per prevenire l'intera classe di fallimento. |
 
 ---
 
@@ -26960,10 +26854,8 @@ Cosa accade se lo STEP 29 viene omesso o condotto superficialmente:
 - Gli LLM sono strumenti di supporto per l'elaborazione sintattica, la sintesi e l'esplorazione di ipotesi; non devono mai essere delegati alla determinazione causale autonoma. Una **spiegazione plausibile generata da un LLM non costituisce evidenza verificata**.
 - L'indagine deve guardarsi attivamente da potenti bias cognitivi ed epistemici: bias della narrazione causale, bias di conferma, senno di poi (*hindsight bias*) e compiacenza (*sycophancy*).
 - L'analisi post-deployment si conclude solo quando l'evidenza empirica viene tradotta in un aggiornamento formale della catena di tracciabilità:
-  
-  ```text
-  POST-DEPLOYMENT EVIDENCE -> UPDATED KNOWLEDGE -> UPDATED RISK -> CHANGE IMPACT ANALYSIS -> UPDATED ASSURANCE
-  ```
+
+`POST-DEPLOYMENT EVIDENCE → UPDATED KNOWLEDGE → UPDATED RISK → CHANGE IMPACT ANALYSIS → UPDATED ASSURANCE`
 
 ---
 
@@ -27016,7 +26908,9 @@ considera concluso il problema, tralasciando l'analisi dei fattori sistemici che
 Questa frammentazione operativa innesca una grave patologia di assurance: l'**amnesia tecnica e organizzativa**. Il software cresce e accumula complessità, ma la comprensione dei suoi rischi latenti, delle sue proprietà violate e dei suoi presupposti non verificati svanisce non appena la sessione di lavoro si chiude. Alla successiva iterazione, lo sviluppatore (o un altro membro del team) formulerà una nuova richiesta all'LLM e il modello, privo di memoria storica dei vincoli, reintrodurrà lo stesso identico pattern difettoso già rimosso in precedenza.
 
 Lo scopo di questo STEP è spezzare questo ciclo di degrado epistemico introducendo e strutturando due artefatti operativi fondamentali:
+
 il **Risk Register (Registro dei Rischi)**: il dispositivo dinamico e prescrittivo che governa i pericoli noti, la loro gravità, le condizioni contestuali di innesco, le mitigazioni attive, le evidenze a supporto e l'allocazione formale dell'autorità decisionale per il rischio residuo;
+
 la **Knowledge Base di Assurance (Base di Conoscenza)**: il repository istituzionale, persistente e riutilizzabile che conserva i fatti verificati, le evidenze forensi post-deployment (STEP 29), le assunzioni confutate, i failure mode dimostrati, i pattern architetturali interdetti e gli oracoli di test necessari per impedire regressioni logiche.
 
 Questo STEP non costituisce un esercizio burocratico di conformità formale (*compliance theater*). È la costruzione dell'apparato mnemonico ed epistemico senza il quale né l'analisi di impatto delle modifiche (STEP 31) né la revisione periodica (STEP 32) possono fondarsi su evidenze certe.
@@ -27027,23 +26921,14 @@ Questo STEP non costituisce un esercizio burocratico di conformità formale (*co
 
 La gestione del rischio e della memoria tecnica richiede competenze analitiche e di governance che si collocano su un piano differente rispetto alla scrittura di codice o al prompt engineering.
 
-```text
-MATRICE DELLE COMPETENZE RICHIESTE NELLO STEP 30
+**MATRICE DELLE COMPETENZE RICHIESTE NELLO STEP 30**
 
-Competenza                     Cosa permette di fare                          Rischio di delega acritica all'LLM
--------------------------------------------------------------------------------------------------------------------------
-Valutazione Sistemica          Identificare pericoli latenti derivanti da     Accettare elenchi generici di rischi
-del Rischio                    interazioni complesse tra codice e ambiente.   standard decontestualizzati dal dominio.
-
-Quantificazione Epistemica     Valutare severità, incertezza e rilevabilità   Confondere la frequenza linguistica di un
-                               senza assumere distribuzioni arbitrarie.       evento nei dati di training con la probabilità reale.
-
-Governance e Decision-Making   Assegnare proprietà, allocare risorse e        Credere che generare un registro equivalga
-                               autorizzare formalmente il rischio residuo.    ad aver accettato o controllato il pericolo.
-
-Ingegnerizzazione della        Tradurre post-mortem e fallimenti in vincoli   Salvare appunti informali e discorsivi
-Conoscenza                     azionabili (regole linter, test avversariali). non integrabili nelle pipeline di CI/CD.
-```
+| Competenza | Cosa permette di fare | Rischio di delega acritica all'LLM |
+|---|---|---|
+| Valutazione Sistemica del Rischio | Identificare pericoli latenti derivanti da interazioni complesse tra codice e ambiente. | Accettare elenchi generici di rischi standard decontestualizzati dal dominio. |
+| Quantificazione Epistemica | Valutare severità, incertezza e rilevabilità senza assumere distribuzioni arbitrarie. | Confondere la frequenza linguistica di un evento nei dati di training con la probabilità reale. |
+| Governance e Decision-Making | Assegnare proprietà, allocare risorse e autorizzare formalmente il rischio residuo. | Credere che generare un registro equivalga ad aver accettato o controllato il pericolo. |
+| Ingegnerizzazione della Conoscenza | Tradurre post-mortem e fallimenti in vincoli azionabili (regole linter, test avversariali). | Salvare appunti informali e discorsivi non integrabili nelle pipeline di CI/CD. |
 
 #### Riconoscimento del gap di competenza
 
@@ -27069,9 +26954,13 @@ Riconoscere questo gap significa comprendere che **un LLM non conosce il contest
 Per padroneggiare questo capitolo, il lettore deve aver consolidato i principi sviluppati nei passaggi precedenti della catena di assurance:
 
 **Risk Classification (Capitolo 2)**: tassonomia dei livelli di severità, esposizione, blast radius e reversibilità del danno;
+
 **Authority & Responsibility (Capitolo 3)**: modello di assegnazione dei ruoli decisionali; separazione tra chi propone un cambiamento, chi valuta il rischio e chi possiede l'autorità legale per accettarlo;
+
 **Critical Properties & Invariants (Capitolo 6)**: formalizzazione delle proprietà di sicurezza e correttezza la cui violazione costituisce una perdita inaccettabile;
+
 **Traceability (Capitolo 7)**: metodologie per tracciare relazioni bidirezionali tra requisiti, specifiche, assunzioni, codice ed evidenze;
+
 **Post-Deployment Analysis (Capitolo 29)**: estrazione di fatti verificati, lezioni apprese, failure mode empirici e anomalie dall'esercizio operativo reale.
 
 ---
@@ -27080,33 +26969,32 @@ Per padroneggiare questo capitolo, il lettore deve aver consolidato i principi s
 
 La gestione dell'assurance richiede una tassonomia priva di ambiguità per evitare che il catalogo dei rischi venga scambiato per un semplice gestore di bug operativi.
 
-```text
-DISTINZIONE FUNZIONALE DEGLI ARTEFATTI DI ASSURANCE
+**DISTINZIONE FUNZIONALE DEGLI ARTEFATTI DI ASSURANCE**
 
-Artefatto                      Oggetto Primario                              Orizzonte Temporale / Uso
--------------------------------------------------------------------------------------------------------------------------
-Risk Register                  Pericoli attivi, incertezze, probabilità,     Dinamico: guida i gate decisionali,
-                               controlli implementati e rischio residuo.     monitora l'esposizione operativa corrente.
-
-Knowledge Base                 Fatti verificati, invarianti accertati,       Persistente: conserva la memoria tecnica
-di Assurance                   failure mode dimostrati e pattern vietati.    istituzionale a supporto di sviluppi futuri.
-
-Issue / Bug Tracker            Difetti sintattici puntuali, malfunzionamenti Transitorio: traccia le lavorazioni
-                               locali del codice e attività di sviluppo.     contingenti fino alla risoluzione della issue.
-
-Assurance Case                 L'argomentazione logica strutturata che       Formale: fornisce la giustificazione probatoria
-                               collega le evidenze alle proprietà critiche.  della confidenza nel sistema per gli auditor.
-```
+| Artefatto | Oggetto Primario | Orizzonte Temporale / Uso |
+|---|---|---|
+| Risk Register | Pericoli attivi, incertezze, probabilità, controlli implementati e rischio residuo. | Dinamico: guida i gate decisionali, monitora l'esposizione operativa corrente. |
+| Knowledge Base di Assurance | Fatti verificati, invarianti accertati, failure mode dimostrati e pattern vietati. | Persistente: conserva la memoria tecnica istituzionale a supporto di sviluppi futuri. |
+| Issue / Bug Tracker | Difetti sintattici puntuali, malfunzionamenti locali del codice e attività di sviluppo. | Transitorio: traccia le lavorazioni contingenti fino alla risoluzione della issue. |
+| Assurance Case | L'argomentazione logica strutturata che collega le evidenze alle proprietà critiche. | Formale: fornisce la giustificazione probatoria della confidenza nel sistema per gli auditor. |
 
 #### Glossario specialistico
 
 **Hazard — Pericolo**: una condizione intrinseca (o stato computazionale) del sistema che, in combinazione con specifici inneschi ambientali o di input, genera il potenziale per un guasto o una violazione di proprietà critica.
+
 **Risk — Rischio**: formalizzazione multidimensionale che esprime l'esposizione a una potenziale perdita, considerando severità dell'impatto, incertezza o verosimiglianza dell'accadimento, rilevabilità e reversibilità del danno.
+
 **Inherent Risk — Rischio Inerente**: il livello di rischio intrinseco associato a un'architettura, componente o assunzione, valutato in assenza totale di controlli, test o mitigazioni dedicate.
+
 **Control / Mitigation — Controllo o Mitigazione**: qualsiasi meccanismo tecnico, architetturale o procedurale (es. asserzione di invariante, circuit breaker, sandboxing, test di mutazione) introdotto per ridurre la probabilità di accadimento o contenere il danno di un pericolo.
+
 **Residual Risk — Rischio Residuo**: la porzione di rischio che permane nel sistema dopo che tutti i controlli noti sono stati implementati e la cui efficacia è stata verificata mediante evidenze.
+
 **Risk Acceptance — Accettazione del Rischio**: la decisione formale ed esplicita con cui l'autorità designata (STEP 3) delibera che il rischio residuo è conforme alla tolleranza del sistema, assumendosi la responsabilità delle conseguenze operative.
+
 **Failure Mode — Modalità di Guasto**: il meccanismo logico o fisico specifico tramite cui un invariante viene violata (es. corruzione dello stack asincrono, deadlock per mancato ordinamento delle risorse, esaurimento dei descrittori di file).
+
+> *(Per un elenco alfabetico dei termini utilizzati nel manuale, vedi: [❖&nbsp;GLOSSARIO](#glossario-manuale))*
 
 ---
 
@@ -27124,33 +27012,32 @@ Sebbene operino in stretta sinergia, il Risk Register e la Knowledge Base assolv
 ```text
 IL DOPPIO CIRCUITO DI ASSURANCE OPERATIVA
 
-  [POST-DEPLOYMENT ANALYSIS (STEP 29)]
-                    |
-                    +------------------------------------+
-                    | (Evidenze empiriche, post-mortem)  | (Nuove modalità di guasto accertate)
-                    v                                    v
-         +---------------------+              +---------------------+
-         |    RISK REGISTER    |              |   KNOWLEDGE BASE    |
-         |  (Stato del Rischio |              |  (Memoria Tecnica   |
-         |   e Governance)     |              |   Istituzionale)    |
-         +---------------------+              +---------------------+
-                    |                                    |
-                    | [Rischio residuo validato]         | [Vincoli, oracoli e anti-pattern]
-                    +-----------------+------------------+
-                                      |
-                                      v
-                      [CHANGE IMPACT ANALYSIS (STEP 31)]
-                                      |
-                                      v
-                      [DECISION GATES (STEP 23-24)]
+[POST-DEPLOYMENT ANALYSIS (STEP 29)]
+           |
+           +------------------------------------+
+           |(Evidenze empiriche, post-mortem)   |(Nuove modalità di guasto accertate)
+           v                                    v
++---------------------+              +---------------------+
+|    RISK REGISTER    |              |   KNOWLEDGE BASE    |
+|  (Stato del Rischio |              |  (Memoria Tecnica   |
+|   e Governance)     |              |   Istituzionale)    |
++---------------------+              +---------------------+
+           |                                    |
+           |[Rischio residuo validato]          |[Vincoli, oracoli e anti-pattern]
+           +-----------------+------------------+
+                             |
+                             v
+             [CHANGE IMPACT ANALYSIS (STEP 31)]
+                             |
+                             v
+             [DECISION GATES (STEP 23-24)]
 ```
 
 #### La rottura dell'equivalenza ingenua
 
 Un principio didattico ed epistemico irrinunciabile del manuale consiste nella decostruzione dell'anti-pattern:
-```text
-RISK REGISTER  ->  RISCHI ELENCATI  ->  RISCHI GESTITI (FALSA ASSURANCE)
-```
+
+`RISK REGISTER → RISCHI ELENCATI → RISCHI GESTITI (FALSA ASSURANCE)`
 
 La mera esistenza di una voce all'interno di un registro:
 non dimostra che il pericolo sia stato compreso nei suoi fattori contribuenti;
@@ -27165,105 +27052,88 @@ Il rischio transita allo stato di "governato" unicamente quando la catena causal
 
 Per evitare confusioni di governance, l'analisi del rischio esige una chiara demarcazione tra categorie troppo spesso sovrapposte:
 
-```text
-LA CATENA DELLE DISTINZIONI EPISTEMICHE NELLO STEP 30
+**LA CATENA DELLE DISTINZIONI EPISTEMICHE NELLO STEP 30**
 
-Elemento A                     Elemento B                    Perché confonderli invalida l'assurance
--------------------------------------------------------------------------------------------------------------------------
-Risk (Rischio)                 Issue / Bug                   Un bug è un difetto contingente già manifestato; il rischio
-                                                             è una condizione potenziale di perdita che coinvolge
-                                                             probabilità, contesto, severità e impatto sistemico.
-
-Risk (Rischio)                 Incident (Incidente)          L'incidente è l'evento operativo avvenuto (fatto empirico);
-                                                             il rischio è la modellazione a priori o a posteriori della
-                                                             possibilità di reiterazione o accadimento di tale classe di eventi.
-
-Risk (Rischio)                 Vulnerability                 La vulnerabilità è la debolezza intrinseca del software; il rischio
-                                                             dipende dalla presenza di un contesto operativo o di un vettore
-                                                             di minaccia capace di innescare tale debolezza.
-
-Assumption (Assunzione)        Unknown (Incognita)           L'assunzione è un postulato considerato vero in assenza di prova;
-                                                             l'unknown è l'ammissione esplicita che una proprietà o un dato
-                                                             non è noto e non può essere postulato arbitrariamente.
-
-Control (Controllo)            Mitigation (Mitigazione)      Il controllo è la misura preventiva progettata (es. il timeout);
-                                                             la mitigazione è l'effetto reale e misurato di contenimento del danno.
-
-Mitigation (Mitigazione)       Evidence (Evidenza)           Dichiarare di aver mitigato un rischio è un'affermazione;
-                                                             l'evidenza è la dimostrazione indipendente (test, benchmark) che
-                                                             il controllo ha effettivamente contenuto il pericolo.
-```
+| Elemento A | Elemento B | Perché confonderli invalida l'assurance |
+|---|---|---|
+| Risk (Rischio) | Issue / Bug | Un bug è un difetto contingente già manifestato; il rischio è una condizione potenziale di perdita che coinvolge probabilità, contesto, severità e impatto sistemico. |
+| Risk (Rischio) | Incident (Incidente) | L'incidente è l'evento operativo avvenuto (fatto empirico); il rischio è la modellazione a priori o a posteriori della possibilità di reiterazione o accadimento di tale classe di eventi. |
+| Risk (Rischio) | Vulnerability | La vulnerabilità è la debolezza intrinseca del software; il rischio dipende dalla presenza di un contesto operativo o di un vettore di minaccia capace di innescare tale debolezza. |
+| Assumption (Assunzione) | Unknown (Incognita) | L'assunzione è un postulato considerato vero in assenza di prova; l'unknown è l'ammissione esplicita che una proprietà o un dato non è noto e non può essere postulato arbitrariamente. |
+| Control (Controllo) | Mitigation (Mitigazione) | Il controllo è la misura preventiva progettata (es. il timeout); la mitigazione è l'effetto reale e misurato di contenimento del danno. |
+| Mitigation (Mitigazione) | Evidence (Evidenza) | Dichiarare di aver mitigato un rischio è un'affermazione; l'evidenza è la dimostrazione indipendente (test, benchmark) che il controllo ha effettivamente contenuto il pericolo. |
 
 #### I principi cardine di Assurance del Rischio e della Conoscenza
 
 Le seguenti equivalenze negate devono guidare l'attitudine analitica del verificatore:
 
-```text
-PRINCIPI CARDINE DI ASSURANCE
+**PRINCIPI CARDINE DI ASSURANCE**
 
-RISK IDENTIFIED != RISK UNDERSTOOD
+**`RISK IDENTIFIED != RISK UNDERSTOOD`**  
 (Identificare un pericolo non implica averne compreso la dinamica di guasto)
 
-RISK DOCUMENTED != RISK CONTROLLED
+**`RISK DOCUMENTED != RISK CONTROLLED`**  
 (Descrivere un rischio in una tabella non impedisce che esso si manifesti)
 
-RISK MITIGATED != RISK ELIMINATED
+**`RISK MITIGATED != RISK ELIMINATED`**  
 (Qualsiasi contromisura tecnica lascia un margine ineliminabile di rischio residuo)
 
-CONTROL DEFINED != CONTROL EFFECTIVE
+**`CONTROL DEFINED != CONTROL EFFECTIVE`**  
 (Progettare una procedura non garantisce che essa funzioni sotto carico)
 
-CONTROL EFFECTIVE != RISK ZERO
+**`CONTROL EFFECTIVE != RISK ZERO`**  
 (Un controllo efficace attenua l'impatto o la frequenza, non annulla l'incertezza)
 
-RISK REGISTER COMPLETE != RISK LANDSCAPE COMPLETE
+**`RISK REGISTER COMPLETE != RISK LANDSCAPE COMPLETE`**  
 (Il registro elenca ciò che è stato ipotizzato, non l'interezza del mondo reale)
 
-KNOWLEDGE STORED != KNOWLEDGE VALID
+**`KNOWLEDGE STORED != KNOWLEDGE VALID`**  
 (Memorizzare un'informazione non garantisce che essa sia corretta)
 
-KNOWLEDGE VALID != KNOWLEDGE CURRENT
+**`KNOWLEDGE VALID != KNOWLEDGE CURRENT`**  
 (Una conoscenza verificata ieri può essere falsificata dal contesto di oggi)
 
-LLM-GENERATED RISK ITEM != VALIDATED RISK ASSESSMENT
+**`LLM-GENERATED RISK ITEM != VALIDATED RISK ASSESSMENT`**  
 (Un'ipotesi generata da AI è un suggerimento testuale, non una valutazione formale)
-```
 
 ---
 
 ### 7. Formalizzazione: modellazione parametrica del rischio, efficacia delle mitigazioni e limiti dei modelli
 
 Nella letteratura tecnica divulgativa, il rischio viene spesso ridotto alla formula scalare universale:
-```text
-Rischio = Probabilita * Impatto
-```
+
+`Rischio = Probabilita * Impatto`
+
 Nell'assurance del software assistito da LLM, **questa equazione è un modello parametrico parziale e non una legge universale**. Trattarla come verità oggettiva produce gravissime distorsioni decisionali.
 
 #### 7.1 Limiti strutturali del modello scalare classico
 
 **Fallimento sugli eventi rari a impatto catastrofico (*Fat Tails*)**: se un difetto ha una probabilità stimata di `0.0001` ma comporta la distruzione irreversibile del database aziendale (`Impatto = 1.000.000`), il prodotto scalare restituisce `100` (un valore apparentemente gestibile). Tuttavia, l'organizzazione non può sopravvivere a un singolo fallimento di questo tipo.
+
 **Incertezza epistemica non quantificabile**: la nozione classica di probabilità assume che il processo sia stocastico e stazionario (come il lancio di un dado). Nei sistemi software, i guasti sono spesso deterministici e legati a vulnerabilità logiche attivate da combinazioni di input impreviste. Assegnare una probabilità puntuale significa mascherare la propria ignoranza sistemica con un numero inventato.
+
 **Omissione della rilevabilità**: un guasto che si manifesta arrestando il servizio (rilevabilità immediata) presenta un profilo di rischio completamente diverso rispetto a una corruzione silenziosa dello stato contabile che opera indisturbata per mesi (rilevabilità quasi nulla).
 
 #### 7.2 Modellazione parametrica multidimensionale
 
 Un modello più adeguato per l'assurance caratterizza ogni elemento di rischio `R_i` come una tupla strutturata:
 
-```text
-R_i = ( Hazard_i, Context_i, InherentProfile_i, Controls_i, ResidualProfile_i, Uncertainty_i )
-```
+`R_i = ( Hazard_i, Context_i, InherentProfile_i, Controls_i, ResidualProfile_i, Uncertainty_i )`
 
 Dove il profilo di rischio inerente (`InherentProfile_i`) è definito da:
 
-```text
-InherentProfile_i = ( Sev_i, Likelihood_i, Detectability_i, BlastRadius_i, Reversibility_i )
-```
+`InherentProfile_i = ( Sev_i, Likelihood_i, Detectability_i, BlastRadius_i, Reversibility_i )`
 
 I parametri sono definiti come segue:
+
 `Sev_i in { MINOR, MODERATE, MAJOR, CRITICAL, CATASTROPHIC }`: la massima perdita potenziale nel dominio di applicazione (economica, di sicurezza fisica o di confidenzialità);
+
 `Likelihood_i in { IMPROBABLE, REMOTE, OCCASIONAL, PROBABLE, FREQUENT }`: stima qualitativa o frequenza empirica derivata da telemetria storica;
+
 `Detectability_i in { IMMEDIATE, DELAYED, DIFFICULT, SILENT }`: facilità con cui i sistemi di osservabilità (STEP 26) intercettano la deviazione prima che produca danno;
+
 `BlastRadius_i`: estensione del perimetro impattato (singolo thread, singolo microservizio, intero cluster, tutti i tenant);
+
 `Reversibility_i in { FULLY_REVERSIBLE, COMPENSABLE, IRREVERSIBLE }`: capacità del sistema di ripristinare lo stato integro nominale dopo l'evento.
 
 #### 7.3 Formalizzazione dell'Efficacia della Mitigazione e Rischio Residuo
@@ -27271,37 +27141,37 @@ I parametri sono definiti come segue:
 Sia `M_i = { c_1, c_2, ..., c_m }` l'insieme dei controlli e delle mitigazioni tecniche applicate al pericolo `R_i`.
 L'efficacia complessiva verificata `E_mitig(M_i)` non può essere presunta, ma è una funzione vincolata all'evidenza empirica disponibile:
 
-```text
-E_mitig(M_i) = min( 1.0, sum(k=1 to m, w_k * EvidenceWeight(c_k) * Validity(c_k)) )
-```
+`E_mitig(M_i) = min( 1.0, sum(k=1 to m, w_k * EvidenceWeight(c_k) * Validity(c_k)) )`
 
 Dove:
+
 `Validity(c_k) in {0, 1}`: vale `1` se e solo se il controllo `c_k` è stato verificato mediante un oracolo deterministico o un test indipendente; vale `0` se il controllo è puramente descritto ma non verificato;
+
 `EvidenceWeight(c_k)`: peso epistemico dell'evidenza (es. una prova formale o un chaos test di concorrenza vale `1.0`; uno unit test con mock isolato vale `0.2`; una revisione manuale discorsiva vale `0.1`);
+
 `w_k`: peso relativo del controllo nell'architettura di contenimento, con `sum(k=1 to m, w_k) = 1.0`.
 
 **Regola di ferro epistemica**: se non esiste alcuna evidenza valida per il controllo `c_k`, allora `Validity(c_k) = 0`. Di conseguenza, se nessun controllo è verificato empiricamente:
 
-```text
-E_mitig(M_i) = 0.0  ===>  ResidualProfile_i == InherentProfile_i
-```
+`E_mitig(M_i) = 0.0  ===>  ResidualProfile_i == InherentProfile_i`
 
 > [!NOTE]
 > ✎ **Perché la validità del controllo è rigidamente binaria (0 oppure 1)?**  
 > Un lettore abituato alle valutazioni aziendali sfumate potrebbe chiedersi: *"Perché non possiamo assegnare un valore intermedio come 0.5 se abbiamo scritto metà dei test o se il team ha abbozzato la procedura?"*.
 > 
-> La risposta risiede nel principio di realtà dell'assurance:
+> *La risposta risiede nel principio di realtà dell'assurance:*
 > - Una misura tecnica descritta su una slide, una procedura archiviata in un cassetto ma mai provata, o un test automatizzato programmato ma non ancora eseguito hanno **valore probatorio nullo** di fronte al mondo reale (`Validity = 0`). Non fermano alcun byte malevolo e non prevengono alcun crash.
 > - Attribuire a un'intenzione una frazione arbitraria di efficacia (es. *"ci stiamo lavorando, consideriamo il rischio ridotto del 50%"*) è un tipico auto-inganno epistemico (*Compliance Theater*).
 > 
 > Il parametro scatta a `1` solo nel momento esatto in cui esiste un'evidenza empirica e verificabile (un test di proprietà passato, un log di chaos engineering, un vincolo di compilazione attivo) che dimostra che il controllo funziona come prescritto. Fino a quel momento, il rischio residuo coincide interamente con il rischio originario non mitigato.
 
 La conseguenza pratica di questa regola sul Decision Gate (Step 23) è immediata e non ammette deroghe:
-```text
-Se un controllo ha Validity == 0  ===>  Il suo peso non contribuisce a E_mitig
-Se E_mitig < Soglia_Richiesta     ===>  Lo stato del rischio rimane OPEN
-Se il rischio è CRITICAL         ===>  Il verdetto al gate è categoricamente NO-GO
-```
+
+Se un controllo ha `Validity == 0 ===>`  Il suo peso non contribuisce a `E_mitig`
+
+Se `E_mitig < Soglia_Richiesta ===>`  Lo stato del rischio rimane OPEN
+
+Se il rischio è `CRITICAL ===>` Il verdetto al gate è categoricamente **NO-GO**
 
 Questa formulazione disinnesca l'anti-pattern del *Wishful Compliance* (la conformità per speranza):
 - Se il team afferma di aver "quasi completato il test di mutazione" o che "la procedura operativa è in corso di revisione", l'indice di validità del controllo rimane rigorosamente pari a `0`.
@@ -27318,34 +27188,35 @@ La gestione del rischio non può ridursi a una scansione statica pre-rilascio. E
 ```text
 L'AUTOMA A STATI FINITI DEL RISCHIO (RISK LIFECYCLE)
 
-                   [NEW / IDENTIFIED]
-                           |
-                           v
-               [OPEN / UNDER EVALUATION]
-                           |
-            +--------------+--------------+
-            |                             |
-            v                             v
-      [MITIGATED]                   [TRANSFERRED]
-            |                             |
-            +--------------+--------------+
-                           |
-                           v
-                      [ACCEPTED] <------------+
-                           |                  |
-            +--------------+--------------+   |
-            |                             |   |
-            v                             v   |
-       [MONITORED]                    [AVOIDED]
-            |
-      (Falsificazione empirica
-       o mutamento di contesto)
-            |
-            v
-       [REOPENED] ----------------------------+
-            |
-            v
-        [CLOSED] (Pericolo permanentemente de-commissionato)
+             [NEW / IDENTIFIED]
+                     |
+                     v
+         [OPEN / UNDER EVALUATION]
+                     |
+      +--------------+-------------+
+      |                            |
+      v                            v
+ [MITIGATED]                [TRANSFERRED]
+      |                            |
+      +--------------+-------------+
+                     |
+                     v
+                [ACCEPTED] <------------+
+                     |                  |
+      +--------------+------------+     |
+      |                           |     |
+      v                           v     |
+ [MONITORED]                  [AVOIDED] |
+      |                                 |
+(Falsificazione empirica                |
+ o mutamento di contesto)               |
+      |                                 |
+      v                                 |
+  [REOPENED] ---------------------------+
+      |
+      v
+   [CLOSED]
+(Pericolo permanentemente de-commissionato)
 ```
 
 #### Descrizione degli stati del Risk Register:
@@ -30557,7 +30428,7 @@ Terminata la sequenza dei capitoli metodologici, il manuale mette a disposizione
 - L'analisi dei bias cognitivi umani che inducono all'accettazione cieca dell'AI (Appendice: [※ Concetti di Psicologia Cognitiva e Fattori Umani](#appendice-psico));
 - La matrice di diversità tecnica e i protocolli per l'audit multi-modello (Appendice: [✦ Valutazione della Diversità tra Modelli Linguistici e Protocolli di Audit](#appendice-diversita-llm));
 - I pattern contrattuali, difensivi e i template operativi per guidare l'AI senza farsi ingannare dalla plausibilità sintattica (Appendice: [⌨ Prompt Engineering Contrattuale e Difensivo](#appendice-prompt-eng));
-- La guida pratica di decodifica visiva, red flag e ispezione inversa a 4 linguaggi per non programmatori (Appendice: [❯ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice));
+- La guida pratica di decodifica visiva, red flag e ispezione inversa a 4 linguaggi per non programmatori (Appendice: [⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice));
 - Il catalogo ragionato degli strumenti software di verifica, fuzzing e sicurezza (Appendice: [⬡ Strumenti per la verifica e l’assurance del software assistito da LLM](#appendice-sw));
 - L'architettura operativa di un ecosistema AI locale privato su workstation o server personale (Appendice: [⊞ Architettura di un Ecosistema AI Locale: Il Moltiplicatore Personale](#appendice-moltiplicatore-personale));
 - L'architettura pratica per la costruzione di sandbox ed esecuzione isolata (Appendice: [▣ Progettazione di Sandbox ed Esecuzione Isolata](#appendice-sandbox));
@@ -32658,7 +32529,7 @@ Nella stesura di valutazioni di sicurezza o audit occorre distinguere tra standa
 
 <a name="appendice-ispezione-codice"></a>
 
-## ❯ Guida alla Decodifica e Ispezione del Codice per Non Programmatori
+## ⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori
 
 **Python · JavaScript / Node.js · Bash · PowerShell**
 
@@ -46876,7 +46747,7 @@ Per la mappa di tutte le occorrenze, vedere: [▤ INDICE ANALITICO](#indice-anal
 #### Runtime (Ambiente di Esecuzione e Tempo di Esecuzione)
 **Categoria:** Termine tecnico consolidato (sistemi operativi e linguaggi di programmazione)
 **Definizione:** Nel vocabolario informatico e nel manuale assume una duplice accezione fondamentale:
-1. *Tempo di esecuzione (Runtime vs Compile-time / Build-time)*: il periodo temporale durante il quale il programma è attivo ed esegue le proprie istruzioni. Non implica necessariamente che ogni singola istruzione sia elaborata in modo diretto e nativo dal microprocessore fisico (CPU/GPU): l'esecuzione può essere mediata da interpreti software, compilatori Just-In-Time (JIT), macchine virtuali a bytecode o emulatori. I difetti che emergono unicamente a runtime (es. corse critiche concorrenti, esaurimento dinamico delle connessioni o eccezioni non gestite su dati rari) non sono intercettabili dall'analisi sintattica statica dell'AST e richiedono test dinamici, fuzzing, oracoli di proprietà o osservabilità continua.
+1. *Tempo di esecuzione (Runtime vs Compile-time / Build-time)*: il periodo temporale durante il quale il programma è attivo ed esegue le proprie istruzioni. Non implica necessariamente che ogni singola istruzione sia elaborata in modo diretto e nativo dal microprocessore fisico (CPU/GPU): l'esecuzione può essere mediata da interpreti software, compilatori Just-In-Time (JIT), macchine virtuali a bytecode o emulatori. I difetti che emergono unicamente a runtime (es. race conditions concorrenti, esaurimento dinamico delle connessioni o eccezioni non gestite su dati rari) non sono intercettabili dall'analisi sintattica statica dell'AST e richiedono test dinamici, fuzzing, oracoli di proprietà o osservabilità continua.
 2. *Ambiente di supporto dell'esecuzione (Application / Host Runtime)*: lo strato software intermedio (es. CPython, Node.js, Deno, JVM, .NET CLR, WebAssembly/WASI) che fornisce i servizi necessari per l'esecuzione del codice applicativo, gestendo memoria, allocazione di oggetti, scheduling dei thread, risoluzione dei moduli e interfacciamento con le chiamate di sistema del kernel host.
 *Rilevanza per l'assurance e distinzione architetturale:* I runtime applicativi non sono equivalenti sul piano della sicurezza: molti (come CPython o Node.js standard) operano a piena autorità ambientale e non costituiscono sandbox di isolamento; il confinamento reale richiede vincoli a livello di sistema operativo (container, seccomp, cgroups) o runtime a capability native come WASI. Si distingue dall'*AI Runtime*, che ne costituisce una specializzazione infrastrutturale dedicata all'inferenza tensoriale (vedi voce dedicata).
 *<u>Approfondimento nel manuale</u>: vedi Capitolo 14 (Containment & Least Authority, Sez. 5 e 8), Capitolo 26 (Observability, Sez. 4 e 5), Appendice ▣ (Progettazione di Sandbox ed Esecuzione Isolata, Sez. 3) e Appendice ♖ (Modelli di Sicurezza dell'Host OS e Autorizzazione dei Runtime, Sez. 3 e 4).*
