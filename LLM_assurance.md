@@ -311,10 +311,10 @@ Significa invece **costruire e valutare prove e ragionamenti concreti che permet
 
 In particolare, quando si scrive o si analizza software con il supporto di un LLM, bisogna guardarsi da quattro salti logici molto comuni:
 
-1. **«Suona sensato e ben scritto» (*Plausibilità*) $\neq$ «È giusto» (*Correttezza*):** gli LLM sono bravissimi a produrre testi e righe di codice apparentemente impeccabili che però nascondono errori sottili o dettagli inventati.
-2. **«Sembra giusto» (*Correttezza apparente*) $\neq$ «È stato controllato sul serio» (*Verifica*):** un codice che a occhio appare logico e pulito può comunque bloccarsi o sbagliare non appena incontra i dati reali.
-3. **«Abbiamo fatto dei controlli» (*Verifica*) $\neq$ «Abbiamo prove abbastanza solide» (*Sufficienza delle prove*):** aver eseguito qualche test non significa aver coperto i rischi più importanti o i casi critici.
-4. **«Abbiamo tante prove» $\neq$ «Il sistema è automaticamente sicuro» (*Assurance automatica*):** le prove vanno sempre pesate rispetto al contesto, ai limiti dichiarati e alla gravità del rischio (un'app per ricette non richiede le stesse garanzie tecniche di un sistema per pagamenti bancari o di un dispositivo medico).
+1. **«Suona sensato e ben scritto» (*Plausibilità*) ≠ «È giusto» (*Correttezza*):** gli LLM sono bravissimi a produrre testi e righe di codice apparentemente impeccabili che però nascondono errori sottili o dettagli inventati.
+2. **«Sembra giusto» (*Correttezza apparente*) ≠ «È stato controllato sul serio» (*Verifica*):** un codice che a occhio appare logico e pulito può comunque bloccarsi o sbagliare non appena incontra i dati reali.
+3. **«Abbiamo fatto dei controlli» (*Verifica*) ≠ «Abbiamo prove abbastanza solide» (*Sufficienza delle prove*):** aver eseguito qualche test non significa aver coperto i rischi più importanti o i casi critici.
+4. **«Abbiamo tante prove» ≠ «Il sistema è automaticamente sicuro» (*Assurance automatica*):** le prove vanno sempre pesate rispetto al contesto, ai limiti dichiarati e alla gravità del rischio (un'app per ricette non richiede le stesse garanzie tecniche di un sistema per pagamenti bancari o di un dispositivo medico).
 
 ***L'obiettivo dell'Assurance è quindi costruire una fiducia motivata e proporzionata al rischio, non promettere una certezza assoluta.***
 
@@ -944,7 +944,7 @@ Di seguito si riportano le definizioni unificate dei termini specialistici utili
 >
 > Il manuale deve comunque essere letto come un'unica catena logica: ogni fase si basa sulle evidenze e sulle decisioni delle fasi precedenti.
 >
-> Questa guida non indica quali parti saltare. Indica invece **dove concentrare inizialmente l'attenzione** in base alle proprie responsabilita'.
+> Questa guida non indica quali parti saltare. Indica invece **dove concentrare inizialmente l'attenzione** in base alle proprie responsabilità.
 
 ### Indice dei Contenuti
 
@@ -1000,12 +1000,12 @@ Leggere attentamente quest'opera senza pretese di memorizzazione tecnica produce
 ### 1. Responsabile di Conformità, Legal o Risk
 
 **Domanda principale:**  
-*Su quali evidenze possiamo dimostrare a un'autorita', a un cliente o a un valutatore indipendente che il sistema è controllato, verificato e conforme ai requisiti applicabili?*
+*Su quali evidenze possiamo dimostrare a un'autorità, a un cliente o a un valutatore indipendente che il sistema è controllato, verificato e conforme ai requisiti applicabili?*
 
 **Parti da approfondire:**
 
-- **Parte I - Fondamenti:** definizione precisa del problema, classificazione del rischio, ampiezza degli effetti di un possibile incidente e responsabilita' umana.
-- **Parte II - Verifica:** indipendenza delle verifiche, criteri per autorizzare o bloccare una fase e responsabilita' delle approvazioni.
+- **Parte I - Fondamenti:** definizione precisa del problema, classificazione del rischio, ampiezza degli effetti di un possibile incidente e responsabilità umana.
+- **Parte II - Verifica:** indipendenza delle verifiche, criteri per autorizzare o bloccare una fase e responsabilità delle approvazioni.
 - **Parte IV - Governance nel tempo:** gestione degli incidenti, registro dei rischi, verifiche periodiche, aggiornamento rispetto ai cambiamenti normativi e conservazione delle evidenze.
 - **Appendici Operative:** [⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice) per verificare visivamente i contratti software, i perimetri di accesso e la tenuta delle guardie senza dover imparare la sintassi dei linguaggi.
 
@@ -1031,7 +1031,7 @@ Non è necessario conoscere in dettaglio il codice Python o C++ presente nel man
 - **Appendici Operative:** [⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori](#appendice-ispezione-codice) per condurre revisioni a campione su script e automazioni prodotte dai team con LLM prima di autorizzarne il rilascio.
 
 **Principio da tenere presente:**  
-L'intensita' delle verifiche deve essere proporzionata alle conseguenze di un possibile errore. Un componente che può incidere su denaro, dati riservati o sicurezza fisica richiede evidenze più solide di un componente a basso impatto.
+L'intensità delle verifiche deve essere proporzionata alle conseguenze di un possibile errore. Un componente che può incidere su denaro, dati riservati o sicurezza fisica richiede evidenze più solide di un componente a basso impatto.
 
 ---
 
@@ -1050,7 +1050,7 @@ L'intensita' delle verifiche deve essere proporzionata alle conseguenze di un po
 **Come leggere il manuale:**  
 Considerate il codice prodotto dall'LLM come una **soluzione candidata da verificare**, non come una soluzione gia' affidabile.
 
-Prestate particolare attenzione alle tecniche che rendono il codice più facile da verificare: separazione delle responsabilita', funzioni con comportamento prevedibile, test automatici e verifiche indipendenti.
+Prestate particolare attenzione alle tecniche che rendono il codice più facile da verificare: separazione delle responsabilità, funzioni con comportamento prevedibile, test automatici e verifiche indipendenti.
 
 > *Per la configurazione immediata della workstation e del repository Git con regole di pre-commit, pipeline di CI/CD e schemi pronti all'uso, consultare direttamente l'**Appendice [☰ Cookbook di Assurance](#appendice-cookbook)**.*
 
@@ -1097,7 +1097,7 @@ Rilascio
 Controllo nel tempo
 ```
 
-Ogni lettore può quindi partire dalle sezioni più vicine alle proprie responsabilita' e successivamente approfondire le altre, mantenendo sempre presente la catena completa delle evidenze e delle decisioni.
+Ogni lettore può quindi partire dalle sezioni più vicine alle proprie responsabilità e successivamente approfondire le altre, mantenendo sempre presente la catena completa delle evidenze e delle decisioni.
 
 > *Per consultare le istruzioni metodologiche, i vincoli epistemici e il prompt di sistema utilizzato per strutturare l'analisi di ciascuno step, vedi l'appendice: [✧ Prompt Master per lo studio dei singoli step](#prompt-master)*
 > 
@@ -5438,7 +5438,7 @@ def calculate_portfolio_yield(investments, base_currency, exchange_rates):
 
 ##### Audit Epistemico delle Assunzioni Silenti e degli Unknowns
 
-Il codice appare pulito, leggibile, compatto ed supera test unitari di base. Tuttavia, esso ospita una serie devastante di assunzioni non verificate e non dichiarate:
+Il codice appare pulito, leggibile, compatto e supera test unitari di base. Tuttavia, esso ospita una serie devastante di assunzioni non verificate e non dichiarate:
 
 | PROPOSIZIONE NEL CODICE | STATO REALE | IMPATTO INGEGNERISTICO SE L'ASSUNZIONE FALLISCE |
 | :--- | :--- | :--- |
@@ -7564,7 +7564,7 @@ L'ingegnere di software assurance ha acquisito piena padronanza dello **STEP 7**
 
 - **Costruire il Grafo di giustificazione logica e probatoria:** Mappare un flusso software reale partendo dalla finalità strategica fino all'approvazione formale dell'autorità umana, senza omettere passaggi intermedi.
 - **Eseguire l'Audit Bidirezionale:** Rilevare sistematicamente requisiti privi di copertura di test (*Forward Traceability Gap*) e funzioni implementative prive di giustificazione contrattuale (*Orphan Code Detection*).
-- **Decostruire le Falsi Tracciabilità:** Riconoscere quando una matrice di conformità è un puro artefatto burocratico privo di oracoli idonei o con test cavi.
+- **Decostruire le False Tracciabilità:** Riconoscere quando una matrice di conformità è un puro artefatto burocratico privo di oracoli idonei o con test cavi.
 - **Gestire la Propagazione del Cambiamento:** Tracciare con precisione l'effetto a cascata della modifica di un prompt o di un'assunzione, revocando tempestivamente gli stati `PASS` divenuti obsoleti.
 - **Governare l'Interazione con gli LLM:** Utilizzare l'intelligenza artificiale per l'individuazione euristica delle anomalie, vietandole categoricamente qualsiasi ruolo di auto-approvazione decisionale.
 
@@ -9364,9 +9364,8 @@ Dove i **coefficienti** sono definiti come segue:
 
 #### 7.2 Indice di Rischio Sintetico (IR)
 L'indice di rischio sintetico **IR(P_i)** aggrega i fattori di impatto e vulnerabilita' sistemica:
-```text
-IR(P_i) = S * (1 + E + A + R + D + C)
-```
+
+`IR(P_i) = S * (1 + E + A + R + D + C)`
 
 Proprieta' della formulazione:
 - Se la severita' è nulla (S = 0), IR(P_i) = 0: un componente il cui fallimento non provoca alcun danno reale non impone un'architettura di assurance pesante, indipendentemente dall'esposizione.
@@ -9381,16 +9380,16 @@ Proprieta' della formulazione:
 >
 > La formula del manuale `IR = S * (1 + E + A + R + D + C)` ragiona invece come un ingegnere civile:
 >
-> 1. **La Severità ($S$) sta fuori dalla parentesi e moltiplica tutto:**  
->    La gravità del danno peggiore ($S$) è il fattore dominante. Se un componente non può fare alcun danno reale ($S = 0$), il risultato finale è zero: non sprechiamo mesi di verifiche formali per uno script innocuo. Ma se il danno potenziale è catastrofico ($S = 3$), il punteggio schizza immediatamente verso l'alto.
+> 1. **La Severità (`S`) sta fuori dalla parentesi e moltiplica tutto:**  
+>    La gravità del danno peggiore (`S`) è il fattore dominante. Se un componente non può fare alcun danno reale (`S = 0`), il risultato finale è zero: non sprechiamo mesi di verifiche formali per uno script innocuo. Ma se il danno potenziale è catastrofico (`S = 3`), il punteggio schizza immediatamente verso l'alto.
 >
-> 2. **Cosa c'è dentro la parentesi $(1 + E + A + R + D + C)$? L'amplificatore del disastro:**  
+> 2. **Cosa c'è dentro la parentesi `(1 + E + A + R + D + C)`? L'amplificatore del disastro:**  
 >    Tutti gli altri parametri misurano quanto l'architettura renda facile o difficile contenere l'errore:
->    - **$E$ (Esposizione):** il programma è isolato in cantina o è esposto a milioni di utenti su internet?
->    - **$A$ (Autonomia):** c'è un umano attento che controlla prima di agire, o il software ordina bonifici in autonomia a mezzanotte?
->    - **$R$ (Irreversibilità):** se sbaglia, possiamo premere "Annulla" o il danno è permanente (es. un'iniezione letale o un bonifico irrevocabile)?
->    - **$D$ (Sensibilità Dati):** tocca dati pubblici o cartelle cliniche e segreti bancari?
->    - **$C$ (Mancanza di Contenimento):** il programma gira dentro una gabbia blindata o ha le chiavi dell'intero server?
+>    - **`E` (Esposizione):** il programma è isolato in cantina o è esposto a milioni di utenti su internet?
+>    - **`A` (Autonomia):** c'è un umano attento che controlla prima di agire, o il software ordina bonifici in autonomia a mezzanotte?
+>    - **`R` (Irreversibilità):** se sbaglia, possiamo premere "Annulla" o il danno è permanente (es. un'iniezione letale o un bonifico irrevocabile)?
+>    - **`D` (Sensibilità Dati):** tocca dati pubblici o cartelle cliniche e segreti bancari?
+>    - **`C` (Mancanza di Contenimento):** il programma gira dentro una gabbia blindata o ha le chiavi dell'intero server?
 >
 > **L'intuizione da ricordare:**  
 > La formula dice semplicemente: *«Prendi la gravità del danno potenziale e moltiplicala per ogni fattore di imprudenza con cui abbiamo progettato il sistema»*. Se l'impatto è grave e abbiamo dato al software troppa autonomia, troppi dati sensibili e nessun freno d'emergenza, il punteggio impone categoricamente il massimo rigore di collaudo (AL-3).  
@@ -9680,7 +9679,7 @@ Nello STEP 10, la falsa assurance si crea attraverso uno schema cognitivo e proc
 
 ### 12. Ruolo e limiti degli LLM nella determinazione dell'Assurance Level
 
-Nell'esecuzione dello STEP 10, è necessario definire con estrema chiarezza il confine tra l'assistenza analitica che un modello linguistico può offrire e l'autorita' decisionale richiesta per stabilire il livello di assurance.
+Nell'esecuzione dello STEP 10, è necessario definire con estrema chiarezza il confine tra l'assistenza analitica che un modello linguistico può offrire e l'autorità decisionale richiesta per stabilire il livello di assurance.
 
 #### 12.1 L'LLM come supporto analitico (Cosa può fare)
 L'LLM può operare come un valido coadiutore per l'esplorazione del profilo di rischio, a patto che il suo output sia sottoposto a verifica critica:
@@ -9688,13 +9687,13 @@ L'LLM può operare come un valido coadiutore per l'esplorazione del profilo di r
 - Suggerimento di vettori di fallimento e edge case di dominio: Puo' attingere alla conoscenza statistica codificata durante il training per suggerire scenari di fallimento noti in tecnologie specifiche (ad esempio vulnerabilita' di deserializzazione in librerie note, race condition tipiche di pattern concorrenti).
 - Strutturazione delle informazioni e bozza di classificazione: Puo' aiutare a formattare e catalogare l'albero delle proprietà critiche e proporre una prima ipotesi di punteggio per velocizzare l'analisi degli ingegneri.
 
-#### 12.2 Limiti epistemici e divieto di autorita' decisionale (Cosa NON deve fare)
-L'LLM non dovrebbe essere considerato, senza adeguata supervisione e criteri indipendenti, l'autorita' finale per determinare il livello di assurance richiesto.
+#### 12.2 Limiti epistemici e divieto di autorità decisionale (Cosa NON deve fare)
+L'LLM non dovrebbe essere considerato, senza adeguata supervisione e criteri indipendenti, l'autorità finale per determinare il livello di assurance richiesto.
 
 I motivi di questo vincolo sono strutturali ed epistemici:
 
-1. **Assenza di responsabilita' reale (Accountability Void):**  
-   Determinare l'AL significa assumersi la responsabilita' formale delle conseguenze di un guasto. Un modello statistico non subisce sanzioni legali, non fallisce economicamente e non risponde deontologicamente dei danni fisici o materiali prodotti da una sua sottovalutazione del rischio.
+1. **Assenza di responsabilità reale (Accountability Void):**  
+   Determinare l'AL significa assumersi la responsabilità formale delle conseguenze di un guasto. Un modello statistico non subisce sanzioni legali, non fallisce economicamente e non risponde deontologicamente dei danni fisici o materiali prodotti da una sua sottovalutazione del rischio.
 2. **Vulnerabilita' alla Sycophancy e al Prompt Framing:**  
    Se il valutatore formula la richiesta suggerendo indirettamente che il componente "e' solo un semplice script di utilita'", l'LLM tendera' statisticamente a confermare la premessa dell'utente, declassando la severita' del rischio e suggerendo un AL inferiore a quello oggettivamente necessario.
 3. **Autoreferenzialita' e allucinazione di sicurezza:**  
@@ -9713,7 +9712,7 @@ Tale ipotesi non acquisisce lo stato di:
 [FACT] / [APPROVED REQUIREMENT]
 ```
 
-fino a quando non interviene l'approvazione formale e documentata di un ingegnere umano dotato dell'autorita' decisionale definita nello STEP 3.
+fino a quando non interviene l'approvazione formale e documentata di un ingegnere umano dotato dell'autorità decisionale definita nello STEP 3.
 
 ---
 
@@ -10107,8 +10106,8 @@ La validita' di un processo di assurance dipende dalla precisione concettuale co
 
 #### 6.3 Expected Result vs Source of Truth (Risultato Atteso vs Fonte di Verita')
 - Expected Result: Un valore specifico atteso come output di un test (ad esempio: 42.50).
-- Source of Truth: L'autorita' legittima, normativa o formale che giustifica perché 42.50 sia il risultato corretto (la specifica tecnica approvata, una legge contabile, una dimostrazione matematica).
-- L'errore epistemico: Accettare una costante cablata (hardcoded) nel codice di test generata da un LLM come se fosse una fonte di verita'. L'LLM può proporre un risultato atteso, ma l'autorita' su quel dato deriva esclusivamente dalla fonte di verità di dominio.
+- Source of Truth: L'autorità legittima, normativa o formale che giustifica perché 42.50 sia il risultato corretto (la specifica tecnica approvata, una legge contabile, una dimostrazione matematica).
+- L'errore epistemico: Accettare una costante cablata (hardcoded) nel codice di test generata da un LLM come se fosse una fonte di verita'. L'LLM può proporre un risultato atteso, ma l'autorità su quel dato deriva esclusivamente dalla fonte di verità di dominio.
 
 #### 6.4 Evidence Sufficiency vs Evidence Independence (Sufficienza dell'Evidenza vs Indipendenza dell'Evidenza)
 - Evidence Sufficiency (Sufficienza): La capacità dell'evidenza di coprire adeguatamente lo spazio degli stati, le combinazioni di input e le condizioni al contorno stabilite dall'Assurance Level.
@@ -10166,7 +10165,7 @@ In letteratura e nell'industria non esiste un'unica classificazione universale d
    - Limiti: Il modello astratto deve essere mantenuto rigorosamente allineato all'evoluzione dell'implementazione.
 
 7. Oracolo di Dominio / Esperto Umano (**Domain / Expert Oracle**)
-   - Meccanismo: Revisione e valutazione qualitativa e quantitativa condotta da specialisti umani accreditati e dotati di autorita' decisionale di dominio.
+   - Meccanismo: Revisione e valutazione qualitativa e quantitativa condotta da specialisti umani accreditati e dotati di autorità decisionale di dominio.
    - Punti di forza: Indispensabile per giudicare adeguatezza semantica, Conformità etica, comprensibilita' clinica o legale.
    - Limiti: Lento, costoso, non scalabile ed esposto a fatica cognitiva e bias umani.
 
@@ -10207,7 +10206,7 @@ Le dimensioni analizzate sono:
 4. M (**Model Family**): L'architettura, la famiglia di pesi e i fornitori del modello sono diversi?
 5. P (**Pipeline & Tools**): Gli strumenti di esecuzione, compilazione e test sono indipendenti?
 6. O (**Oracle Principle**): Il principio dell'oracolo è diverso dal paradigma implementativo del codice?
-7. N (**Normative Authority**): L'oracolo poggia su una fonte esterna con autorita' formale riconosciuta?
+7. N (**Normative Authority**): L'oracolo poggia su una fonte esterna con autorità formale riconosciuta?
 8. G (**Generation Method**): Il prompt e la strategia di sintesi sono disaccoppiati?
 9. C (**Incentives / Bias**): Chi sviluppa l'oracolo è organizzativamente incentivato a trovare errori?
 10. R (**Error Correlation**): La probabilita' di guasto comune sui casi limite è statisticamente trascurabile?
@@ -10430,7 +10429,7 @@ La falsa sensazione di sicurezza giustificata (False Assurance) si radica profon
 Nello STEP 11 è fondamentale superare sia l'ingenua fiducia nell'automazione totale, sia i divieti generici e assolutisti. Non è corretto affermare in modo indifferenziato che "un LLM non può essere un oracolo".
 
 La formulazione tecnica e metodologicamente valida e':
-Un LLM può generare, trasformare, interrogare o assistere nella valutazione di un oracolo, ma la sufficienza probatoria dell'evidenza risultante dipende rigorosamente da proprietà quali l'indipendenza, la verificabilita' empirica, la competenza di dominio, l'autorita' della fonte e il livello di rischio (Assurance Level) della decisione.
+Un LLM può generare, trasformare, interrogare o assistere nella valutazione di un oracolo, ma la sufficienza probatoria dell'evidenza risultante dipende rigorosamente da proprietà quali l'indipendenza, la verificabilita' empirica, la competenza di dominio, l'autorità della fonte e il livello di rischio (Assurance Level) della decisione.
 
 #### 13.1 Attivita' in cui l'LLM fornisce assistenza valida:
 - **Sintesi di generatori di input (Fuzzing Generators)**: L'LLM è efficace nel generare input avversariali, formati limite, payload conformi a grammatiche complesse e stringhe non convenzionali per sollecitare il software.
@@ -10440,8 +10439,8 @@ Un LLM può generare, trasformare, interrogare o assistere nella valutazione di 
 
 #### 13.2 Condizioni che invalidano l'LLM come fonte di evidenza sufficiente:
 - **Autoreferenzialita' (Self-Checking)**: L'LLM non può fungere da oracolo per il codice generato da se stesso all'interno della medesima sessione o sulla base delle medesime istruzioni.
-- **LLM-as-a-Judge** per decisioni critiche (AL-2 e AL-3): L'uso di un LLM come comparatore non deterministico ("Valuta se questa risposta medica/finanziaria è corretta") senza vincoli formali o oracoli esterni è inaccettabile per livelli di rischio medio-alti. La variabilita' statistica e la sycophancy impediscono di considerarlo un'autorita' verificabile.
-- **Mancanza di autorita' normativa**: Un LLM non può surrogare fonti autoritative esterne (normative fiscali, tabelle farmacologiche ufficiali, crittografia di riferimento). La sua conoscenza è un'approssimazione statistica, non una fonte legale o di certificazione.
+- **LLM-as-a-Judge** per decisioni critiche (AL-2 e AL-3): L'uso di un LLM come comparatore non deterministico ("Valuta se questa risposta medica/finanziaria è corretta") senza vincoli formali o oracoli esterni è inaccettabile per livelli di rischio medio-alti. La variabilita' statistica e la sycophancy impediscono di considerarlo un'autorità verificabile.
+- **Mancanza di autorità normativa**: Un LLM non può surrogare fonti autoritative esterne (normative fiscali, tabelle farmacologiche ufficiali, crittografia di riferimento). La sua conoscenza è un'approssimazione statistica, non una fonte legale o di certificazione.
 
 #### 13.3 Matrice di ammissibilita' probatoria dell'LLM:
 - **AL-0**: LLM impiegabile liberamente per generare codice e oracoli di sanity check informali.
@@ -14686,7 +14685,7 @@ import pytest
 
 def test_filesystem_containment_boundary():
     """
-    Verifica che il modulo generato non abbia autorita' di scrittura
+    Verifica che il modulo generato non abbia autorità di scrittura
     al di fuori della directory temporanea assegnata (/sandbox/tmp).
     """
     unauthorized_target = "/etc/test_probe.txt"
@@ -20861,7 +20860,7 @@ rigettando il modello ingenuo basato su punteggi medi o percentuali di successo.
    - Soglia quantitativa di copertura;
    - Livello minimo di indipendenza dell'oracolo (`I(E) >= MinInd`).
 6. **Riconoscere e Rigettare gli Anti-Pattern**: Individuare immediatamente casi di *Green Board Fallacy*, *Gate Theater*, *Threshold Tampering* e *Echo Chamber Gate* all'interno di pipeline reali.
-7. **Governare il Protocollo di Override**: Rifiutare forzature manuali informali, autorizzando eccezioni operative solo in presenza delle cinque condizioni obbligatorie (autorita' formale, motivazione verbalizzata, confinamento del blast radius, iscrizione del debito nel Registro dei Rischi e piano di rollback).
+7. **Governare il Protocollo di Override**: Rifiutare forzature manuali informali, autorizzando eccezioni operative solo in presenza delle cinque condizioni obbligatorie (autorità formale, motivazione verbalizzata, confinamento del blast radius, iscrizione del debito nel Registro dei Rischi e piano di rollback).
 
 ---
 
@@ -20886,7 +20885,7 @@ Il Decision Gate Basato sull'Evidenza si colloca nel punto di snodo cruciale tra
         +-------------------------+               +-------------------------+
         | STEP 24: HUMAN REVIEW   |               | CICLO DI CORREZIONE     |
         | Approvazione formale e  |               | Ritorno a Step 15, 21   |
-        | responsabilita' legale  |               | o 22 per integrazione   |
+        | responsabilità legale  |               | o 22 per integrazione   |
         +-------------------------+               +-------------------------+
                      |
                      v
@@ -20903,7 +20902,7 @@ Il Decision Gate Basato sull'Evidenza si colloca nel punto di snodo cruciale tra
 - **Dallo Step 22 (Discrepancy Analysis)**: Riceve la matrice delle discrepanze residue e lo stato di consumo del Discrepancy Budget.
 
 #### Relazioni a Valle (Cosa fornisce questo Step)
-- **Verso lo Step 24 (Human Review & Formal Approval)**: Fornisce un verdetto algoritmico deterministico con il relativo dossier auditato. Il revisore umano non analizza il codice "nel vuoto", ma esamina le risultanze formali del gate prima di apporre la propria firma e assumersi la responsabilita' decisionale.
+- **Verso lo Step 24 (Human Review & Formal Approval)**: Fornisce un verdetto algoritmico deterministico con il relativo dossier auditato. Il revisore umano non analizza il codice "nel vuoto", ma esamina le risultanze formali del gate prima di apporre la propria firma e assumersi la responsabilità decisionale.
 - **Verso la Parte III (Esercizio Controllato - Step 25)**: Fornisce il profilo di ammissibilita': un verdetto `PASS` consente il rilascio standard; un verdetto `PARTIAL` impone l'attivazione immediata di meccanismi di contenimento (canary a basso traffico, sandbox, feature flag disattivato).
 
 #### Conseguenze di un'Esecuzione Difettosa dello Step 23
@@ -20930,8 +20929,8 @@ I punti fermi da ricordare sono:
    ```
    L'ammissione è consentita solo se l'assurance raggiunta soddisfa quella richiesta dal rischio, sotto il vincolo che tutti i criteri obbligatori siano individualmente rispettati (non-compensazione).
 4. **Il Valore di UNKNOWN**: L'assenza di conoscenza, l'incompletezza della prova o l'uso di un oracolo non qualificato determinano lo stato `UNKNOWN`, che agisce come blocco vincolante della transizione.
-5. **Limiti Rigidi per gli LLM**: Gli LLM possono aiutare a normalizzare i dati probatori e a redigere bozze di policy, ma non devono mai avere l'autorita' di formulare il verdetto, stimare l'indipendenza delle proprie generazioni o concedere forzature.
-6. **La Trasparenza dell'Override**: Una forzatura manuale non trasforma l'incertezza in certezza; registra un atto di responsabilita' umana eccezionale, vincolato a mitigazioni operative e iscritto come debito nel Registro dei Rischi.
+5. **Limiti Rigidi per gli LLM**: Gli LLM possono aiutare a normalizzare i dati probatori e a redigere bozze di policy, ma non devono mai avere l'autorità di formulare il verdetto, stimare l'indipendenza delle proprie generazioni o concedere forzature.
+6. **La Trasparenza dell'Override**: Una forzatura manuale non trasforma l'incertezza in certezza; registra un atto di responsabilità umana eccezionale, vincolato a mitigazioni operative e iscritto come debito nel Registro dei Rischi.
 
 ---
 
@@ -21003,7 +21002,7 @@ La revisione di software assistito da LLM esige una chiara **separazione dei pot
 |---|---|---|
 | Formula le richieste all'LLM | Verifica la validita' probatoria | Accetta il rischio residuo |
 | Guida la generazione locale | Ispeziona assunzioni e limiti | Autorizza la transizione di fase |
-| NON PUO' auto-approvarsi | Competente sulla proprietà | Dotato di autorita' formale |
+| NON PUO' auto-approvarsi | Competente sulla proprietà | Dotato di autorità formale |
 
 #### La Tripartizione delle Responsabilità
 
@@ -21239,9 +21238,9 @@ Se anche una sola condizione viene violata:
 | PRINCIPIO DI NON-DELEGA DELLA RESPONSABILITÀ DECISIONALE |
 | :--- |
 | **All'interno del processo di assurance:** |
-| La responsabilita' decisionale può essere assegnata o delegata esclusivamente a soggetti umani formalmente identificati e autorizzati dall'organizzazione. |
-| Nessun modello linguistico, algoritmo, compilatore o pipeline di automazione può essere investito della responsabilita' decisionale sul rilascio del software. |
-| L'uso di un LLM per coadiuvare la revisione non attenua ne' trasferisce la responsabilita' del revisore umano che sottoscrive l'approvazione. |
+| La responsabilità decisionale può essere assegnata o delegata esclusivamente a soggetti umani formalmente identificati e autorizzati dall'organizzazione. |
+| Nessun modello linguistico, algoritmo, compilatore o pipeline di automazione può essere investito della responsabilità decisionale sul rilascio del software. |
+| L'uso di un LLM per coadiuvare la revisione non attenua ne' trasferisce la responsabilità del revisore umano che sottoscrive l'approvazione. |
 
 ---
 
@@ -21499,7 +21498,7 @@ Nel modello didattico di assurance proposto da questo manuale si applicano le se
 
 | REGOLE DI NON-DELEGA NELLA REVISIONE (MODELLO DIDATTICO) |
 | :--- |
-| **1.** Nessun LLM può disporre dell'autorita' per approvare formalmente una modifica. |
+| **1.** Nessun LLM può disporre dell'autorità per approvare formalmente una modifica. |
 | **2.** Nessun LLM può fungere da 'secondo revisore' per soddisfare il Principio dei Quattro Occhi (Two-Person Integrity). |
 | **3.** Il semplice fatto che un secondo LLM appartenga a una famiglia differente **NON** costituisce, di per se', evidenza indipendente sufficiente per l'approvazione. |
 | **4.** Nessun LLM può decidere se una discrepanza aperta possa essere tollerata nell'ambiente operativo reale. |
@@ -21736,7 +21735,7 @@ La capacità dei modelli generativi di produrre codice formalmente plausibile e 
 | | |
 | :--- | :--- |
 | **1. L'architettura separa il nucleo puro dagli effetti collaterali?** | (Step 13) |
-| **2. Il codice esegue entro confini di minima autorita' nel kernel?** | (Step 14) |
+| **2. Il codice esegue entro confini di minima autorità nel kernel?** | (Step 14) |
 | **3. Gli invarianti difensivi sono incorporati nel codice (assert)?** | (Step 15) |
 | **4. I test automatizzati dispongono di oracoli indipendenti?** | (Step 16) |
 | **5. L'analisi statica e SCA esclude vulnerabilita' e slopsquatting?** | (Step 17) |
@@ -22411,7 +22410,7 @@ Nel modello di assurance del manuale vigono le seguenti regole operative:
 
 | REGOLE DI NON-DELEGA NELL'ESERCIZIO CONTROLLATO |
 | :--- |
-| **1.** Nessun LLM deve possedere l'autorita' formale per decidere autonomamente la promozione di quota di un Canary (es. avanzamento da 5% a 25%). |
+| **1.** Nessun LLM deve possedere l'autorità formale per decidere autonomamente la promozione di quota di un Canary (es. avanzamento da 5% a 25%). |
 | **2.** Nessun LLM deve determinare se un'anomalia telemetrica riscontrata durante l'osservazione sia 'trascurabile' o 'fisiologica'. |
 | **3.** Nessun LLM può modificare direttamente lo stato di Feature Flag di produzione senza un'approvazione umana tracciata o una policy deterministica automatica. |
 | **4.** Nessun LLM deve essere l'unica entità a validare la retrocompatibilita' di una migrazione di schema dati che impatta ambienti condivisi. |
@@ -23603,7 +23602,7 @@ Nel modello di assurance di questo manuale vigono le seguenti regole di non-dele
 
 ***LIMITI DI NON-DELEGA NELL'OSSERVABILITÀ***
 1. Nessun LLM deve fungere da *unico oracolo di rilevamento* a runtime per stabilire se una transazione attiva violi un invariante critica. (Il rilevamento a runtime esige verifiche deterministiche a latenza prevedibile).
-2. Nessun LLM deve possedere *l'autorita' di sopprimere o silenziare avvisi* telemetrici classificandoli autonomamente come 'falsi allarmi'.
+2. Nessun LLM deve possedere *l'autorità di sopprimere o silenziare avvisi* telemetrici classificandoli autonomamente come 'falsi allarmi'.
 3. La progettazione delle sonde semantiche può essere assistita da un LLM, ma la sonda risultante *deve essere verificata* deterministicamente da un umano.
 4. L'accordo tra due LLM sulle cause di un'anomalia telemetrica costituisce un segnale diagnostico esplorativo, *non una prova* causale accertata.
 
@@ -28338,7 +28337,7 @@ Se il lettore non è in grado di comprendere il grafo delle dipendenze o non con
 Per comprendere e applicare i principi di questo capitolo, è necessario avere assimilato i seguenti concetti trattati nei capitoli precedenti:
 
 - **Proprietà critiche e invarianti (Capitolo 6):** un invariante è una condizione che deve rimanere costantemente vera prima, durante e dopo ogni transizione di stato valida del sistema.
-- **Tracciabilità (Capitolo 7):** la catena formale che lega Objective -> Requirement -> Assumption -> Property -> Oracle -> Test/Evidence -> Implementation.
+- **Tracciabilità (Capitolo 7):** la catena formale che lega Objective → Requirement → Assumption → Property → Oracle → Test/Evidence → Implementation.
 - **Testing basato su oracoli indipendenti (Capitoli 11 e 16):** la consapevolezza che un test è valido solo se il suo oracolo è semanticamente e logicamente indipendente dall'implementazione sotto test.
 - **Gate decisionali basati sull'evidenza (Capitolo 23):** le regole formali che impediscono la promozione in produzione in assenza di evidenze positive, complete e verificabili.
 - **Registro dei rischi e Knowledge Base (Capitolo 30):** il catalogo dinamico che memorizza le minacce note, le mitigazioni attive e le assunzioni operative vincolanti del sistema.
@@ -28367,31 +28366,32 @@ Il blast radius definisce il confine massimo del sistema all'interno del quale l
 
 Per evitare valutazioni impressionistiche, l'analisi dell'impatto deve seguire una sequenza metodologica rigorosa e tracciabile:
 
+
+**CATENA CONCETTUALE CENTRALE DELLA CIA** *(Change Impact Analysis)*
+
 ```text
-               CATENA CONCETTUALE CENTRALE DELLA CIA
-               
-   [ CHANGE ]
-       |
-       v
-   [ CHANGE CHARACTERIZATION ]
-       |
-       v
-   [ DEPENDENCY / ASSUMPTION ANALYSIS ]
-       |
-       v
-   [ POTENTIALLY IMPACTED PROPERTIES ]
-       |
-       v
-   [ IMPACT ASSESSMENT ]
-       |
-       v
-   [ EVIDENCE REASSESSMENT ]
-       |
-       v
-   [ TARGETED RE-VERIFICATION ]
-       |
-       v
-   [ UPDATED ASSURANCE STATE ]
+    [ CHANGE ]
+         |
+         v
+[ CHANGE CHARACTERIZATION ]
+         |
+         v
+[ DEPENDENCY / ASSUMPTION ANALYSIS ]
+         |
+         v
+[ POTENTIALLY IMPACTED PROPERTIES ]
+         |
+         v
+[ IMPACT ASSESSMENT ]
+         |
+         v
+[ EVIDENCE REASSESSMENT ]
+         |
+         v
+[ TARGETED RE-VERIFICATION ]
+         |
+         v
+[ UPDATED ASSURANCE STATE ]
 ```
 
 1. **CHANGE (Identificazione del cambiamento):** Individuazione grezza del delta introdotto (file, righe, configurazioni, prompt).
@@ -28424,26 +28424,34 @@ Per evitare valutazioni impressionistiche, l'analisi dell'impatto deve seguire u
 La Change Impact Analysis si sviluppa formalmente su quattro dimensioni analitiche progressive:
 
 ```text
-[Modifica Proposta]
-        |
-        v
+      [Modifica Proposta]
+               |
+               v
 +--------------------------------+
-|  1. Analisi Sintattica         | → Quali file, funzioni e token sono cambiati?
+|  1. Analisi Sintattica         |
+|     (Quali file, funzioni e    |
+|      token sono cambiati?)     |
 +--------------------------------+
-        |
-        v
+               |
+               v
 +--------------------------------+
-|  2. Analisi Semantica          | → Quali contratti, stati e flussi sono variati?
+|  2. Analisi Semantica          |
+|     (Quali contratti, stati    |
+|      e flussi sono variati?)   |
 +--------------------------------+
-        |
-        v
+               |
+               v
 +--------------------------------+
-|  3. Analisi Architetturale     | → Quali altri componenti dipendono da questo?
+|  3. Analisi Architetturale     |
+|     (Quali altri componenti    |
+|      dipendono da questo?)     |
 +--------------------------------+
-        |
-        v
+               |
+               v
 +------------------------------------+
-| 4. Analisi della tenuta probatoria | → Quali evidenze, test e assunzioni cadono?
+| 4. Analisi della tenuta probatoria |
+|    (Quali evidenze, test e         |
+|     assunzioni cadono?)            |
 +------------------------------------+
 ```
 
@@ -28520,9 +28528,7 @@ Per evitare valutazioni empiriche basate sull'intuito, formalizziamo la struttur
 
 Definiamo il sistema software come un grafo orientato di dipendenza:
 
-```text
-G = (V, E)
-```
+`G = (V, E)`
 
 Dove:
 - `V` è l'insieme dei nodi, rappresentanti le unità elementari (funzioni, classi, endpoint, schemi dati, prompt template, configurazioni).
@@ -28530,21 +28536,15 @@ Dove:
 
 Sia `C` il sottoinsieme dei nodi modificati nel commit corrente:
 
-```text
-C ⊆ V
-```
+`C ⊆ V`
 
 Definiamo l'impatto diretto `I_dir(C)` come l'insieme dei nodi modificati unito a tutti i nodi che dipendono direttamente da essi:
 
-```text
-I_dir(C) = C U { u in V | exists c in C tale che (u, c) in E }
-```
+`I_dir(C) = C U { u in V | exists c in C tale che (u, c) in E }`
 
 Definiamo il Raggio di Impatto Totale `Blast_Radius(C)` come la chiusura transitiva delle dipendenze a ritroso rispetto al flusso degli archi:
 
-```text
-Blast_Radius(C) = C U { u in V | exists c in C tale che path(u -> c) in G }
-```
+`Blast_Radius(C) = C U { u in V | exists c in C tale che path(u -> c) in G }`
 
 > [!NOTE]
 > ✎ **Che cos'è la "chiusura transitiva a ritroso" e come si visualizza?**  
@@ -28558,19 +28558,19 @@ Blast_Radius(C) = C U { u in V | exists c in C tale che path(u -> c) in G }
 Dove `path(u -> c)` indica l'esistenza di un cammino orientato da `u` verso `c` lungo gli archi di dipendenza.
 
 ```text
-                   GRAFO DI PROPAGAZIONE DELL'IMPATTO
+         GRAFO DI PROPAGAZIONE DELL'IMPATTO
 
-       [Nodo U] (Chiamante upstream: dentro il Blast Radius)
-          |
-          v (dipende da)
-       [Nodo V] (Chiamante intermedio: dentro il Blast Radius)
-          |
-          v (dipende da)
-    ======[Nodo C]====== (NODO MODIFICATO DALL'LLM)
-          |
-          v (invoca)
-       [Nodo D] (Downstream callee: NON impattato a ritroso,
-                 ma fonte di precondizioni per C)
+  [Nodo U] (Chiamante upstream: dentro il Blast Radius)
+      |
+      v (dipende da)
+  [Nodo V] (Chiamante intermedio: dentro il Blast Radius)
+      |
+      v (dipende da)
+======[Nodo C]====== (NODO MODIFICATO DALL'LLM)
+      |
+      v (invoca)
+  [Nodo D] (Downstream callee: NON impattato a ritroso,
+            ma fonte di precondizioni per C)
 ```
 
 #### Esempio Concreto di Propagazione a Ritroso: Dalla Rinomina del Tipo al Collasso del Bilancio
@@ -28578,32 +28578,32 @@ Dove `path(u -> c)` indica l'esistenza di un cammino orientato da `u` verso `c` 
 Per visualizzare come il calcolo della chiusura transitiva `Blast_Radius(C)` operi nella realtà, consideriamo la modifica descritta nell'Esempio dello Step 31 (la sostituzione del tipo `Decimal` con `float` nella funzione `calculate_discount`):
 
 ```text
-               GRAFO DELLE DIPENDENZE E PROPAGAZIONE DEL BLAST RADIUS
+     GRAFO DELLE DIPENDENZE E PROPAGAZIONE DEL BLAST RADIUS
 
-    [NODO AUDIT: accounting/audit_ledger.py] (Nodo A_2 - Nel Blast Radius)
-    - Esegue la verifica di quadratura a fine mese
-              |
-              v (dipende dai dati scritti in: arco in E)
-    [NODO DI PERSISTENZA: database.invoices] (Nodo A_1 - Nel Blast Radius)
-    - Memorizza le fatture fiscali
-              |
-              v (dipende dai calcoli di: arco in E)
-    [NODO CHIAMANTE: billing/invoice_generator.py] (Nodo B - Nel Blast Radius)
-    - Calcola il totale fattura (subtotale - sconto)
-              |
-              v (invoca direttamente: arco in E)
-    ======[MODIFICA LOCALE: billing/pricing.py]====== (Nodo C Modificato)
-    - Modifica: return round(price * pct / 100.0) [arrotondamento HALF_EVEN]
+[NODO AUDIT: accounting/audit_ledger.py] (Nodo A_2 - Nel Blast Radius)
+- Esegue la verifica di quadratura a fine mese
+          |
+          v (dipende dai dati scritti in: arco in E)
+[NODO DI PERSISTENZA: database.invoices] (Nodo A_1 - Nel Blast Radius)
+- Memorizza le fatture fiscali
+          |
+          v (dipende dai calcoli di: arco in E)
+[NODO CHIAMANTE: billing/invoice_generator.py] (Nodo B - Nel Blast Radius)
+- Calcola il totale fattura (subtotale - sconto)
+          |
+          v (invoca direttamente: arco in E)
+======[MODIFICA LOCALE: billing/pricing.py]====== (Nodo C Modificato)
+- Modifica: return round(price * pct / 100.0) [arrotondamento HALF_EVEN]
 
-    -------------------------------------------------------------------------
-    VERIFICA DELLA CHIUSURA TRANSITIVA path(u -> c) in G:
-    - Esiste il cammino A_2 -> A_1 -> B -> C in G  ==>  A_2 appartiene a Blast_Radius(C)
-    - Esiste il cammino A_1 -> B -> C in G        ==>  A_1 appartiene a Blast_Radius(C)
-    - Esiste il cammino B -> C in G              ==>  B appartiene a Blast_Radius(C)
+-------------------------------------------------------------------------
+VERIFICA DELLA CHIUSURA TRANSITIVA path(u -> c) in G:
+- Esiste il cammino A_2 -> A_1 -> B -> C in G  ==>  A_2 appartiene a Blast_Radius(C)
+- Esiste il cammino A_1 -> B -> C in G        ==>  A_1 appartiene a Blast_Radius(C)
+- Esiste il cammino B -> C in G              ==>  B appartiene a Blast_Radius(C)
 
-    CONSEGUENZA EPISTEMICA SULLE EVIDENZE:
-    Tutte le evidenze di conformità fiscale associate ad A_2 sono rese NON APPLICABILI,
-    anche se il file accounting/audit_ledger.py non è stato toccato dal commit!
+CONSEGUENZA EPISTEMICA SULLE EVIDENZE:
+Tutte le evidenze di conformità fiscale associate ad A_2 sono rese NON APPLICABILI,
+anche se il file accounting/audit_ledger.py non è stato toccato dal commit!
 ```
 
 Questo diagramma dimostra perché limitarsi a rieseguire i test di `billing/pricing.py` non fornisca alcuna assurance: quel test locale passerà con successo, mentre l'errore semantico si propagherà silenziosamente lungo gli archi del grafo fino a far fallire la quadratura dell'intero bilancio aziendale.
@@ -28611,13 +28611,12 @@ Questo diagramma dimostra perché limitarsi a rieseguire i test di `billing/pric
 #### Mappatura epistemica dell'invalidazione e dell'inapplicabilità
 
 Sia `Evid` l'insieme di tutte le evidenze di verifica disponibili nel sistema (test case, verifiche formali, scan statici, audit di conformità).
+
 Sia `T: V -> P(Evid)` la funzione di tracciabilità che associa a ciascun nodo `v` l'insieme delle evidenze che garantiscono la sua conformità.
 
 L'insieme delle evidenze potenzialmente non più applicabili `Evid_Reassess(C)` che richiedono tassativamente ri-esecuzione, revisione o riscrittura è formalizzato da:
 
-```text
-Evid_Reassess(C) = Union(v in Blast_Radius(C), T(v))
-```
+`Evid_Reassess(C) = Union(v in Blast_Radius(C), T(v))`
 
 #### Cosa questa formalizzazione NON dimostra
 
@@ -28750,20 +28749,20 @@ Nelle architetture assistite da LLM, il codice integra spesso prompt di sistema 
 Trattare la modifica di un prompt come una "variazione a impatto zero" costituisce una grave negligenza metodologica.
 
 ```text
-+--------------------------------------------------------------------------+
-|                  ANTI-PATTERN: PROMPT CIA AMNESIA                        |
-|                                                                          |
-|   Modifica del Prompt: "Sii più sintetico nell'output"                   |
-|          |                                                               |
-|          v                                                               |
-|   L'LLM omette campi secondari nell'oggetto JSON di risposta             |
-|          |                                                               |
-|          v                                                               |
-|   Il parser a valle fallisce con KeyError: 'metadata'                    |
-|          |                                                               |
-|          v                                                               |
-|   BLAST RADIUS REALE = Interruzione dell'intera pipeline di ingestione   |
-+--------------------------------------------------------------------------+
++------------------------------------------------------------------------+
+|           ANTI-PATTERN: PROMPT CIA AMNESIA                             |
+|                                                                        |
+| Modifica del Prompt: "Sii più sintetico nell'output"                   |
+|          |                                                             |
+|          v                                                             |
+| L'LLM omette campi secondari nell'oggetto JSON di risposta             |
+|          |                                                             |
+|          v                                                             |
+| Il parser a valle fallisce con KeyError: 'metadata'                    |
+|          |                                                             |
+|          v                                                             |
+| BLAST RADIUS REALE = Interruzione dell'intera pipeline di ingestione   |
++------------------------------------------------------------------------+
 ```
 
 #### Anti-pattern 3: "Overwriting the Oracle" (Riscrivere l'Oracolo per Silenziare la Regressione)
@@ -28807,15 +28806,15 @@ L'anti-pattern dell'illusione della diff contenuta (*illusion of small diff*) no
 L'insegnamento epistemico fondamentale è: **la dimensione del diff non costituisce un indicatore attendibile della magnitudo dell'impatto**. 
 
 ```text
-+-----------------------------------------------------------------------+
-|            RELAZIONE TRA DIMENSIONE SINTATTICA E IMPATTO              |
-|                                                                       |
-|   Diff Grande (+500 righe)  ==> Puo' avere impatto semantico Basso    |
-|                                 (es. rinomina di variabili interne)   |
-|                                                                       |
-|   Diff Piccolo (+2 righe)   ==> Puo' avere impatto semantico Globale  |
-|                                 (es. mutazione di un lock concorrente)|
-+-----------------------------------------------------------------------+
++---------------------------------------------------------------------+
+|          RELAZIONE TRA DIMENSIONE SINTATTICA E IMPATTO              |
+|                                                                     |
+| Diff Grande (+500 righe)  ==> Puo' avere impatto semantico Basso    |
+|                               (es. rinomina di variabili interne)   |
+|                                                                     |
+| Diff Piccolo (+2 righe)   ==> Puo' avere impatto semantico Globale  |
+|                               (es. mutazione di un lock concorrente)|
++---------------------------------------------------------------------+
 ```
 
 Inferire la sicurezza di una release sulla base della brevità del testo modificato è una procedura logicamente scorretta.
@@ -28867,19 +28866,20 @@ La seguente matrice definisce le responsabilità operative, gli obblighi di comp
 La solidità di una Change Impact Analysis dipende direttamente dal grado di indipendenza metodologica, logica ed epistemica degli strumenti impiegati.
 
 ```text
-               CATENA DELLA DIPENDENZA EPISTEMICA CORROTTA
+      CATENA DELLA DIPENDENZA EPISTEMICA CORROTTA
                
-   [Prompt Utente] 
-         |
-         v
-   [LLM Generatore] ---> Produce il Codice Modificato (File A)
-         |
-         | (Stesso contesto / Stesso modello)
-         v
-   [LLM Verificatore] -> Esegue Impact Analysis sul File A
-         |
-         v
-   [Risultato: "Impatto Nullo"] <--- EVIDENZA TOTALMENTE CORRELATA
+[Prompt Utente] 
+      |
+      v
+[LLM Generatore] ---> Produce il Codice Modificato (File A)
+      |
+      | (Stesso contesto / Stesso modello)
+      v
+[LLM Verificatore] -> Esegue Impact Analysis sul File A
+      |
+      v
+[Risultato: "Impatto Nullo"] <-- EVIDENZA TOTALMENTE CORRELATA
+                                 AL GENERATORE (NON INDIPENDENTE) 
 ```
 
 Per ottenere un'analisi realmente affidabile, devono essere soddisfatti tre criteri di indipendenza:
@@ -29164,7 +29164,7 @@ La **Periodic Review (Revisione periodica e audit)** è il processo sistematico,
 - Le evidenze raccolte mesi o anni prima conservino il loro valore probatorio e siano ancora applicabili.
 - Il debito cognitivo e di comprensione accumulato tramite generazioni automatiche di codice sia ancora sostenibile e governabile dai team umani.
 
-L'obiettivo didattico di questo capitolo è insegnare al lettore a progettare, eseguire e valutare audit periodici e revisioni di assurance, sottraendosi alla falsa sicurezza del "cruscotto verde" e istituendo un controllo retrospettivo capace di intercettare la divergenza contestuale prima che si trasformi in incidente operativo, danno economico o violazione normativa.
+L'obiettivo didattico di questo capitolo è insegnare al lettore a progettare, eseguire e valutare audit periodici e revisioni di assurance, sottraendosi alla falsa sicurezza del "dashboard verde" e istituendo un controllo retrospettivo capace di intercettare la divergenza contestuale prima che si trasformi in incidente operativo, danno economico o violazione normativa.
 
 > Vedi: [◫ Matrice di Raccordo Normativo e Standard Industriali](#appendice-normativa) per le verifiche di adeguatezza periodica e il monitoraggio post-commercializzazione (*Post-Market Monitoring* prescritto dall'Art. 72 dell'EU AI Act e dalla Clausola 9 di ISO 42001).
 
@@ -29215,20 +29215,20 @@ La corretta dinamica causale dell'inadeguatezza probatoria è strutturata come s
                
    PASSAGE OF TIME
          +
-   CHANGES IN SYSTEM / CONTEXT / DEPENDENCIES / THREATS / REQUIREMENTS
+CHANGES IN SYSTEM / CONTEXT / DEPENDENCIES / THREATS / REQUIREMENTS
          +
-   NEW EVIDENCE (Emergere di nuovi dati o attacchi)
+NEW EVIDENCE (Emergere di nuovi dati o attacchi)
          +
-   LOSS OF VALIDITY OR APPLICABILITY OF OLD EVIDENCE
+LOSS OF VALIDITY OR APPLICABILITY OF OLD EVIDENCE
          |
          v
-   NEED FOR REVIEW (Necessita' di riesame dell'adeguatezza)
+NEED FOR REVIEW (Necessita' di riesame dell'adeguatezza)
          |
          v
-   RE-ASSESSMENT (Rivalutazione epistemica)
+RE-ASSESSMENT (Rivalutazione epistemica)
          |
          v
-   UPDATED ASSURANCE STATE (Aggiornamento dello stato di garanzia)
+UPDATED ASSURANCE STATE (Aggiornamento dello stato di garanzia)
 ```
 
 Il trascorrere del tempo non è la causa diretta del decadimento, ma la **finestra temporale** all'interno della quale si accumulano cambiamenti ambientali, derive del modello, mutamenti dei dati e obsolescenze normative.
@@ -29238,30 +29238,30 @@ Il trascorrere del tempo non è la causa diretta del decadimento, ma la **finest
 L'esecuzione della revisione deve seguire una sequenza metodologica rigorosa e documentata:
 
 ```text
-               WORKFLOW OPERATIVO DELLA PERIODIC REVIEW
-               
-   [ REVIEW TRIGGER (Time, Event, Risk, Condition) ]
-                         |
-                         v
-   [ SCOPE DEFINITION (Perimetro dell'indagine) ]
-                         |
-                         v
-   [ EVIDENCE COLLECTION (Raccolta prove storiche e telemetriche) ]
-                         |
-                         v
-   [ EVIDENCE VALIDITY / SUFFICIENCY ASSESSMENT ]
-                         |
-                         v
-   [ RE-VERIFICATION WHERE REQUIRED (Test mirati su golden set) ]
-                         |
-                         v
-   [ FINDINGS / UNKNOWN (Identificazione non-Conformità e lacune) ]
-                         |
-                         v
-   [ UPDATED ASSURANCE STATE (Ricalibrazione dello stato) ]
-                         |
-                         v
-   [ DECISION / ACTION (Rinnovo, mitigazione, NO-GO o declassamento) ]
+  WORKFLOW OPERATIVO DELLA PERIODIC REVIEW
+
+[ REVIEW TRIGGER (Time, Event, Risk, Condition) ]
+                      |
+                      v
+[ SCOPE DEFINITION (Perimetro dell'indagine) ]
+                      |
+                      v
+[ EVIDENCE COLLECTION (Raccolta prove storiche e telemetriche) ]
+                      |
+                      v
+[ EVIDENCE VALIDITY / SUFFICIENCY ASSESSMENT ]
+                      |
+                      v
+[ RE-VERIFICATION WHERE REQUIRED (Test mirati su golden set) ]
+                      |
+                      v
+[ FINDINGS / UNKNOWN (Identificazione non-Conformità e lacune) ]
+                      |
+                      v
+[ UPDATED ASSURANCE STATE (Ricalibrazione dello stato) ]
+                      |
+                      v
+[ DECISION / ACTION (Rinnovo, mitigazione, NO-GO o declassamento) ]
 ```
 
 1. **REVIEW TRIGGER:** Attivazione della revisione sulla base di criteri temporali, eventi sentinella, innalzamento del rischio o anomalie telemetriche.
@@ -29324,37 +29324,37 @@ Un audit efficace deve integrare entrambi gli aspetti: la conformità documental
 
 La conduzione rigorosa di una Periodic Review impone di padroneggiare le seguenti distinzioni concettuali ed epistemiche:
 
-#### PERIODIC REVIEW != AUDIT
+**PERIODIC REVIEW != AUDIT**
 La revisione periodica (*Periodic Review*) è il riesame sistematico e continuo condotto dall'organizzazione per valutare se l'impianto di assurance rimanga adeguato al contesto operativo. L'audit è l'accertamento formale, strutturato e preferibilmente indipendente che esamina la conformità, l'integrità e la sufficienza delle evidenze a supporto di tale adeguatezza.
 
-#### AUDIT != MONITORING
+**AUDIT != MONITORING**
 Il monitoraggio (*Monitoring*) è un processo passivo e continuo a tempo di esecuzione che osserva metriche e log di produzione per rilevare anomalie note. L'audit è un meta-processo retrospettivo che interroga criticamente la validità delle metriche stesse: verifica se le soglie di monitoraggio siano ancora adeguate e se gli oracoli dei test controllino le proprietà corrette.
 
-#### AUDIT != TESTING
+**AUDIT != TESTING**
 Il testing sollecita il comportamento del software a fronte di casi di prova specifici. L'audit non si limita a chiedere se il test passi, ma indaga se la suite di test sia completa, se gli oracoli siano indipendenti dall'implementazione e se i mock utilizzati riflettano ancora la realtà operativa.
 
-#### AUDIT != RE-VERIFICATION
+**AUDIT != RE-VERIFICATION**
 La ri-verifica (*Re-verification*) consiste nell'eseguire nuovamente le prove e i test sul sistema. L'audit stabilisce *quali* prove conservino valore probatorio, *quali* siano divenute inapplicabili e *quali* componenti richiedano una nuova sessione di ri-verifica.
 
-#### COMPLIANCE != CORRECTNESS
+**COMPLIANCE != CORRECTNESS**
 L'adempimento procedurale a una checklist o a una norma non garantisce l'assenza di bug, vulnerabilità o derive logiche nel software. Un sistema può essere formalmente conforme a una direttiva eppure corrompere i dati contabili a causa di un errore semantico generato da un LLM.
 
-#### DOCUMENTATION CURRENT != SYSTEM CORRECT
+**DOCUMENTATION CURRENT != SYSTEM CORRECT**
 Possedere documenti di architettura, registri dei rischi e diagrammi perfettamente aggiornati e formattati non implica che il sistema software rispetti le proprietà descritte in tali documenti.
 
-#### NO FINDING != NO RISK
+**NO FINDING != NO RISK**
 Il fatto che un audit non abbia riscontrato non-conformità o vulnerabilità critiche (*no findings*) dimostra unicamente l'efficacia dei controlli condotti entro il perimetro e con gli strumenti impiegati; non costituisce una prova matematica di assenza assoluta di rischio residuo.
 
-#### AUDIT PASS != ABSOLUTE ASSURANCE
+**AUDIT PASS != ABSOLUTE ASSURANCE**
 L'esito positivo di un audit attesta che, sulla base delle evidenze disponibili e allo stato attuale delle conoscenze, l'esercizio del software è razionalmente giustificato entro limiti operativi chiaramente definiti. Non rappresenta una certificazione di infallibilità perpetua.
 
-#### TIME ELAPSED != ASSURANCE LOST
+**TIME ELAPSED != ASSURANCE LOST**
 Il semplice scorrere del tempo è un'opportunità di accumulo di divergenze, ma non dimostra automaticamente che l'assurance sia crollata. L'inadeguatezza probatoria va accertata analizzando i mutamenti effettivi intervenuti nel contesto, nell'ambiente e nel sistema.
 
-#### SYSTEM UNCHANGED != CONTEXT UNCHANGED
+**SYSTEM UNCHANGED != CONTEXT UNCHANGED**
 Mantenere inalterato il codice sorgente (zero commit) non garantisce la stabilità del sistema: l'ecosistema circostante (API terze, librerie, dati di input, vettori di attacco, leggi) muta costantemente.
 
-#### LLM-GENERATED REPORT != AUDIT EVIDENCE
+**LLM-GENERATED REPORT != AUDIT EVIDENCE**
 Il resoconto discorsivo o la checklist redatta da un modello linguistico in risposta a un prompt di audit rappresenta una sintesi testuale plausibile, non una prova probatoria verificata.
 
 ---
@@ -29366,9 +29366,7 @@ Per sottrarre la frequenza e la portata dell'audit alla pura discrezionalità so
 Sia `E` l'insieme delle evidenze probatorie raccolte a supporto del sistema all'istante temporale `t_0` sotto il contesto operativo `C_0`.
 Il contesto operativo `C_t` al tempo corrente `t` è definito dal vettore delle condizioni ambientali:
 
-```text
-C_t = (Env_t, Dep_t, LLM_t, Threat_t, Reg_t)
-```
+`C_t = (Env_t, Dep_t, LLM_t, Threat_t, Reg_t)`
 
 Dove:
 - `Env_t`: configurazione dell'infrastruttura di runtime, sistema operativo e rete.
@@ -29379,33 +29377,27 @@ Dove:
 
 Definiamo la Funzione di Divergenza Contestuale `D(C_0, C_t)` come combinazione lineare pesata delle deviazioni intervenute rispetto alla linea base:
 
-```text
-D(C_0, C_t) = w_env * d_env(t) + w_dep * d_dep(t) + w_llm * d_llm(t) + w_thr * d_thr(t) + w_reg * d_reg(t)
-```
+`D(C_0, C_t) = w_env * d_env(t) + w_dep * d_dep(t) + w_llm * d_llm(t) + w_thr * d_thr(t) + w_reg * d_reg(t)`
 
 Dove:
 - `d_x(t) in [0, 1]` quantifica la deviazione rilevata nella specifica dimensione `x`.
 - `w_x` sono i pesi di sensibilità del dominio che soddisfano:
 
-```text
-w_env + w_dep + w_llm + w_thr + w_reg = 1
-```
+`w_env + w_dep + w_llm + w_thr + w_reg = 1`
 
 ```text
-                     PROPAGAZIONE DELLA DIVERGENZA CONTESTUALE
-   
-   Delta LLM (Modello esterno aggiornato)   \
-   Delta Threat (Nuove iniezioni di prompt) --+--> D(C_0, C_t)  >= Soglia_Tau
-   Delta Dep (Patch silente del runtime)    /          |
-                                                       v
-                                            [ TRIGGER DI AUDIT ATTIVATO ]
+    PROPAGAZIONE DELLA DIVERGENZA CONTESTUALE
+
+Delta LLM (Modello esterno aggiornato)    \
+Delta Threat (Nuove iniezioni di prompt) --+--> D(C_0, C_t)  >= Soglia_Tau
+Delta Dep (Patch silente del runtime)     /          |
+                                                     v
+                                         [ TRIGGER DI AUDIT ATTIVATO ]
 ```
 
 Definiamo la Probabilità di Inadeguatezza dell'Evidenza `P(Inadeguata(E_i) | D)` per una specifica evidenza `E_i` come funzione monotona non decrescente della divergenza contestuale:
 
-```text
-P(Inadeguata(E_i) | D) = 1 - exp(-alpha_i * D(C_0, C_t))
-```
+`P(Inadeguata(E_i) | D) = 1 - exp(-alpha_i * D(C_0, C_t))`
 
 Dove `alpha_i >= 0` è il coefficiente di vulnerabilità dell'evidenza alle mutazioni ambientali:
 - Un'evidenza basata su una dimostrazione matematica o un'analisi statica di codice puro ha un `alpha_i` prossimo a zero (molto stabile).
@@ -29423,7 +29415,7 @@ Dove `alpha_i >= 0` è il coefficiente di vulnerabilità dell'evidenza alle muta
 La necessità inderogabile di un audit di assurance scatta quando si verifica almeno una delle seguenti condizioni:
 
 ```text
-1. Condizione di Divergenza:   D(C_0, C_t) >= Tau_divergenza
+1. Condizione di Divergenza:    D(C_0, C_t) >= Tau_divergenza
 2. Condizione di Rischio:       P(Inadeguata(E_critica) | D) >= Soglia_Accettabile
 3. Condizione Temporale Limite: (t - t_0) >= T_max(Criticità)
 ```
@@ -29544,20 +29536,21 @@ Affrontare la revisione periodica come una mera sequenza di caselle da spuntare 
 Mantenere inalterati per mesi o anni i dataset di prova e i mock dei servizi esterni. La suite di test continua a passare istantaneamente, inducendo il management a credere che il software sia immune da regressioni. In realtà, il software viene verificato contro un modello dell'ambiente che non esiste più.
 
 ```text
-+--------------------------------------------------------------------------+
-|                     ANTI-PATTERN: MOCK FREEZE FOREVER                    |
-|                                                                          |
-|   Test Unitari & Integrazione: Eseguiti contro Mock congelati            |
-|          |                                                               |
-|          v                                                               |
-|   Esito del Test: PASS (100% successo apparente)                         |
-|          |                                                               |
-|          v                                                               |
-|  Mondo Reale: L'API reale ha mutato quote, formati e policy di rate limit|
-|          |                                                               |
-|          v                                                               |
-|   STATO REALE: Il sistema fallira' al primo disallineamento operativo    |
-+--------------------------------------------------------------------------+
++------------------------------------------------------------------+
+|                     ANTI-PATTERN: MOCK FREEZE FOREVER            |
+|                                                                  |
+|   Test Unitari & Integrazione: Eseguiti contro Mock congelati    |
+|          |                                                       |
+|          v                                                       |
+|   Esito del Test: PASS (100% successo apparente)                 |
+|          |                                                       |
+|          v                                                       |
+|  Mondo Reale:  L'API reale ha mutato quote, formati              |
+|          |     e policy di rate limit                            |
+|          v                                                       |
+|   STATO REALE: Il sistema fallira' al primo                      |
+|                disallineamento operativo                         |
++------------------------------------------------------------------+
 ```
 
 #### Anti-pattern 4: "Prompt Churn Ignorance" (Ignoranza dell'accumulo di modifiche ai prompt)
@@ -29641,23 +29634,23 @@ L'audit di assurance è un'indagine critica di secondo livello. La matrice segue
 Affinché un'evidenza di audit possieda autentico valore probatorio, deve essere garantita la segregazione dei ruoli lungo quattro dimensioni ortogonali:
 
 ```text
-               LE QUATTRO DIMENSIONI DELL'INDIPENDENZA
-               
-   [ 1. Indipendenza Organizzativa ]
-   L'auditor non risponde gerarchicamente al team che ha rilasciato il software.
-                 |
-                 v
-   [ 2. Indipendenza Procedurale ]
-   L'audit segue protocolli, tempistiche e criteri non concordati per compiacenza.
-                 |
-                 v
-   [ 3. Indipendenza Tecnica ]
-   L'audit impiega strumenti, ambienti di test e golden dataset isolati dalla pipeline CI.
-                 |
-                 v
-   [ 4. Indipendenza Epistemica ]
-   Gli oracoli derivano direttamente da fonti primarie e invarianti di dominio,
-   mai dalle descrizioni comportamentali o spiegazioni fornite dai creatori del sistema.
+  LE QUATTRO DIMENSIONI DELL'INDIPENDENZA
+
+[ 1. Indipendenza Organizzativa ]
+L'auditor non risponde gerarchicamente al team che ha rilasciato il software.
+              |
+              v
+[ 2. Indipendenza Procedurale ]
+L'audit segue protocolli, tempistiche e criteri non concordati per compiacenza.
+              |
+              v
+[ 3. Indipendenza Tecnica ]
+L'audit impiega strumenti, ambienti di test e golden dataset isolati dalla pipeline CI.
+              |
+              v
+[ 4. Indipendenza Epistemica ]
+Gli oracoli derivano direttamente da fonti primarie e invarianti di dominio,
+mai dalle descrizioni comportamentali o spiegazioni fornite dai creatori del sistema.
 ```
 
 - **Indipendenza Organizzativa:** L'auditor non deve subire pressioni legate alla velocità di rilascio, alla redditività immediata del prodotto o alla valutazione gerarchica da parte dei responsabili di progetto.
@@ -29732,29 +29725,29 @@ La Periodic Review deve gestire con protocolli stringenti quattro scenari limite
 La Periodic Review opera come un meta-processo di chiusura che connette la manutenzione continua, la governance e la memoria storica del sistema:
 
 ```text
-                  RELAZIONI OPERATIVE DELLA PERIODIC REVIEW
+        RELAZIONI OPERATIVE DELLA PERIODIC REVIEW
 
-    DA STEP PRECEDENTI:
-    - Step 6 (Critical Properties)     ---> Fornisce gli invarianti da preservare
-    - Step 7 (Traceability)            ---> Fornisce la catena documentale da verificare
-    - Step 26 (Observability)          ---> Fornisce le tracce e i log reali di esercizio
-    - Step 30 (Risk Register)          ---> Fornisce le assunzioni attive da auditare
-    - Step 31 (Change Impact Analysis) ---> Fornisce lo storico delle modifiche puntuali
-                   |
-                   v
-    +-------------------------------------------------------------+
-    |               STEP 32: PERIODIC REVIEW & AUDIT              |
-    +-------------------------------------------------------------+
-                   |
-                   +-----------------------------+
-                   |                             |
-                   v                             v
-    VERSO LA GOVERNANCE ATTIVA:         VERSO IL CICLO SUCCESSIVO:
-    - Step 23 (Decision Gates)          - Step 33 (Closure & Lessons Learned)
-      -> Emette il verdetto formale:      -> Consolida la conoscenza acquisita,
-         CONFERMA ESERCIZIO                  archivia i riscontri di audit e
-         DECLASSAMENTO OPERATIVO             alimenta il miglioramento continuo
-         REVOCA / BLOCCO (NO-GO)             del sistema di assurance
+DA STEP PRECEDENTI:
+- Step 6 (Critical Properties)     ---> Fornisce gli invarianti da preservare
+- Step 7 (Traceability)            ---> Fornisce la catena documentale da verificare
+- Step 26 (Observability)          ---> Fornisce le tracce e i log reali di esercizio
+- Step 30 (Risk Register)          ---> Fornisce le assunzioni attive da auditare
+- Step 31 (Change Impact Analysis) ---> Fornisce lo storico delle modifiche puntuali
+               |
+               v
++-------------------------------------------------------------+
+|               STEP 32: PERIODIC REVIEW & AUDIT              |
++-------------------------------------------------------------+
+               |
+               +-----------------------------+
+               |                             |
+               v                             v
+VERSO LA GOVERNANCE ATTIVA:         VERSO IL CICLO SUCCESSIVO:
+- Step 23 (Decision Gates)          - Step 33 (Closure & Lessons Learned)
+  -> Emette il verdetto formale:      -> Consolida la conoscenza acquisita,
+     CONFERMA ESERCIZIO                  archivia i riscontri di audit e
+     DECLASSAMENTO OPERATIVO             alimenta il miglioramento continuo
+     REVOCA / BLOCCO (NO-GO)             del sistema di assurance
 ```
 
 - **Incrocio con lo STEP 31 (Change Impact Analysis):** Lo Step 31 analizza l'impatto di modifiche note e circoscritte introdotte dal codice o dai prompt. Lo Step 32 intercetta le modifiche non dichiarate, le derive ambientali e il disallineamento cumulativo intervenuto a prescindere dai singoli commit.
@@ -29985,27 +29978,27 @@ La piena assimilazione di questo capitolo richiede la comprensione delle fondame
 La sequenza epistemica e metodologica corretta è:
 
 ```text
-               CATENA CONCETTUALE CENTRALE DELLA CHIUSURA
-               
-   [ FINAL ASSURANCE STATE ]
-              |
-              v
-   [ CLOSURE DECISION ]
-              |
-              v
-   [ EVIDENCE PACKAGE ]
-              |
-              v
-   [ INTEGRITY / PROVENANCE / RETENTION ]
-              |
-              v
-   [ KNOWLEDGE CAPITALIZATION ]
-              |
-              v
-   [ ARCHIVED ASSURANCE RECORD ]
-              |
-              v
-   [ FUTURE REUSE / REVIEW / AUDIT ]
+CATENA CONCETTUALE CENTRALE DELLA CHIUSURA
+
+[ FINAL ASSURANCE STATE ]
+           |
+           v
+[ CLOSURE DECISION ]
+           |
+           v
+[ EVIDENCE PACKAGE ]
+           |
+           v
+[ INTEGRITY / PROVENANCE / RETENTION ]
+           |
+           v
+[ KNOWLEDGE CAPITALIZATION ]
+           |
+           v
+[ ARCHIVED ASSURANCE RECORD ]
+           |
+           v
+[ FUTURE REUSE / REVIEW / AUDIT ]
 ```
 
 #### 4.2 I principi operativi della chiusura
@@ -30041,19 +30034,19 @@ La sequenza epistemica e metodologica corretta è:
 La chiusura di un sistema software assistito da LLM si articola su quattro pilastri metodologici distinti:
 
 ```text
-                        I QUATTRO PILASTRI DELLA CHIUSURA
-                        
-      [ 1. Chiusura Operativa ]                 [ 2. Conservazione delle Evidenze ]
-      - Revoca permessi e API keys              - Aggregazione codice, prompt, test
-      - Spegnimento o congelamento runtime      - Vincolo di integrità e provenienza
-      - Sanificazione dati e cache              - Definizione policy di retention
-                        |                                       |
-                        +-------------------+-------------------+
-                                            |
-      [ 3. Memoria Negativa & UNKNOWN ]     |   [ 4. Capitalizzazione Conoscenza ]
-      - Registrazione limiti probatori      - Estrazione scostamenti reali
-      - Mappatura assunzioni non verificate - Aggiornamento Risk Register
-      - Tracciamento compromessi assunti    - Affinamento oracoli e invarianti
+                I QUATTRO PILASTRI DELLA CHIUSURA
+
+[ 1. Chiusura Operativa ]                 [ 2. Conservazione delle Evidenze ]
+- Revoca permessi e API keys              - Aggregazione codice, prompt, test
+- Spegnimento o congelamento runtime      - Vincolo di integrità e provenienza
+- Sanificazione dati e cache              - Definizione policy di retention
+                  |                                       |
+                  +-------------------+-------------------+
+                                      |
+[ 3. Memoria Negativa & UNKNOWN ]     |   [ 4. Capitalizzazione Conoscenza ]
+- Registrazione limiti probatori          - Estrazione scostamenti reali
+- Mappatura assunzioni non verificate     - Aggiornamento Risk Register
+- Tracciamento compromessi assunti        - Affinamento oracoli e invarianti
 ```
 
 #### 6.2 Chiusura operativa e dismissione sicura
@@ -30105,7 +30098,7 @@ Il fascicolo di chiusura consolida e connette l'intero percorso di assurance svi
 ```text
 ASSURANCE CLOSURE PACKAGE
     |
-    +-- 1. Scope & Objective                    (da Step 1 & 4)
+    +-- 1. Scope & Objective                   (da Step 1 & 4)
     +-- 2. Final Specification                 (da Step 4 & 9)
     +-- 3. Assumptions                         (da Step 5 & 12)
     +-- 4. Known Unknowns                      (da Step 5 & 8)
@@ -30129,15 +30122,11 @@ Sia `H(x)` una funzione crittografica di digest (es. SHA-256 standard da tastier
 
 Definiamo il Vettore dei Digest di Componente:
 
-```text
-Digest_V = ( H(E_1), H(E_2), ..., H(E_15) )
-```
+`Digest_V = ( H(E_1), H(E_2), ..., H(E_15) )`
 
 La Radice di Integrità del Fascicolo `Root_Assurance_Hash` è data da:
 
-```text
-Root_Assurance_Hash = H( H(E_1) || H(E_2) || ... || H(E_15) )
-```
+`Root_Assurance_Hash = H( H(E_1) || H(E_2) || ... || H(E_15) )`
 
 *(Nota di lettura notazionale: in crittografia e sicurezza informatica, il doppio simbolo `||` non rappresenta l'operatore booleano logico OR, ma denota la **concatenazione ordinata di sequenze di byte**. La formula indica che calcoliamo l'impronta crittografica SHA-256 di ciascuno dei quindici elementi del fascicolo, incolliamo le stringhe risultanti una dopo l'altra secondo un ordine prefissato e calcoliamo l'hash finale di questa stringa unificata. Questo genera un unico sigillo crittografico a radice che garantisce che nessun elemento del fascicolo possa essere alterato, aggiunto o rimosso senza far fallire all'istante l'impronta complessiva).*
 
@@ -30372,15 +30361,15 @@ La matrice seguente formalizza la segregazione delle competenze e i livelli di d
 Un principio epistemico centrale governa la conservazione probatoria: **l'archiviazione preserva lo stato delle evidenze; non rende indipendenti evidenze che non lo erano originariamente.**
 
 ```text
-               CATENA DELLA CONSERVAZIONE EPISTEMICA
-               
-   [ Test correlato generato dallo stesso LLM ]
-                        |
-                        v (Archiviazione su supporto WORM + Firma Digitale)
-   [ Test archiviato in modo integro e non manomesso ]
-                        |
-                        v
-   VALORE PROBATORIO ATTUALE: Rimane un test CORRELATO e non indipendente.
+           CATENA DELLA CONSERVAZIONE EPISTEMICA
+
+[ Test correlato generato dallo stesso LLM ]
+                    |
+                    v (Archiviazione su supporto WORM + Firma Digitale)
+[ Test archiviato in modo integro e non manomesso ]
+                    |
+                    v
+VALORE PROBATORIO ATTUALE: Rimane un test CORRELATO e non indipendente.
 ```
 
 - Se un'evidenza è stata raccolta tramite un oracolo insufficiente o privo di indipendenza metodologica, essa rimarrà un'evidenza debole per tutta la durata della conservazione.
@@ -30396,26 +30385,24 @@ Un principio epistemico centrale governa la conservazione probatoria: **l'archiv
 La documentazione di chiusura deve esplicitare e congelare le seguenti risultanze:
 
 ```text
-                    LE NOVE DIMENSIONI DELLA MEMORIA NEGATIVA
-                    
-   1. WHAT WAS VERIFIED           -> Proprieta' e invarianti formalmente corroborati.
-   2. WHAT WAS NOT VERIFIED       -> Proprieta' escluse dal perimetro di verifica.
-   3. WHAT REMAINED UNKNOWN       -> Comportamenti e derive probabilistiche non misurabili.
-   4. WHAT ASSUMPTIONS REMAINED   -> Ipotesi operative rimaste prive di test empirico.
-   5. WHAT RISKS REMAINED         -> Rischi residui formalmente accettati al gate.
-   6. WHAT EVIDENCE WAS DEFICIENT -> Test incompleti, mockati o basati su oracoli deboli.
-   7. WHAT DECISIONS WERE TAKEN   -> Deroghe e compromessi tecnici autorizzati.
-   8. WHY THEY WERE TAKEN         -> Motivazioni ingegneristiche ed economiche esplicite.
-   9. UNDER WHICH CONDITIONS      -> Confini operativi al di fuori dei quali le decisioni cadono.
+            LE NOVE DIMENSIONI DELLA MEMORIA NEGATIVA
+
+1. WHAT WAS VERIFIED           -> Proprieta' e invarianti formalmente corroborati.
+2. WHAT WAS NOT VERIFIED       -> Proprieta' escluse dal perimetro di verifica.
+3. WHAT REMAINED UNKNOWN       -> Comportamenti e derive probabilistiche non misurabili.
+4. WHAT ASSUMPTIONS REMAINED   -> Ipotesi operative rimaste prive di test empirico.
+5. WHAT RISKS REMAINED         -> Rischi residui formalmente accettati al gate.
+6. WHAT EVIDENCE WAS DEFICIENT -> Test incompleti, mockati o basati su oracoli deboli.
+7. WHAT DECISIONS WERE TAKEN   -> Deroghe e compromessi tecnici autorizzati.
+8. WHY THEY WERE TAKEN         -> Motivazioni ingegneristiche ed economiche esplicite.
+9. UNDER WHICH CONDITIONS      -> Confini operativi al di fuori dei quali le decisioni cadono.
 ```
 
 #### 16.2 La barriera contro l'erosione della prudenza tecnica
 
 La memoria negativa impedisce che, con il passare del tempo e il ricambio generazionale dei programmatori, si verifichi la transizione indebita:
 
-```text
-UNKNOWN (Stato originario al rilascio)  ==>  ASSUMED TRUE (Presunzione infondata dei successori)
-```
+`UNKNOWN (Stato originario al rilascio)  ==>  ASSUMED TRUE (Presunzione infondata dei successori)`
 
 Sapere con precisione dove finisce la conoscenza verificata e dove comincia l'incertezza è la più elevata competenza di garanzia che un'organizzazione possa capitalizzare.
 
@@ -30455,35 +30442,35 @@ Sapere con precisione dove finisce la conoscenza verificata e dove comincia l'in
 Lo STEP 33 chiude formalmente l'anello dell'intero manuale di assurance:
 
 ```text
-                     IL CICLO COMPLETO DI ASSURANCE DEL SOFTWARE
-                     
-   [ PARTE I: Fondamenti metodologici e decisionali (Step 1 - 12) ]
-   (Definizione del problema, classificazione rischi, requisiti, invarianti, tracciabilita')
-                                |
-                                v
-   [ PARTE II: Implementazione e Verifica (Step 13 - 24) ]
-   (Sviluppo assistito, testing, analisi statica, audit LLM, decision gates, approvazione)
-                                |
-                                v
-   [ PARTE III: Esercizio Controllato (Step 25 - 28) ]
-   (Staging, canary release, osservabilita', allarmi, circuit breakers, fallback)
-                                |
-                                v
-   [ PARTE IV: Evoluzione e Mantenimento (Step 29 - 32) ]
-   (Post-deployment, registro dei rischi, change impact analysis, periodic review)
-                                |
-                                v
-    +-------------------------------------------------------------------------+
-    |               STEP 33: CLOSURE & LESSONS LEARNED                        |
-    +-------------------------------------------------------------------------+
-                                |
-                                +-----------------------------------+
-                                |                                   |
-                                v                                   v
-             [ FASCICOLO IMMUTABILE ARCHIVIATO ]         [ APPRENDIMENTO SISTEMICO ]
-             (Memoria storica documentata e               (Alimenta i nuovi progetti,
-              tracciabile per verifiche future)            affina il Risk Register e
-                                                           chiude il debito cognitivo)
+             IL CICLO COMPLETO DI ASSURANCE DEL SOFTWARE
+
+[ PARTE I: Fondamenti metodologici e decisionali (Step 1 - 12) ]
+(Definizione del problema, classificazione rischi, requisiti, invarianti, tracciabilita')
+                            |
+                            v
+[ PARTE II: Implementazione e Verifica (Step 13 - 24) ]
+(Sviluppo assistito, testing, analisi statica, audit LLM, decision gates, approvazione)
+                            |
+                            v
+[ PARTE III: Esercizio Controllato (Step 25 - 28) ]
+(Staging, canary release, osservabilita', allarmi, circuit breakers, fallback)
+                            |
+                            v
+[ PARTE IV: Evoluzione e Mantenimento (Step 29 - 32) ]
+(Post-deployment, registro dei rischi, change impact analysis, periodic review)
+                            |
+                            v
++-------------------------------------------------------------------------+
+|               STEP 33: CLOSURE & LESSONS LEARNED                        |
++-------------------------------------------------------------------------+
+                            |
+                            +-----------------------------------+
+                            |                                   |
+                            v                                   v
+         [ FASCICOLO IMMUTABILE ARCHIVIATO ]       [ APPRENDIMENTO SISTEMICO ]
+         (Memoria storica documentata e            (Alimenta i nuovi progetti,
+          tracciabile per verifiche future)         affina il Risk Register e
+                                                    chiude il debito cognitivo)
 ```
 
 #### 18.2 Le lezioni apprese come ipotesi non dogmatiche
@@ -30634,9 +30621,7 @@ La chiusura, l'archiviazione e la capitalizzazione delle lezioni non costituisco
 Il ciclo dell'assurance non è un percorso lineare che termina con l'archiviazione: è una **disciplina ingegneristica permanente**.  
 Attraverso i 33 passi del manuale abbiamo dimostrato che la fiducia nel software assistito da modelli linguistici non può essere estratta dalla plausibilità sintattica del codice, ma deve essere costruita come un edificio deduttivo e verificabile:
 
-```text
-SPECIFICA -> CONFINAMENTO -> VERIFICA INDIPENDENTE -> ESERCIZIO CONTROLLATO -> MEMORIA ISTITUZIONALE
-```
+`SPECIFICA -> CONFINAMENTO -> VERIFICA INDIPENDENTE -> ESERCIZIO CONTROLLATO -> MEMORIA ISTITUZIONALE`
 
 Terminata la sequenza dei capitoli metodologici, il manuale mette a disposizione del lettore la propria **Cassetta degli Attrezzi Specialistica (Appendici)**:
 - L'analisi dei bias cognitivi umani che inducono all'accettazione cieca dell'AI (Appendice: [※ Concetti di Psicologia Cognitiva e Fattori Umani](#appendice-psico));
