@@ -93,7 +93,7 @@
 - ※ Concetti di Psicologia Cognitiva e Fattori Umani
 - ✦ Valutazione della Diversità tra Modelli Linguistici e Protocolli di Audit
 - ⌨ Prompt Engineering Contrattuale e Difensivo
-- ❯ Guida alla Decodifica e Ispezione del Codice per Non Programmatori
+- ⌘ Guida alla Decodifica e Ispezione del Codice per Non Programmatori
 - ⬡ Strumenti per la verifica e l’assurance del software assistito da LLM
 - ☰ Cookbook di Assurance
 - ⊞ Architettura di un Ecosistema AI Locale: Il Moltiplicatore Personale
