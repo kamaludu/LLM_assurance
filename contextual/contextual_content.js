@@ -1115,7 +1115,7 @@ window.__CONTEXTUAL_DICT__ = Object.assign(window.__CONTEXTUAL_DICT__ || {}, {
     aliases: ["Approvazione Provvisoria Condizionata"]
   },
   "Entailment": {
-    title: "Entailment (|= / Conseguenza Logica)",
+    title: "Entailment (|= o ⊨, Conseguenza Logica)",
     category: "Logica & Metodi Formali",
     definition: "Relazione di conseguenza semantica stringente (simbolo |=) che stabilisce che non esiste alcuno scenario concepibile in cui le premesse sul mondo (W) e la specifica (S) siano vere e il requisito (R) risulti falso.",
     aliases: ["Soddisfacimento Semantico", "Conseguenza Logica"]
