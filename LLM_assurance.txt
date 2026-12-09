@@ -1152,12 +1152,10 @@ Ogni lettore può quindi partire dalle sezioni più vicine alle proprie responsa
 
 ## CAPITOLO 0 – Guida ai 5 concetti fondamentali dell'Assurance
 
----
-
-### La cassetta degli attrezzi concettuale per comprendere la Parte I
+***La cassetta degli attrezzi concettuale per comprendere la PARTE I***
 
 > [!TIP]
-> **⚓︎ Leggere questa guida prima di entrare nei dettagli dello Step 1**
+> **⚓︎ Leggere questa guida prima di entrare nei dettagli del Capitolo 1**
 >
 > Fare **Assurance** (cioè verificare e dimostrare in modo rigoroso che un sistema è affidabile) per il software assistito da modelli linguistici richiede di distinguere con precisione ciò che viene affermato, ciò che lo dimostra, ciò che si dà per scontato e ciò che è effettivamente provato.
 >
@@ -6095,7 +6093,7 @@ Questo approccio è radicalmente insufficiente per l'assurance di sistemi ad alt
 Lo **STEP 6: Critical Properties & Invariants** affronta esattamente questo problema:
 1. Sposta l'asse dell'assurance dalla verifica di *singoli esempi* alla formulazione di *proprietà universali* che devono valere per l'intera esecuzione del sistema.
 2. Definisce gli **Invarianti**: condizioni logiche che devono rimanere vere in ogni stato valido, indipendentemente dalle decisioni implementative prese dall'LLM.
-3. Fornisce gli strumenti per trasformare i requisiti narrativi dello Step 4 e i vincoli emersi dallo Step 5 in *oracoli formali e falsificabili*, capaci di rilevare violazioni di sicurezza prima che il software venga validato o rilasciato.
+3. Fornisce gli strumenti per trasformare i requisiti narrativi del Capitolo 4 e i vincoli emersi dallo Step 5 in *oracoli formali e falsificabili*, capaci di rilevare violazioni di sicurezza prima che il software venga validato o rilasciato.
 
 Il principio guida dello Step 6 è il seguente:
 > *Non testiamo se il software fa ciò che è consueto; stabiliamo formalmente ciò che al software non deve mai essere permesso di fare, e dimostriamo che tale divieto non può essere violato da alcuna transizione di stato.*
@@ -8880,7 +8878,7 @@ STEP 12: Assumption Verification (Chiude il cerchio empirico)
 Se lo Step 9 fallisce:
 * L'intero ramo a valle del grafo dello Step 7 assume lo stato bloccante di **NO-GO**.
 * Viene imposto il refactoring dello Step 4 (riscrittura dei requisiti) e dello Step 5 (riesame delle assunzioni ambientali).
-* Nessun oracolo dello Step 11 può essere considerato valido finché i requisiti da cui deriva non hanno superato i sei filtri di questo capitolo.
+* Nessun oracolo del Capitolo 11 può essere considerato valido finché i requisiti da cui deriva non hanno superato i sei filtri di questo capitolo.
 
 ---
 
@@ -11311,7 +11309,7 @@ Solo quando le premesse del sistema sono state verificate o confinate con lo ste
 
 > [!NOTE]
 > ✎ **Che cosa abbiamo acquisito e cosa ci attende nella Parte II**  
-> Con la conclusione dello Step 12 si chiude formalmente la **Parte I (Fondamenti metodologici e decisionali)**. Prima di passare alla scrittura del software, l'ingegnere dell'assurance deve fermarsi e verificare di aver consolidato le fondamenta probatorie dell'iniziativa.
+> Con la conclusione del Capitolo 12 si chiude formalmente la **Parte I (Fondamenti metodologici e decisionali)**. Prima di passare alla scrittura del software, l'ingegnere dell'assurance deve fermarsi e verificare di aver consolidato le fondamenta probatorie dell'iniziativa.
 
 #### IL BILANCIO DI ASSURANCE DELLA PARTE I
 
@@ -12456,7 +12454,7 @@ Questo capitolo insegna a concepire la sicurezza e l'affidabilità non come una 
 Un lettore che sviluppa applicazioni web o script dati in linguaggi ad alto livello (come Python, TypeScript o Java) potrebbe porsi una domanda spontanea:  
 *«Perché un manuale sull'uso degli LLM deve addentrarsi nei dettagli di basso livello del sistema operativo, delle chiamate di sistema (syscall), dei filtri seccomp e dei gruppi di controllo (cgroups)? Non spetta agli amministratori di sistema gestire questi aspetti?»*
 
-La risposta a questa domanda costituisce il fondamento dello Step 14:
+La risposta a questa domanda costituisce il fondamento del Capitolo 14:
 1. **Il codice generato da un LLM è codice intrinsecamente non fidato a priori:** Quando un ingegnere umano scrive una funzione, conosce (o dovrebbe conoscere) quali librerie esterne invoca e se toccherà il disco o la rete. Quando un LLM genera decine di righe di logica, il codice può incorporare dipendenze allucinate, comandi nascosti di shell, letture arbitrarie di variabili d'ambiente contenenti chiavi crittografiche o cicli di calcolo infiniti.
 2. **Le barriere applicative scritte in linguaggio naturale non offrono garanzie deterministiche:** Istruire l'LLM nel prompt con frasi come *"Non accedere ad altri file oltre a quelli nella cartella temporanea"* non ha alcun valore di sicurezza formale. Un prompt injection indiretto, un jailbreak o una semplice allucinazione probabilistica del modello **possono scavalcare qualsiasi indicazione testuale in qualsiasi momento**.
 3. **L'unica barriera fisica non bypassabile risiede nel Kernel del sistema operativo:** Se il codice generato dall'LLM impazzisce o viene manipolato, non possiamo sperare che si auto-disciplini. Dobbiamo fare in modo che, quando il processo tenta di aprire una connessione verso internet o di leggere la cartella `/etc/passwd`, sia il microprocessore e il kernel del sistema operativo a bloccare fisicamente l'operazione con un rifiuto hardware categorico.
@@ -13597,7 +13595,7 @@ La patologia più grave dell'agente autonomo è la **corruzione dell'oracolo**: 
 ```
 
 Per disinnescare strutturalmente questo loop:
-1. **Protezione fisica dei file di test:** La cartella contenente la suite di test congelata (generata conformemente al protocollo a doppia sessione cieca dello Step 16) deve essere resa **inaccessibile in scrittura all'agente**. Su filesystem locale, revocare i permessi di scrittura sui file di test prima di avviare l'agente:
+1. **Protezione fisica dei file di test:** La cartella contenente la suite di test congelata (generata conformemente al protocollo a doppia sessione cieca del Capitolo 16) deve essere resa **inaccessibile in scrittura all'agente**. Su filesystem locale, revocare i permessi di scrittura sui file di test prima di avviare l'agente:
    ```bash
    chmod -R a-w tests/
    ```
@@ -15158,7 +15156,7 @@ Se l'operatore non possiede le competenze necessarie per stabilire se una manipo
 
 ### 3. Prerequisiti teorici e operativi
 
-Per comprendere il funzionamento, la portata e i limiti degli strumenti dello Step 17, sono necessarie alcune nozioni fondamentali:
+Per comprendere il funzionamento, la portata e i limiti degli strumenti del Capitolo 17, sono necessarie alcune nozioni fondamentali:
 
 1. **Parsing e Abstract Syntax Tree (AST)**: il compilatore o l'analizzatore converte il testo sorgente in un albero sintattico. L'AST rappresenta la struttura gerarchica del programma senza elementi tipografici non semantici (spazi, parentesi ridondanti), consentendo di analizzare costrutti quali definizioni di funzioni, assegnazioni e chiamate.
 2. **Control Flow Graph (CFG)**: un grafo orientato in cui ogni nodo è un "blocco base" (sequenza di istruzioni priva di salti interni) e gli archi rappresentano i possibili trasferimenti di controllo (salti condizionati, cicli, chiamate, ritorni, eccezioni).
@@ -15247,7 +15245,7 @@ Per comprendere il funzionamento, la portata e i limiti degli strumenti dello St
 >   Se il ladro tenta di infilare le banconote direttamente nella feritoia di uno sportello bancomat (**Sink**, il punto critico di esecuzione), il sensore ottico rileva la macchia e blocca l'operazione facendo scattare l'allarme. L'unico modo legittimo per utilizzare quel denaro è passare prima da uno sportello autorizzato della Banca Centrale (**Sanitizer**, la funzione di pulizia), che accerta la provenienza e ripulisce il dato prima che tocchi il sistema.  
 >   La *Taint Analysis* fa esattamente questo: controlla se una "macchia" proveniente da un dato esterno inserito dall'utente può raggiungere un comando delicato del sistema senza essere passata prima dal controllo di pulizia.
 
-Per consentire al valutatore di distinguere istantaneamente la portata, l'oggetto e i limiti di ciascuna famiglia di controlli a riposo, la tabella seguente sintetizza il quadro tassonomico completo dello Step 17:
+Per consentire al valutatore di distinguere istantaneamente la portata, l'oggetto e i limiti di ciascuna famiglia di controlli a riposo, la tabella seguente sintetizza il quadro tassonomico completo del Capitolo 17:
 
 | Disciplina di Verifica | Oggetto Primario di Indagine | Modello Formale Adottato | Tipologia di Difetto Rilevata | Limite Epistemico Fondamentale |
 | :--- | :--- | :--- | :--- | :--- |
@@ -15841,7 +15839,7 @@ Nel contesto dell'analisi statica, ogni dato deve essere categorizzato rigorosam
 
 #### Stati Decisionali di Assurance nello Step 17
 
-L'assegnazione dello stato decisionale all'interno del gate dello Step 17 non segue una logica binaria arbitraria, ma si fonda sull'evidenza formale:
+L'assegnazione dello stato decisionale all'interno del gate del Capitolo 17 non segue una logica binaria arbitraria, ma si fonda sull'evidenza formale:
 
 - **PASS**:
   Tutti gli analizzatori prescritti (Linting, SAST, SCA, Secret Scanning) sono stati eseguiti con profili di regole completi e documentati; nessun allarme ad alta/critica gravità è aperto; ogni falso positivo presunto è corredato da dimostrazione formale scritta di non-raggiungibilità o compensazione architetturale; la distinta base (SBOM) è validata; il secret scanner attesta l'assenza di pattern di credenziali sul grafo completo del repository VCS.
@@ -15935,7 +15933,7 @@ Lo Step 17 si posiziona come giunto fondamentale tra la generazione del codice e
 | - Step 22 (Discrepancy Analysis): interviene quando emergono divergenze     |
 |   tra evidenze statiche (PASS SAST) e comportamenti dinamici anomali.       |
 | - Step 23 (Evidence-Based Decision Gates): raccoglie i log deterministicin  |
-|   dello Step 17 come prerequisiti formali vincolanti per il deployment.     |
+|   del Capitolo 17 come prerequisiti formali vincolanti per il deployment.     |
 +-----------------------------------------------------------------------------+
 ```
 
@@ -17634,7 +17632,7 @@ L'indipendenza deve essere valutata analizzando se costruttore e attaccante cond
 | **9. INCENTIVI:** Avere interesse economico o di carriera a non trovare bug. |
 | **10. INFORMAZIONI PRIVILEGIATE:** Condurre test con assunzioni irrealistiche. |
 
-\* *Adattamento del vettore dello Step 11, sezione 8.1, al contesto avversariale*
+\* *Adattamento del vettore del Capitolo 11, sezione 8.1, al contesto avversariale*
 
 Se il Red Team (umano o coadiuvato da IA) limita i propri attacchi unicamente all'elenco di minacce compilato dallo sviluppatore, **l'evidenza prodotta è fortemente correlata**: i percorsi d'attacco omessi dalla progettazione non verranno mai esplorati.
 
@@ -18021,7 +18019,7 @@ A = PASS, B = PASS, C = PASS (Consenso unanime sul codice viziato)
 ```
 
 #### 3. Second Opinion `!=` Verifica Indipendente
-Una *second opinion* consiste nell'interrogare un secondo valutatore appartenente al medesimo paradigma epistemico (un altro LLM basato su previsione statistica di token). Una *verifica indipendente* richiede l'uso di un oracolo strutturalmente disaccoppiato (es. esecuzione dinamica di test PBT dello Step 18, analisi statica SAST dello Step 17, o dimostrazione matematica).
+Una *second opinion* consiste nell'interrogare un secondo valutatore appartenente al medesimo paradigma epistemico (un altro LLM basato su previsione statistica di token). Una *verifica indipendente* richiede l'uso di un oracolo strutturalmente disaccoppiato (es. esecuzione dinamica di test PBT del Capitolo 18, analisi statica SAST del Capitolo 17, o dimostrazione matematica).
 
 #### 4. Vendor Diversity `!=` Indipendenza Epistemica
 Acquistare servizi da fornitori commerciali differenti realizza una separazione societaria e infrastrutturale, ma non garantisce l'ortogonalità delle evidenze prodotte.
@@ -19434,7 +19432,7 @@ Per impedire questo degrado, l'Assurance definisce un protocollo di arresto pere
 ```text
           LA REGOLA DI STOP "3-STRIKE RULE"
                   
- [ Controesempio emerso dal test dello Step 16/18 ]
+ [ Controesempio emerso dal test del Capitolo 16/18 ]
                       |
                       v
 [ STRIKE 1: Prima richiesta di patch all'LLM ]
@@ -19473,7 +19471,7 @@ L'LLM applica la correzione. Si riesegue la test suite.
 ```
 
 ##### Protocollo Operativo dei Tre Passaggi
-La regola stabilisce che all'interno della fase di triage e fixing dello Step 22 non sono consentite più di **tre iterazioni di correzione assistita** sul medesimo candidato di codice:
+La regola stabilisce che all'interno della fase di triage e fixing del Capitolo 22 non sono consentite più di **tre iterazioni di correzione assistita** sul medesimo candidato di codice:
 
 * **Strike 1 (Fix Sintattico/Contrattuale Preliminare):**  
   Il test oracolato fallisce. Si fornisce al modello il controesempio e il contratto violato. Se l'errore era una svista sintattica o un banale disallineamento nei tipi, l'LLM corregge il codice e la suite passa integralmente.
@@ -19989,7 +19987,7 @@ L'analisi e la classificazione delle discrepanze costituisce il banco di prova d
 4. **Concetti Fondamentali e Terminologia**: Il flusso concettuale corretto (`EVIDENCE -> EVIDENCE ASSESSMENT -> ASSURANCE STATE -> DECISION GATE -> ADMIT / BLOCK / HOLD / ESCALATE`), le distinzioni di fondo e la terminologia operativa.
 5. **Teoria Completa dei Decision Gates**: Il modello degli stati decisionali, la gestione dell'incertezza, la propagazione del dubbio probatorio e la distinzione tra stati decisionali e azioni operative (o terminali).
 6. **Distinzioni concettuali critiche**: Test superato vs Proprietà dimostrata; Pipeline verde vs Evidenza sufficiente; Volume probatorio vs Sufficienza probatoria.
-7. **Modello logico di valutazione delle evidenze**: Riuso del modello concettuale dello Step 21 (`A_ach(E, I(E)) < A_req(R) -> NO-GO`), principio di non-compensazione e modello didattico vettoriale.
+7. **Modello logico di valutazione delle evidenze**: Riuso del modello concettuale del Capitolo 21 (`A_ach(E, I(E)) < A_req(R) -> NO-GO`), principio di non-compensazione e modello didattico vettoriale.
 8. **Tracciabilità nel Decision Gate**: Il costrutto didattico della tracciabilità tridimensionale (Requisito-Evidenza-Discrepanza).
 9. **Esempio Pratico e Didattica del Codice**: Implementazione di un motore di gate deterministico con spiegazione concettuale per non programmatori.
 10. **Controesempi Didattici**: Il fallimento della "Camera dell'Eco" (*The Echo Chamber Gate*) e l'illusione della validazione unanime tra modelli.
@@ -20025,7 +20023,7 @@ Codice generato + Test generati ---> CI Pipeline (exit code 0) ---> PASS ---> Tr
                                                   (Errore condiviso non rilevato)
 ```
 
-L'obiettivo dello Step 23 è formalizzare e costruire **Evidence-Based Decision Gates** (Gate Decisionali Basati sull'Evidenza).
+L'obiettivo del Capitolo 23 è formalizzare e costruire **Evidence-Based Decision Gates** (Gate Decisionali Basati sull'Evidenza).
 
 Un Decision Gate Basato sull'Evidenza non è un semplice script che arresta il build su un'eccezione di runtime. È una **barriera decisionale, probatoria e architetturale** che impedisce la transizione di un componente software verso ambienti ad autorità, rischio o blast radius superiore a meno che non venga esibito un *Dossier di Evidenze* conforme a criteri predeterminati di:
 1. Completezza rispetto alle proprietà critiche e agli invarianti (Step 6 e 10);
@@ -20170,7 +20168,7 @@ Quando il gate valuta l'insieme delle proprietà critiche `C = {c_1, c_2, ..., c
 - Se nessun claim è in `NO-GO` o `FAIL`, ma almeno uno è in `UNKNOWN`, il verdetto globale è **UNKNOWN**. **L'assenza di evidenza impedisce la transizione esattamente come un fallimento conclamato**.
 - Il verdetto globale può essere **PASS** se e solo se tutti i claim critici sono valutati come `PASS` (o `NOT APPLICABLE`) e il catalogo delle discrepanze non supera il budget ammesso.
 
-Per garantire la perfetta coerenza logica dell'intero percorso di assurance, la tabella seguente formalizza come lo statuto della conoscenza associato a un'asserzione (derivato dalla tassonomia dello Step 5 e dello Step 12) si traduca deterministicamente nello stato di valutazione del Decision Gate:
+Per garantire la perfetta coerenza logica dell'intero percorso di assurance, la tabella seguente formalizza come lo statuto della conoscenza associato a un'asserzione (derivato dalla tassonomia dello Step 5 e del Capitolo 12) si traduca deterministicamente nello stato di valutazione del Decision Gate:
 
 | Statuto Epistemico dell'Informazione (Step 5 & 12) | Condizione Operativa Verificata nel Dossier | Stato Assegnato al Claim nel Decision Gate | Impatto sul Verdetto Globale del Gate |
 | :--- | :--- | :--- | :--- |
@@ -20555,7 +20553,7 @@ Se non possiedi familiarità approfondita con la programmazione, non farti intim
 2. **Il controllo dell'indipendenza (`oracle_independence_score`)**:  
    Il codice verifica un numero decimale tra 0.0 e 1.0. Questo punteggio riflette *chi ha generato l'oracolo*. Se la funzione è stata scritta dall'LLM e i test sono stati generati dallo stesso LLM senza controlli esterni, il punteggio sarà basso (es. 0.1 o 0.2). Poiché la policy richiede almeno 0.8, il programma assegna `UNKNOWN`. Nota bene: non dice che il test è fallito, ma che **non abbiamo gli elementi razionali per fidarci del test**.
 3. **La priorità al catalogo delle discrepanze**:  
-   Prima ancora di aprire i risultati dei singoli test, il motore consulta il report dello Step 22. Se nel catalogo c'è anche una sola anomalia critica non risolta, il motore non perde tempo ad analizzare se i test minori sono passati: emette subito `NO-GO` e richiede l'intervento di un responsabile (`ESCALATE`).
+   Prima ancora di aprire i risultati dei singoli test, il motore consulta il report del Capitolo 22. Se nel catalogo c'è anche una sola anomalia critica non risolta, il motore non perde tempo ad analizzare se i test minori sono passati: emette subito `NO-GO` e richiede l'intervento di un responsabile (`ESCALATE`).
 4. **La decisione finale categorica**:  
    Nelle ultime righe, il programma non calcola percentuali o medie. Controlla semplicemente: *"C'è almeno un fallimento? C'è almeno uno stato sconosciuto?"*. Se c'è anche un solo `UNKNOWN`, il risultato finale è `UNKNOWN` e l'azione operativa è `BLOCK`. Questo impedisce che l'abbondanza di test secondari superati mascheri l'assenza di verifica su un punto critico.
 
@@ -20922,7 +20920,7 @@ Il modello dell'Evidence-Based Decision Gate rimane concettualmente invariato in
 
 ### 20. Criteri di Padronanza
 
-La comprensione effettiva di questo Step non si misura con la capacità di ripetere definizioni a memoria, ma attraverso comportamenti e decisioni osservabili. Il lettore ha acquisito la padronanza dello Step 23 se è in grado di:
+La comprensione effettiva di questo Step non si misura con la capacità di ripetere definizioni a memoria, ma attraverso comportamenti e decisioni osservabili. Il lettore ha acquisito la padronanza del Capitolo 23 se è in grado di:
 
 1. **Riconoscere l'Insufficienza Epistemica della CI Tradizionale**: Spiegare chiaramente perché una serie di test verdi prodotti o assistiti dallo stesso LLM non costituisce evidenza sufficiente di correttezza, identificando la natura tautologica dell'oracolo correlato.
 2. **Applicare la Catena Probatoria del Gate**: Strutturare il processo decisionale secondo il flusso:  
@@ -20980,7 +20978,7 @@ Il Decision Gate Basato sull'Evidenza si colloca nel punto di snodo cruciale tra
 - **Verso lo Step 24 (Human Review & Formal Approval)**: Fornisce un verdetto algoritmico deterministico con il relativo dossier auditato. Il revisore umano non analizza il codice "nel vuoto", ma esamina le risultanze formali del gate prima di apporre la propria firma e assumersi la responsabilità decisionale.
 - **Verso la Parte III (Esercizio Controllato - Step 25)**: Fornisce il profilo di ammissibilità: un verdetto `PASS` consente il rilascio standard; un verdetto `PARTIAL` impone l'attivazione immediata di meccanismi di contenimento (canary a basso traffico, sandbox, feature flag disattivato).
 
-#### Conseguenze di un'Esecuzione Difettosa dello Step 23
+#### Conseguenze di un'Esecuzione Difettosa del Capitolo 23
 Se il gate decisionale viene implementato come pura formalità o basato su regole permissive:
 - Codice assistito da LLM contenente bug semantici o allucinazioni sui casi limite passa inosservato alle fasi successive;
 - Il revisore umano nello Step 24 viene sommerso da artefatti non qualificati, aumentando la fatica cognitiva e il rischio di approvazioni superficiali (*rubber-stamping*);
@@ -21062,8 +21060,8 @@ Con l'adozione diffusa dei Large Language Models, la revisione umana del codice 
 
 In questo scenario, il revisore umano è costantemente esposto all'anti-pattern del **Rubber-Stamping** (inteso rigorosamente come *approvazione meramente formale / senza effettiva revisione*): di fronte a centinaia di righe di codice generate in pochi secondi da un LLM, accompagnate da una sintesi rassicurante e da una suite di test che passa al 100%, l'umano tende a scorrere rapidamente il testo, presumere che il modello "abbia fatto la cosa giusta" e apporre la propria firma.
 
-L'obiettivo dello Step 24 è **sostituire la revisione estetica o fiduciaria con un processo analitico ed epistemico strutturato**, nel quale:
-1. L'umano interviene solo **dopo** che il Decision Gate dello Step 23 ha emesso esito favorevole o compatibile con la policy;
+L'obiettivo del Capitolo 24 è **sostituire la revisione estetica o fiduciaria con un processo analitico ed epistemico strutturato**, nel quale:
+1. L'umano interviene solo **dopo** che il Decision Gate del Capitolo 23 ha emesso esito favorevole o compatibile con la policy;
 2. La revisione non spreca attenzione sulla sintassi (compito delegato agli strumenti automatici), ma si focalizza su **semantica profonda, assunzioni non dichiarate, condizioni di contorno e adeguatezza all'ambiente operativo reale**;
 3. L'approvazione costituisce un atto vincolante, tracciato e non ripudiabile, fondato sull'esplicita accettazione del rischio residuo da parte di un individuo dotato di competenza specifica e formale autorità decisionale.
 
@@ -21174,7 +21172,7 @@ LLM GENERATES
 
 #### 5.1 Perché il Decision Gate da Solo non è Sufficiente
 
-Il Decision Gate dello Step 23 costituisce una condizione necessaria per la transizione, ma non è una condizione sufficiente. I sistemi di gating automatico presentano limiti strutturali:
+Il Decision Gate del Capitolo 23 costituisce una condizione necessaria per la transizione, ma non è una condizione sufficiente. I sistemi di gating automatico presentano limiti strutturali:
 1. **Incompletezza Inevitabile della Specifica**: Nessuna suite di test automatizzati copre la totalità delle conseguenze operative. L'LLM può aver generato codice che soddisfa ogni asserzione formale dei test, ma che alloca risorse in modo non lineare sotto combinazioni di input non previste dallo sviluppatore.
 2. **Cecità al Contesto Sistemico e Ambientale**: Il Decision Gate valuta l'artefatto all'interno dell'ambiente di test della pipeline. Non conosce i vincoli operativi del mondo reale: latenze di rete asimmetriche, limiti di connessione verso database esterni, interazioni tra microservizi concorrenti o assunzioni sull'ordine dei messaggi.
 3. **Assenza di Soggettività Giuridica ed Etica**: Né un algoritmo, né un LLM, né uno script di Continuous Integration possono essere chiamati a rispondere del fallimento di un sistema. Il rilascio di un software che impatta persone, organizzazioni o patrimoni esige che un essere umano qualificato si faccia garante della decisione.
@@ -21204,7 +21202,7 @@ Il metodo prescritto da questo manuale è l'**Ispezione Inversa Epistemica**:
 1. **FASE 1: ESAME DEGLI INVARIANTI E DELLE PROPRIETÀ CRITICHE**  
    Il revisore parte dalla specifica (Step 6) e si pone la domanda: "Quali condizioni devono rimanere categoricamente vere affinché il componente non provochi danni?"
 2. **FASE 2: INTERROGAZIONE DELL'ORACLE EVIDENCE**  
-   Il revisore analizza i test dello Step 21 e le verifiche dello Step 23. Domanda guida: "Questi test hanno tentato attivamente di rompere l'invariante, oppure ne hanno verificato solo il comportamento nominale favorevole (happy path)?"
+   Il revisore analizza i test del Capitolo 21 e le verifiche del Capitolo 23. Domanda guida: "Questi test hanno tentato attivamente di rompere l'invariante, oppure ne hanno verificato solo il comportamento nominale favorevole (happy path)?"
 3. **FASE 3: CACCIA ALLE OMISSIONI (HUNTER MODE)**  
    Solo a questo punto il revisore apre il codice sorgente, con un obiettivo specifico: cercare ciò che l'LLM HA DIMENTICATO di implementare.  
    *Domande di controllo:*
@@ -21432,7 +21430,7 @@ Il revisore qualificato sulla specifica proprietà critica (sistemi concorrenti 
    - **Omissione 1 (Concorrenza e Race Condition)**: `FAILED_LOGIN_TRACKER` è un dizionario Python standard in memoria di processo. Non vi è alcun lock di sincronizzazione (`threading.Lock` o primitive atomiche). In un server di produzione multi-thread o asincrono, due o più richieste contemporanee possono leggere la tupla nello stesso microsecondo, procedendo entrambe senza conteggiare correttamente il reciproco fallimento. Un attaccante può inviare centinaia di tentativi al secondo e aggirare il blocco.
    - **Omissione 2 (Denial of Service per Saturazione Memoria)**: La struttura dati cresce indefinitamente per ogni nuovo `username` fornito. Se un aggressore esegue richieste forgiando milioni di username fittizi casuali, la mappa occuperà tutta la memoria RAM del processo, provocando il crash del servizio per *Out-Of-Memory*.
    - **Omissione 3 (Architettura Distribuita)**: In produzione il servizio scala su più container distinti dietro un load balancer. La memoria locale di un container non è condivisa con gli altri: un utente bloccato sul container 1 potrà continuare a tentare l'accesso sul container 2.
-3. **Analisi dei Test dello Step 23**:
+3. **Analisi dei Test del Capitolo 23**:
    Il revisore esamina i test che avevano ottenuto `PASS`. Scopre che il test generato dall'LLM verificava la funzione richiamandola 5 volte in sequenza all'interno di un ciclo `for` sincrono monothread. Il test verificava la logica interna del codice errato, ma ignorava l'invariante di concorrenza reale.
 
 > [!TIP]
@@ -21466,7 +21464,7 @@ EVIDENZE RICHIESTE PER IL RIESAME:
 - Re-implementazione del rate limiter su backend atomico condiviso (es. Redis con 
   script Lua o token bucket con TTL nativo).
 - Integrazione di test di concorrenza avversariale con oracolo indipendente 
-  nello Step 18 prima della ripresentazione al gate dello Step 23.
+  nello Step 18 prima della ripresentazione al gate del Capitolo 23.
 ================================================================================
 ```
 
@@ -21638,7 +21636,7 @@ In un'applicazione per il controllo di dosaggi farmacologici, la logica è scrit
 *Istruzione didattica*: Leggi con attenzione ciascuno dei tre scenari seguenti. Determina la decisione che il revisore deve assumere e argomenta la motivazione epistemica prima di consultare le soluzioni nella sezione successiva.
 
 #### Scenario 1: L'Approssimazione Polinomiale Miracolosa
-Un modulo per il calcolo degli interessi composti su depositi a lungo termine viene generato tramite LLM. Il codice passa il Decision Gate dello Step 23 (`PASS`) con 50 unit test positivi. Il revisore esamina il codice e scopre che l'LLM ha sostituito la formula analitica standard con un'approssimazione polinomiale custom. Nei commenti, il modello dichiara: *"Questa implementazione è ottimizzata per ridurre i cicli di clock della CPU del 35%, mantenendo un'accuratezza del 99.999%"*.
+Un modulo per il calcolo degli interessi composti su depositi a lungo termine viene generato tramite LLM. Il codice passa il Decision Gate del Capitolo 23 (`PASS`) con 50 unit test positivi. Il revisore esamina il codice e scopre che l'LLM ha sostituito la formula analitica standard con un'approssimazione polinomiale custom. Nei commenti, il modello dichiara: *"Questa implementazione è ottimizzata per ridurre i cicli di clock della CPU del 35%, mantenendo un'accuratezza del 99.999%"*.
 
 *Domanda*: Il revisore deve approvare il modulo basandosi sull'esito della CI e sulla spiegazione dell'LLM? Quale verifica empirica deve esigere prima di decidere?
 
@@ -21696,7 +21694,7 @@ I principi della revisione umana e dell'approvazione formale si applicano trasve
 | **SCENARIO DIDATTICO 3: Piattaforma Sanitaria Cloud (Trattamento Dati Sensibili)** |
 | **Artefatto:** Servizio API TypeScript/Node.js per l'accesso ai referti medici. |
 | **Ruolo del Revisore:** Verifica dell'invariante di controllo accessi (assenza di BOLA/IDOR); riscontro che non siano esposti identificativi non pseudonimizzati nei log diagnostici o nelle risposte JSON. |
-| **Modalità di Approvazione:** Firma del responsabile di sicurezza applicativa e registrazione nel fascicolo di Conformità prima dell'apertura dello Step 25. |
+| **Modalità di Approvazione:** Firma del responsabile di sicurezza applicativa e registrazione nel fascicolo di Conformità prima dell'apertura del Capitolo 25. |
 
 > *Nota didattica*: Gli scenari sopra riportati hanno esclusiva finalità illustrativa dei principi di revisione e non costituiscono manuali operativi di conformità per le specifiche normative di settore.
 
@@ -21747,10 +21745,10 @@ Lo Step 24 chiude formalmente la **Parte II (Implementazione e Verifica)** e cos
 - **Dallo Step 6 e Step 10**: Riceve gli invarianti critici e il livello di assurance richiesto, che determina la severità del protocollo di revisione.
 
 #### Relazioni a Valle (Cosa fornisce questo Step)
-- **Verso la Parte III (Step 25: Staging, Canary & Feature Flags)**: Fornisce l'autorizzazione formale, verificabile e non ripudiabile al rilascio del componente. Senza l'atto di approvazione dello Step 24, l'infrastruttura dello Step 25 deve interdire l'accesso agli ambienti operativi, anche in presenza di una pipeline automatica interamente verde.
+- **Verso la Parte III (Step 25: Staging, Canary & Feature Flags)**: Fornisce l'autorizzazione formale, verificabile e non ripudiabile al rilascio del componente. Senza l'atto di approvazione del Capitolo 24, l'infrastruttura del Capitolo 25 deve interdire l'accesso agli ambienti operativi, anche in presenza di una pipeline automatica interamente verde.
 - **Verso la Governance e la Manutenzione (Parte IV)**: Archivia il verbale decisionale che costituirà il punto di riferimento per l'analisi post-deployment (Step 29) e per la gestione del Registro dei Rischi (Step 30).
 
-#### Conseguenze di un'Esecuzione Difettosa dello Step 24
+#### Conseguenze di un'Esecuzione Difettosa del Capitolo 24
 Se la revisione umana degenera in un'approvazione acritica o burocratica:
 - L'intera catena di verifica deterministica costruita nella Parte II perde il suo ancoraggio alla responsabilità organizzativa;
 - Codice sinteticamente ineccepibile ma contenente allucinazioni logiche o omissioni architetturali viene immesso negli ambienti di staging e produzione;
@@ -21803,7 +21801,7 @@ La capacità dei modelli generativi di produrre codice formalmente plausibile e 
 
 > [!NOTE]
 > ✎ **Che cosa abbiamo dimostrato finora e perché la produzione richiede una nuova postura**  
-> Con la firma formale dello Step 24 si conclude la **Parte II (Implementazione e verifica)**. Il componente software ha superato la gabbia architetturale (Step 13-14), la codifica vincolata da contratti (Step 15), la caccia ai difetti tramite test indipendenti, analisi statica, fuzzing avversariale, audit multi-modello (Step 16-21), la risoluzione delle discrepanze (Step 22) e il vaglio del gate deterministico (Step 23).
+> Con la firma formale del Capitolo 24 si conclude la **Parte II (Implementazione e verifica)**. Il componente software ha superato la gabbia architetturale (Step 13-14), la codifica vincolata da contratti (Step 15), la caccia ai difetti tramite test indipendenti, analisi statica, fuzzing avversariale, audit multi-modello (Step 16-21), la risoluzione delle discrepanze (Step 22) e il vaglio del gate deterministico (Step 23).
 
 #### IL BILANCIO DI ASSURANCE DELLA PARTE II
 
@@ -21834,7 +21832,7 @@ Nei prossimi capitoli impareremo che il deployment in produzione non è un event
 - Configureremo sistemi di allarme basati sul consumo del budget di errore (Burn Rate) affiancati da procedure operative verificate a sette dimensioni (Step 27);
 - Ingegnerizzeremo meccanismi deterministici di Rollback, Fallback trasparente e Circuit Breaking per garantire che, al primo segnale di cedimento, il sistema arretri istantaneamente verso uno stato sicuro senza perdite patrimoniali o corruzione persistente (Step 28).
 
-L'approvazione dello Step 24 non autorizza la fiducia cieca: autorizza esclusivamente **l'inizio dell'osservazione controllata sul campo**.
+L'approvazione del Capitolo 24 non autorizza la fiducia cieca: autorizza esclusivamente **l'inizio dell'osservazione controllata sul campo**.
 
 ---
 
@@ -21956,7 +21954,7 @@ Riconoscere questo limite è parte dell'assurance: se l'operatore non comprende 
 
 ### 3. Prerequisiti e Condizioni di Applicabilità
 
-L'applicazione dello Step 25 poggia su precisi presupposti metodologici e sul **principio di proporzionalità al rischio** (Sezione 27 del Master Prompt):
+L'applicazione del Capitolo 25 poggia su precisi presupposti metodologici e sul **principio di proporzionalità al rischio** (Sezione 27 del Master Prompt):
 
 #### Prerequisiti della Catena di Assurance
 - **Decision Gate Superato (Step 23)**: Il componente deve aver conseguito lo stato `PASS` o `PARTIAL` (con confinamento operativo esplicito). Non si impiegano gli ambienti di staging avanzato o le canary release per scartare codice che fallisce l'analisi statica o i test di proprietà.
@@ -22551,7 +22549,7 @@ Se la funzione di log o il calcolo della metrica telemetrica è stato generato d
 
 L'esercizio controllato governa l'incertezza, senza pretendere di annullarla:
 
-#### Assunzioni Critiche Tipiche dello Step 25
+#### Assunzioni Critiche Tipiche del Capitolo 25
 - **Assunzione di Innocuità dei Dati Condivisi**: Si assume che l'elaborazione del 5% del traffico da parte del Canary non generi record corrotti che intossichino la Baseline. *Questa assunzione deve essere supportata da verifiche di integrità a runtime*.
 - **Assunzione di Rappresentatività Temporale**: Si assume che il traffico registrato durante la finestra di osservazione contenga una varietà di casistiche equivalente al normale esercizio. *Questa assunzione decade se la finestra non copre i picchi ordinari di attività*.
 
@@ -22617,7 +22615,7 @@ Lo Step 25 costituisce la cerniera operativa tra l'approvazione formale e la gov
 ```
 
 - **A Monte (Step 24)**: Riceve l'artefatto autorizzato formalmente. Nessuna transizione verso Staging o Canary può aver luogo senza l'approvazione umana formale.
-- **A Valle Diretto (Step 26 - Observability)**: Lo Step 25 predispone la topologia di instradamento, ma è l'Osservabilità dello Step 26 che misura in tempo reale la divergenza statistica tra Baseline e Canary.
+- **A Valle Diretto (Step 26 - Observability)**: Lo Step 25 predispone la topologia di instradamento, ma è l'Osservabilità del Capitolo 26 che misura in tempo reale la divergenza statistica tra Baseline e Canary.
 - **A Valle di Allarme (Step 27 - Alerting & Runbooks)**: Fornisce le soglie telemetriche che attivano le procedure operative di emergenza.
 - **A Valle di Difesa (Step 28 - Rollback & Circuit Breakers)**: Lo Step 25 progetta i Feature Flag e i punti di deviazione del traffico che lo Step 28 utilizzerà per interrompere l'esposizione e ripristinare il sistema a fronte di violazioni degli invarianti.
 
@@ -22691,7 +22689,7 @@ I principi di confinamento del raggio d'impatto e rilascio progressivo mantengon
 
 ### 22. Criteri di Padronanza
 
-Il lettore ha acquisito la piena padronanza delle competenze dello Step 25 se dimostra di saper:
+Il lettore ha acquisito la piena padronanza delle competenze del Capitolo 25 se dimostra di saper:
 
 1. **Riconoscere l'Insufficienza dello Staging**: Rifiutare l'assunzione acritica di parità tra laboratorio ed esercizio, articolando le ragioni specifiche per cui un test positivo in staging non autorizza il rilascio al 100%.
 2. **Dimensionare il Canary secondo Metriche Epistemiche**: Definire strategie di rilascio progressivo fondate non su percentuali arbitrarie, ma sulla rappresentatività del traffico, sulla sollecitazione verificata delle proprietà critiche e sul contenimento rigoroso del Blast Radius:  
@@ -23738,7 +23736,7 @@ L'osservabilità governa l'incertezza, ma introduce propri limiti intrinseci:
 #### Il Probe Effect (Effetto Sonda)
 La strumentazione del software non è a costo zero. L'inserimento di sonde, serializzatori JSON per i log e generatori di UUID comporta overhead di CPU, allocazione di memoria e contesa sui buffer di I/O.
 - *Rischio*: L'atto stesso di misurare può alterare le proprietà temporali del sistema, mascherando o inducendo race conditions concorrenti (*Heisenbug*);
-- *Soluzione*: Misurare l'overhead della telemetria durante i test di carico dello Step 18 e adottare buffer non bloccanti in memoria.
+- *Soluzione*: Misurare l'overhead della telemetria durante i test di carico del Capitolo 18 e adottare buffer non bloccanti in memoria.
 
 > [!TIP]
 > **☼ In parole semplici: l'effetto sonda e gli Heisenbug spiegati con il vigile che crea l'ingorgo per contare le auto**
@@ -23885,7 +23883,7 @@ I principi dell'osservabilità semantica si applicano trasversalmente a moltepli
 
 ### 22. Criteri di Padronanza
 
-Il lettore ha acquisito la piena padronanza delle competenze dello Step 26 se dimostra di saper:
+Il lettore ha acquisito la piena padronanza delle competenze del Capitolo 26 se dimostra di saper:
 
 1. **Distinguere Telemetria di Sistema da Telemetria Semantica**: Rifiutare l'idea che dashboard infrastrutturali verdi garantiscano la correttezza del software assistito da LLM, progettando metriche orientate agli invarianti di business.
 2. **Applicare la Catena della Trasformazione Telemetrica**: Governare i passaggi rigorosi che separano l'emissione dei dati dalla decisione di assurance:
@@ -23904,7 +23902,7 @@ L'osservabilità non è un'attività accessoria da delegare passivamente all'inf
 1. **Il Superamento del Monitoraggio Passivo**: Monitorare significa verificare se parametri noti superano soglie note; osservare significa disporre di dati sufficientemente strutturati per comprendere e spiegare fallimenti semantici imprevisti.
 2. **Il Primato della Semantica**: Il codice sintetico fallisce simulando efficienza. Una risposta rapida con codice HTTP 200 può celare una corruzione logica devastante. L'osservabilità di assurance misura la tenuta degli invarianti, non lo stato delle macchine.
 3. **L'Esogenità e l'Indipendenza della Misura**: Chi scrive il codice non può essere l'unico autore delle sonde che ne valutano il comportamento. La strumentazione deve essere disaccoppiata e ancorata a verifiche deterministiche indipendenti.
-4. **La Connessione Vitale con la Parte III**: L'osservabilità (Step 26) fornisce le risposte alla domanda *"Cosa sta accadendo realmente?"*, alimentando in modo deterministico le soglie di allarme dello Step 27 (*Alerting & Runbooks*) e le azioni di arretramento dello Step 28 (*Rollback & Circuit Breakers*).
+4. **La Connessione Vitale con la Parte III**: L'osservabilità (Step 26) fornisce le risposte alla domanda *"Cosa sta accadendo realmente?"*, alimentando in modo deterministico le soglie di allarme del Capitolo 27 (*Alerting & Runbooks*) e le azioni di arretramento del Capitolo 28 (*Rollback & Circuit Breakers*).
 
 ---
 
@@ -25975,7 +25973,7 @@ L'acquisizione della padronanza concettuale ed esecutiva dello STEP 28 si consid
 
 > [!NOTE]
 > ✎ **Che cosa abbiamo garantito a runtime e perché la Parte IV chiude l'anello**  
-> Con la conclusione dello Step 28 si chiude la **Parte III (Esercizio controllato)**. Abbiamo costruito i presidi per operare nel mondo reale senza soccombere all'incertezza: esposizione progressiva tramite Canary e Feature Flag (Step 25), osservabilità semantica continua tramite sonde esogene (Step 26), rilevamento azionabile degli allarmi con runbook verificati (Step 27) e meccanismi deterministici di Rollback, Fallback e Circuit Breaking (Step 28).
+> Con la conclusione del Capitolo 28 si chiude la **Parte III (Esercizio controllato)**. Abbiamo costruito i presidi per operare nel mondo reale senza soccombere all'incertezza: esposizione progressiva tramite Canary e Feature Flag (Step 25), osservabilità semantica continua tramite sonde esogene (Step 26), rilevamento azionabile degli allarmi con runbook verificati (Step 27) e meccanismi deterministici di Rollback, Fallback e Circuit Breaking (Step 28).
 
 #### IL BILANCIO DI ASSURANCE DELLA PARTE III
 
@@ -28724,7 +28722,7 @@ Dove `path(u -> c)` indica l'esistenza di un cammino orientato da `u` verso `c` 
 
 #### Esempio Concreto di Propagazione a Ritroso: Dalla Rinomina del Tipo al Collasso del Bilancio
 
-Per visualizzare come il calcolo della chiusura transitiva `Blast_Radius(C)` operi nella realtà, consideriamo la modifica descritta nell'Esempio dello Step 31 (la sostituzione del tipo `Decimal` con `float` nella funzione `calculate_discount`):
+Per visualizzare come il calcolo della chiusura transitiva `Blast_Radius(C)` operi nella realtà, consideriamo la modifica descritta nell'Esempio del Capitolo 31 (la sostituzione del tipo `Decimal` con `float` nella funzione `calculate_discount`):
 
 ```text
      GRAFO DELLE DIPENDENZE E PROPAGAZIONE DEL BLAST RADIUS
@@ -30786,7 +30784,7 @@ Lo STEP 33 rappresenta il vertice conclusivo e il sigillo metodologico dell'inte
 Sviluppare software assistito da intelligenza artificiale non significa semplicemente scrivere codice a velocità superiore: significa assumersi la **responsabilità epistemica** di governare componenti probabilistiche, non deterministiche e opache all'interno di sistemi deterministici da cui dipendono processi critici, patrimoni e diritti individuali.
 
 La chiusura, l'archiviazione e la capitalizzazione delle lezioni non costituiscono la fine dell'assurance, ma la sua garanzia di continuità nel tempo:
-1. Connettono l'intero percorso (dalla definizione del problema dello Step 1 fino alla revisione periodica dello Step 32) all'interno di un fascicolo di prove integro, tracciabile e verificabile.
+1. Connettono l'intero percorso (dalla definizione del problema del Capitolo 1 fino alla revisione periodica del Capitolo 32) all'interno di un fascicolo di prove integro, tracciabile e verificabile.
 2. Preservano la memoria documentata e tracciabile dell'assurance, proteggendo l'organizzazione dall'amnesia tecnologica provocata dalla rapida obsolescenza dei modelli.
 3. Riconoscono con trasparenza ed etica professionale la memoria negativa: ciò che è stato accertato come fatto viene distinto nettamente da ciò che rimane ignoto o non verificabile.
 4. Riaffermano il principio cardine dell'opera: la fiducia nel software non può essere delegata agli algoritmi né fondata sulla plausibilità linguistica, ma deve rimanere un giudizio razionale, fondato su evidenze indipendenti e assunto consapevolmente dall'autorità e dalla responsabilità degli esseri umani.
@@ -30804,7 +30802,7 @@ La chiusura, l'archiviazione e la capitalizzazione delle lezioni non costituisco
 
 > [!NOTE]
 > ✎ **Che cosa abbiamo capitalizzato e come si conclude il percorso operativo**  
-> Con la conclusione dello Step 33 si chiude formalmente la **Parte IV (Evoluzione e mantenimento dell'assurance)** e, con essa, l'intera catena metodologica a 33 passi dell'opera. Abbiamo trasformato gli incidenti sul campo in lezioni non colpevolizzanti (Step 29), istituito la memoria tecnica permanente nel Risk Register e nella Knowledge Base (Step 30), governato l'impatto semantico di ogni cambiamento (Step 31), disinnescato l'obsolescenza da deriva contestuale (Step 32) e sigillato il fascicolo probatorio finale preservando esplicitamente la memoria negativa (Step 33).
+> Con la conclusione del Capitolo 33 si chiude formalmente la **Parte IV (Evoluzione e mantenimento dell'assurance)** e, con essa, l'intera catena metodologica a 33 passi dell'opera. Abbiamo trasformato gli incidenti sul campo in lezioni non colpevolizzanti (Step 29), istituito la memoria tecnica permanente nel Risk Register e nella Knowledge Base (Step 30), governato l'impatto semantico di ogni cambiamento (Step 31), disinnescato l'obsolescenza da deriva contestuale (Step 32) e sigillato il fascicolo probatorio finale preservando esplicitamente la memoria negativa (Step 33).
 
 #### IL BILANCIO DI ASSURANCE DELLA PARTE IV
 
@@ -31878,7 +31876,7 @@ REGOLA DI ASTENSIONE RIGIDA (MANDATORY UNKNOWN):
 **5. Cosa Riduce vs Cosa NON Può Garantire**
 
 - **Cosa riduce significativamente:** Argina l'infiltrazione di assunzioni non autorizzate nel codice e riduce il rischio che il software venga rilasciato con scorciatoie arbitrarie decise dall'IA anziché dal committente.
-- **Cosa NON può garantire:** Non può impedire al modello di cadere in un'allucinazione di eccessiva sicurezza (*overconfidence*): se l'LLM ritiene erroneamente che una specifica sia completa, potrebbe procedere senza astenersi. Rimane necessario il vaglio del Decision Gate dello Step 23.
+- **Cosa NON può garantire:** Non può impedire al modello di cadere in un'allucinazione di eccessiva sicurezza (*overconfidence*): se l'LLM ritiene erroneamente che una specifica sia completa, potrebbe procedere senza astenersi. Rimane necessario il vaglio del Decision Gate del Capitolo 23.
 
 ---
 
@@ -31950,7 +31948,7 @@ VINCOLI NEGATIVI TASSATIVI:
 **5. Cosa Riduce vs Cosa NON Può Garantire**
 
 - **Cosa riduce significativamente:** Riduce il rischio di dissimulazione del guasto, imponendo una gestione esplicita degli errori e favorendo la produzione di eccezioni tracciabili dai sistemi di monitoraggio e dai circuit breaker (Step 27 e 28).
-- **Cosa NON può garantire:** Non garantisce che l'eccezione venga posizionata nel punto esatto del flusso logico; solo il mutation testing dello Step 16 può confermare che il test fallisca tempestivamente quando l'eccezione viene innescata.
+- **Cosa NON può garantire:** Non garantisce che l'eccezione venga posizionata nel punto esatto del flusso logico; solo il mutation testing del Capitolo 16 può confermare che il test fallisca tempestivamente quando l'eccezione viene innescata.
 
 ---
 
@@ -39344,7 +39342,7 @@ Con l'adozione integrale di questo prontuario – integrato da *branch protectio
 
 | CAPITOLI DEL MANUALE | AL-0: TRIVIALE / PROTOTIPO | AL-1: BASSO IMPATTO / STD | AL-2: BUSINESS-CRITICAL | AL-3: SAFETY / MISSION-CRITICAL |
 |---|---|---|---|---|
-| 1. Problem Definition (`W & S |= R`) | Sintetica / Informale | Strutturata (Scheda base) | Formale (Tupla PD completa) | Matematica (Assiomi fisici provati) |
+| 1. Problem Definition (`W & S ⊨ R`) | Sintetica / Informale | Strutturata (Scheda base) | Formale (Tupla PD completa) | Matematica (Assiomi fisici provati) |
 | 2. Risk Classification | Autocertificata (`IR <= 2`) | Standard (`3 <= IR <= 8`) | Ponderata (`9 <= IR <= 17`) | Rigida (`Override per S=3 / R=2`) |
 | 3. Authority & Responsibility | Sviluppatore singolo | Lead Developer | Segregation of Duties (SoD) | TPI (Two-Person Integrity) + Legale |
 | 4 & 9. Specification Validity | Plausibilità del testo | Schemi dati (JSON/OpenAPI) | Contratti Hoare (Pre/Post/Inv) | Metodi formali (Alloy 6 / SAT / Z3) |
@@ -40006,7 +40004,7 @@ Di seguito viene mostrato l'esempio concreto di configurazione del file dei serv
 ```
 
 > [!TIP]
-> **⌕ Regola d'oro per la postazione:** Ogni volta che si abilita un nuovo server MCP, porsi la domanda di confine dello Step 14: *"Se questo tool ricevesse un comando malevolo per cancellare il disco o rubare le chiavi, la configurazione glielo impedirebbe fisicamente?"*. Se la risposta è no, il server MCP non rispetta i criteri di assurance.
+> **⌕ Regola d'oro per la postazione:** Ogni volta che si abilita un nuovo server MCP, porsi la domanda di confine del Capitolo 14: *"Se questo tool ricevesse un comando malevolo per cancellare il disco o rubare le chiavi, la configurazione glielo impedirebbe fisicamente?"*. Se la risposta è no, il server MCP non rispetta i criteri di assurance.
 
 > Si rimanda al file `.mcp.json` (Sez. 2.6 del [☰ Cookbook di Assurance](#appendice-cookbook)) per la configurazione reale e minimale dei server Model Context Protocol.
 
