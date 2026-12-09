@@ -34016,8 +34016,6 @@ La licenza GNU Free Documentation License (GNU FDL), versione 1.3 o successiva, 
 > ⚑ **Principio di Eseguibilità Operativa dell'Assurance**  
 > Un'intenzione scritta nel prompt non protegge il sistema, e un template senza schema formale di validazione e senza motore deterministico *fail-closed* è solo testo inerte. Questa appendice fornisce file operativi, schemi sintattici rigorosi e script eseguibili pronti al deployment.
 
----
-
 ### Indice dell'Appendice
 
 1. **[Guida all'Adozione, Prerequisiti e Riferimento CLI](#1-guida-alladozione-prerequisiti-e-riferimento-cli)**
@@ -34031,7 +34029,7 @@ La licenza GNU Free Documentation License (GNU FDL), versione 1.3 o successiva, 
 
 ---
 
-[▲ Torna su](#prontuario-operativo-di-file-configurazioni-e-template-pronti-alluso)
+[▲ Torna su](#appendice-cookbook)
 ### 1. Guida all'Adozione, Prerequisiti e Riferimento CLI
 
 **CLI:** *Command Line Interface* (interfaccia a riga di comando).
@@ -34279,7 +34277,7 @@ python3 .assurance/bin/check_unicode.py $(git ls-files)
 
 ---
 
-[▲ Torna su](#prontuario-operativo-di-file-configurazioni-e-template-pronti-alluso)
+[▲ Torna su](#appendice-cookbook)
 ### 2. MODULO GOVERNANCE REPOSITORY
 
 #### 2.1 `.github/PULL_REQUEST_TEMPLATE.md`
@@ -34725,7 +34723,7 @@ pytest_add_cli_args = ["-m", "not slow", "--ignore=tests/assurance"]
 
 ---
 
-[▲ Torna su](#prontuario-operativo-di-file-configurazioni-e-template-pronti-alluso)
+[▲ Torna su](#appendice-cookbook)
 ### 3. MODULO SCHEMI, TEMPLATE E DECISION GATE (`.assurance/`)
 
 #### 3.1 Schemi JSON Formali (`schemas/`)
@@ -36712,7 +36710,7 @@ mypy==1.14.1
 
 ---
 
-[▲ Torna su](#prontuario-operativo-di-file-configurazioni-e-template-pronti-alluso)
+[▲ Torna su](#appendice-cookbook)
 ### 4. MODULO GITHUB ACTIONS (`.github/workflows/`)
 
 Tutti i workflow utilizzano **pinning su digest SHA-1 completo** su release compatibili con il runtime **Node 24** (`actions/checkout` v7.0.1 e `actions/setup-python` v7.0.0) per evitare tag mutabili e runtime deprecati. Il Decision Gate unifica analisi statica, scanner filiera, secret scanning, PBT, **mutation testing**, **test OPA/Rego v1** e **anti-test tampering** in un singolo check obbligatorio privo di filtri `paths:` bloccanti per la Branch Protection.
@@ -37289,7 +37287,7 @@ jobs:
 
 ---
 
-[▲ Torna su](#prontuario-operativo-di-file-configurazioni-e-template-pronti-alluso)
+[▲ Torna su](#appendice-cookbook)
 ### 5. MODULO GITLAB CI (`.gitlab-ci.yml`)
 
 #### 5.1 `.gitlab-ci.yml`
@@ -37777,7 +37775,7 @@ decision_gate:
 
 ---
 
-[▲ Torna su](#prontuario-operativo-di-file-configurazioni-e-template-pronti-alluso)
+[▲ Torna su](#appendice-cookbook)
 ### 6. Registro di Estendibilità per Contenuti Avanzati
 
 #### 6.1 Regole di Estendibilità Vincolanti
@@ -39336,7 +39334,7 @@ Con l'adozione integrale di questo prontuario – integrato da *branch protectio
 
 ---
 
-[▲ Torna su](#prontuario-operativo-di-file-configurazioni-e-template-pronti-alluso)
+[▲ Torna su](#appendice-cookbook)
 ### 7. Tailoring del rigore & Terminologia essenziale
 
 
