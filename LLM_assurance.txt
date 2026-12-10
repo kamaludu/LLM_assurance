@@ -13330,7 +13330,7 @@ Lo STEP 14 (Containment & Least Authority) costituisce la linea difensiva fondam
 6. **Distinzioni concettuali critiche**
 7. **Formalizzazione dell'implementazione assistita**
 8. **Metodologia operativa: Il ciclo Specification-Driven Generation**
-9 **Protocollo Operativo per Coding Agent (CLI/IDE)**: Allowlist, Diff Confinati e Disinnesco del Loop di Auto-Inganno
+9. **Protocollo Operativo per Coding Agent (CLI/IDE)**: Allowlist, Diff Confinati e Disinnesco del Loop di Auto-Inganno
 10. **Esempi pratici svolti**
 11. **Controesempi didattici**
 12. **Anti-pattern ed errori comuni**
