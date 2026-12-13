@@ -1,4 +1,4 @@
-## KNOWLEDGE BASE V4.1 — INFORMATIONAL KNOWLEDGE BASE
+## KNOWLEDGE BASE V5 — INFORMATIONAL KNOWLEDGE BASE
 ### Sistema Integrato di Governance, Architettura ed Assurance del Software Assistito da LLM
 
 *Corpus Tecnico-Epistemico Autonomo e Sostitutivo del Manuale Primario*  
@@ -22,6 +22,10 @@ La presente **Knowledge Base V4.0 (Definitive Informational KB)** costituisce il
 
 ### 1.2 Quadro Epistemico Duplice e Regole di Trasparenza
 Il documento applica simultaneamente e senza sovrapposizioni due quadri epistemici:
+
+> [!NOTE]
+> **Nota di Trasparenza Metodologica sulla Meta-Tassonomia:**  
+> Le **14 Unità di Estrazione (UE-01 – UE-14)**, la matrice delle **27 dipendenze a monte** e i 5 tag di qualificazione epistematica (`[EXPLICIT]`, `[FORMALIZED]`, `[INFERRED]`, `[SYNTHESIZED]`, `[ASSUMED]`) costituiscono una meta-tassonomia ed un sistema di metadati organizzativi interni alla Knowledge Base, sviluppati per l'indicizzazione rigorosa e il recupero agentico. Essi non costituiscono una partizione formale né una nomenclatura originaria presente nel testo del manuale primario.
 
 #### Livello 1: Tassonomia Master Governativa (Qualificazione delle Asserzioni della KB)
 - **`[EXPLICIT]`**: Informazione o formula direttamente estratta dal manuale primario senza alcuna alterazione concettuale.
@@ -587,16 +591,16 @@ Il fascicolo di chiusura è composto da 15 elementi canonici:
   ```
   Dove `||` denota la concatenazione ordinata di byte e `H` la funzione SHA-256.
 
-### 4.18 Specifiche dei Tool CI/CD del Manuale (Appendice ☰)
-1. **`validate_evidence.py`**:
+### 4.18 Specifiche dei Tool CI/CD del Manuale (Appendice ☰) `[NOT_VERIFIABLE / EXT_COOKBOOK]`
+1. **`validate_evidence.py`** `[NOT_VERIFIABLE / EXT_COOKBOOK]`:
    - Invocazione CI: `python3 .assurance/bin/validate_evidence.py --policy .assurance/policies/assurance-gate-policy.yaml --dossier .assurance/run_artifacts/evidence_dossier.json --schema-dir .assurance/schemas/ --discrepancies-dir docs/assurance/discrepancies/ --risks-dir docs/assurance/risks/ --oracle-meta tests/contracts/oracle_metadata.json --commit $(git rev-parse HEAD) --json-out .assurance/run_artifacts/gate_decision.json`.
    - Validazione: Verifica lo schema `risk_item.schema.json` (11 campi obbligatori, firma crittografica regex `^(PGP|COSIGN|KMS|SSH):[A-Za-z0-9._:=+/-]{12,}$`), `residual_risk_tolerable: true`, allineamento dell'hash di commit con le evidenze.
    - Exit Codes: `0` = PASS / ADMIT; `1` = PARTIAL / HOLD / UNKNOWN; `2` = FAIL / NO-GO / BLOCK / ESCALATE.
-2. **`freeze_guard.py`**:
+2. **`freeze_guard.py`** `[NOT_VERIFIABLE / EXT_COOKBOOK]`:
    - Invocazione: pre-commit e job CI `python3 .assurance/bin/freeze_guard.py --ci-base origin/main --discrepancies-dir docs/assurance/discrepancies/`.
    - Funzione: Rileva modifiche non autorizzate agli oracoli congelati (`tests/invariants/`, `tests/contracts/`, `tests/assurance/`, `tests/conftest.py`). Blocca il merge a meno che non sia allegata una scheda di discrepanza approvata dal Capitolo 22.
    - Exit Codes: `0` = PASS; `1` = UNKNOWN/Errore configurazione; `2` = NO-GO / BLOCK.
-3. **`check_dependencies.py`**:
+3. **`check_dependencies.py`** `[NOT_VERIFIABLE / EXT_COOKBOOK]`:
    - Funzione: Scanner deterministico della filiera contro allucinazioni di pacchetti e slopsquatting. Verifica l'età minima di registrazione su PyPI (PEP 691/700) e npm (minimo 30 giorni) e la presenza di checksum immutabili.
    - Exit Codes: `0` = PASS; `1` = UNKNOWN (rete/indisponibilità registri); `2` = NO-GO (pacchetto allucinato o in quarantena).
 
@@ -619,12 +623,118 @@ Quando l'LLM opera come agente dotato di facoltà di shell o modifica workspace 
 - **Fase 0 (Interface Stub Congelato)**: Si definisce l'interfaccia pubblica con tipi chiusi e corpi funzione vuoti (`...` o `pass`).
 - **Fase 1 (Implementazione Candidata `LLM A`)**: `LLM A` riceve l'Interface Stub e i requisiti; genera esclusivamente la logica interna. Non ha accesso ai test.
 - **Fase 2 (Test Suite Cieca `LLM B`)**: In una sessione isolata, `LLM B` (appartenente a famiglia disaccoppiata da `LLM A`, verificata sulla Matrice 11 × 11) riceve esclusivamente la Specifica Formale e l'Interface Stub vuoto. **È tassativamente vietato fornire ad `LLM B` il codice prodotto da `LLM A`**. Gli oracoli vengono validati da un umano e congelati.
+
+  *Codice dell'Oracolo Indipendente (`test_shipping_independent.py`)*:
+  ```python
+  # test_shipping_independent.py
+  from decimal import Decimal
+  import pytest
+  from shipping import calculate_shipping
+
+  def test_nominal_base_fee():
+      """Peso esattamente sulla soglia di base."""
+      assert calculate_shipping(Decimal("5.0"), Decimal("100.0")) == Decimal("10.00")
+
+  def test_fractional_excess_weight():
+      """
+      Specifica: '2.00 EUR per ogni kg o frazione di kg oltre i 5.0 kg'.
+      Per 5.1 kg, la frazione comporta l'addebito di 1 unità intera aggiuntiva (12.00 EUR).
+      """
+      # Oracolo derivato dalla logica di business, non dal codice
+      expected = Decimal("12.00")
+      actual = calculate_shipping(Decimal("5.1"), Decimal("100.0"))
+      assert actual == expected, f"Atteso {expected}, ottenuto {actual}. Frazione non conteggiata."
+
+  def test_negative_invalid_inputs():
+      """Negative Testing: accertamento del rigetto degli input illeciti."""
+      with pytest.raises(ValueError):
+          calculate_shipping(Decimal("0.0"), Decimal("100.0"))
+      with pytest.raises(ValueError):
+          calculate_shipping(Decimal("-2.5"), Decimal("100.0"))
+  ```
+  
 - **Fase 3 (Triage delle Discrepanze)**: I test di `LLM B` vengono eseguiti contro il codice di `LLM A`. I fallimenti vengono analizzati conformemente al Capitolo 22.
 - **Fase 4 (Verifica del Potere Discriminante tramite Mutation Testing)**:
   Si esegue `mutmut`. I mutanti sopravvissuti vengono classificati in:
   1. *Mutanti Equivalenti*: Modifiche sintattiche prive di impatto semantico (esclusi dal conteggio).
   2. *Ghost Code*: Righe mutabili aggiunte da `LLM A` non richieste dalla specifica (Azione: rimozione del codice).
   3. *Lacuna di Test*: Caso limite di specifica non coperto (Azione: aggiunta del test derivato unicamente dalla specifica con Template 3-ter).
+
+#### HArness Property-Based Testing (PBT) con Invarianti di Dominio (Capitolo 18) `[EXPLICIT]`
+*Codice di Test Property-Based (`test_accounting_pbt.py`)*:
+```python
+# test_accounting_pbt.py
+from decimal import Decimal
+from hypothesis import given, strategies as st
+import pytest
+from accounting import split_amount
+
+# Generatori tipizzati
+amount_strategy = st.decimals(
+    min_value=Decimal("0.00"), 
+    max_value=Decimal("100000.00"), 
+    places=2
+)
+parts_strategy = st.integers(min_value=1, max_value=100)
+
+# INVARIANTE 1: Conservazione del Valore
+# La somma di tutte le quote deve eguagliare esattamente il totale originale.
+@given(total=amount_strategy, parts=parts_strategy)
+def test_invariant_sum_conservation(total, parts):
+    shares = split_amount(total, parts)
+    assert sum(shares) == total, f"Violata conservazione: sum={sum(shares)} != total={total}"
+
+# INVARIANTE 2: Non-Negatività delle Quote
+# Se il capitale di partenza è non-negativo, nessuna quota risultante può essere negativa.
+@given(total=amount_strategy, parts=parts_strategy)
+def test_invariant_non_negative_shares(total, parts):
+    shares = split_amount(total, parts)
+    for s in shares:
+        assert s >= Decimal("0.00"), f"Rilevata quota negativa: {s} in split({total}, {parts})"
+
+# INVARIANTE 3: Equità della Discrepanza Massima
+# La differenza tra la quota massima e quella minima non deve superare 1 centesimo (0.01).
+@given(total=amount_strategy, parts=parts_strategy)
+def test_invariant_fairness_discrepancy(total, parts):
+    shares = split_amount(total, parts)
+    assert (max(shares) - min(shares)) <= Decimal("0.01"), (
+        f"Discrepanza eccessiva: max={max(shares)}, min={min(shares)} in split({total}, {parts})"
+    )
+```
+
+#### Harness di Fuzzing Avversariale Guidato da Copertura (Capitolo 18) `[EXPLICIT]`
+*Harness Atheris per la verifica dei contratti d'eccezione (`fuzz_frame.py`)*:
+```python
+# fuzz_frame.py
+import sys
+import atheris
+
+with atheris.instrument_imports():
+    from network_parser import parse_frame
+
+def test_one_input(data: bytes):
+    """
+    ORACOLO: Crash Oracle / Exception Contract Oracle.
+    Contratto: Qualsiasi sequenza di byte DEVE essere gestita sollevando
+    esclusivamente ValueError in caso di malformazione.
+    Non deve MAI sollevare eccezioni non documentate (es. UnicodeDecodeError).
+    """
+    try:
+        parse_frame(data)
+    except ValueError:
+        # Errore controllato previsto dal contratto
+        pass
+    except Exception as e:
+        # Qualsiasi eccezione non contrattualizzata viola l'assurance
+        raise RuntimeError(f"Violazione del contratto d'interfaccia: {type(e).__name__}: {e}")
+
+def main():
+    atheris.Setup(sys.argv, test_one_input)
+    atheris.Fuzz()
+
+if __name__ == "__main__":
+    main()
+```
 
 ### 4.21 Analisi Statica, Taint Flow ed Entropia dei Segreti (Capitolo 17) `[EXPLICIT]`
 
@@ -884,13 +994,41 @@ MANDATO ANALITICO:
 | **Sink Filesystem Scrittura** | `open("f", "w")` | `fs.writeFile("f", ...)` | `>` sovrascrive, `>>` accoda | `Set-Content` o `Out-File` |
 | **Sink Esecuzione Shell** | `subprocess.run([...])` | `child_process.exec(...)` | Invocazione diretta, `eval` | `& comando`, `Invoke-Expression` |
 
-#### B. I 6 Grandi Red Flags dell'AI nel Codice
-1. **La Botola che Maschera il Guasto**: `except Exception: pass`, `catch (e) {}`, `2>/dev/null || true`, `-ErrorAction SilentlyContinue`. Il fallimento scompare e il sistema corrompe lo stato in silenzio.
-2. **L'Iniezione Cieca di Stringhe**: Concatenazione di variabili esterne con `+`, `f"..."`, `${...}`, `"... $var"` dentro query SQL o comandi shell anziché usare query parametrizzate e liste di argomenti.
-3. **L'Assunzione Ottimistica di Rete**: Chiamate HTTP (`requests.get`, `fetch`, `curl`, `Invoke-RestMethod`) prive di timeout esplicito e senza controllo sul codice di stato di ritorno (`raise_for_status()`, `response.ok`).
-4. **Il Controllo Disgiunto (Race Condition / TOCTOU)**: Verificare una condizione a riga 2 (es. `if check_balance()`) e agire a riga 10 (es. `withdraw()`) senza lock o transazione atomica, esponendo il sistema a corruzione concorrente.
-5. **La Precondizione Debole**: Mancanza totale di convalida all'ingresso della funzione su nullità, tipi e intervalli di grandezza ammessi (es. dividere per `len(lista)` senza verificare che la lista non sia vuota).
-6. **Il Fallback Velenoso**: Funzioni che, a fronte di un errore o dato mancante, restituiscono `0`, `""` o `None` senza sollevare eccezioni, inducendo chi consuma il dato a trattare un guasto come un valore contabile legittimo.
+#### B. I 6 Grandi Red Flags dell'AI nel Codice e Prontuario di Correzione
+1. **La Botola che Maschera il Guasto** (Silencing Errors)
+   - *DIFETTO (Python):* `try: salva_fattura(f) 
+ except Exception: pass`
+   - *CORRETTO:* `try: salva_fattura(f) 
+ except OSError as e: log.error(e); raise`
+   - *DIFETTO (JS):* `try { await salvaFattura(f); } catch (e) {}`
+   - *CORRETTO:* `try { await salvaFattura(f); } catch (e) { console.error(e); throw e; }`
+   - *DIFETTO (Bash):* `cp fattura.pdf /archivio/ 2>/dev/null || true`
+   - *CORRETTO:* `set -euo pipefail 
+ cp fattura.pdf /archivio/ || { echo "Copia fallita" >&2; exit 1; }`
+
+2. **L'Iniezione Cieca di Stringhe** (Unsafe String Concatenation)
+   - *DIFETTO (SQL):* `cur.execute("SELECT * FROM clienti WHERE nome = '" + nome + "'")`
+   - *CORRETTO:* `cur.execute("SELECT * FROM clienti WHERE nome = ?", (nome,))`
+   - *DIFETTO (JS/SQL):* `db.query("SELECT * FROM clienti WHERE nome = '" + nome + "'")`
+   - *CORRETTO:* `db.query("SELECT * FROM clienti WHERE nome = $1", [nome])`
+   - *DIFETTO (Bash):* `bash -c "ping -c 1 $HOST"`
+   - *CORRETTO:* `ping -c 1 -- "$HOST"` (previa validazione di `$HOST` contro allowlist).
+
+3. **L'Assunzione Ottimistica di Rete** (Missing Timeouts & Status Checks)
+   - *DIFETTO:* `res = requests.get(url)` (rimane bloccato all'infinito se il server non risponde).
+   - *CORRETTO:* `res = requests.get(url, timeout=5.0); res.raise_for_status()`
+
+4. **Il Controllo Disgiunto** (TOCTOU / Race Condition)
+   - *DIFETTO:* `if os.path.exists(f): open(f, 'r')` (tra il controllo e l'apertura il file può sparire o cambiare proprietario).
+   - *CORRETTO:* Gestire la lettura atomicamente catturando `FileNotFoundError` o usando lock esclusivi.
+
+5. **La Precondizione Debole** (Missing Input Validation)
+   - *DIFETTO:* `def media(valori): return sum(valori) / len(valori)` (ZeroDivisionError con lista vuota).
+   - *CORRETTO:* `def media(valori): if not valori: raise ValueError("Lista vuota"); return sum(valori) / len(valori)`
+
+6. **Il Fallback Velenoso** (Poisonous Silent Fallback)
+   - *DIFETTO:* `def get_discount(user): return user.discount if user else 0.0` (maschera un utente nullo restituendo uno sconto 0 anziché segnalare un errore di autorizzazione).
+   - *CORRETTO:* Sollevare un'eccezione esplicita `ValueError("User non valido")` quando l'entità attesa è assente.
 
 ### 4.33 Modello Alloy 6 Integrale con Separation of Duties Dinamica (Appendice ◈) `[EXPLICIT]`
 Il seguente modello Alloy 6 risolve formalmente il caso studio delle autorizzazioni finanziarie con deleghe transitive mediante il motore SAT:
@@ -1049,6 +1187,7 @@ def test_pids_limit_prevents_forkbomb():
 4. **macOS TCC (Transparency, Consent, and Control)**:
    Presidia risorse sensibili (Documenti, Download, Desktop, microfono, telecamera) tramite il demone `tccd`. In ambienti CI/CD headless privi di interfaccia grafica, l'accesso a tali cartelle fallisce sistematicamente con `EPERM` a meno di pre-autorizzazione formale tramite profili di gestione MDM / Privacy Preferences Policy Control (PPPC).
 
+
 ---
 
 ## 5. LIVELLO 4 (L4) — VINCOLI, ECCEZIONI, ANTI-PATTERN E CASI LIMITE
@@ -1146,12 +1285,23 @@ L'assurance impone l'impiego di una suite di strumenti deterministici e formalme
 - *Sicurezza e Filiera*: Gitleaks (MIT), Sigstore Cosign (Apache-2.0), Trivy (Apache-2.0).
 - *Verifica Formale*: Alloy 6 Analyzer (Apache-2.0), Z3 SMT Solver (MIT), TLA+ Tools (MIT), Kani Rust Verifier (Apache-2.0/MIT).
 
-### 7.5 Appendice ⊞ — Architettura dell'Ecosistema AI Locale (Workstation Privata)
+### 7.5 Appendice ⊞ — Architettura dell'Ecosistema AI Locale (Workstation Privata) `[EXPLICIT]`
 L'allestimento di un server AI locale realizza la sovranità cognitiva sui dati sensibili organizzando l'infrastruttura su 5 livelli logici (L1 Interfaccia, L2 Coordinatore Cognitivo, L3 Dogana MCP, L4 Bracci Operativi deterministici, L5 Risorse Fisiche).
-- *Fisica dell'Inferenza*: La velocità di generazione nel decode parola per parola è rigidamente limitata dalla larghezza di banda della memoria:
-  $$\text{Velocità (tok/s)} \approx \frac{\text{Memory Bandwidth (GB/s)}}{\text{Dimensione Modello in RAM (GB)}} \cdot \text{MBU}$$
-- *Memoria di Contesto*: La KV Cache cresce linearmente nei Transformer standard con il contesto (`OLLAMA_KV_CACHE_TYPE=q8_0` raccomandato per contenere l'occupazione VRAM).
-- *Hardening Server MCP*: Perimetro filesystem circoscritto a singola cartella di progetto (divieto di esporre `~` o `/`), disattivazione di server shell generici, isolamento di rete dei tool locali (`network_mode: none`), credenziali database di sola lettura (`SELECT`).
+
+#### A. Calcolo del Fabbisogno Hardware e Memoria (VRAM/RAM)
+- **Impronta dei Pesi del Modello ($	ext{VRAM}_{	ext{weights}}$)**:
+  $$\text{VRAM}_{\text{weights}} (\text{GB}) \approx \text{Parametri (Miliardi)} \times \text{Bytes per Parametro} \times 1.2$$
+  *(dove Bytes per Parametro = 0.5 per 4-bit Q4, 1.0 per 8-bit Q8, 2.0 per FP16. Il fattore 1.2 compensa l'overhead di allocazione CUDA).*
+- **Dimensionamento KV Cache ($	ext{VRAM}_{	ext{KV}}$)**:
+  Nei modelli Transformer la KV Cache cresce linearmente con la lunghezza del contesto. L'uso della quantizzazione KV (`OLLAMA_KV_CACHE_TYPE=q8_0` o `q4_0`) riduce l'impronta fino al 50-75%.
+
+#### B. Fisica dell'Inferenza e Throughput di Calcolo
+La velocità di generazione token per token nella fase di *decode* è determinata dalla larghezza di banda della memoria (Memory Bandwidth):
+$$\text{Throughput (tok/s)} \approx \frac{\text{Memory Bandwidth (GB/s)}}{\text{Dimensione Modello in VRAM (GB)}} \times \text{MBU}$$
+*(dove MBU - Memory Bandwidth Utilization varia tipicamente tra 0.60 e 0.85 a seconda dell'architettura hardware).*
+
+#### C. Hardening dei Server MCP
+Perimetro filesystem circoscritto a singola cartella di progetto (divieto di esporre `~` o `/`), disattivazione di server shell generici, isolamento di rete dei tool locali (`network_mode: none`), credenziali database strictly read-only (`SELECT`).
 
 ### 7.6 Appendice ▣ & ♖ — Sandboxing e Modelli di Sicurezza dell'Host OS
 Il confinamento del codice non fidato opera lungo i **5 assi operativi interdipendenti**:
