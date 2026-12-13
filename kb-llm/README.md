@@ -12,3 +12,6 @@ Quando viene fornita a un LLM, la KB gli mette a disposizione il patrimonio di c
 Questa KB è quindi concepita come un **trasferimento compatto e strutturato della conoscenza del manuale, destinato all'utilizzo diretto da parte degli LLM**.
 
 La distinzione fondamentale quindi è: **la KB non è un semplice riassunto del manuale; è una sua rappresentazione conoscitiva ottimizzata per il recupero e l'applicazione da parte di un LLM**.
+
+**[KNOWLEDGE BASE V4.1 — INFORMATIONAL KNOWLEDGE BASE](kb-llm/KB_V4.1.md)**
+
