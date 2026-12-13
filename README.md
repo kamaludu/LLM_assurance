@@ -180,8 +180,8 @@
 
 ## Knowledge Base per LLM
 
-È disponibile una Knowledge Base strutturata e condensata, derivata dal manuale, progettata per fornire agli LLM un riferimento tecnico consultabile e utilizzabile direttamente.
-[Consulta la Knowledge Base](kb-llm/README.md)
+È disponibile una Knowledge Base strutturata e condensata, derivata dal manuale, progettata per fornire agli LLM un riferimento tecnico consultabile e utilizzabile direttamente:  
+**[consulta la Knowledge Base](kb-llm/README.md)**
 
 ---
 
