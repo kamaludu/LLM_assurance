@@ -13,5 +13,5 @@ Questa KB è quindi concepita come un **trasferimento compatto e strutturato del
 
 La distinzione fondamentale quindi è: **la KB non è un semplice riassunto del manuale; è una sua rappresentazione conoscitiva ottimizzata per il recupero e l'applicazione da parte di un LLM**.
 
-**[KNOWLEDGE BASE V4.1 — INFORMATIONAL KNOWLEDGE BASE](KB_V4.1.md)**
+**[KNOWLEDGE BASE](KB_LLM.md)**
 
