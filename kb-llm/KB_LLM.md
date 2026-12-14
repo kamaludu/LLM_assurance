@@ -4,14 +4,13 @@
 *Corpus Tecnico-Epistemico Autonomo e Sostitutivo del Manuale Primario*  
 **Autore di Riferimento della Fonte Primaria:** Cristian Evangelisti  
 **Licenza della Fonte:** GNU Free Documentation License (GNU FDL), versione 1.3 o successiva  
-**Stato di Revisione:** V4.0 Definitiva (Iterazione 2 — Integrazione Totale e Bonifica Epistemica)
 
 ---
 
 ## 1. SCOPO, CONVENZIONI E QUADRO EPISTEMICO DI GOVERNANCE
 
 ### 1.1 Scopo del Documento
-La presente **Knowledge Base V4.0 (Definitive Informational KB)** costituisce il corpus formale, architetturale, operativo e probatorio completo progettato per sostituire informativamente il manuale primario *«Assurance del Software Assistito da LLM: Principi, Verifica, Evidenze e Governance»*. Essa è strutturata affinché un agente computazionale, un Large Language Model (LLM) o un valutatore umano che riceva **esclusivamente** questo documento sia in grado di:
+La presente **Knowledge Base V5 (Informational KB)** costituisce il corpus formale, architetturale, operativo e probatorio completo progettato per sostituire informativamente il manuale primario *«Assurance del Software Assistito da LLM: Principi, Verifica, Evidenze e Governance»*. Essa è strutturata affinché un agente computazionale, un Large Language Model (LLM) o un valutatore umano che riceva **esclusivamente** questo documento sia in grado di:
 1. Ricostruire tutte le definizioni, gli assiomi, le tassonomie e le relazioni causali del manuale;
 2. Applicare deterministicamente tutti i modelli quantitativi, parametrici e algebrici;
 3. Comprendere, verificare e far rispettare i contratti logici, le tuple e le condizioni di validità;
@@ -996,15 +995,29 @@ MANDATO ANALITICO:
 
 #### B. I 6 Grandi Red Flags dell'AI nel Codice e Prontuario di Correzione
 1. **La Botola che Maschera il Guasto** (Silencing Errors)
-   - *DIFETTO (Python):* `try: salva_fattura(f) 
- except Exception: pass`
-   - *CORRETTO:* `try: salva_fattura(f) 
- except OSError as e: log.error(e); raise`
+   - *DIFETTO (Python):*
+     ```python
+     try:
+         salva_fattura(f)
+     except Exception:
+         pass
+     ```
+   - *CORRETTO:*
+     ```python
+     try:
+         salva_fattura(f)
+     except OSError as e:
+         log.error(e)
+         raise
+     ```
    - *DIFETTO (JS):* `try { await salvaFattura(f); } catch (e) {}`
    - *CORRETTO:* `try { await salvaFattura(f); } catch (e) { console.error(e); throw e; }`
    - *DIFETTO (Bash):* `cp fattura.pdf /archivio/ 2>/dev/null || true`
-   - *CORRETTO:* `set -euo pipefail 
- cp fattura.pdf /archivio/ || { echo "Copia fallita" >&2; exit 1; }`
+   - *CORRETTO:*
+     ```bash
+     set -euo pipefail
+     cp fattura.pdf /archivio/ || { echo "Copia fallita" >&2; exit 1; }
+     ```
 
 2. **L'Iniezione Cieca di Stringhe** (Unsafe String Concatenation)
    - *DIFETTO (SQL):* `cur.execute("SELECT * FROM clienti WHERE nome = '" + nome + "'")`
@@ -1024,7 +1037,13 @@ MANDATO ANALITICO:
 
 5. **La Precondizione Debole** (Missing Input Validation)
    - *DIFETTO:* `def media(valori): return sum(valori) / len(valori)` (ZeroDivisionError con lista vuota).
-   - *CORRETTO:* `def media(valori): if not valori: raise ValueError("Lista vuota"); return sum(valori) / len(valori)`
+   - *CORRETTO:*
+     ```python
+     def media(valori):
+         if not valori:
+             raise ValueError("Lista vuota")
+         return sum(valori) / len(valori)
+     ```
 
 6. **Il Fallback Velenoso** (Poisonous Silent Fallback)
    - *DIFETTO:* `def get_discount(user): return user.discount if user else 0.0` (maschera un utente nullo restituendo uno sconto 0 anziché segnalare un errore di autorizzazione).
@@ -1289,10 +1308,10 @@ L'assurance impone l'impiego di una suite di strumenti deterministici e formalme
 L'allestimento di un server AI locale realizza la sovranità cognitiva sui dati sensibili organizzando l'infrastruttura su 5 livelli logici (L1 Interfaccia, L2 Coordinatore Cognitivo, L3 Dogana MCP, L4 Bracci Operativi deterministici, L5 Risorse Fisiche).
 
 #### A. Calcolo del Fabbisogno Hardware e Memoria (VRAM/RAM)
-- **Impronta dei Pesi del Modello ($	ext{VRAM}_{	ext{weights}}$)**:
+- **Impronta dei Pesi del Modello ($\text{VRAM}_{\text{weights}}$)**:
   $$\text{VRAM}_{\text{weights}} (\text{GB}) \approx \text{Parametri (Miliardi)} \times \text{Bytes per Parametro} \times 1.2$$
   *(dove Bytes per Parametro = 0.5 per 4-bit Q4, 1.0 per 8-bit Q8, 2.0 per FP16. Il fattore 1.2 compensa l'overhead di allocazione CUDA).*
-- **Dimensionamento KV Cache ($	ext{VRAM}_{	ext{KV}}$)**:
+- **Dimensionamento KV Cache ($\text{VRAM}_{\text{KV}}$)**:
   Nei modelli Transformer la KV Cache cresce linearmente con la lunghezza del contesto. L'uso della quantizzazione KV (`OLLAMA_KV_CACHE_TYPE=q8_0` o `q4_0`) riduce l'impronta fino al 50-75%.
 
 #### B. Fisica dell'Inferenza e Throughput di Calcolo
