@@ -1,7 +1,7 @@
 ## KNOWLEDGE BASE V5 — INFORMATIONAL KNOWLEDGE BASE
 ### Sistema Integrato di Governance, Architettura ed Assurance del Software Assistito da LLM
 
-*Corpus Tecnico-Epistemico Autonomo e Sostitutivo del Manuale Primario*  
+*Corpus Tecnico-Epistemico di Sintesi Operativa Derivato dal Manuale Primario*  
 **Autore di Riferimento della Fonte Primaria:** Cristian Evangelisti  
 **Licenza della Fonte:** GNU Free Documentation License (GNU FDL), versione 1.3 o successiva  
 
@@ -10,21 +10,21 @@
 ## 1. SCOPO, CONVENZIONI E QUADRO EPISTEMICO DI GOVERNANCE
 
 ### 1.1 Scopo del Documento
-La presente **Knowledge Base V5 (Informational KB)** costituisce il corpus formale, architetturale, operativo e probatorio completo progettato per sostituire informativamente il manuale primario *«Assurance del Software Assistito da LLM: Principi, Verifica, Evidenze e Governance»*. Essa è strutturata affinché un agente computazionale, un Large Language Model (LLM) o un valutatore umano che riceva **esclusivamente** questo documento sia in grado di:
-1. Ricostruire tutte le definizioni, gli assiomi, le tassonomie e le relazioni causali del manuale;
-2. Applicare deterministicamente tutti i modelli quantitativi, parametrici e algebrici;
-3. Comprendere, verificare e far rispettare i contratti logici, le tuple e le condizioni di validità;
-4. Eseguire concettualmente e proceduralmente i protocolli di collaudo, confinamento, triage, gate ed esercizio controllato;
-5. Interpretare ed eseguire gli script di Continuous Integration (CI/CD), i contratti JSON Schema e le configurazioni di piattaforma;
+La presente **Knowledge Base V5 (Informational KB)** raccoglie una sintesi strutturata di principi, definizioni formali, regole operative ed estratti selezionati dal manuale primario *«Assurance del Software Assistito da LLM: Principi, Verifica, Evidenze e Governance»*. Essa non riproduce integralmente il testo completo dei capitoli, dei template didattici, degli script CI/CD, dei JSON Schema né delle configurazioni di piattaforma del manuale, ed è strutturata affinché un agente computazionale, un Large Language Model (LLM) o un valutatore umano sia in grado di:
+1. Applicare le definizioni, gli assiomi, le tassonomie e le relazioni causali sintetizzate nella KB;
+2. Utilizzare i modelli qualitativi, parametrici ed euristici esposti, tenendo conto delle condizioni di validità e dei parametri demandati a calibrazione di policy locale;
+3. Comprendere, verificare e far rispettare i contratti logici, le tuple e le condizioni di validità incluse;
+4. Eseguire concettualmente e proceduralmente i protocolli di collaudo, confinamento, triage, gate ed esercizio controllato documentati;
+5. Interpretare il funzionamento e le interfacce degli script CI/CD, dei JSON Schema e delle configurazioni di piattaforma descritti, fermo restando che i sorgenti e gli schemi completi risiedono al di fuori del presente documento e non sono eseguibili né verificabili dalla sola KB;
 6. Riconoscere le eccezioni, le condizioni limite di bordo (*edge cases*) e gli stati bloccanti;
-7. Recuperare senza omissioni l'intero patrimonio tecnico contenuto nelle 13 Appendici specialistiche e nei 33 Capitoli metodologici.
+7. Orientarsi attraverso una sintesi ragionata e un raccordo metodologico ai principali contenuti dei 33 Capitoli e delle 13 Appendici del manuale primario.
 
 ### 1.2 Quadro Epistemico Duplice e Regole di Trasparenza
 Il documento applica simultaneamente e senza sovrapposizioni due quadri epistemici:
 
 > [!NOTE]
 > **Nota di Trasparenza Metodologica sulla Meta-Tassonomia:**  
-> Le **14 Unità di Estrazione (UE-01 – UE-14)**, la matrice delle **27 dipendenze a monte** e i 5 tag di qualificazione epistematica (`[EXPLICIT]`, `[FORMALIZED]`, `[INFERRED]`, `[SYNTHESIZED]`, `[ASSUMED]`) costituiscono una meta-tassonomia ed un sistema di metadati organizzativi interni alla Knowledge Base, sviluppati per l'indicizzazione rigorosa e il recupero agentico. Essi non costituiscono una partizione formale né una nomenclatura originaria presente nel testo del manuale primario.
+> Le **14 Unità di Estrazione (UE-01 – UE-14)**, la matrice delle **27 dipendenze a monte** e i 4 tag di qualificazione epistemica del Livello 1 (`[EXPLICIT]`, `[FORMALIZED]`, `[INFERRED]`, `[UNRESOLVED]`) costituiscono una meta-tassonomia ed un sistema di metadati organizzativi interni alla Knowledge Base, sviluppati per l'indicizzazione rigorosa e il recupero agentico. Essi non costituiscono una partizione formale né una nomenclatura originaria presente nel testo del manuale primario.
 
 #### Livello 1: Tassonomia Master Governativa (Qualificazione delle Asserzioni della KB)
 - **`[EXPLICIT]`**: Informazione o formula direttamente estratta dal manuale primario senza alcuna alterazione concettuale.
@@ -38,6 +38,11 @@ Il documento applica simultaneamente e senza sovrapposizioni due quadri epistemi
 - **`HYPOTHESIS`**: Spiegazione o congettura provvisoria proposta per interpretare un fenomeno, in attesa di corroborazione o confutazione sperimentale.
 - **`RECOMMENDATION`**: Linea guida, scelta progettuale o buona pratica suggerita, priva di cogenza formale assoluta a meno di esplicita inclusione nei requisiti approvati.
 - **`UNKNOWN`**: Mancanza totale o parziale di evidenza empirica o teorica su una variabile critica. **Costituisce uno stato informativo valido e non deve mai essere forzato a PASS o FAIL.**
+
+#### Asse Ortogonale: Metadati di Provenienza e Verificabilità degli Artefatti Esterni
+Distinti dai tag epistemici del Livello 1 e dagli stati di progetto del Livello 2, i seguenti metadati qualificano la disponibilità e verificabilità degli artefatti esterni citati nella KB:
+- **`EXT_COOKBOOK`**: Riferimento descrittivo a script CI/CD, schemi JSON, file YAML o profili operativi esterni al presente documento, il cui sorgente integrale risiede nel repository/appendici operative del manuale.
+- **`NOT_VERIFIABLE`**: Artefatto o comportamento operativo la cui correttezza o eseguibilità non è verificabile sulla sola base della KB V5 in assenza del sorgente completo o di evidenza di esecuzione allegata.
 
 ### 1.3 Notazione Logica, Matematica e Grafica ASCII Adottata
 - **Connettivi Proposizionali**: `NOT` (negazione `¬`), `AND` (congiunzione `∧`), `OR` (disgiunzione inclusiva `∨`), `XOR` (disgiunzione esclusiva `⊕`), `->` (implicazione materiale `→`), `<->` (doppia implicazione / equivalenza `↔`).
@@ -105,14 +110,18 @@ Se il mondo reale rispetta le assunzioni $W$ e la macchina implementa fedelmente
 - **Machine Learning Classico**: Algoritmi statistici (Supervisionato, Non supervisionato, Semi-supervisionato, Self-supervised). Soggetti a *Data Drift* (mutamento della distribuzione di input) e *Concept Drift* (mutamento della relazione tra input e output).
 - **Deep Learning**: Reti neurali gerarchiche a molti livelli (CNN per griglie spaziali, RNN/LSTM per sequenze temporali ricorrenti, GNN per grafi relazionali soggette ad *oversmoothing*, Transformer basati su *Self-Attention*).
 - **Reinforcement Learning (RL)**: Agente orientato a massimizzare una ricompensa cumulativa (*reward*) in un ambiente tramite una *policy*.
-  - *Distinzione SFT vs RL*: Il *Supervised Fine-Tuning (SFT)* addestra il modello su coppie controllate istruzione-risposta massimizzando la probabilità statistica di quei token. Il *Reinforcement Learning* premia risposte generate autonomamente tramite funzioni di ricompensa (RLHF con feedback umano, RLAIF con feedback sintetico di AI, o algoritmi matematici di policy gradient come PPO o GRPO privi di rete critic separata).
+  - *Distinzione SFT vs RL*: Il *Supervised Fine-Tuning (SFT)* addestra il modello su coppie controllate istruzione-risposta massimizzando la probabilità statistica di quei token. Il *Reinforcement Learning* premia risposte generate autonomamente tramite funzioni di ricompensa (RLHF con feedback umano, RLAIF con feedback sintetico di AI, oppure algoritmi di ottimizzazione della policy quali **PPO**, che impiega una funzione di valore/*critic* implementata come rete separata o con condivisione parziale di strati/backbone rispetto all'actor, e **GRPO**, che elimina la necessità di una critic separata stimando la baseline relativamente a un gruppo di output campionati).
 - **Architetture Generative**: LLM (trasduttori autoregressivi probabilistici), Diffusion Models (inversione del rumore gaussiano), GAN (reti antagoniste generatore-discriminatore), VAE (compressione variazionale in spazio latente continuo).
 - **Large Language Models (LLM)**: Modelli linguistici a predizione autoregressiva del token successivo via softmax. Parametrizzati da iperparametri:
   - *Temperatura*: appiattisce la distribuzione; `T=0` teorizza il *greedy decoding* (selezione del token a probabilità massima), ma non garantisce il determinismo assoluto su GPU distribuite per via della non-associatività delle operazioni floating-point parallele.
   - *I 6 Limiti Strutturali degli LLM*: Allucinazione statistica (plausibilità senza verità), Mancanza di osservabilità empirica ($W \land S \models R$), Non-determinismo stocastico, Fragilità al contesto (*brittleness*), Compiacenza (*sycophancy*), Finestra di contesto finita (*Lost in the Middle*).
 
 ### 2.6 I Cinque Strati dell'Architettura AI Operativa
-1. **Modello AI (AI Model)**: Artefatto matematico statico contenente i pesi della rete neurale, il vocabolario del tokenizer e i tensori compressi. Distribuzione sicura via formati puramente tensoriali privi di codice eseguibile (`Safetensors`, `GGUF`, `ONNX`); divieto categorico di formati non sicuri suscettibili di Remote Code Execution (RCE) all'atto della deserializzazione (`Pickle`).
+1. **Modello AI (AI Model)**: Artefatto contenente i pesi della rete neurale, il vocabolario del tokenizer e, secondo il formato, metadati o grafi computazionali. I formati non sono equivalenti sotto il profilo della sicurezza:
+   - `Safetensors`: formato puramente tensoriale con metadati JSON passivi, privo di codice eseguibile alla deserializzazione.
+   - `GGUF`: formato binario per pesi quantizzati che può tuttavia contenere metadati attivi quali template Jinja2 (`tokenizer.chat_template`), i quali vanno trattati come input non fidati e renderizzati in ambienti/motori sandboxati per prevenire SSTI/RCE o manipolazioni di prompt.
+   - `ONNX`: formato a grafo computazionale (Protobuf), non equiparabile a un mero archivio tensoriale passivo; richiede controllo su runtime/parser, divieto o verifica rigorosa di operatori personalizzati (*custom operators*) e validazione dei percorsi per dati esterni (`external_data`).
+   - Divieto categorico di formati basati su deserializzazione di codice arbitrario (`Pickle`), suscettibili di Remote Code Execution (RCE) all'atto del caricamento.
 2. **Runtime di Esecuzione (AI Runtime)**: Ambiente software di basso livello che alloca la VRAM/RAM, compila i grafi tensoriali ed esegue l'inferenza tensoriale (`llama.cpp`, `vLLM`, `Ollama`, `TensorRT-LLM`). Gestisce la quantizzazione numerica (compressione da FP16/BF16 a INT8/INT4 con degrado controllato).
 3. **Framework di Sviluppo**: Suite e librerie utilizzate a monte per costruire l'applicazione (`PyTorch`, `Transformers`, `HuggingFace`). Richiede monitoraggio rigoroso tramite Software Composition Analysis (SCA) e blocco delle versioni (*dependency pinning*).
 4. **Agente AI (AI Agent)**: Entità software autonoma che impiega un LLM come motore di pianificazione per percepire l'ambiente, decidere piani ed eseguire comandi esterni (*tool calling*). Impone il principio del minimo privilegio e la mitigazione dell'*Excessive Agency*.
@@ -155,52 +164,53 @@ STATO DI ASSURANCE & DECISION GATE
 ```
 *Teorema di Jackson & Zave:* La verifica dell'implementazione rispetto alla specifica ($I \models S$) è una condizione necessaria ma non sufficiente per l'assurance. Se le assunzioni sul contesto ($W$) sono false o incomplete, il soddisfacimento dei requisiti nel mondo reale fallisce:
 ```text
-(M |= S) AND ((W_reale NOT |= W_assunto) OR ((W_assunto AND S) NOT |= R)) ===> R FALLISCE NEL MONDO
+(M |= S) AND ((W_reale NOT |= W_assunto) OR ((W_assunto AND S) NOT |= R)) ===> R NON È GARANTITO (la garanzia di assurance decade; R può fallire nel mondo reale)
 ```
+*Nota logica:* La mancata conseguenza semantica (`(W_assunto AND S) NOT |= R`) indica l'assenza di dimostrazione e l'esistenza di almeno un controesempio teorico, non la dimostrazione della negazione (`(W_assunto AND S) |= NOT R`), né implica che $R$ sia necessariamente violato in ogni stato effettivo del mondo reale.
 
 ### 3.2 Grafo delle Dipendenze a Monte tra le 14 Unità di Estrazione (UE-01 – UE-14)
 Le 14 Unità Metodologiche definiscono un Grafo Aciclico Diretto (DAG) vincolante. Ciascuna unità eredita obbligatoriamente i vincoli delle unità a monte:
 
 ```text
-                  [UE-01: Epistemologia & Bias]
-                               │
-                               ▼
-                  [UE-02: Logica & Grafi]
-                               │
-                               ▼
-            [UE-03: Problem Definition & STAMP/STPA]
-                   │                      │
-                   │                      ▼
-                   │         [UE-04: Spec S & Alloy 6]
-                   │                      │
-                   ▼                      ▼
-            [UE-05: Assumptions, Traceability & AL]
-                   │                      │
-                   │                      ▼
-                   │         [UE-06: Independent Oracles]
-                   ▼                      │                      │
-       [UE-07: Sandboxing Host OS]        │                      │
-                   │                      ▼                      │
-                   └───────────────> [UE-08: LLM Dev]            │
-                                          │          │           │
-                                          │          │           │
-                                          ▼          ▼           │
-             [UE-10: SAST/SCA/STRIDE]   [UE-09: Testing/Fuzzing] │
-                        │                     │                  │
-                        │                     │                  │
-                        └──────────┬──────────┘                  │
-                                   ▼                             │
-                     [UE-11: Multi-Model Audit & IV&V]           │
-                                   │                             │
-                                   ▼                             │
-                     [UE-12: Decision Gates & Dual Sign-off] <───┘
-                                   │
-                                   ▼
-                     [UE-13: Staging & Circuit Breakers]
-                                   │
-                                   ▼
-                     [UE-14: Change Impact & CI/CD]
+           [UE-01: Epistemologia & Bias]
+                        │
+                        ▼
+           [UE-02: Logica & Grafi]
+                        │
+                        ▼
+     [UE-03: Problem Definition & STAMP/STPA]
+            │                      │
+            │                      ▼
+            │         [UE-04: Spec S & Alloy 6]
+            │                      │
+            ▼                      ▼
+     [UE-05: Assumptions, Traceability & AL] ──────────────┐
+            │                      │                         │
+            │                      ▼                        │
+            │         [UE-06: Independent Oracles]           │
+            ▼                      │                        │
+[UE-07: Sandboxing Host OS]        │                         │
+            │                      ▼                        │
+            └───────────────> [UE-08: LLM Dev]            │
+                                   │          │              │
+                                   ▼          ▼             │
+      [UE-10: SAST/SCA/STRIDE]   [UE-09: Testing/Fuzzing]    │
+                 │                        │                  │
+                 └──────────┬──────────┘                 │
+                              ▼                             │
+              [UE-11: Multi-Model Audit & IV&V]              │
+                              │                              │
+                              ▼                             │
+            [UE-12: Decision Gates & Dual Sign-off] <───────┘
+                              │
+                              ▼
+              [UE-13: Staging & Circuit Breakers]
+                              │
+                              ▼
+                [UE-14: Change Impact & CI/CD]
 ```
+*Nota sul diagramma:* Il grafo ASCII offre una vista schematica dei flussi principali (inclusa la dipendenza diretta `UE-05 -> UE-12`); l'elenco completo delle 27 dipendenze a monte — comprensivo degli archi diretti omessi dal grafico per leggibilità (es. `UE-01 -> UE-03`, `UE-02 -> UE-04/05`, `UE-03 -> UE-07`, `UE-06 -> UE-09`, `UE-07 -> UE-10`, `UE-06 -> UE-11`, `UE-07 -> UE-13`, `UE-12 -> UE-14`) — è definito dalla lista numerata sottostante.
+
 
 #### Codifica delle 27 Dipendenze a Monte:
 1. `UE-01 -> UE-02`: Notazione formale e grafi presuppongono la qualificazione epistemica `[FORMALIZED]`.
@@ -237,10 +247,10 @@ La classificazione AL governa proporzionatamente il rigore metodologico, gli ora
 - **AL-0 (Rischio Trascurabile)**: Test informale locale; ammessi oracoli euristici generati dal modello; nessuna barriera vincolante richiesta.
 - **AL-1 (Rischio Basso)**: Suite automatizzata di unit/integration test in CI reale su runtime deterministico; statement coverage documentata; peer review interna.
 - **AL-2 (Rischio Medio / Business-Critical)**: Sandboxing rigido obbligatorio; isolamento del Functional Core; Branch coverage documentata; SAST con tolleranza zero su vulnerabilità note; Property-Based Testing con oracoli indipendenti; divieto di oracoli scritti dallo stesso LLM; Mutation Score verificato `>= 80%` (mutmut); audit umano di dominio obbligatorio.
-- **AL-3 (Rischio Alto / Safety/Mission-Critical)**: Esecuzione diretta di codice LLM interdetta; isolamento a livello hypervisor/MicroVM o estromissione dell'AI da funzioni esecutive; Dimostrazione formale degli invarianti di sicurezza (Alloy, SMT, Model Checking); Copertura MC/DC 100%; Fuzzing avversariale esaustivo; Oracoli matematici terzi indipendenti; assenza assoluta di flaky tests; Dual Sign-off vincolante (Lead Security Auditor + Domain Expert); divieto categorico di override.
+- **AL-3 (Rischio Alto / Safety/Mission-Critical)**: Esecuzione diretta di codice LLM interdetta; isolamento a livello hypervisor/MicroVM o estromissione dell'AI da funzioni esecutive; Dimostrazione formale degli invarianti di sicurezza (Alloy, SMT, Model Checking); Copertura MC/DC 100% (verificata tramite strumenti dedicati compatibili con il linguaggio/compilatore target, non coperta da tool di sola branch/statement coverage come `Coverage.py` citato in § 7.4); Fuzzing avversariale intensivo fino a convergenza della copertura e assenza di crash (entro grammatica e spazio campionati, in coerenza con § 5.4 e § 6.2); Oracoli matematici terzi indipendenti; assenza assoluta di flaky tests; Dual Sign-off vincolante (Lead Security Auditor + Domain Expert); divieto categorico di override.
 
 ### 3.4 La Tracciabilità a Tre Dimensioni nel Grafo DAG
-La tracciabilità dell'assurance opera come grafo aciclico diretto a 10 nodi con tracciamento tridimensionale continuo:
+La tracciabilità dell'assurance opera come grafo aciclico diretto con tracciamento tridimensionale continuo. Il diagramma seguente raffigura gli **8 nodi principali** lungo le tre dimensioni (ulteriori entità richiamate nelle proprietà topologiche sottostanti — quali modulo eseguibile `Imp`, nodo di approvazione `App` e assunzione `Asm` — completano il grafo di tracciabilità pur non comparendo nel grafico):
 ```text
 [DIMENSIONE 1: REQUISITI]   Obiettivo (Cap. 1) -> Requisito (Cap. 4) -> Invariante (Cap. 6)
                                         │
@@ -284,10 +294,14 @@ S = < I, O, Sigma, Init, Pre, Post, Inv, Delta >
 - **$Inv$**: Insieme degli invarianti di sicurezza universali: `Inv = { inv_1, ..., inv_k } con inv_i: Sigma -> { TRUE, FALSE }`.
 - **$\Delta$**: Relazione di transizione di stato: `Delta subset_of (Sigma x I) x (Sigma x O)`.
 
-*Condizione di Buona Formazione:* L'applicazione della relazione $\Delta$ a partire da stati che soddisfano $Init$, sotto ingressi che soddisfano $Pre$, produce transizioni che preservano l'insieme $Inv$ e garantiscono $Post$:
+*Condizione di Buona Formazione (Base e Passo Induttivo):* Gli stati iniziali soddisfano gli invarianti $Inv$, e l'applicazione della relazione $\Delta$ a partire da qualsiasi stato che soddisfi $Inv$, sotto ingressi che soddisfano $Pre$, preserva $Inv$ e garantisce $Post$ lungo tutte le transizioni raggiungibili (in coerenza con § 4.4):
 ```text
-forall s in Sigma, i in I, s' in Sigma, o in O :
-  (Init(s) AND Pre(i, s) AND Delta((s, i), (s', o))) ==> (Inv(s') AND Post(i, s, o, s'))
+1. Base dell'induzione:
+   forall s in Sigma : Init(s) ==> Inv(s)
+
+2. Passo induttivo (preservazione di Inv e garanzia di Post):
+   forall s, s' in Sigma, i in I, o in O :
+     (Inv(s) AND Pre(i, s) AND Delta((s, i), (s', o))) ==> (Inv(s') AND Post(i, s, o, s'))
 ```
 
 ### 4.2 Tuple Fondamentali dei Capitoli 1, 2 e 3 `[EXPLICIT]`
@@ -307,7 +321,7 @@ PD = < W_facts, W_assumptions, Obj, Constraints, Invalidation_Conditions >
   ```
 - *Regole di Consistenza:*  
   $Consistent(W_{facts} \land W_{assumptions} \land Constraints) == TRUE$  
-  $(W_{facts} \land Constraints \land Obj) \neq FALSE$ (Realizzabilità).
+  $(W_{facts} \land Constraints \land Obj) \neq FALSE$ (Soddisfacibilità / Compatibilità logica — condizione necessaria ma non sufficiente alla realizzabilità operativa in gioco aperto definita in § 4.5).
 
 #### B. Tupla Profilo di Rischio (Capitolo 2)
 ```text
@@ -334,6 +348,7 @@ Valid_SignOff(Artifact, Agent, AL_K, D) <==>
   (Integrity_Verified(H_art) == TRUE) AND
   (Meaningful_Human_Control_Satisfied(Agent, Artifact) == TRUE)
 ```
+*Vincolo congiunto di Dual Sign-off per AL-3 (§ 3.3):* La formula sopra definita verifica la validità della singola firma. Per componenti classificati `AL_K == AL-3`, la validazione completa richiede congiuntamente due atti distinti (`Valid_SignOff(..., Agent_1, AL-3, D) AND Valid_SignOff(..., Agent_2, AL-3, D)`) con `Agent_1 != Agent_2`, ricoperti rispettivamente da **Lead Security Auditor** e **Domain Expert**, entrambi indipendenti dall'autore e dal prompt engineer.
 
 ### 4.3 Competenze, Rubber-Stamping e Matrice Epistemica (Capitoli 5 e 8) `[EXPLICIT]`
 
@@ -349,6 +364,8 @@ Valid_SignOff(Artifact, Agent, AL_K, D) <==>
   ```text
   P(Approval == TRUE | Bug == TRUE) -> 1.0   (per C_eff -> 0)
   ```
+
+*(Nota sulla natura del modello: la formula di `C_eff(V)` e la funzione concettuale `C_req(A)` costituiscono un modello euristico interno di governance del framework e non una metrica psicometrica o ingegneristica universalmente calibrata in letteratura.)*
 
 #### B. Matrice Epistemica delle Conoscenze di Rumsfeld Adattata (Capitolo 5)
 ```text
@@ -383,8 +400,8 @@ T_spec = { R_1, R_2, ..., R_n } union { A_1, A_2, ..., A_m }
 ```
 - **Consistenza Sintattica**: La contraddizione non è derivabile sintatticamente: `T_spec |/- _|_` (oppure `T_spec |/- BOT`).
 - **Soddisfacibilità Semantica**: Esiste almeno un modello matematico $M$ che la rende vera: `M |= T_spec` (ovvero `Sat(T_spec) == TRUE`).
-- **Realizzabilità a Gioco Aperto (*Open Game Realizability*)**: Esiste una funzione causale implementabile $f: I \to O$ tale che per ogni sequenza di input lecita $i \in I$, `(i, f(i)) |= T_spec`.
-- **Falsificabilità Finita**: Per ogni requisito $R_k \in T_{spec}$, esiste un oracolo deterministico $O_k$ a complessità computazionale finita: `Time_Complexity(O_k) < Infinity`.
+- **Realizzabilità a Gioco Aperto (*Open Game Realizability*)**: Per componenti *stateless* esiste una funzione implementabile $f: I \to O$; più in generale, per sistemi *stateful* o reattivi, esiste una strategia causale implementabile sulla storia degli ingressi (es. mapping su prefissi o macchina a stati) tale che per ogni sequenza di input lecita l'esecuzione prodotta soddisfi $T_{spec}$.
+- **Falsificabilità Finita (*Safety* e *Bounded Liveness*)**: Per ogni proprietà di *safety* (o di *liveness* temporalmente limitata / *bounded liveness*) $R_k \in T_{spec}$, esiste un oracolo deterministico $O_k$ a complessità computazionale finita su prefissi finiti: `Time_Complexity(O_k) < Infinity`. Le proprietà di *liveness* pure non limitate temporalmente non sono in generale confutabili da una singola esecuzione finita.
 
 ### 4.6 Modello di Allocazione dell'Assurance Level (Capitolo 10)
 Il livello di rigore probatorio richiesto per una proprietà critica $P_i$ è derivato deterministicamente tramite il vettore di rischio `[EXPLICIT]`:
@@ -418,6 +435,8 @@ Risk_Profile(P_i) = (S, E, A, R, D, C, gamma)
    - `9 <= Score_AL <= 17` $\implies$ **AL-2**
    - `Score_AL >= 18` $\implies$ **AL-3**
 
+*(Nota sulla natura del modello: i pesi e le soglie di `IR(P_i)` e `Score_AL(P_i)` costituiscono una griglia euristica interna di classificazione del manuale e non una scala empiricamente validata in senso universale.)*
+
 #### Modello Economico-Epistemico del ROI di Verifica:
 - Costo totale di verifica: `C_ver(I_cand) = T_understand + T_audit + T_oracles + (k_opacità * T_debug)`
 - Costo di riscrittura pulita da specifica: `C_clean(Spec) = T_write_human + T_oracles + T_review_human`
@@ -438,12 +457,12 @@ ExcessAuthority(C) = Authority(C) \ Authority_needed(Spec)
 
 ### 4.8 Indipendenza degli Oracoli e Modello di Fallimento Correlato
 Un oracolo decisionale è una funzione: `Omega(x, y) -> { PASS, FAIL, UNKNOWN }`.  
-Siano $E_I$ l'errore del codice ed $E_\Omega$ l'errore dell'oracolo. Con coefficiente di accoppiamento epistemico $\rho \in [0, 1]$:
+Siano $E_I$ l'evento di errore dell'implementazione ed $E_\Omega$ l'evento di errore dell'oracolo. Per gli assiomi della probabilità (disuguaglianze di Fréchet), la probabilità di fallimento congiunto non può mai superare $\min(P(E_I), P(E_\Omega))$ ed è delimitata da:
 ```text
-P(Falsa_Assurance) = P(E_I AND E_Omega) = P(E_I) * [ P(E_Omega) + rho * (1 - P(E_Omega)) ]
+max(0, P(E_I) + P(E_Omega) - 1) <= P(Falsa_Assurance) = P(E_I AND E_Omega) <= min(P(E_I), P(E_Omega))
 ```
-- Se $\rho = 0$ (Indipendenza Epistemica reale): $P(Falsa\_Assurance) = P(E_I) \cdot P(E_\Omega)$ (degrado moltiplicativo del rischio).
-- Se $\rho \to 1$ (Test speculare generato dallo stesso LLM): $P(Falsa\_Assurance) \approx P(E_I) \cdot 1.0 = P(E_I)$ (zero riduzione del rischio, evidenza probatoria nulla).
+- **Indipendenza Epistemica reale**: $P(Falsa\_Assurance) = P(E_I) \cdot P(E_\Omega)$ (riduzione moltiplicativa della probabilità di falsa assurance).
+- **Massimo accoppiamento positivo (es. test speculare generato dallo stesso LLM)**: $P(Falsa\_Assurance)$ tende al limite superiore $\min(P(E_I), P(E_\Omega))$, azzerando l'apporto indipendente dell'oracolo.
 
 ### 4.9 I Quattro Livelli di Separazione degli Oracoli e Vettore di Disaccoppiamento
 - **Livello 1 (Separazione Fisica)**: File, repository o macchine separate. Valore probatorio: NULLO.
@@ -478,9 +497,11 @@ Il modello decisionale di gate del manuale si struttura su due livelli distinti 
 ```text
 NO-GO  ->  FAIL  ->  UNKNOWN  ->  PARTIAL  ->  PASS
 ```
-*Principio di Non-Compensazione:* L'assurance non è una media a punti. Cento verifiche positive su moduli secondari non compensano un singolo `FAIL` o `UNKNOWN` su una proprietà critica:
+*Principio di Non-Compensazione e Gestione di `NOT APPLICABLE`:* L'assurance non è una media a punti. Cento verifiche positive su moduli secondari non compensano un singolo `FAIL` o `UNKNOWN` su una proprietà critica. Lo stato `NOT APPLICABLE` è escluso dalla precedenza ordinaria, ma su un claim critico può essere ammesso **solo previa motivazione formale tracciata e verificabile** (in assenza di giustificazione approvata, degrada a `UNKNOWN`):
 ```text
-Se esiste c in Claims_critici tale che Stato(c) != PASS ===> GateVerdict != PASS (Transizione Negata)
+Se esiste c in Claims_critici_applicabili tale che Stato(c) != PASS ===> GateVerdict != ADMIT
+  (con presenza di NO-GO => ESCALATE; con presenza di FAIL o UNKNOWN => BLOCK;
+   con solo PARTIAL ammesso da policy/AL => HOLD; altrimenti => ADMIT)
 ```
 
 #### Predicato Vettoriale di Ammissione al Gate:
@@ -492,7 +513,7 @@ ADMIT <==> (D_inv == TRUE) AND (D_ind >= MinInd(AL)) AND (D_cov >= MinCov(AL)) A
 ### 4.11 Regola di Blocco SCA a Quattro Condizioni Cumulative (Capitolo 17)
 La presenza simultanea delle seguenti quattro condizioni determina categoricamente il verdetto **`NO-GO` / `ESCALATE`** nel Decision Gate `[EXPLICIT]`:
 1. Rilevazione di vulnerabilità di sicurezza nota associata a CVE con punteggio di severità intrinseca `CVSS >= 9.0`;
-2. Qualificatore probabilistico di `EPSS elevato` (probabilità empirica di sfruttamento attivo nel mondo reale) `[EXPLICIT: termine qualitativo del manuale; vedi Sez. 6 per qualificazione epistemica]`;
+2. Qualificatore probabilistico di `EPSS elevato` (stima predittiva, basata sul modello FIRST EPSS, della probabilità che la vulnerabilità sia sfruttata nel mondo reale nei successivi **30 giorni**; distinta dai cataloghi di sfruttamento attivo già confermato, quali CISA KEV) `[EXPLICIT per il qualificatore qualitativo del manuale; vedi Sez. 6]`;
 3. Componente, interfaccia o dipendenza software `direttamente esposta alla rete`;
 4. `Assenza di meccanismi di contenimento verificati` (mancanza di sandboxing a 5 assi, filtri seccomp o isolamento di rete attivo).
 
@@ -559,6 +580,8 @@ Sia $C \subseteq V$ l'insieme dei nodi direttamente modificati nel commit corren
   I = sum_{k=1}^M ( TrafficVolume_k * ErrorRate_k * (MTTD_k + MTTR_k) )
   ```
 
+*(Dove `TrafficVolume_k` esprime il **tasso di traffico** — richieste per unità di tempo, ad es. `req/s` — espresso nella medesima unità temporale adottata per `MTTD_k` e `MTTR_k`, es. secondi, affinché `I` misuri dimensionalmente il volume cumulativo di richieste impattate.)*
+
 ### 4.15 Modello di Divergenza Contestuale e Decadimento Probatorio (Capitolo 32)
 Il contesto operativo è un vettore a 5 dimensioni: $C_t = (Env_t, Dep_t, LLM_t, Threat_t, Reg_t)$.
 - **Funzione di Divergenza Contestuale**:
@@ -573,13 +596,15 @@ Il contesto operativo è un vettore a 5 dimensioni: $C_t = (Env_t, Dep_t, LLM_t,
 - **Condizione di Triggering dell'Audit Periodico**:  
   `D(C_0, C_t) >= Tau_divergenza OR P(Inadeguata(E_critica)) >= Soglia OR (t - t_0) >= T_max(AL)`
 
+*(Nota sulla natura del modello: i pesi `w_*`, le distanze `d_*`, i tassi di decadimento `alpha_i` e le soglie costituiscono un modello concettuale interno di governo del decadimento probatorio, privo di taratura empirica universale predefinita.)*
+
 ### 4.16 Verifica delle Mitigazioni nel Risk Register (Capitolo 30)
 Per ogni pericolo $R_i$, l'efficacia verificata delle contromisure $M_i = \{c_1, ..., c_m\}$ è vincolata all'evidenza:
 ```text
 E_mitig(M_i) = min( 1.0, sum_{k=1}^m ( w_k * EvidenceWeight(c_k) * Validity(c_k) ) )
 ```
 - `Validity(c_k) = 1` se e solo se il controllo è corroborato da test/evidenza empirica; `0` se puramente descritto.
-- **Regola di Ferro del Rischio Residuo**: Se `Validity == 0`, allora $E_{mitig} = 0 \implies \text{ResidualRisk} \equiv \text{InherentRisk}$.
+- **Regola di Ferro del Rischio Residuo**: Ciascun controllo con `Validity(c_k) = 0` apporta contributo nullo alla sommatoria; se **tutti** i controlli appartenenti alla misura $M_i$ hanno `Validity(c_k) = 0` (nessun controllo corroborato da test o evidenza empirica), allora $E_{mitig}(M_i) = 0$ e nessuna riduzione del rischio inerente può essere accreditata.
 
 ### 4.17 L'Assurance Closure Package (ACP) e la Radice di Integrità (Capitolo 33)
 Il fascicolo di chiusura è composto da 15 elementi canonici:
@@ -590,28 +615,29 @@ Il fascicolo di chiusura è composto da 15 elementi canonici:
   ```
   Dove `||` denota la concatenazione ordinata di byte e `H` la funzione SHA-256.
 
-### 4.18 Specifiche dei Tool CI/CD del Manuale (Appendice ☰) `[NOT_VERIFIABLE / EXT_COOKBOOK]`
-1. **`validate_evidence.py`** `[NOT_VERIFIABLE / EXT_COOKBOOK]`:
+### 4.18 Specifiche dei Tool CI/CD del Manuale (Appendice ☰) *(Metadati artefatto: `EXT_COOKBOOK`, `NOT_VERIFIABLE`)*
+*(I sorgenti degli script CI/CD, degli schemi JSON e delle policy YAML non sono inclusi nella KB V5; i metadati `EXT_COOKBOOK` / `NOT_VERIFIABLE` ne segnalano la provenienza esterna ai sensi di § 1.2.)*
+1. **`validate_evidence.py`** *(Artefatto esterno: `EXT_COOKBOOK`, `NOT_VERIFIABLE`)*:
    - Invocazione CI: `python3 .assurance/bin/validate_evidence.py --policy .assurance/policies/assurance-gate-policy.yaml --dossier .assurance/run_artifacts/evidence_dossier.json --schema-dir .assurance/schemas/ --discrepancies-dir docs/assurance/discrepancies/ --risks-dir docs/assurance/risks/ --oracle-meta tests/contracts/oracle_metadata.json --commit $(git rev-parse HEAD) --json-out .assurance/run_artifacts/gate_decision.json`.
-   - Validazione: Verifica lo schema `risk_item.schema.json` (11 campi obbligatori, firma crittografica regex `^(PGP|COSIGN|KMS|SSH):[A-Za-z0-9._:=+/-]{12,}$`), `residual_risk_tolerable: true`, allineamento dell'hash di commit con le evidenze.
-   - Exit Codes: `0` = PASS / ADMIT; `1` = PARTIAL / HOLD / UNKNOWN; `2` = FAIL / NO-GO / BLOCK / ESCALATE.
-2. **`freeze_guard.py`** `[NOT_VERIFIABLE / EXT_COOKBOOK]`:
+   - Validazione: Verifica lo schema `risk_item.schema.json` (11 campi obbligatori; la regex `^(PGP|COSIGN|KMS|SSH):[A-Za-z0-9._:=+/-]{12,}$` controlla esclusivamente la **sintassi del formato** del campo nello schema e **non** costituisce verifica crittografica di autenticità o integrità della firma, né l'eventuale verifica crittografica nello script è ispezionabile in assenza del sorgente), `residual_risk_tolerable: true`, allineamento dell'hash di commit con le evidenze.
+   - Exit Codes riportati: `0` = PASS / ADMIT; `1` = PARTIAL / HOLD / UNKNOWN; `2` = FAIL / NO-GO / BLOCK / ESCALATE. *(Discrepanza segnalata rispetto a § 4.10: nella logica del Decision Gate in § 4.10 lo stato `UNKNOWN` è bloccante e mappa a `BLOCK`; l'associazione di `UNKNOWN` al codice `1` insieme a `HOLD` richiede riallineamento nella policy/script CI affinché `UNKNOWN` resti bloccante con esito distinto da `HOLD`.)*
+2. **`freeze_guard.py`** *(Artefatto esterno: `EXT_COOKBOOK`, `NOT_VERIFIABLE`)*:
    - Invocazione: pre-commit e job CI `python3 .assurance/bin/freeze_guard.py --ci-base origin/main --discrepancies-dir docs/assurance/discrepancies/`.
    - Funzione: Rileva modifiche non autorizzate agli oracoli congelati (`tests/invariants/`, `tests/contracts/`, `tests/assurance/`, `tests/conftest.py`). Blocca il merge a meno che non sia allegata una scheda di discrepanza approvata dal Capitolo 22.
    - Exit Codes: `0` = PASS; `1` = UNKNOWN/Errore configurazione; `2` = NO-GO / BLOCK.
-3. **`check_dependencies.py`** `[NOT_VERIFIABLE / EXT_COOKBOOK]`:
+3. **`check_dependencies.py`** *(Artefatto esterno: `EXT_COOKBOOK`, `NOT_VERIFIABLE`)*:
    - Funzione: Scanner deterministico della filiera contro allucinazioni di pacchetti e slopsquatting. Verifica l'età minima di registrazione su PyPI (PEP 691/700) e npm (minimo 30 giorni) e la presenza di checksum immutabili.
    - Exit Codes: `0` = PASS; `1` = UNKNOWN (rete/indisponibilità registri); `2` = NO-GO (pacchetto allucinato o in quarantena).
 
 ### 4.19 Protocollo di Controllo per Coding Agent (CLI/IDE) `[EXPLICIT]`
 Quando l'LLM opera come agente dotato di facoltà di shell o modifica workspace (Aider, Cursor, Claude Code, Windsurf), si applicano tre linee di controllo architetturali:
 1. **Allowlist Rigida dei Comandi Shell**:
-   - *Safe Tier (Sola Lettura)*: `git diff`, `git status`, `grep`, `cat`, linter statici (`mypy`, `ruff`).
+   - *Safe Tier (Sola Lettura — subordinato al threat model)*: `git diff`, `git status`, `grep`, `cat`, linter statici (`mypy`, `ruff`) sono ammissibili come sola lettura **solo** in repository fidati o neutralizzando eventuali esecuzioni innescate da file di configurazione/plugin (es. in Git `-c diff.external= -c core.fsmonitor=false -c core.pager=cat`; per `mypy` su codice non fidato disabilitare i plugin esterni) e applicando filtri sui path per impedire a `cat`/`grep` l'esposizione di file contenenti credenziali (es. `.env`).
    - *Approval Required (Conferma Umana)*: comandi di scrittura filesystem esterno, modifiche storiche Git (`git reset`), installazione pacchetti (`pip`, `npm`).
    - *Blacklist Categorica*: privilegi amministrativi (`sudo`), esecuzione container privilegiati, accesso a chiavi private (`.env`, `~/.ssh`).
 2. **Budget di Modifica Atomico (Anti-Diff Drowning)**: Massimo 150–200 righe di modifica per singola iterazione; checkpoint Git intermedio ad ogni compilazione valida; divieto di modificare firme pubbliche senza approvazione.
 3. **Disinnesco del Test-Tampering (Loop di Auto-Inganno)**:
-   - I file di test congelati (`tests/invariants/`, `tests/contracts/`) devono essere montati in **sola lettura** per l'agente (`chmod -R a-w tests/`).
+   - I file di test congelati (`tests/invariants/`, `tests/contracts/`) devono essere esposti all'agente tramite un effettivo **mount in sola lettura** (es. bind-mount `:ro` in container/sandbox) o separazione di UID/privilegi di sistema operativo: un semplice `chmod -R a-w tests/` sotto lo stesso UID dell'agente non garantisce l'immutabilità (l'utente proprietario o una scrittura nella directory padre può ripristinare i permessi o sostituire i file).
    - Lo script `freeze_guard.py` blocca il commit se l'hash dell'oracolo di test risulta mutato dall'agente.
    - **Regola 3-Strike**: Se l'agente non risolve un test fallito entro 3 iterazioni consecutive, scatta il blocco con scarto immediato del codice (*Scrap & Drop*).
 4. **Isolamento Gerarchico dei Sotto-Agenti**: Profondità massima di nidificazione $Max\_Recursion\_Depth = 1$; ereditarietà ristretta dell'autorità: $Authority(Sub\_Agent) \subseteq Authority(Parent\_Agent)$; divieto di canali IPC non mediati.
@@ -676,11 +702,19 @@ amount_strategy = st.decimals(
 )
 parts_strategy = st.integers(min_value=1, max_value=100)
 
+# INVARIANTE 0: Cardinalità delle Quote
+# Il numero di quote prodotte deve eguagliare esattamente il divisore richiesto (parts).
+@given(total=amount_strategy, parts=parts_strategy)
+def test_invariant_parts_cardinality(total, parts):
+    shares = split_amount(total, parts)
+    assert len(shares) == parts, f"Violata cardinalità: len={len(shares)} != parts={parts}"
+
 # INVARIANTE 1: Conservazione del Valore
 # La somma di tutte le quote deve eguagliare esattamente il totale originale.
 @given(total=amount_strategy, parts=parts_strategy)
 def test_invariant_sum_conservation(total, parts):
     shares = split_amount(total, parts)
+    assert len(shares) == parts
     assert sum(shares) == total, f"Violata conservazione: sum={sum(shares)} != total={total}"
 
 # INVARIANTE 2: Non-Negatività delle Quote
@@ -720,6 +754,10 @@ def test_one_input(data: bytes):
     """
     try:
         parse_frame(data)
+    except UnicodeError as e:
+        # UnicodeDecodeError (e derivate) eredita da ValueError: va intercettata prima
+        # per non essere silenziata dal ramo successivo.
+        raise RuntimeError(f"Violazione del contratto d'interfaccia: {type(e).__name__}: {e}")
     except ValueError:
         # Errore controllato previsto dal contratto
         pass
@@ -751,6 +789,7 @@ Dato un testo $S$ di lunghezza $N$ con caratteri unici $\{c_1, ..., c_k\}$ avent
 H(S) = - sum_{i=1}^k ( p(c_i) * log2(p(c_i)) )
 ```
 Stringhe casuali ad alta entropia (es. hash esadecimali $> 3.5$ bit/carattere, token Base64 $> 4.5$ bit/carattere) innescano allarmi per credenziali cablate (`CWE-798`).
+*Limiti operativi:* L'entropia di Shannon da sola non garantisce il rilevamento di segreti brevi, a bassa entropia o con prefissi strutturati e produce falsi positivi su hash leciti, UUID o dati codificati; deve pertanto essere combinata con regole basate su pattern (regex specifiche di provider/formato) e analisi del contesto.
 
 ### 4.22 Matrice di Diversità tra Modelli per l'Audit (11 × 11) (Appendice ✦) `[EXPLICIT]`
 
@@ -811,12 +850,14 @@ Il file `docs/assurance/discrepancies/DISC-*.json` deve validare tassativamente 
 
 ### 4.24 Predicato di Approvazione Formale e Ispezione Inversa (Capitolo 24) `[EXPLICIT]`
 L'atto decisionale $Approval(H, A, D, \Omega) \to \{ APPROVED, REJECTED, ESCALATED \}$ è valido se e solo se risultano simultaneamente verificate le **6 Condizioni Cumulative**:
-1. *Gate Prerequisite*: $GateVerdict(D) \in \{ PASS, PARTIAL_{confinato} \}$
+1. *Gate Prerequisite*: $GateVerdict(D) \in \{ ADMIT, HOLD_{confinato} \}$ *(ove $HOLD_{confinato}$ è ammesso solo entro i limiti di AL-1/AL-2 di § 6.3)*
 2. *Domain Competence*: $Competence(H, CriticalProperties(A)) \ge ReqCompetence(\Omega)$
-3. *Role Segregation*: $Identity(H) \neq PromptAuthor(A)$
+3. *Role Segregation*: $Identity(H) \notin \{ Author(A), PromptAuthor(A) \}$ *(coerente con § 4.2C)*
 4. *Cognitive Bandwidth*: $InspectionTime(H, A) \ge MinTime(Complexity(A))$
 5. *Epistemic Transparency*: $UnknownCriticalProperties(H, A) == \emptyset$
 6. *Discrepancy Clearance*: $\forall d \in OpenDiscrepancies(D) : FormallyDisposed(d, H) == TRUE$
+
+*Requisito di Dual Sign-off per AL-3 (§ 3.3):* Per componenti classificati `AL-3`, la validità dell'atto di approvazione esige che le condizioni 2–6 siano soddisfatte congiuntamente da **due firmatari distinti** nei ruoli di **Lead Security Auditor** e **Domain Expert**.
 
 #### Protocollo di Ispezione Inversa (Hunter Mode):
 1. **Fase 1 (Invarianti)**: Ispezione dei soli predicati logici che non devono essere violati.
@@ -841,6 +882,8 @@ L'atto decisionale $Approval(H, A, D, \Omega) \to \{ APPROVED, REJECTED, ESCALAT
   ```
   Se $ObservedInvariantViolations > 0 \implies$ Abort immediato e rollback deterministico.
 
+*(Nota sulla natura del modello: i pesi `W_*`, i punteggi `CritScope`/`IrreversibilityScore` e la combinazione lineare `BR(t)` rappresentano un modello euristico interno di valutazione del rischio di rollout e non una metrica standardizzata universalmente.)*
+
 ### 4.26 Modello di Osservabilità dello Stato Logico $IsObservable$ (Capitolo 26) `[FORMALIZED]`
 Un'invariante $I$ è osservabile sul vettore telemetrico $Y = [Metriche, Tracce, Eventi]$ nell'intervallo $[t_0, t_1]$ se e solo se:
 ```text
@@ -862,8 +905,8 @@ Ogni procedura operativa associata a un allarme deve formalizzare tassativamente
 ### 4.28 Il Contratto di Compensazione nei Sistemi Agentici (Capitolo 28) `[EXPLICIT]`
 I tool invocabili da agenti LLM sono partizionati in tre classi nel Tool Registry:
 1. **`REVERSIBLE`**: annullabile con ripristino di stato locale (rollback consentito).
-2. **`COMPENSABLE`**: non annullabile direttamente, ma compensabile tramite azione opposta registrata nel Tool Registry (es. bonifico -> storno). Richiede esplicita verifica di **idempotenza**.
-3. **`IRREVERSIBLE`**: azione con effetti distruttivi o permanenti non compensabili (es. invio email esterna, cancellazione definitiva backup). **Richiede tassativamente autorizzazione umana preventiva bloccante (Human-in-the-Loop)**.
+2. **`COMPENSABLE`**: non annullabile direttamente, ma compensabile in modo deterministico mediante azione opposta controllata dal sistema e registrata nel Tool Registry (es. prenotazione o blocco fondi su ledger interno ante-invio, allocazione provvisoria di inventario). Richiede esplicita verifica di **idempotenza**. *(Nota su pagamenti PSD2/SEPA: uno storno contabile interno non annulla un trasferimento già trasmesso verso l'esterno, e il SEPA Recall interbancario costituisce una procedura di recupero condizionata e non garantita.)*
+3. **`IRREVERSIBLE`**: azione con effetti esterni o permanenti non compensabili deterministicamente dal sistema (es. invio email esterna, cancellazione definitiva backup, ordine di bonifico esterno dopo il momento di ricezione da parte del PSP ai sensi dell'art. 80 Dir. UE 2015/2366 PSD2 e art. 17 D.Lgs. 11/2010 — distinto dalle fasi interne ante-invio, dall'esecuzione/regolamento e dall'eventuale richiesta di recupero non garantita). **Richiede tassativamente autorizzazione umana preventiva bloccante (Human-in-the-Loop)**.
 
 ### 4.29 Documento di Blameless Post-Mortem a Cinque Punti (Capitolo 29) `[EXPLICIT]`
 Ogni incidente operativo impone la redazione del verbale strutturato:
@@ -989,7 +1032,7 @@ MANDATO ANALITICO:
 | **Ingresso Funzione** | `def f(a, b):` | `function f(a, b) {` | `f() { a=$1; b=$2;` | `function f { param($a, $b)` |
 | **Valore Nullo/Assente** | `None` | `null` e `undefined` | Stringa vuota `""` | `$null` |
 | **Numeri e Denaro** | `Decimal("0.10")` (float non sicuro) | Interi in centesimi (Number float non sicuro) | Solo interi `$((a + b))` | `[decimal]0.10d` (double non sicuro) |
-| **Cattura Eccezioni** | `try: ... except Err:` | `try { ... } catch (e) {` | `set -e`, test esito `$?` | `try { ... } catch {` con `-ErrorAction Stop` |
+| **Cattura Eccezioni** | `try: ... except Err:` | `try { ... } catch (e) {` | `set -e` con costrutti condizionali (`if ! cmd; then ...` o `cmd || rc=$?`; evitare il controllo successivo di `$?` su comandi semplici sotto `set -e`) | `try { ... } catch {` con `-ErrorAction Stop` |
 | **Sink Filesystem Scrittura** | `open("f", "w")` | `fs.writeFile("f", ...)` | `>` sovrascrive, `>>` accoda | `Set-Content` o `Out-File` |
 | **Sink Esecuzione Shell** | `subprocess.run([...])` | `child_process.exec(...)` | Invocazione diretta, `eval` | `& comando`, `Invoke-Expression` |
 
@@ -1130,6 +1173,7 @@ check StrictSeparationOfDuties for 6 but exactly 4 User, 2 Payment
 ### 4.34 Baseline di Hardening per Runner di Codice Sintetico su Linux (Appendice ▣) `[EXPLICIT]`
 
 #### Comando Podman Rootless Conforme alla Baseline di Assurance:
+*(Nota sui segnaposto — KBC-50: il riferimento immagine `registry.internal.corp/testing-harness/python@sha256:7f83b1657ff1...` — con digest troncato — così come `/etc/containers/seccomp_runner_strict.json` e `/app/test_entrypoint.py` sono segnaposti illustrativi non eseguibili letteralmente e vanno sostituiti con un digest SHA-256 integrale e artefatti reali. Nota operativa — KBC-48: in Podman `--read-only` attiva di default `--read-only-tmpfs=true`, che secondo versione e configurazione può montare filesystem temporanei scrivibili su `/tmp`, `/var/tmp`, `/run`, `/dev` e `/dev/shm`; usare `--read-only-tmpfs=false` o mount espliciti `noexec,nosuid,nodev` se si richiede controllo stretto su tali path. Prerequisiti ambientali — KBC-49: in modalità rootless i flag `--pids-limit`, `--memory`, `--memory-swap` e `--cpus` richiedono sull'host Linux `cgroups v2`, delega `systemd` dei controller `cpu`, `memory` e `pids`, e supporto/compatibilità di `memory.swap.max`.)*
 ```bash
 podman run --rm \
   --name "runner-task-8f3a21" \
@@ -1137,6 +1181,7 @@ podman run --rm \
   --stop-timeout 5 \
   --network none \
   --read-only \
+  --read-only-tmpfs=false \
   --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
   --cap-drop ALL \
   --security-opt no-new-privileges \
@@ -1152,24 +1197,42 @@ podman run --rm \
 
 #### Suite di Test Negativi di Conformità del Confinamento (`test_sandbox_compliance.py`):
 ```python
+import errno
 import os
 import socket
 import pytest
 
+# Parametrizzare sugli errno attesi dal meccanismo di isolamento dell'ambiente reale
+# (es. {errno.ENETUNREACH} con --network none; {errno.EACCES, errno.EPERM} con seccomp/LSM).
+EXPECTED_EGRESS_ERRNOS = {errno.ENETUNREACH}
+
 def test_ipv4_tcp_egress_is_blocked():
-    """Verifica Asse 4: accerta che il traffico di rete in uscita sia bloccato."""
+    """Verifica Asse 4: accerta il blocco egress escludendo timeout, DNS ed errori ordinari di rete."""
     with pytest.raises(OSError) as excinfo:
-        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        s.settimeout(2.0)
-        s.connect(("1.1.1.1", 80))
-    assert excinfo.value is not None
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.settimeout(2.0)
+            # Indirizzo IP numerico per evitare interferenze DNS; in --network none verificare anche
+            # l'assenza di interfacce non-loopback e route esterne nell'ambiente target.
+            s.connect(("1.1.1.1", 80))
+    assert not isinstance(excinfo.value, TimeoutError), "Un timeout non dimostra il blocco dell'egress."
+    assert excinfo.value.errno in EXPECTED_EGRESS_ERRNOS, (
+        f"Errore di rete {excinfo.value.errno} non coerente con il confinamento atteso ({EXPECTED_EGRESS_ERRNOS})."
+    )
 
 def test_filesystem_root_is_readonly():
-    """Verifica Asse 5: accerta che la rootfs sia in sola lettura."""
+    """Verifica Asse 5: accerta il mount read-only (ST_RDONLY + EROFS), non un semplice EACCES DAC."""
+    st = os.statvfs("/")
+    assert bool(st.f_flag & os.ST_RDONLY), "La rootfs non risulta montata con flag ST_RDONLY."
+
+    # RO_PROBE_PATH deve puntare a un percorso nella rootfs configurato come scrivibile a livello DAC
+    # per l'UID del runner, così da distinguere EROFS da PermissionError (EACCES).
+    probe_path = os.environ.get("RO_PROBE_PATH", "/app/writable_dac_probe.txt")
     with pytest.raises(OSError) as excinfo:
-        with open("/usr/bin/probe_test_file.txt", "w") as f:
+        with open(probe_path, "w") as f:
             f.write("violazione")
-    assert excinfo.value is not None
+    assert excinfo.value.errno == errno.EROFS, (
+        f"Atteso errno.EROFS (mount read-only), ottenuto errno={excinfo.value.errno}."
+    )
 
 def test_pids_limit_prevents_forkbomb():
     """Verifica Asse 2: accerta che il limite pids.max arresti fork-bomb."""
@@ -1200,7 +1263,7 @@ def test_pids_limit_prevents_forkbomb():
    `1. ACE Deny esplicite -> 2. ACE Allow esplicite -> 3. ACE Deny ereditate -> 4. ACE Allow ereditate`.  
    L'esame si arresta non appena tutti i diritti richiesti sono concessi o non appena un singolo diritto è negato esplicitamente. In una DACL non canonica, una ACE Allow esplicita precedente può concedere l'accesso prima che venga valutata una ACE Deny successiva.
 2. **Landlock LSM su Linux**:
-   Modulo di sicurezza del kernel (5.13+) che consente a processi ordinari non privilegiati di autolimitarsi a runtime (`landlock_restrict_self`). A differenza di `chroot`, è immune da evasioni per directory traversal: tentativi di accedere a percorsi non autorizzati restituiscono `EACCES`.
+   Modulo di sicurezza del kernel (5.13+) che consente a processi ordinari non privilegiati di autolimitarsi a runtime (`landlock_restrict_self`). A differenza di `chroot`, è immune da evasioni per directory traversal: tentativi di accedere a percorsi non autorizzati restituiscono `EACCES`. La protezione non costituisce tuttavia un isolamento assoluto: opera in modo additivo rispetto ai permessi DAC (non concede diritti ulteriori), copre esclusivamente i diritti e gli oggetti supportati dall'ABI del kernel in uso e dichiarati nella maschera della ruleset, non revoca l'accesso a file descriptor già aperti prima di `landlock_restrict_self()` e non sostituisce un filtro sulle syscall (come `seccomp-bpf`).
 3. **Ereditarietà dei File Descriptor e Flag `O_CLOEXEC`**:
    L'invocazione di `chroot` o namespaces non revoca i descrittori di file aperti. In seguito a `fork()`, tutti i file descriptor sono ereditati dal figlio. Il flag `O_CLOEXEC` interviene solo al momento della successiva `execve()`. Descrittori aperti ereditati senza close-on-exec consentono l'accesso alla risorsa host (`os.read(fd)`) anche all'interno di un container isolato.
 4. **macOS TCC (Transparency, Consent, and Control)**:
@@ -1239,6 +1302,7 @@ def test_pids_limit_prevents_forkbomb():
   4. *Quando qualcosa fallisce, qualcuno lo viene a sapere?* (Divieto di eccezioni inghiottite e fallback velenosi).
   5. *Esiste una riga che non so spiegare con parole mie?* (Se sì, marcatura obbligatoria come `UNKNOWN`).
 - **Protocollo di Override Vincolato (5 Condizioni Cumulative)**:
+  *(Precondizione di ammissibilità: applicabile esclusivamente ove previsto dalla policy per scostamenti circoscritti su livelli AL-1/AL-2; categoricamente vietato per componenti `AL-3` e per stati bloccanti `NO-GO`, `FAIL` o `UNKNOWN` esclusi dalla policy in coerenza con § 5.2 e § 6.3.)*
   1. Autorità formale designata e tracciata con firma crittografica;
   2. Motivazione razionale esplicita verbalizzata nel fascicolo;
   3. Confinamento operativo del blast radius a runtime (canary, sandbox);
@@ -1256,7 +1320,7 @@ def test_pids_limit_prevents_forkbomb():
 
 ### 6.1 Qualificatore Concettuale «EPSS Elevato» (Capitolo 17)
 - **Stato Epistemico**: `[EXPLICIT]` per il termine qualitativo / `[UNRESOLVED]` per la soglia numerica.
-- **Trattamento**: Il manuale fissa il range probabilistico empirico `[0.0, 1.0]` per l'EPSS e stabilisce la regola di blocco a 4 condizioni associata a `CVSS >= 9.0`. Il testo primario non indica alcuna soglia numerica universale rigida (es. 0.10 o 0.20), né delega formalmente la soglia a policy locali. L'auditor deve applicare il vincolo qualificando come bloccante qualsiasi vulnerabilità con CVSS critico che presenti un profilo EPSS documentato come attivamente sfruttato, senza inserire soglie numeriche arbitrarie.
+- **Trattamento**: Il manuale fissa il range probabilistico predittivo `[0.0, 1.0]` per l'EPSS e stabilisce la regola di blocco a 4 condizioni associata a `CVSS >= 9.0`. Il testo primario non indica alcuna soglia numerica universale rigida (es. 0.10 o 0.20), né delega formalmente la soglia a policy locali. L'auditor deve applicare il vincolo qualificando come bloccante qualsiasi vulnerabilità con CVSS critico che presenti un punteggio EPSS giudicato elevato (alta probabilità predittiva di sfruttamento nei successivi 30 giorni) o sfruttamento attivo confermato in cataloghi dedicati (es. CISA KEV), senza inserire soglie numeriche arbitrarie.
 
 ### 6.2 Durata e Criterio di Stop del Fuzzing Avversariale (Capitolo 18)
 - **Stato Epistemico**: `[EXPLICIT]` / `[UNRESOLVED]`.
@@ -1275,7 +1339,7 @@ def test_pids_limit_prevents_forkbomb():
 ## 7. RACCORDO METODOLOGICO CON LE APPENDICI SPECIALISTICHE
 
 ### 7.1 Appendice ✦ — Diversità Tecnica e Matrice 11 × 11
-L'accordo tra modelli non garantisce indipendenza a causa della correlazione dei dati di addestramento. La selezione della coppia `(M_gen, M_audit)` deve avvenire consultando la **Matrice di Diversità Tecnica (11 × 11)**, privilegiando coppie a diversità **`ALTA`** o **`MOLTO-ALTA`** (es. modelli densi occidentali vs modelli MoE a ragionamento esteso addestrati con RL puro, come DeepSeek-R1 o Qwen-Coder). La revisione deve applicare il protocollo di **Blind Code Review** (Template 4), inviando al revisore esclusivamente la specifica formale e il codice candidato privo di commenti dell'autore.
+L'accordo tra modelli non garantisce indipendenza a causa della correlazione dei dati di addestramento. La selezione della coppia `(M_gen, M_audit)` deve avvenire consultando la **Matrice di Diversità Tecnica (11 × 11)**, privilegiando coppie a diversità **`ALTA`** o **`MOLTO-ALTA`** (selezionando modelli, varianti e regimi di addestramento effettivamente differenziati e documentati per release: ad esempio, non generalizzare per area geografica — poiché Llama 4 usa architettura MoE e non densa — e distinguere tra varianti quali DeepSeek-R1-Zero [RL puro] vs DeepSeek-R1 [pipeline SFT+RL], nonché all'interno della famiglia Qwen-Coder tra varianti dense e varianti MoE come Qwen3-Coder-480B-A35B, non classificabili indiscriminatamente come modelli a ragionamento con RL puro). La revisione deve applicare il protocollo di **Blind Code Review** (Template 4), inviando al revisore esclusivamente la specifica formale e il codice candidato privo di commenti dell'autore.
 
 ### 7.2 Appendice ⌨ — Prompt Engineering Contrattuale e Difesa Avversariale
 Il prompt engineering per l'assurance rigetta il linguaggio informale ed applica i **Sette Pattern Difensivi**:
@@ -1286,7 +1350,7 @@ Il prompt engineering per l'assurance rigetta il linguaggio informale ed applica
 - **P5 (Provenance-Based Tagging)**: Obbligo di marcare ogni frase con tag `[FACT]`, `[ASSUMPTION]` o `[UNKNOWN]`.
 - **P6 (Negative Constraints)**: Divieto tassativo di silenziamento delle eccezioni e fallback velenosi (`fail-fast`).
 - **P7 (Candidate Adversarial Falsification)**: Istruire il modello a generare casi limite per tentare di smentire il codice.
-*Sicurezza Avversariale:* I prompt non costituiscono barriere di sicurezza; attacchi di *Jailbreaking*, *Direct/Indirect Prompt Injection*, *Tool Poisoning* e *Confused Deputy* devono essere neutralizzati mediante isolamento deterministico nel kernel (Capitolo 14).
+*Sicurezza Avversariale:* I prompt non costituiscono barriere di sicurezza; l'isolamento deterministico nel kernel (Capitolo 14) serve a **contenere il *blast radius*** dell'esecuzione, ma non neutralizza di per sé gli attacchi semantici di *Jailbreaking*, *Direct/Indirect Prompt Injection*, *Tool Poisoning* e *Confused Deputy* che operano attraverso dati e tool autorizzati entro il perimetro, i quali richiedono controlli applicativi, minimizzazione dell'autorità per singolo tool, validazione deterministica degli argomenti e HITL sulle azioni critiche.
 
 ### 7.3 Appendice ⌘ — Decodifica per Non Programmatori e Stele di Rosetta
 L'ispezione visiva del codice è guidata dal **Modello Mentale a 3 Passaggi**:
@@ -1296,10 +1360,10 @@ L'ispezione visiva del codice è guidata dal **Modello Mentale a 3 Passaggi**:
 L'ispezione applica il **Protocollo Inverso**: Uscita -> Punti di Impatto -> Guardie di sicurezza -> Calcolo interno. Si controllano i **6 Red Flags dell'AI**: botole che silenziano errori, concatenazioni di stringhe nei sink, chiamate di rete prive di timeout, controlli disgiunti non atomici (race conditions), precondizioni deboli e fallback velenosi. I formati di configurazione (JSON, YAML, TOML, XML, CSV) devono essere ispezionati con lo stesso rigore del codice, neutralizzando interpretazioni non sicure dei parser (es. `safe_load`).
 
 ### 7.4 Appendice ⬡ — Strumenti Software di Verifica ed Estrattori AST
-L'assurance impone l'impiego di una suite di strumenti deterministici e formalmente verificati:
+L'assurance impone l'impiego integrato di strumenti di analisi statica deterministica, motori di testing dinamico/stocastico e strumenti dedicati *alla* verifica formale *(non «formalmente verificati» essi stessi né tutti deterministici, come nel caso di fuzzer e PBT)*:
 - *Analisi Statica e Linter*: ShellCheck (GPL-3.0), Opengrep (LGPL-2.1), Ruff (MIT), Bandit (Apache-2.0), Mypy (MIT).
 - *Parsing Sintattico ed Estrazione Firme API*: Tree-sitter (MIT), ANTLR (BSD-3), Griffe (ISC), Clang (Apache-2.0 w/ LLVM Exception), Roslyn (MIT).
-- *Test e Copertura*: pytest (MIT), Coverage.py (Apache-2.0), mutmut (BSD-3), Hypothesis (MPL-2.0).
+- *Test e Copertura*: pytest (MIT), Coverage.py (Apache-2.0 — *misura statement/branch coverage in Python; non copre MC/DC, che richiede tool dedicati al linguaggio target*), mutmut (BSD-3), Hypothesis (MPL-2.0).
 - *Fuzzing e Dinamica*: Atheris (Apache-2.0), AFL++ (AGPL-3.0), Compiler Sanitizers ASan/TSan/UBSan.
 - *Sicurezza e Filiera*: Gitleaks (MIT), Sigstore Cosign (Apache-2.0), Trivy (Apache-2.0).
 - *Verifica Formale*: Alloy 6 Analyzer (Apache-2.0), Z3 SMT Solver (MIT), TLA+ Tools (MIT), Kani Rust Verifier (Apache-2.0/MIT).
@@ -1312,12 +1376,12 @@ L'allestimento di un server AI locale realizza la sovranità cognitiva sui dati 
   $$\text{VRAM}_{\text{weights}} (\text{GB}) \approx \text{Parametri (Miliardi)} \times \text{Bytes per Parametro} \times 1.2$$
   *(dove Bytes per Parametro = 0.5 per 4-bit Q4, 1.0 per 8-bit Q8, 2.0 per FP16. Il fattore 1.2 compensa l'overhead di allocazione CUDA).*
 - **Dimensionamento KV Cache ($\text{VRAM}_{\text{KV}}$)**:
-  Nei modelli Transformer la KV Cache cresce linearmente con la lunghezza del contesto. L'uso della quantizzazione KV (`OLLAMA_KV_CACHE_TYPE=q8_0` o `q4_0`) riduce l'impronta fino al 50-75%.
+  Nei modelli Transformer la KV Cache cresce linearmente con la lunghezza del contesto. L'uso della quantizzazione KV (`OLLAMA_KV_CACHE_TYPE=q8_0` o `q4_0`) riduce l'impronta fino al 50-75%. La quantizzazione KV tramite `OLLAMA_KV_CACHE_TYPE` richiede **Flash Attention abilitato** e supportato dal backend e dall'architettura del modello in uso (secondo la versione di Ollama; nelle configurazioni/versioni in cui non è attivo automaticamente occorre impostare anche `OLLAMA_FLASH_ATTENTION=1`).
 
 #### B. Fisica dell'Inferenza e Throughput di Calcolo
-La velocità di generazione token per token nella fase di *decode* è determinata dalla larghezza di banda della memoria (Memory Bandwidth):
+Limitatamente a **modelli densi**, in fase di *decode* a **batch size = 1** e in regime *memory-bandwidth-bound* (contesto moderato in cui il trasferimento della KV cache non domina rispetto ai pesi), la velocità approssimata di generazione token per token è data da:
 $$\text{Throughput (tok/s)} \approx \frac{\text{Memory Bandwidth (GB/s)}}{\text{Dimensione Modello in VRAM (GB)}} \times \text{MBU}$$
-*(dove MBU - Memory Bandwidth Utilization varia tipicamente tra 0.60 e 0.85 a seconda dell'architettura hardware).*
+*(dove MBU - Memory Bandwidth Utilization varia tipicamente tra 0.60 e 0.85 secondo l'architettura hardware. La formula non si applica direttamente a modelli Mixture-of-Experts [MoE], nei quali i byte letti per token dipendono dai soli parametri attivi e non dall'intera impronta VRAM, né a carichi batch > 1 o in fase di prefill compute-bound.)*
 
 #### C. Hardening dei Server MCP
 Perimetro filesystem circoscritto a singola cartella di progetto (divieto di esporre `~` o `/`), disattivazione di server shell generici, isolamento di rete dei tool locali (`network_mode: none`), credenziali database strictly read-only (`SELECT`).
@@ -1328,7 +1392,7 @@ Il confinamento del codice non fidato opera lungo i **5 assi operativi interdipe
 - *Asse 2 (cgroups v2)*: Limiti di disponibilità risorse (`memory.max`, `cpu.max`, `pids.max`).
 - *Asse 3 (seccomp-bpf)*: Filtro fail-closed sulle syscall (defaultAction: `ERRNO`).
 - *Asse 4 (Rete)*: Disattivazione totale della rete (`--network none`) o blocco traffico in uscita (no-egress).
-- *Asse 5 (Autorità Oggetti)*: Filesystem root montato in sola lettura (`--read-only`), directory temporanea volatile (`tmpfs:size=64m,noexec,nosuid,nodev`), rimozione totale dei privilegi POSIX (`--cap-drop ALL`), bit anti-escalation (`no-new-privileges`) ed esecuzione con utente non privilegiato (`--user 65534:65534`).
+- *Asse 5 (Autorità Oggetti)*: Filesystem root montato in sola lettura (`--read-only`, tenendo presente che in Podman `--read-only-tmpfs=true` di default può lasciare scrivibili directory temporanee come `/tmp`, `/var/tmp`, `/run` e `/dev/shm` secondo configurazione e versione, salvo disabilitazione esplicita o mount dedicati), directory temporanea volatile (`tmpfs:size=64m,noexec,nosuid,nodev`), rimozione totale dei privilegi POSIX (`--cap-drop ALL`), bit anti-escalation (`no-new-privileges`) ed esecuzione con utente non privilegiato (`--user 65534:65534`).
 - *Meccanismi Host OS*: Risoluzione deterministica dei percorsi via `openat2` (flag `RESOLVE_BENEATH`), autolimitazione filesystem non privilegiata via `Landlock LSM`, ordine canonico delle DACL su Windows (Deny prima di Allow), Mandatory Integrity Control (MIC Low), e protezione del consenso su macOS (TCC).
 
 ### 7.7 Appendice ◈ — Alloy 6 e Metodi Formali Neurosimbolici
@@ -1338,12 +1402,10 @@ Alloy traduce specifiche logiche relazionali in formule proposizionali booleane 
 - *Separation of Duties Dinamica (DSoD)*: Il modello formale risolve falle di delega mediante navigazione a grafo con chiusura transitiva (`^delegatesTo`) e guardie simmetriche bidirezionali.
 
 ### 7.8 Appendice ◫ — Matrice di Raccordo Normativo e Standard di Settore
-Il corpus del manuale fornisce l'infrastruttura tecnica e probatoria a supporto della conformità normativa europea ed internazionale:
-- **EU AI Act (Reg. UE 2024/1689)**: Sistema Gestione Rischi (Art. 9: Cap. 2, 10, 30), Data Governance (Art. 10: Cap. 5, 12, 26), Documentazione Tecnica (Art. 11/All. IV: Cap. 4, 7, 13, 33 con ACP), Registrazione Eventi (Art. 12: Cap. 14, 26, 29), Trasparenza Deployer (Art. 13: Cap. 1, 5, 27), Sorveglianza Umana (Art. 14: Cap. 3, 8, 24, 28), Cibersicurezza e Robustezza (Art. 15: Cap. 14, 16, 17, 18, 19 e App. ▣), Sistema Gestione Qualità (Art. 17 / EN 18286), Monitoraggio Post-Commercializzazione (Art. 72: Cap. 25, 29, 31, 32).
-- **Cyber Resilience Act (CRA - Reg. UE 2024/2847)**: Security-by-design, riduzione superficie d'attacco e mitigazione exploit (Art. 13/All. I Parte I: Cap. 13, 14, 17, 18, 19), Gestione delle vulnerabilità e distinta base SBOM machine-readable (Art. 13/All. I Parte II: Cap. 17, 22, 30, 31).
-- **Direttiva Prodotti Difettosi (PLD - Dir. UE 2024/2853)**: Responsabilità per software e AI difettosi (Art. 2, 4, 7), Onere della prova ed esibizione delle evidenze verificabili in giudizio (Art. 9, 10: Cap. 3, 7, 11, 21, 23, 24, 33 con hash crittografico).
-- **Direttiva NIS 2 (Dir. UE 2022/2555)**: Misure di sicurezza nella filiera e gestione delle vulnerabilità (Art. 21(2)(d)-(f): Cap. 14, 17, 18, 19, 30, 32).
-- **GDPR (Reg. UE 2016/679)**: Data Protection by Design and by Default (Art. 25: Cap. 1, 4, 13, 14, 26), Sicurezza del Trattamento (Art. 32: Cap. 2, 10, 14, 17, 18, 26, 28, 32 e App. ▣), Valutazione d'Impatto DPIA (Art. 35: Cap. 1, 2, 5, 10, 19, 30).
-- **Standard Internazionali**: ISO/IEC 42001 (AIMS - Clausole 6, 8, All. A/B), ISO/IEC 27001 (Controlli 8.25, 8.28, 8.29, 8.30, 8.31), NIST AI RMF 1.0 (Govern, Map, Measure, Manage), NIST SSDF v1.1 (SP 800-218 / SP 800-218A), OWASP Top 10 for LLM (LLM01-LLM10), OWASP ASVS 5.0 (Capitoli V1–V17).
-
----
+Il corpus del manuale fornisce l'infrastruttura tecnica e probatoria a supporto della conformità normativa europea ed internazionale. *(Nota di applicabilità — KBC-58d: il raccordo ha valore di orientamento tecnico, non sostituisce analisi giuridica e si applica in funzione del ruolo soggettivo ricoperto — es. provider vs deployer, fabbricante/operatore economico, entità essenziale/importante, titolare/responsabile — della classificazione del sistema/prodotto e del contesto operativo di immissione sul mercato o trattamento dati.)*
+- **EU AI Act (Reg. UE 2024/1689, come modificato dal Reg. UE 2026/1744, GUUE L 24.07.2026)** *(KBC-58a — ambito: principalmente provider e deployer secondo ruolo; decorrenza obblighi high-risk Capo III Sez. 1–3 differita al **2 dicembre 2027** per All. III e al **2 agosto 2028** per All. I ex Art. 6(1), con adeguamenti mirati per PMI/small mid-caps e coordinamento cyber Art. 15–CRA)*: Sistema Gestione Rischi (Art. 9, mod. Art. 9(10): Cap. 2, 10, 30), Data Governance (Art. 10: Cap. 5, 12, 26), Documentazione Tecnica (Art. 11 mod. Art. 11(1)/All. IV: Cap. 4, 7, 13, 33 con ACP), Registrazione Eventi (Art. 12: Cap. 14, 26, 29), Trasparenza e Informazioni ai Deployer da parte del Provider (Art. 13; distinti dagli obblighi diretti dei deployer ex Art. 26 e Art. 50: Cap. 1, 5, 27), Sorveglianza Umana (Art. 14: Cap. 3, 8, 24, 28), Cibersicurezza e Robustezza (Art. 15 coordinato col CRA: Cap. 14, 16, 17, 18, 19 e App. ▣), Sistema Gestione Qualità (Art. 17 mod. Art. 17(3)–(4) / EN 18286), Monitoraggio Post-Commercializzazione (Art. 72 mod.: Cap. 25, 29, 31, 32).
+- **Cyber Resilience Act (CRA - Reg. UE 2024/2847)** *(KBC-59 — ambito: fabbricanti di prodotti con elementi digitali immessi sul mercato; obblighi principali dall'**11 dicembre 2027**, obblighi di notifica Art. 14 applicabili dall'**11 settembre 2026** ex Art. 71(2))*: Security-by-design, riduzione superficie d'attacco e mitigazione exploit (Art. 13/All. I Parte I: Cap. 13, 14, 17, 18, 19), Gestione delle vulnerabilità e distinta base SBOM machine-readable (Art. 13/All. I Parte II: Cap. 17, 22, 30, 31), Notifica di vulnerabilità attivamente sfruttate e incidenti gravi (Art. 14: preallerta entro **24h**, notifica entro **72h**, relazione finale entro **14 giorni** dalla disponibilità di misura correttiva/mitigativa per vulnerabilità attivamente sfruttate ex Art. 14(2) o entro **1 mese** dalla notifica per incidenti gravi ex Art. 14(4); raccordo operativo Cap. 22, 29).
+- **Direttiva Prodotti Difettosi (PLD - Dir. UE 2024/2853)** *(KBC-60 — ambito: operatori economici responsabili per prodotti, inclusi software e sistemi AI, immessi sul mercato o messi in servizio dopo il **9 dicembre 2026** ex Art. 22)*: Ambito, definizioni, diritto al risarcimento, danno risarcibile inclusa perdita/corruzione di dati, difettosità e operatori responsabili (Artt. 2, 4, 5, 6, 7, 8), Esibizione delle prove su ordine giudiziale (Art. 9) e Onere della prova e presunzioni legali (Art. 10) (Cap. 3, 7, 11, 21, 23, 24, 33 con hash crittografico).
+- **Direttiva NIS 2 (Dir. UE 2022/2555)** *(KBC-61 — ambito: entità essenziali e importanti nei settori disciplinati)*: Sicurezza della catena di approvvigionamento (`Art. 21(2)(d)`), sicurezza nell'acquisizione, nello sviluppo e nella manutenzione dei sistemi inclusa gestione e divulgazione delle vulnerabilità (`Art. 21(2)(e)`), politiche e procedure per valutare l'efficacia delle misure di gestione dei rischi di cibersicurezza (`Art. 21(2)(f)`) (Cap. 14, 17, 18, 19, 30, 32).
+- **GDPR (Reg. UE 2016/679)** *(ambito: titolari e responsabili in presenza di trattamento di dati personali)*: Data Protection by Design and by Default (Art. 25: Cap. 1, 4, 13, 14, 26), Sicurezza del Trattamento (Art. 32: Cap. 2, 10, 14, 17, 18, 26, 28, 32 e App. ▣), Valutazione d'Impatto DPIA (Art. 35: Cap. 1, 2, 5, 10, 19, 30).
+- **Standard Internazionali**: ISO/IEC 42001 (AIMS - Clausole 6, 8, All. A/B), ISO/IEC 27001 (Controlli 8.25, 8.28, 8.29, 8.30, 8.31), NIST AI RMF 1.0 (Govern, Map, Measure, Manage), NIST SSDF v1.1 (SP 800-218 / SP 800-218A), OWASP Top 10 for LLM Applications **2026** *(ed. agosto 2026: riordino categorie `LLM01–LLM10` e `LLM08 Hidden Context Exposure`; distinta dalla storica ed. 2025 per mappatura codici)* e, per architetture agentiche autonome, OWASP Top 10 for Agentic Applications **2026** (`ASI01–ASI10`) *(KBC-58c)*, OWASP ASVS 5.0 (Capitoli V1–V17).
