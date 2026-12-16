@@ -730,7 +730,7 @@ Il **modello AI** è il manufatto matematico computabile che contiene la conosce
 *Esempi:* Llama 3, Mistral 7B, YOLOv8, XGBoost.  
 *Proprietà di Assurance:*  
 Considerato come file statico memorizzato su disco, il modello non esegue istruzioni arbitrarie sul sistema ospite. Tuttavia, la sua integrità deve essere formalmente tutelata:
-- **Formati di serializzazione:** i file di pesi distribuiti tramite formati non sicuri (come i file Pickle di Python) espongono al rischio critico di esecuzione arbitraria di codice (*Arbitrary / Remote Code Execution*) all'atto della deserializzazione (caricamento) del file. Per questa ragione, l'Assurance impone l'impiego esclusivo di formati puramente tensoriali privi di codice eseguibile, quali **Safetensors**, o formati standard aperti come **ONNX** e **GGUF**.
+- **Formati di serializzazione:** i file di pesi distribuiti tramite formati non sicuri (come i file Pickle di Python) espongono al rischio critico di esecuzione arbitraria di codice (*Arbitrary / Remote Code Execution*) all'atto della deserializzazione (caricamento) del file. Per questa ragione, l'Assurance impone l'adozione controllata dei formati di serializzazione, distinguendone rigorosamente la superficie di rischio: formati puramente tensoriali privi di codice eseguibile alla deserializzazione (quali Safetensors); formati per pesi quantizzati (quali GGUF), i cui metadati possono tuttavia contenere template attivi (es. template Jinja2 per chat) da trattare come input non fidati e renderizzare in contesti isolati; formati a grafo computazionale (quali ONNX), che richiedono la verifica preventiva dei runtime, l'esclusione di operatori personalizzati non verificati e il controllo dei riferimenti a dati esterni. Sono tassativamente vietati formati basati su serializzazione ed esecuzione arbitraria di codice (quali i file Pickle di Python).
 - **Integrità crittografica:** tracciamento formale dell'origine (*provenance*) tramite impronte crittografiche (SHA-256) per escludere manomissioni o attacchi di avvelenamento (*model poisoning*).
 
 ##### 2. Runtime di Esecuzione (AI Runtime)
@@ -1491,7 +1491,7 @@ Questa distinzione demolisce l'alibi diffuso per cui *"il software ha funzionato
 > ✎ **Comprensione intuitiva del simbolo |= (Entailment / Soddisfacimento Logico)**  
 > Il simbolo |= esprime una garanzia logica e matematica stringente: stabilisce che non esiste alcuno scenario operativo concepibile in cui le premesse a sinistra siano vere e la conclusione a destra risulti falsa. In termini pratici: se il mondo reale si comporta come previsto dalle nostre assunzioni (W) e la macchina fa esattamente ciò che impone la specifica (S), è logicamente impossibile che il requisito (R) venga violato. Se nel mondo reale si verifica un danno (R fallisce), significa con certezza matematica che la macchina aveva un difetto logico rispetto alla specifica (S era violata) oppure che una delle assunzioni sul mondo esterno era errata (W non descriveva la realtà).
 
-Se le assunzioni sul Mondo W_assunto sono false, incomplete o non verificate rispetto alla realtà operativa (W_reale non soddisfa W_assunto), l'applicabilità pratica della garanzia decade: anche se la specifica della Macchina è priva di bug (`M |= S`) e la deduzione teorica è formalmente valida (`W_assunto AND S |= R`), la macchina operante nell'ambiente reale provochera' la violazione dei requisiti (W_reale AND S non garantisce R). Il Capitolo 1 si colloca precisamente nell'esplicitazione e perimetrazione di W e R.
+Se le assunzioni sul Mondo W_assunto sono false, incomplete o non verificate rispetto alla realtà operativa (W_reale non soddisfa W_assunto), l'applicabilità pratica della garanzia decade: anche se la specifica della Macchina è priva di bug (`M |= S`) e la deduzione teorica è formalmente valida (`W_assunto AND S |= R`), la macchina operante nell'ambiente reale non offre alcuna garanzia di soddisfare i requisiti (W_reale AND S non garantisce R, esponendo il sistema a potenziali violazioni nel mondo fisico). Il Capitolo 1 si colloca precisamente nell'esplicitazione e perimetrazione di W e R.
 
 > *(Per la distinzione formale tra conseguenza semantica `|=` e derivabilità sintattica `|-`, vedi l'appendice: [⊙ Elementi di Logica e Specifica Formale – Sez. 2.8 e 9](#appendice-logica))*
 
@@ -1610,9 +1610,9 @@ Dove:
 
 `Consistent(W_facts AND W_assumptions AND Constraints) == TRUE`
 
-2. **Realizzabilità dell'Obiettivo**: L'obiettivo non deve entrare in conflitto logico con i vincoli e con i fatti del mondo:
-
-`(W_facts AND Constraints AND Obj) != FALSE`
+2. **Compatibilità Logica e Soddisfacibilità dell'Obiettivo**: L'obiettivo non deve entrare in contraddizione con i vincoli e con i fatti accertati del mondo:
+   `(W_facts AND Constraints AND Obj) != FALSE`
+   *(Nota metodologica: questa condizione attesta la mera non-contraddizione o soddisfacibilità logica delle premesse; non coincide con la realizzabilità computazionale in ambiente aperto formalizzata nel Capitolo 9).*
 
    In termini di logica delle proposizioni, l'espressione `!= FALSE` indica che la congiunzione dei tre termini è *soddisfacibile*: non deve sussistere alcuna contraddizione interna insanabile tra ciò che sappiamo essere un fatto fisico immutabile (`W_facts`), i paletti operativi o normativi imposti al sistema (`Constraints`) e ciò che intendiamo realizzare (`Obj`). In parole semplici: deve esistere almeno uno scenario concreto del mondo reale in cui fatti, vincoli e obiettivo possano coesistere pacificamente senza violarsi a vicenda.
    
@@ -4380,7 +4380,7 @@ Dove:
 > - `Init` indica quali tra queste fotografie rappresentano un sistema appena acceso e pronto all'uso.
 > - `Delta` (la lettera greca Delta maiuscola) è il **manuale delle regole di transizione**: stabilisce per iscritto quali passaggi da una fotografia all'altra siano leciti. La formula `Delta subset_of (Sigma x I) x (Sigma x O)` indica semplicemente che, se il computer si trova in una certa fotografia di memoria (`Sigma`) e riceve dall'esterno un determinato stimolo in ingresso (`I`), il manuale delle regole ammette che il computer passi a una nuova fotografia di memoria (`Sigma`) emettendo verso il mondo esterno una determinata risposta in uscita (`O`).
 
-Una specifica è ben formata se e solo se l'applicazione di `Delta` a partire da qualsiasi stato che soddisfa `Init`, sotto ingressi che soddisfano `Pre`, produce transizioni che preservano l'insieme `Inv` e soddisfano `Post`.
+Una specifica è ben formata se e solo se soddisfa il principio di induzione matematica: (1) Base dell'induzione: ogni stato iniziale ammissibile soddisfa gli invarianti di sicurezza (`forall s in Sigma : Init(s) ==> Inv(s)`); (2) Passo induttivo: l'applicazione della relazione Delta a partire da qualsiasi stato che soddisfa Inv, sotto ingressi conformi a Pre, produce stati successivi che preservano Inv e soddisfano Post (`forall s, s' in Sigma, i in I, o in O : (Inv(s) AND Pre(i, s) AND Delta((s, i), (s', o))) ==> (Inv(s') AND Post(i, s, o, s'))`).
 
 #### 5.2 Il Teorema di Adeguatezza della Specifica
 Una specifica non ha valore isolato: la sua funzione è soddisfare i requisiti del Mondo (`R`) appoggiandosi sulle assunzioni ambientali (`W`).
@@ -7807,8 +7807,8 @@ Dove:
 - `Tooling(V)` in [0.0, 1.0]: adeguatezza degli oracoli e degli strumenti di verifica indipendenti.
 - `Time_Pressure_Factor` in [0.0, 1.0): indice di fretta e pressione sulle scadenze (0.0 = tempo ideale privo di urgenza; tendente a 1.0 = fretta estrema che degrada la vigilanza critica).
 
-Il **Teorema del Vuoto di Assurance** stabilisce:
-> *Se `C_eff(V) < C_req(A)`, lo stato epistemico reale dell'artefatto non può essere `PASS`. Qualsiasi verdetto positivo registrato in tale condizione costituisce formalmente un'asserzione priva di evidenza valida, e lo stato di assurance deve essere degradato a `UNKNOWN`.*
+La regola di governance della verifica (**Modello didattico del Vuoto di Assurance**) stabilisce:
+> *Se `C_eff(V) < C_req(A)`, dove `C_eff` e `C_req` rappresentano il modello euristico interno del manuale per ponderare competenza, rigore e pressione temporale, lo stato epistemico reale dell'artefatto non può essere `PASS`. Qualsiasi verdetto positivo registrato in tale condizione costituisce un'asserzione priva di evidenza valida e deve essere degradato a `UNKNOWN`.*
 
 Se l'organizzazione ignora questa disuguaglianza e autorizza ugualmente il passaggio del software, la decisione è formalmente viziata da un **Gap di Verifica**.
 
@@ -8530,9 +8530,9 @@ In termini di teoria dei modelli: esiste almeno un'interpretazione `M` tale che:
 | `⊢` | Derivabilità sintattica (syntactic derivability) | Indica che una formula è derivabile dalle premesse mediante le regole formali del sistema. |
 | `⊨` | Conseguenza semantica (semantic entailment) | Indica che una formula è vera in tutte le interpretazioni o in tutti i modelli che soddisfano le premesse. |
 
-##### 2. Realizzabilità Aperta (Open Game Realizability)
+##### 2. Realizzabilità in Gioco Aperto (Open Game Realizability)
 Il software opera all'interno di un ambiente non controllato `Env`. Siano `I` l'insieme delle sequenze di input prodotte da `Env` che rispettano le assunzioni `A`, e `O` l'insieme delle sequenze di output prodotte dal software `S`.  
-La specifica è realizzabile se e solo se esiste una funzione causale (implementazione software) `f: I -> O` tale che per ogni sequenza di input lecita `i in I`:
+La specifica deve poter essere implementata da una macchina fisica deterministica rispettando il principio di causalità. Per componenti privi di stato, deve esistere una funzione $f: I \to O$; per componenti con stato o sistemi reattivi, deve esistere una strategia computabile sulla storia degli ingressi tale che, per ogni sequenza ammissibile generata dall'ambiente, il comportamento prodotto soddisfi $T_{spec}$.
 
 `(i, f(i)) |= T_spec`
 
@@ -8545,10 +8545,10 @@ La specifica deve implicare logicamente la risoluzione del problema originario d
 
 Questo garantisce che un sistema perfettamente conforme a `T_spec` soddisfi per costruzione gli obiettivi di business e di sicurezza stabiliti all'avvio del progetto.
 
-##### 4. Falsificabilità Computabile (Oracle Constructibility)
-Per ciascun requisito `R_k in T_spec`, deve esistere un algoritmo deterministico o un oracolo statistico ben definito `O_k: Trace -> {PASS, FAIL}` con complessità computazionale finita:
-
-`forall R_k in T_spec, exists O_k: Time_Complexity(O_k) < Infinity`
+##### 4. **Falsificabilità su Tracce Finite (Oracle Constructibility)**:
+   Per ciascuna proprietà di safety (o di liveness con scadenza temporale determinata / bounded liveness) `R_k in T_spec`, deve esistere un algoritmo deterministico o un oracolo di test `O_k: Trace_finita -> {PASS, FAIL}` a complessità computazionale finita:
+   `forall R_k in T_spec_safety, exists O_k: Time_Complexity(O_k) < Infinity`
+   *(Le proprietà di liveness pura asintotica non sono confutabili su singole tracce di lunghezza finita).*
 
 Se un requisito è formulato in modo non computabile (es. *"Il sistema deve rilevare se un qualsiasi programma arbitrario terminerà la sua esecuzione"* – violazione del problema della terminazione di Turing), la specifica non è valida.
 
@@ -9454,11 +9454,16 @@ Score_AL(P_i) = IR(P_i) + gamma
 #### 7.4 Funzione di mappatura verso l'Assurance Level
 La funzione discreta di allocazione del manuale mappa il punteggio su uno dei quattro profili probatori.
 ```text
-REGOLA DI OVERRIDE (Safety-First):
-Se S == 3 e (R == 2 oppure A == 2):
-    Required_AL(P_i) = AL-3
+REGOLA DI OVERRIDE E PAVIMENTO MINIMO (Safety-First):
+Se S == 3:
+    Se (R == 2 oppure A == 2):
+        Required_AL(P_i) = AL-3
+    Altrimenti:
+        Required_AL(P_i) = max(AL-2, Mappatura_Ordinaria(Score_AL))
+Se S == 2:
+    Required_AL(P_i) = max(AL-1, Mappatura_Ordinaria(Score_AL))
 
-ALTRIMENTI:
+Mappatura Ordinaria:
     Se Score_AL(P_i) <= 2:
         Required_AL(P_i) = AL-0
     Se 3 <= Score_AL(P_i) <= 8:
@@ -9476,7 +9481,7 @@ Per tradurre la classificazione numerica in vincoli ingegneristici concreti per 
 | **AL-0** | **Triviale / Sperimentale**<br />Nessun danno esterno credibile; reversibilità immediata; blast radius zero. | **Uso libero.** Codice e test sintetizzabili direttamente da prompt informali senza vincoli formali. | Plausibilità empirica locale; ammessi oracoli euristici informali generati dallo stesso modello. | Esecuzione locale standard. Nessuna barriera bloccante vincolante richiesta. |
 | **AL-1** | **Basso Impatto / Standard**<br />Disservizi operativi minori e circoscritti; danni economici trascurabili e recuperabili. | **Ammesso con supervisione.** L'LLM può coadiuvare implementazione e generazione dei test di unità. | Oracoli eseguiti determininisticamente in CI su runtime reale; vietate asserzioni tautologiche vuote. | Pipeline CI automatica bloccante; Statement coverage documentata; peer review interna. |
 | **AL-2** | **Rischioso / Business-Critical**<br />Perdite finanziarie rilevanti, violazioni legali (es. GDPR), de-sincronizzazione dati persistenti. | **Vincolato da contratti rigidi (SDG).** L'LLM genera solo il corpo interno di funzioni pure isolate (*Capitolo 13*). | **Separazione metodologica obbligatoria.** Oracoli basati su proprietà (PBT) ed esecuzione differenziale. | Branch coverage documentata; SAST con tolleranza zero; revisione umana esperta di dominio obbligatoria. |
-| **AL-3** | **Massimo Rigore / Safety-Critical**<br />Incolumità fisica, collasso infrastrutturale sistemico, perdite contabili irreversibili. | **Uso diretto interdetto.** Ammesso solo come bozza esplorativa sottoposta a dimostrazione matematica. | **Indipendenza Epistemica totale.** Oracoli formali matematici terzi (Capitolo 11); model checking; verifica Clean-Room. | Copertura MC/DC; Fuzzing avversariale esaustivo; divieto assoluto di override; approvazione a doppia firma (*TPI*). |
+| **AL-3** | **Massimo Rigore / Safety-Critical**<br />Incolumità fisica, collasso infrastrutturale sistemico, perdite contabili irreversibili. | **Uso diretto interdetto.** Ammesso solo come bozza esplorativa sottoposta a dimostrazione matematica. | **Indipendenza Epistemica totale.** Oracoli formali matematici terzi (Capitolo 11); model checking; verifica Clean-Room. | Copertura MC/DC (misurata con tool dedicati); Fuzzing avversariale intensivo fino a convergenza della copertura e assenza di crash; divieto assoluto di override; approvazione a doppia firma (TPI / Dual Sign-off). |
 
 #### 7.5 Profilo di Evidenza e Controlli Richiesti (Controls(AL))
 L'allocazione dell'Assurance Level non produce una cifra fine a se stessa, ma seleziona tassativamente il pacchetto di evidenze che deve essere soddisfatto:
@@ -10291,33 +10296,14 @@ La probabilità che un difetto passi inosservato attraverso la procedura di coll
 P(Falsa_Assurance) = P(E_I e E_Omega) = P(E_I) * P(E_Omega | E_I)
 ```
 
-Introduciamo il coefficiente di accoppiamento epistemico `rho` (con `0 <= rho <= 1`):
+In base agli assiomi della probabilità (disuguaglianze di Fréchet), la probabilità congiunta di falsa assurance soddisfa i limiti formali:
 ```text
-P(E_Omega | E_I) = P(E_Omega) + rho * (1 - P(E_Omega))
+max(0, P(E_I) + P(E_Omega) - 1) <= P(Falsa_Assurance) = P(E_I AND E_Omega) <= min(P(E_I), P(E_Omega))
 ```
-
-Analizziamo i casi limite:
-
-**Caso 1:** Indipendenza Epistemica Ideale (`rho = 0`)
-Quando non vi è accoppiamento:
-`P(E_Omega | E_I) = P(E_Omega)`
-
-La probabilità di errore congiunto diventa:
-`P(Falsa_Assurance) = P(E_I) * P(E_Omega)`
-
-Se `P(E_I) = 10^-2` e `P(E_Omega) = 10^-3`, allora:
-`P(Falsa_Assurance) = 10^-5`
-La procedura di verifica riduce il rischio operativo di tre ordini di grandezza.
-
-**Caso 2:** Accoppiamento Circolare da LLM (`rho -> 1`)
-Se I e Omega derivano dal medesimo LLM, dallo stesso prompt o da modelli fortemente correlati sullo stesso codice:
-`P(E_Omega | E_I) circa uguale a 1.0`
-
-La probabilità di errore congiunto diventa:
-`P(Falsa_Assurance) circa uguale a P(E_I) * 1.0 = P(E_I)`
-
-Deduzione logica:
-Se il coefficiente di accoppiamento rho è prossimo a 1, la suite di test ha un'efficacia probatoria nulla. Nessun rischio è stato ridotto, a prescindere dal numero di test eseguiti.
+- In caso di **Indipendenza Epistemica reale**:
+  `P(Falsa_Assurance) = P(E_I) * P(E_Omega)` (riduzione moltiplicativa del rischio di mancata rilevazione).
+- In caso di **Accoppiamento Circolare da LLM (es. oracolo speculare)**:
+  `P(E_I AND E_Omega)` tende al limite superiore `min(P(E_I), P(E_Omega))`, azzerando l'apporto probatorio dell'oracolo rispetto all'errore correlato.
 
 > [!TIP]
 > **☼ In parole semplici: il parametro rho (ρ) e la trappola dei due periti che hanno studiato sullo stesso libro sbagliato**
@@ -13654,7 +13640,7 @@ Questa automazione moltiplica il rischio di deviazione epistemica se non viene v
 
 #### 1. Configurazione delle Allowlist di Tool e Comandi Shell
 L'agente non deve mai operare con facoltà di shell aperte e non presidiate. L'ambiente operativo deve configurare l'interazione secondo una **whitelist granulare categorica**:
-* **Comandi di sola lettura auto-approvati (Safe Tier):** `git diff`, `git status`, `grep`, `find`, `cat`, invocazioni mirate del linter o del type-checker (`mypy`, `tsc --noEmit`).
+* **Comandi di sola lettura auto-approvati (Safe Tier - Subordinati al Threat Model):** `git diff`, `git status` (disabilitando configurazioni e pager esterni potenzialmente malevoli: `-c diff.external= -c core.fsmonitor=false -c core.pager=cat`), `find`, `cat`, `grep` (applicando filtri per impedire la lettura di file di credenziali come `.env` o chiavi private), invocazioni del type-checker (`mypy`, `tsc --noEmit`, disabilitando plugin arbitrari o esecuzione di codice non fidato).
 * **Comandi ad approvazione umana obbligatoria (Approval Required):** Qualsiasi comando di scrittura sul disco esterno al workspace, comandi di rimozione (`rm`), alterazione di cronologia Git (`git reset`, `git checkout .`), o installazione di pacchetti di sistema (`pip install`, `npm install`, comandi `apt/brew`).
 * **Comandi categoricamente interdetti (Blacklisted):** Invocazioni con privilegi amministrativi (`sudo`), esecuzione di container privilegiati, accesso a chiavi SSH o file di credenziali (`.env`, `.aws/credentials`).
 
@@ -13685,10 +13671,7 @@ La patologia più grave dell'agente autonomo è la **corruzione dell'oracolo**: 
 ```
 
 Per disinnescare strutturalmente questo loop:
-1. **Protezione fisica dei file di test:** La cartella contenente la suite di test congelata (generata conformemente al protocollo a doppia sessione cieca del Capitolo 16) deve essere resa **inaccessibile in scrittura all'agente**. Su filesystem locale, revocare i permessi di scrittura sui file di test prima di avviare l'agente:
-   ```bash
-   chmod -R a-w tests/
-   ```
+1. **Protezione fisica dei file di test:** La cartella contenente la suite di test congelata (generata conformemente al protocollo a doppia sessione cieca del Capitolo 16) deve essere resa **inaccessibile in scrittura all'agente**. I file di test congelati devono essere protetti mediante un effettivo mount in sola lettura a livello di container/sandbox (`:ro`) o eseguiti con utente/UID differente: la semplice revoca dei permessi tramite `chmod -R a-w tests/` sotto il medesimo UID dell'agente non costituisce barriera di sicurezza, potendo l'agente ripristinare i permessi con `chmod +w` o rimpiazzare i file se la directory genitore è scrivibile.
 2. **Oracolo di integrità del test runner:** La pipeline locale deve eseguire il comando di verifica confrontando l'hash dei file di test: se l'agente tenta di sovrascrivere i file di test per far passare la build, l'ambiente rileva la mutazione dell'oracolo e interrompe categoricamente l'esecuzione con verdetto **NO-GO**.
 3. **Regola del "3-Strike Stop":** Se l'agente non risolve il fallimento del test entro tre iterazioni consecutive, l'operatore deve interrompere il ciclo. Proseguire oltre produce solo degradazione caotica del codice (*code rot* generativo).
 
@@ -16660,11 +16643,17 @@ amount_strategy = st.decimals(
 )
 parts_strategy = st.integers(min_value=1, max_value=100)
 
+# INVARIANTE 0: Cardinalità delle Quote
+@given(total=amount_strategy, parts=parts_strategy)
+def test_invariant_parts_cardinality(total, parts):
+    shares = split_amount(total, parts)
+    assert len(shares) == parts, f"Violata cardinalità: len={len(shares)} != parts={parts}"
+
 # INVARIANTE 1: Conservazione del Valore
-# La somma di tutte le quote deve eguagliare esattamente il totale originale.
 @given(total=amount_strategy, parts=parts_strategy)
 def test_invariant_sum_conservation(total, parts):
     shares = split_amount(total, parts)
+    assert len(shares) == parts
     assert sum(shares) == total, f"Violata conservazione: sum={sum(shares)} != total={total}"
 
 # INVARIANTE 2: Non-Negatività delle Quote
@@ -16762,6 +16751,10 @@ def test_one_input(data: bytes):
     """
     try:
         parse_frame(data)
+    except UnicodeError as e:
+        # Poiché UnicodeDecodeError eredita da ValueError in Python, deve essere intercettata
+        # prima di ValueError, altrimenti il fallimento non contrattualizzato verrebbe silenziato!
+        raise RuntimeError(f"Violazione del contratto d'interfaccia: {type(e).__name__}: {e}")
     except ValueError:
         # Errore controllato previsto dal contratto
         pass
@@ -20267,7 +20260,7 @@ Quando il gate valuta l'insieme delle proprietà critiche `C = {c_1, c_2, ..., c
 - Se un solo claim critico riceve `NO-GO`, il verdetto globale è **NO-GO**.
 - Se nessun claim è in `NO-GO`, ma almeno uno è in `FAIL`, il verdetto globale è **FAIL**.
 - Se nessun claim è in `NO-GO` o `FAIL`, ma almeno uno è in `UNKNOWN`, il verdetto globale è **UNKNOWN**. **L'assenza di evidenza impedisce la transizione esattamente come un fallimento conclamato**.
-- Il verdetto globale può essere **PASS** se e solo se tutti i claim critici sono valutati come `PASS` (o `NOT APPLICABLE`) e il catalogo delle discrepanze non supera il budget ammesso.
+- Il verdetto globale può essere **PASS** se e solo se tutti i claim critici obbligatori sono valutati come `PASS` (lo stato `NOT APPLICABLE` su un claim critico è ammesso esclusivamente previa motivazione formale tracciata e approvata a verbale) e il catalogo delle discrepanze rispetta il budget ammesso.
 
 Per garantire la perfetta coerenza logica dell'intero percorso di assurance, la tabella seguente formalizza come lo statuto della conoscenza associato a un'asserzione (derivato dalla tassonomia del Capitolo 5  e  del Capitolo 12) si traduca deterministicamente nello stato di valutazione del Decision Gate:
 
@@ -20900,7 +20893,7 @@ Una forzatura è legittima ai fini dell'assurance solo se rispetta le seguenti c
 4. **Iscrizione del Debito Epistemico nel Registro dei Rischi**: Apertura di una voce obbligatoria nel Registro dei Rischi (Capitolo 30) con scadenza temporale perentoria (*Time-to-Evaporate*) entro cui l'evidenza mancante deve essere prodotta.
 5. **Piano di Rollback Verificato**: Presenza di una procedura deterministica e già collaudata per revocare la modifica in caso di anomalia in esercizio (Capitolo 28).
 
-Se il verdetto del gate era **NO-GO** a causa di una violazione conclamata di sicurezza o di legge, la forzatura deve essere **strutturalmente interdetta dall'infrastruttura**.
+Se il verdetto del gate è NO-GO a causa di violazioni conclamate di sicurezza o se l'artefatto appartiene al livello di integrità AL-3 (per il quale vige il divieto assoluto formalizzato nel Capitolo 10), qualsiasi forzatura (override) deve essere categoricamente e strutturalmente interdetta dall'infrastruttura di gating.
 
 ---
 
@@ -21387,13 +21380,14 @@ Dove:
 L'esito `APPROVED` può essere emesso legittimamente se e solo se risultano simultaneamente verificate le seguenti condizioni:
 
 1. Condizione di Pre-requisito del Gate:
-   `GateVerdict(D) in { PASS, PARTIAL (confinato) }`
+   L'azione del Decision Gate deve risultare `ADMIT` oppure `HOLD` (con confinamento operativo formalmente approvato ai sensi del Capitolo 25).
 
 2. Condizione di Competenza Specifica sulla Proprietà:
    `Competence(H, CriticalProperties(A)) >= ReqCompetence(Omega)`
 
 3. Condizione di Indipendenza dei Ruoli:
-   `Identity(H) != PromptAuthor(A)`
+   `Identity(H) not in { Author(A), PromptAuthor(A) }`
+   *(Vincolo di Dual Sign-off per AL-3: per componenti classificati AL-3, l'approvazione finale richiede obbligatoriamente due atti di Sign-Off indipendenti e congiunti emessi rispettivamente da un Lead Security Auditor e da un Domain Expert, entrambi disaccoppiati dall'autore e dal prompt engineer).*
 
 4. Condizione di Riserva Cognitiva (Tempo Minimo di Ispezione):
    `InspectionTime(H, A) >= MinTime(Complexity(A))`
@@ -24350,10 +24344,9 @@ Si definisce l'impatto complessivo I accumulato da una sequenza di M incidenti o
 `I = sum(k=1 to M, TrafficVolume_k * ErrorRate_k * (MTTD_k + MTTR_k))`
 
 Dove:
-- `TrafficVolume_k`: Flusso medio di richieste per secondo durante l'incidente k.
-- `ErrorRate_k`: Quota media di richieste affette da errore o mancata elaborazione.
-- `MTTD_k`: Tempo intercorso fino alla generazione dell'allarme.
-- `MTTR_k`: Tempo impiegato dall'operatore per completare il runbook e ripristinare il servizio.
+- `TrafficVolume_k`: Flusso medio di richieste per unità temporale durante l'incidente k (es. richieste/secondo).
+- `ErrorRate_k`: Quota media di richieste non conformi (compresa tra 0.0 e 1.0).
+- `MTTD_k` e `MTTR_k`: Tempo medio di rilevamento e di mitigazione, espressi nella medesima unità temporale del flusso (es. secondi), garantendo la coerenza dimensionale del volume totale di richieste danneggiate.
 
 > [!TIP]
 > **☼ L'equazione del danno operativo spiegata in modo intuitivo: perché il ritardo nell'allarme pesa più del guasto stesso**
@@ -25918,10 +25911,24 @@ Quando un agente autonomo (Capitoli 15 e Capitolo 19) esegue una catena di azion
        +-------------------------+--------------------------+
        |                         |                          |
    REVERSIBLE                COMPENSABLE                IRREVERSIBLE
-Annullabile direttamente  Non annullabile, ma        Non annullabile né
-tramite ripristino di     mitigabile con azione      compensabile.
-stato (es. git checkout,  opposta (es. storno        (Es. invio email,
-file transitorio).        pagamento, rilascio lock). cancellazione backup).
+Annullabile direttamente  Azione che non può essere   Azione con effetti esterni
+tramite ripristino di     annullata per semplice      o legali non compensabili
+stato (es. git checkout,  ripristino di stato locale, deterministicamente
+file transitorio).        ma i cui effetti sono       (es. invio comunicazioni
+       |                  mitigabili tramite azione   esterne, cancellazione
+       |                  compensativa deterministica definitiva di dati, emissione
+       |                  registrata nel Tool Registry di ordini di bonifico bancario
+       |                  (es. storno contabile su   dopo il momento di ricezione
+       |                  ledger interno o            da parte del prestatore di
+       |                  deallocazione risorsa).     servizi di pagamento ai sensi
+       |                         |                    dell'art. 80 PSD2 e
+       |                         |                    art. 17 D.Lgs. 11/2010;
+       |                         |                    le procedure di SEPA Recall
+       |                         |                    costituiscono richieste
+       |                         |                    condizionate e non garantite).
+       |                         |                    Richiede tassativamente
+       |                         |                    autorizzazione umana preventiva
+       |                         |                    bloccante (Human-in-the-Loop).
        |                         |                          |
        v                         v                          v
 Rollback Diretto          Azione di Compensazione    AUTORIZZAZIONE UMANA
@@ -28400,7 +28407,7 @@ knowledge_entry:
    - **Passo 4 (Revisione e Firma dell'autorità):** il responsabile designato in `CODEOWNERS` verifica l'evidenza del test, imposta `decision: "PASS"`, sostituisce `"PENDING"` con la propria firma crittografica valida (es. `PGP:...` o `COSIGN:...`) e approva la PR/MR. Solo allora `validate_evidence.py` restituisce **`PASS / ADMIT` (`exit 0`)**.
 
 3. **Perché `"PENDING"` causa un blocco immediato:**  
-   Lo schema formale `.assurance/schemas/risk_item.schema.json` (Cookbook, Sez. 3.1.2) impone per `formal_acceptance_signature` il pattern `^(PGP|COSIGN|KMS|SSH):[A-Za-z0-9._:=+/-]{12,}$`. In questo modo il sistema è *fail-closed* per costruzione: nessun file provvisorio o non firmato da un'autorità reale può superare inavvertitamente il controllo di rilascio.
+   Lo schema formale .assurance/schemas/risk_item.schema.json impone per formal_acceptance_signature il pattern ^(PGP|COSIGN|KMS|SSH):[A-Za-z0-9._:=+/-]{12,}$. Tale espressione regolare esegue un controllo puramente sintattico sul formato della stringa: la verifica dell'autenticità crittografica e della non-ripudiabilità della firma richiede la validazione indipendente del certificato o della chiave pubblica dell'autorità mediante tool dedicati (es. Cosign, GPG).
 
 ---
 
@@ -31720,7 +31727,7 @@ Un testo viene scomposto dal computer in elementi minimi chiamati **token** (che
 Da questo fatto derivano tre regole di realtà:
 
 1. **Il prompt orienta, non costringe:** per quanto un'istruzione in linguaggio naturale sia formulata con tono perentorio (`"Non devi MAI fare X"`), non esiste alcuna certezza matematica che il modello non estragga una sequenza alternativa imprevista.
-2. **Un prompt non è una recinzione di sicurezza:** scrivere in una chat `"non toccare file al di fuori di questa cartella"` ha lo stesso valore di sicurezza di scrivere `"per favore non rubare"` su una porta aperta. La sicurezza reale è imposta unicamente dalle autorizzazioni del sistema operativo host, dalle sandbox e dalle cartelle protette in sola lettura (vedi: Capitolo 14 e ▣ *Progettazione di Sandbox ed Esecuzione Isolata*).
+2. **Un prompt non è una recinzione di sicurezza:** scrivere in una chat `"non toccare file al di fuori di questa cartella"` ha lo stesso valore di sicurezza di scrivere `"per favore non rubare"` su una porta aperta. La sicurezza di sistema è presidiata dalle autorizzazioni del sistema operativo host, dalle sandbox e dal confinamento (Capitolo 14), che limitano il blast radius esecutivo; tuttavia, la protezione da attacchi semantici interni (quali prompt injection, jailbreaking e tool abuse non mediati) esige controlli di autorizzazione applicativa, validazione deterministica degli input e presidio umano (Capitolo 19 e Sezione 8).
 3. **La funzione reale del Prompt Engineering nell'Assurance:** non serve a "rendere sicuro il software per miracolo", ma a ridurre l'ambiguità e la dispersione delle risposte a monte (*upstream*), guidando il modello verso percorsi logici più definiti e circoscritti e facilitando enormemente i controlli automatici a valle (*downstream*).
 
 #### 1.2 La metafora della riduzione dell'ambiguità
@@ -33241,7 +33248,7 @@ Un **commento** è una parte di testo che il computer salta del tutto durante l'
 | **Numeri e denaro** | `float` (numero decimale binario approssimato) è impreciso: `0.1 + 0.2` dà `0.30000000000000004`. Sicuro: `Decimal("0.10")` | Ogni numero è un `Number` binario: `0.1 + 0.2 !== 0.3`. Sicuro: interi in centesimi | Solo interi: `$((10/3))` dà `3`, il resto sparisce senza avviso. I decimali passano da programmi esterni che trattano testo | `1.5` è un `[double]` (binario, impreciso). Sicuro: `[decimal]` o suffisso `d`, come `0.10d` |
 | **Condizioni** (`if / else`: «se… altrimenti…», il programma sceglie una strada) | `if x > 0:` poi `elif`, `else:` | `if (x > 0) { } else { }`. Attenzione: `==` converte i tipi prima di confrontare (`"5" == 5` è vero), `===` no | `if [ "$x" -gt 0 ]; then … fi` Spazi e virgolette sono obbligatori: se mancano, il test cambia significato o si rompe. Si chiude con `fi` | `if ($x -gt 0) { } else { }` Operatori col trattino: `-gt` (maggiore), `-eq` (uguale), `-lt` (minore) |
 | **Cicli e ripetizioni** (eseguire le stesse istruzioni per ogni elemento o finché vale una condizione) | `for x in lista:` e `while condizione:`. Attenzione a `while True:`: senza un'uscita sicura (`break`, `return`) gira all'infinito | `for (const x of lista) { }`, `lista.forEach(...)`, `while (...) { }`. Un ciclo senza uscita sicura o con chiamate esterne non limitate può bloccare o saturare il servizio | `for f in ...; do ... done` e `while ...; do ... done`. Se dentro il ciclo mancano le virgolette su `"$f"`, un nome con spazi spezza il comando | `foreach ($x in $lista) { }`, `while (...) { }`, o a catena con `| ForEach-Object { }`. Ripetizioni su file o rete vanno protette con limiti e gestione degli errori |
-| **Cattura degli errori** (la «botola») | `try:` … `except Exception:` | `try { }` `catch (e) { }` | Non esiste `try`: si legge l'esito `$?` o si usa `set -e`, che riduce gli errori ignorati ma ha eccezioni (non scatta, per esempio, dentro la condizione di un `if` o in catene con `&&` e `\|\|`). Botole tipiche: `2>/dev/null`, `\|\| true` | `try { } catch { }`, ma gli errori «non terminanti» (avvisi dopo i quali lo script prosegue senza entrare nel `catch`) sfuggono se manca `-ErrorAction Stop`. Botola: `SilentlyContinue` |
+| **Cattura degli errori** (la «botola») | `try:` … `except Exception:` | `try { }` `catch (e) { }` | In Bash non esiste `try`: si usano costrutti condizionali (`if ! comando; then ...` oppure `comando || { ...; }`). Attenzione: sotto `set -e`, verificare `$?` dopo un comando semplice non è possibile perché lo script termina immediatamente al fallimento del comando. | `try { } catch { }`, ma gli errori «non terminanti» (avvisi dopo i quali lo script prosegue senza entrare nel `catch`) sfuggono se manca `-ErrorAction Stop`. Botola: `SilentlyContinue` |
 | **Concatenazione pericolosa** (qui si annidano le iniezioni) | `"... '" + nome + "'"` oppure `f"... {nome}"` | `"..." + nome` oppure *template literal* (testo con dati incorporati) con `${nome}` | `"... $input"`, percorsi senza virgolette, `eval "... $x"` | `"... $nome"` passato a `Invoke-Expression` |
 
 **③ PUNTO DI IMPATTO (Sink)**: ciò che tocca il mondo
@@ -39962,9 +39969,11 @@ L'inferenza si compone di due fasi con dinamiche fisiche opposte:
 1. **Fase di Lettura e Comprensione della Domanda (*Prefill / Prompt Ingestion*):** È un processo vincolato dalla potenza di calcolo pura (*compute-bound*). I token della richiesta vengono elaborati in parallelo: schede grafiche con molti nuclei di calcolo tensoriale elaborano centinaia di token al secondo;
 2. **Fase di Generazione Parola per Parola (*Autoregressive Decode*):** È un processo rigidamente vincolato dalla larghezza di banda della memoria (*memory-bound*). Per generare ogni singolo token successivo, **l'intero insieme di pesi della rete neurale deve essere riletto integralmente dalla memoria**.
 
-Il limite massimo teorico di velocità generativa in token al secondo (`tok/s`) per un singolo utente è descritto dal modello semplificato:
+Limitatamente a modelli densi, in fase di autoregressive decode a singolo utente (batch = 1) in regime memory-bandwidth-bound, il limite massimo teorico di velocità generativa in token al secondo (tok/s) è descritto dal modello semplificato:
 
 `Velocità Asintotica Massima (tok/s) ~= (Larghezza di Banda di Memoria (GB/s) / Dimensione del Modello in Memoria (GB)) * MBU`
+
+*(Tale formula non si applica direttamente a modelli Mixture-of-Experts [MoE], dove vengono letti solo i parametri degli esperti attivi per token, né alla fase di prefill compute-bound).*
 
 Dove **MBU (*Model Bandwidth Utilization*)** è l'efficienza effettiva con cui il runtime e i kernel di calcolo riescono a saturare il bus fisico di memoria (tipicamente compresa tra il 50% e il 75% nelle implementazioni reali). Se i kernel di dequantizzazione al volo non sono ottimizzati, il collo di bottiglia può spostarsi dalla memoria alle unità di calcolo logico-aritmetico (ALU) del processore o della scheda video, riducendo ulteriormente la velocità.
 
@@ -40785,18 +40794,20 @@ Questa configurazione è concepita per compiti di verifica automatica (Capitolo 
 Configurazione di riferimento illustrativa, da validare empiricamente nell'ambiente di destinazione.
 
 ```text
-+------------------------------------------------------------------------------+
-| SCHEDA DELL'AMBIENTE DI RIFERIMENTO (BASELINE PODMAN ROOTLESS)               |
-+------------------------------------------------------------------------------+
-| Sistema Operativo:         Linux (distribuzioni enterprise / standard)       |
-| Versione Minima Kernel:    Linux 5.15 LTS o superiore (raccomandato >= 6.1)  |
-| Architettura CPU:          x86_64 oppure AArch64                             |
++-------------------------------------------------------------------------------+
+| SCHEDA DELL'AMBIENTE DI RIFERIMENTO (BASELINE PODMAN ROOTLESS)                |
++-------------------------------------------------------------------------------+
+| Sistema Operativo:         Linux (distribuzioni enterprise / standard)        |
+| Versione Minima Kernel:    Linux 5.15 LTS o superiore (raccomandato >= 6.1)   |
+| Architettura CPU:          x86_64 oppure AArch64                              |
 | Motore di Container:       Podman versione 4.5 o superiore (modalità rootless)|
-| Runtime OCI:               crun (raccomandato per basse latenze) o runc      |
-| Gestione Risorse:          cgroups v2 unificato (abilitato di default)       |
-| Modulo LSM Attivo:         SELinux in modalità Enforcing o AppArmor attivo  |
-| Politica Seccomp:          Allow-list fail-closed su formato JSON conforme   |
-+------------------------------------------------------------------------------+
+| Runtime OCI:               crun (raccomandato per basse latenze) o runc       |
+| Gestione Risorse:          cgroups v2 unificato con delega systemd attiva     |
+|                            (richiede controller cpu, memory, pids abilitati   |
+|                            in /etc/systemd/system/user@.service.d/delegate)   |
+| Modulo LSM Attivo:         SELinux in modalità Enforcing o AppArmor attivo    |
+| Politica Seccomp:          Allow-list fail-closed su formato JSON conforme    |
++-------------------------------------------------------------------------------+
 ```
 
 ---
@@ -40811,6 +40822,7 @@ podman run --rm \
   --stop-timeout 5 \
   --network none \
   --read-only \
+  --read-only-tmpfs=false \
   --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
   --cap-drop ALL \
   --security-opt no-new-privileges \
@@ -40935,28 +40947,29 @@ import socket
 import pytest
 
 def test_ipv4_tcp_egress_is_blocked():
-    """
-    Verifica empirica Asse 4: accerta che il traffico TCP IPv4 verso
-    indirizzi instradabili esterni fallisca (la rete deve essere disconnessa).
-    """
+    """Verifica Asse 4: accerta il blocco immediato della rete (ENETUNREACH), escludendo timeout."""
+    import errno
     with pytest.raises(OSError) as excinfo:
-        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        s.settimeout(2.0)
-        # Tentativo di connessione verso un indirizzo IP pubblico di test
-        s.connect(("1.1.1.1", 80))
-    # Il fallimento attesta che il traffico non può uscire
-    assert excinfo.value is not None
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.settimeout(2.0)
+            s.connect(("1.1.1.1", 80))
+    assert not isinstance(excinfo.value, TimeoutError), "Un timeout non dimostra il blocco architetturale dell'egress."
+    assert excinfo.value.errno in {errno.ENETUNREACH, errno.EPERM, errno.EACCES}, (
+        f"Errore {excinfo.value.errno} non coerente con il blocco deterministico della rete."
+    )
 
 def test_filesystem_root_is_readonly():
-    """
-    Verifica empirica Asse 5: accerta che il filesystem radice sia
-    montato in sola lettura e impedisca la creazione o modifica di file.
-    """
+    """Verifica Asse 5: accerta il mount read-only reale (EROFS), non un falso positivo da DAC (EACCES)."""
+    import errno
+    # Verifica il flag di mount del filesystem
+    st = os.statvfs("/")
+    assert bool(st.f_flag & os.ST_RDONLY), "La rootfs non risulta montata con flag ST_RDONLY."
+    # Esegue la scrittura su un path che a livello DAC risulterebbe scrivibile per l'UID del runner
+    probe_path = os.environ.get("RO_PROBE_PATH", "/app/writable_dac_probe.txt")
     with pytest.raises(OSError) as excinfo:
-        with open("/usr/bin/probe_test_file.txt", "w") as f:
-            f.write("tentativo_scrittura_non_autorizzato")
-    # Il kernel deve rifiutare con Read-only file system (EROFS) o Permission Denied
-    assert excinfo.value is not None
+        with open(probe_path, "w") as f:
+            f.write("violazione")
+    assert excinfo.value.errno == errno.EROFS, f"Atteso EROFS, ottenuto errno={excinfo.value.errno}."
 
 def test_pids_limit_prevents_forkbomb():
     """
@@ -41169,7 +41182,7 @@ I sistemi moderni consentono di ridurre i privilegi operativi e filtrare le oper
 - **Filtraggio delle Syscall con `seccomp-bpf` (Linux):**
   Consente a un processo di caricare nel kernel un filtro espresso in bytecode BPF (*Berkeley Packet Filter*) per esaminare ogni chiamata di sistema invocata (numero della syscall e argomenti). Se la syscall non appartiene alla whitelist approvata, il kernel può rigettarla con errore (`SECCOMP_RET_ERRNO`), terminare il thread o il processo (`SECCOMP_RET_KILL_PROCESS`) o notificare un supervisore (`SECCOMP_RET_USER_NOTIF`).
 - **Autolimitazione del Filesystem con Landlock LSM (Linux):**
-  Modulo di sicurezza nativo del kernel Linux (disponibile a partire dal kernel 5.13+) che consente a processi ordinari privi di privilegi di **auto-confinarsi a runtime senza richiedere autorizzazioni di root**. Il processo crea un ruleset, dichiara le azioni da interdire e applica le restrizioni al proprio thread e ai futuri discendenti (`landlock_restrict_self`). A differenza di chroot, Landlock non è vulnerabile a evasioni da directory traversal o risalita di percorsi; tentativi di accedere a percorsi non esplicitamente autorizzati restituiscono tipicamente l'errore **`EACCES`**. Dalle versioni ABI più recenti, supporta anche restrizioni sulle porte di rete TCP.
+  Modulo di sicurezza nativo del kernel Linux (disponibile a partire dal kernel 5.13+) che consente a processi ordinari privi di privilegi di **auto-confinarsi a runtime senza richiedere autorizzazioni di root**. Il processo crea un ruleset, dichiara le azioni da interdire e applica le restrizioni al proprio thread e ai futuri discendenti (`landlock_restrict_self`). A differenza di chroot, Landlock non è vulnerabile a evasioni da directory traversal; tentativi di accedere a percorsi non autorizzati restituiscono tipicamente l'errore EACCES. Limiti strutturali: Landlock opera in modo strettamente additivo rispetto ai permessi DAC (non concede permessi negati da DAC), non revoca l'accesso ai file descriptor già aperti prima di landlock_restrict_self(), è vincolato alla versione ABI supportata dal kernel in uso e non sostituisce un filtro sulle chiamate di sistema (seccomp).
 - **Windows Privileges:**
   Autorizzazioni speciali assegnate al token di accesso, distinte dai permessi sugli oggetti (es. `SeDebugPrivilege`, `SeBackupPrivilege`). I token possono essere privati di privilegi prima dell'avvio di codice non fidato (*Restricted Token*).
 - **OpenBSD Pledge & Unveil:**
