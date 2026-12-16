@@ -1,3 +1,18 @@
+---
+title: "Knowledge Base V5 — Sistema Integrato di Governance, Architettura ed Assurance del Software Assistito da LLM"
+document_type: "informational-knowledge-base"
+version: "V5"
+primary_source: "Assurance del Software Assistito da LLM: Principi, Verifica, Evidenze e Governance"
+primary_author: "Cristian Evangelisti"
+license: "GNU Free Documentation License (GNU FDL), versione 1.3 o successiva"
+language: "it"
+sections: ["1", "2", "3", "4", "5", "6", "7"]
+last_section: "7.8"
+epistemic_tags_l1: ["EXPLICIT", "FORMALIZED", "INFERRED", "UNRESOLVED"]
+project_states_l2: ["FACT", "ASSUMPTION", "HYPOTHESIS", "RECOMMENDATION", "UNKNOWN"]
+external_artifact_tags: ["EXT_COOKBOOK", "NOT_VERIFIABLE"]
+---
+
 ## KNOWLEDGE BASE V5 — INFORMATIONAL KNOWLEDGE BASE
 ### Sistema Integrato di Governance, Architettura ed Assurance del Software Assistito da LLM
 
@@ -55,7 +70,7 @@ Distinti dai tag epistemici del Livello 1 e dagli stati di progetto del Livello 
   - `_|_` oppure `BOT` (contraddizione logica / falso assoluto `⊥`).
 - **Convenzione dei Grafi di Dipendenza (DAG)**:
   - L'arco diretto `A -> B` (oppure `A → B`) indica convenzionalmente che **B dipende da A** e che **A precede e abilita B** nell'ordinamento topologico di esecuzione e validazione.
-- **Varianti Notazionali e Uso Contestuale di \`->\`**: nei blocchi formali e nelle formule inline possono comparire gli equivalenti ASCII/LaTeX dei connettivi sopra elencati (\`==>\` / \`\\implies\` per implicazione deduttiva; \`<==>\` / \`\\iff\` per equivalenza; \`\\land\`, \`\\lor\`, \`\\models\`, \`\\not\\models\`, \`\\forall\`, \`\\exists\`). Al di fuori delle espressioni proposizionali e dei DAG, la freccia \`->\` in elenchi e tabelle (es. §§ 3.4, 4.10, 4.29) indica progressione di flusso o mappatura operativa.
+- **Varianti Notazionali e Uso Contestuale di `->`**: nei blocchi formali e nelle formule inline possono comparire gli equivalenti ASCII/LaTeX dei connettivi sopra elencati (`==>` / `\implies` per implicazione deduttiva; `<==>` / `\iff` per equivalenza; `\land`, `\lor`, `\models`, `\not\models`, `\forall`, `\exists`). Al di fuori delle espressioni proposizionali e dei DAG, la freccia `->` in elenchi e tabelle (es. §§ 3.4, 4.10, 4.29) indica progressione di flusso o mappatura operativa.
 
 ---
 
@@ -268,7 +283,8 @@ La tracciabilità dell'assurance opera come grafo aciclico diretto con tracciame
 2. **Tracciabilità dell'Implementazione**: Per ogni modulo eseguibile $Imp$, esiste un cammino di derivazione a ritroso che risale a un requisito approvato $Req$ (assenza di codice orfano / *Ghost Code*).
 3. **Consistenza di Stato**: Un nodo di approvazione è valido se e solo se per tutte le evidenze $Res$ e assunzioni $Asm$ nel suo cono di dipendenza a monte vale:  
    `Res == PASS AND Asm != FALSIFIED`
-   *(Nota di coerenza con Cap. 1, Cap. 23 e Glossario: la formula di Cap. 7 Sez. 5.2 controlla soltanto `Asm != FALSIFIED` e non esclude di per sé assunzioni o variabili in stato `UNKNOWN`, né distingue un'`ASSUMPTION` confinata e monitorata da un fatto verificato [`FACT`]. Secondo Cap. 23 e §§ 4.10, 5.4, qualsiasi stato `UNKNOWN` resta bloccante al Decision Gate [`BLOCK`, salvo eventuale Override ove ammesso dalla policy in § 5.3 e mai su `AL-3`], mentre un'`ASSUMPTION` confinata e monitorata produce `PARTIAL`/`HOLD` fino a verifica dei guardrail.)*
+
+*(Nota di coerenza: in piena convergenza tra Cap. 7 Sez. 5.2 emendato, Cap. 12 Sez. 7.2 e Cap. 23 Sez. 5.3, la condizione di coerenza di stato per l'approvazione formale esige congiuntamente res == PASS e asm == VERIFIED. Qualsiasi assunzione non verificata (UNVERIFIED) o incognita (UNKNOWN) non presidiata da confinamento approvato determina l'arresto vincolante al Decision Gate.)*
 
 ### 3.5 Architettura di Confinamento a 5 Strati (Defense-in-Depth)
 L'esecuzione del codice assistito da LLM è incapsulata gerarchicamente:
@@ -378,7 +394,7 @@ Valid_SignOff(Artifact, Agent, AL_K, D) <==>
             +----------------------+----------------------+
 Presente    | KNOWN KNOWNS         | UNKNOWN KNOWNS       |
 nel Dominio | (Fatti Verificati,   | (Assunzioni Tacite,  |
-Reale       |  Requisiti Formali)  |  Conoscenza Implicita|
+Reale       |  Requisiti Formali)  | Conoscenza Implicita)|
             +----------------------+----------------------+
 Assente o   | KNOWN UNKNOWNS       | UNKNOWN UNKNOWNS     |
 Variabile   | (Incognite Mappate,  | (Punti Ciechi        |
@@ -429,13 +445,15 @@ Risk_Profile(P_i) = (S, E, A, R, D, C, gamma)
    ```text
    Score_AL(P_i) = IR(P_i) + gamma
    ```
-3. **Regola di Override e Pavimento Minimo (Safety-First)**:
+3. Regola di Override e Pavimento Minimo (Safety-First):
    ```text
    Se S == 3:
        Se (R == 2 OR A == 2) ===> Required_AL(P_i) = AL-3
        Altrimenti            ===> Required_AL(P_i) = max(AL-2, Mappatura_Ordinaria(Score_AL))
    Se S == 2:
        Required_AL(P_i) = max(AL-1, Mappatura_Ordinaria(Score_AL))
+   Altrimenti (per S < 2):
+       Required_AL(P_i) = Mappatura_Ordinaria(Score_AL)
    ```
 4. **Mappatura Ordinaria**:
    - `Score_AL <= 2` $\implies$ **AL-0**
@@ -699,7 +717,6 @@ Quando l'LLM opera come agente dotato di facoltà di shell o modifica workspace 
 # test_accounting_pbt.py
 from decimal import Decimal
 from hypothesis import given, strategies as st
-import pytest
 from accounting import split_amount
 
 # Generatori tipizzati
@@ -1431,7 +1448,12 @@ Alloy traduce specifiche logiche relazionali in formule proposizionali booleane 
 Il corpus del manuale fornisce l'infrastruttura tecnica e probatoria a supporto della conformità normativa europea ed internazionale. *(Nota di applicabilità: il raccordo ha valore di orientamento tecnico, non sostituisce analisi giuridica e si applica in funzione del ruolo soggettivo ricoperto — es. provider vs deployer, fabbricante/operatore economico, entità essenziale/importante, titolare/responsabile — della classificazione del sistema/prodotto e del contesto operativo di immissione sul mercato o trattamento dati.)*
 - **EU AI Act (Reg. UE 2024/1689, come modificato dal Reg. UE 2026/1744, GUUE L 24.07.2026)** *(ambito: principalmente provider e deployer secondo ruolo; decorrenza obblighi high-risk Capo III Sez. 1–3 differita al **2 dicembre 2027** per All. III e al **2 agosto 2028** per All. I ex Art. 6(1), con adeguamenti mirati per PMI/small mid-caps e coordinamento cyber Art. 15–CRA)*: Sistema Gestione Rischi (Art. 9, mod. Art. 9(10): Cap. 2, 10, 30), Data Governance (Art. 10: Cap. 5, 12, 26), Documentazione Tecnica (Art. 11 mod. Art. 11(1)/All. IV: Cap. 4, 7, 13, 33 con ACP), Registrazione Eventi (Art. 12: Cap. 14, 26, 29), Trasparenza e Informazioni ai Deployer da parte del Provider (Art. 13; distinti dagli obblighi diretti dei deployer ex Art. 26 e Art. 50: Cap. 1, 5, 27), Sorveglianza Umana (Art. 14: Cap. 3, 8, 24, 28), Cibersicurezza e Robustezza (Art. 15 coordinato col CRA: Cap. 14, 16, 17, 18, 19 e App. ▣), Sistema Gestione Qualità (Art. 17 mod. Art. 17(3)–(4) / EN 18286), Monitoraggio Post-Commercializzazione (Art. 72 mod.: Cap. 25, 29, 31, 32).
 - **Cyber Resilience Act (CRA - Reg. UE 2024/2847)** *(ambito: fabbricanti di prodotti con elementi digitali immessi sul mercato; obblighi principali dall'**11 dicembre 2027**, obblighi di notifica Art. 14 applicabili dall'**11 settembre 2026** ex Art. 71(2))*: Security-by-design, riduzione superficie d'attacco e mitigazione exploit (Art. 13/All. I Parte I: Cap. 13, 14, 17, 18, 19), Gestione delle vulnerabilità e distinta base SBOM machine-readable (Art. 13/All. I Parte II: Cap. 17, 22, 30, 31), Notifica di vulnerabilità attivamente sfruttate e incidenti gravi (Art. 14: preallerta entro **24h**, notifica entro **72h**, relazione finale entro **14 giorni** dalla disponibilità di misura correttiva/mitigativa per vulnerabilità attivamente sfruttate ex Art. 14(2) o entro **1 mese** dalla notifica per incidenti gravi ex Art. 14(4); raccordo operativo Cap. 22, 29).
-- **Direttiva Prodotti Difettosi (PLD - Dir. UE 2024/2853)** *(ambito: operatori economici responsabili per prodotti, inclusi software e sistemi AI, immessi sul mercato o messi in servizio dopo il **9 dicembre 2026** ex Art. 22)*: Ambito, definizioni, diritto al risarcimento, danno risarcibile inclusa perdita/corruzione di dati, difettosità e operatori responsabili (Artt. 2, 4, 5, 6, 7, 8), Esibizione delle prove su ordine giudiziale (Art. 9) e Onere della prova e presunzioni legali (Art. 10) (Cap. 3, 7, 11, 21, 23, 24, 33 con hash crittografico).
+- **Direttiva Prodotti Difettosi (PLD - Dir. UE 2024/2853)** *(ambito: operatori economici responsabili per prodotti, inclusi software e sistemi AI, immessi sul mercato o messi in servizio dopo l'**8 dicembre 2026** — ossia a decorrere dal **9 dicembre 2026** — ex Art. 2(1) come rettificato in GUUE L, 2026/90364 del 7 maggio 2026; termine di recepimento ex Art. 22)*: Ambito, definizioni, diritto al risarcimento, danno risarcibile inclusa perdita/corruzione di dati, difettosità e operatori responsabili (Artt. 2, 4, 5, 6, 7, 8), Esibizione delle prove su ordine giudiziale (Art. 9) e Onere della prova e presunzioni legali (Art. 10) (Cap. 3, 7, 11, 21, 23, 24, 33 con hash crittografico).
 - **Direttiva NIS 2 (Dir. UE 2022/2555)** *(ambito: entità essenziali e importanti nei settori disciplinati)*: Sicurezza della catena di approvvigionamento (`Art. 21(2)(d)`), sicurezza nell'acquisizione, nello sviluppo e nella manutenzione dei sistemi inclusa gestione e divulgazione delle vulnerabilità (`Art. 21(2)(e)`), politiche e procedure per valutare l'efficacia delle misure di gestione dei rischi di cibersicurezza (`Art. 21(2)(f)`) (Cap. 14, 17, 18, 19, 30, 32).
 - **GDPR (Reg. UE 2016/679)** *(ambito: titolari e responsabili in presenza di trattamento di dati personali)*: Data Protection by Design and by Default (Art. 25: Cap. 1, 4, 13, 14, 26), Sicurezza del Trattamento (Art. 32: Cap. 2, 10, 14, 17, 18, 26, 28, 32 e App. ▣), Valutazione d'Impatto DPIA (Art. 35: Cap. 1, 2, 5, 10, 19, 30).
 - **Standard Internazionali**: ISO/IEC 42001 (AIMS - Clausole 6, 8, All. A/B), ISO/IEC 27001 (Controlli 8.25, 8.28, 8.29, 8.30, 8.31), NIST AI RMF 1.0 (Govern, Map, Measure, Manage), NIST SSDF v1.1 (SP 800-218 / SP 800-218A), OWASP Top 10 for LLM Applications **2026** *(ed. agosto 2026: riordino categorie `LLM01–LLM10` e `LLM08 Hidden Context Exposure`; distinta dalla storica ed. 2025 per mappatura codici)* e, per architetture agentiche autonome, OWASP Top 10 for Agentic Applications **2026** (`ASI01–ASI10`), OWASP ASVS 5.0 (Capitoli V1–V17).
+
+---
+
+**Fine del Documento — Knowledge Base V5 (Sezioni 1–7, fino a § 7.8)**  
+<!-- KB5-EOF: COMPLETE -->
