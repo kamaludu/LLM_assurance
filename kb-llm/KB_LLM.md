@@ -55,6 +55,7 @@ Distinti dai tag epistemici del Livello 1 e dagli stati di progetto del Livello 
   - `_|_` oppure `BOT` (contraddizione logica / falso assoluto `⊥`).
 - **Convenzione dei Grafi di Dipendenza (DAG)**:
   - L'arco diretto `A -> B` (oppure `A → B`) indica convenzionalmente che **B dipende da A** e che **A precede e abilita B** nell'ordinamento topologico di esecuzione e validazione.
+- **Varianti Notazionali e Uso Contestuale di \`->\`**: nei blocchi formali e nelle formule inline possono comparire gli equivalenti ASCII/LaTeX dei connettivi sopra elencati (\`==>\` / \`\\implies\` per implicazione deduttiva; \`<==>\` / \`\\iff\` per equivalenza; \`\\land\`, \`\\lor\`, \`\\models\`, \`\\not\\models\`, \`\\forall\`, \`\\exists\`). Al di fuori delle espressioni proposizionali e dei DAG, la freccia \`->\` in elenchi e tabelle (es. §§ 3.4, 4.10, 4.29) indica progressione di flusso o mappatura operativa.
 
 ---
 
@@ -95,9 +96,10 @@ Il software non opera nel vuoto; il danno (*Harm*) si manifesta sempre e soltant
 (W AND S) |= R
 ```
 Se il mondo reale rispetta le assunzioni $W$ e la macchina implementa fedelmente la specifica $S$, allora i requisiti di sistema $R$ risultano logicamente garantiti.  
-*Demarcazione causale del fallimento:* Se il requisito $R$ fallisce nel mondo reale, la causa risiede matematicamente in uno di due soli fattori:
+*Demarcazione causale del fallimento:* Assumendo preventivamente dimostrata l'adeguatezza teorica della specifica ($(W_{assunto} \land S) \models R$, Capitolo 9), se il requisito $R$ fallisce nel mondo reale la causa risiede matematicamente in uno di due fattori:
 1. **Difetto della Macchina**: `M |/= S` (il software ha violato la specifica);
 2. **Difetto di Assunzione**: $W_{reale} \not\models W_{assunto}$ (la macchina ha rispettato $S$, ma il mondo non si è comportato come assunto).
+Qualora invece la specifica stessa sia inadeguata o invalida ($(W_{assunto} \land S) \not\models R$), la garanzia su $R$ decade anche in presenza di $M \models S$ e $W_{reale} \models W_{assunto}$ (cfr. § 3.1).
 
 ### 2.4 Modello di Sicurezza Sistemico STAMP/STPA (Nancy Leveson)
 - **Harm / Mishap (Danno)**: Evento terminale negativo che comporta perdite umane, ambientali o patrimoniali nel Mondo ($W$).
@@ -229,7 +231,7 @@ Le 14 Unità Metodologiche definiscono un Grafo Aciclico Diretto (DAG) vincolant
 14. `UE-07 -> UE-08`: Sviluppo agentico richiede sandboxing e minima autorità attivi prima dell'avvio `[FORMALIZED]`.
 15. `UE-06 -> UE-09`: PBT e Fuzzing derivano direttamente dagli oracoli di proprietà `[FORMALIZED]`.
 16. `UE-08 -> UE-09`: Collaudo dinamico sollecita l'implementazione candidata generata `[FORMALIZED]`.
-17. `UE-07 -> UE-10`: Analisi statica e threat modeling operano entro il perimetro di confino `[FORMALIZED]`.
+17. `UE-07 -> UE-10`: Analisi statica e verifiche sulle superfici modellate (raccordo con il threat modeling avviato in progettazione) operano entro il perimetro di confino `[FORMALIZED]`.
 18. `UE-08 -> UE-10`: SAST/SCA e Secret Scanning ispezionano codice, prompt e dipendenze generate `[FORMALIZED]`.
 19. `UE-06 -> UE-11`: Multi-Model Audit e IV&V richiedono oracoli indipendenti per non essere tautologici `[FORMALIZED]`.
 20. `UE-09 -> UE-11`: Audit e verificatori consumano i controesempi estratti da PBT/Fuzzing `[FORMALIZED]`.
@@ -241,6 +243,7 @@ Le 14 Unità Metodologiche definiscono un Grafo Aciclico Diretto (DAG) vincolant
 26. `UE-12 -> UE-14`: Change Impact Analysis consuma lo storico delle decisioni e dei verbali di gate `[FORMALIZED]`.
 27. `UE-13 -> UE-14`: Risk Register e Post-Mortem consumano la telemetria di esercizio `[FORMALIZED]`.
 - *Interazioni trasversali non prescrittive*: `UE-10 -> UE-09` (i rilievi SAST guidano la generazione di test PBT mirati) e la sequenza macro-metodologica cumulativa costituiscono estrapolazioni operative `[INFERRED]`.
+- *Collocazione metodologica di Threat Modeling, verifiche statiche e Red Teaming (Cap. 17 e Cap. 19, Sez. 1)*: nel manuale primario il **Threat Modeling** è un'attività analitica condotta *prima o durante la progettazione*; nella meta-tassonomia della KB, il raggruppamento con `STRIDE` in `UE-10` riguarda il raccordo con la verifica su codice, dipendenze e superfici implementate svolta tramite **SAST/SCA** (Cap. 17), distinta dal **Red Teaming** (Cap. 19, Sez. 1), che costituisce una verifica avversariale empirica a valle `[EXPLICIT / INFERRED]`.
 
 ### 3.3 Gerarchia dei Livelli di Assurance (AL-0 – AL-3)
 La classificazione AL governa proporzionatamente il rigore metodologico, gli oracoli e l'architettura:
@@ -265,6 +268,7 @@ La tracciabilità dell'assurance opera come grafo aciclico diretto con tracciame
 2. **Tracciabilità dell'Implementazione**: Per ogni modulo eseguibile $Imp$, esiste un cammino di derivazione a ritroso che risale a un requisito approvato $Req$ (assenza di codice orfano / *Ghost Code*).
 3. **Consistenza di Stato**: Un nodo di approvazione è valido se e solo se per tutte le evidenze $Res$ e assunzioni $Asm$ nel suo cono di dipendenza a monte vale:  
    `Res == PASS AND Asm != FALSIFIED`
+   *(Nota di coerenza con Cap. 1, Cap. 23 e Glossario: la formula di Cap. 7 Sez. 5.2 controlla soltanto `Asm != FALSIFIED` e non esclude di per sé assunzioni o variabili in stato `UNKNOWN`, né distingue un'`ASSUMPTION` confinata e monitorata da un fatto verificato [`FACT`]. Secondo Cap. 23 e §§ 4.10, 5.4, qualsiasi stato `UNKNOWN` resta bloccante al Decision Gate [`BLOCK`, salvo eventuale Override ove ammesso dalla policy in § 5.3 e mai su `AL-3`], mentre un'`ASSUMPTION` confinata e monitorata produce `PARTIAL`/`HOLD` fino a verifica dei guardrail.)*
 
 ### 3.5 Architettura di Confinamento a 5 Strati (Defense-in-Depth)
 L'esecuzione del codice assistito da LLM è incapsulata gerarchicamente:
@@ -425,9 +429,13 @@ Risk_Profile(P_i) = (S, E, A, R, D, C, gamma)
    ```text
    Score_AL(P_i) = IR(P_i) + gamma
    ```
-3. **Regola di Override (Safety-First)**:
+3. **Regola di Override e Pavimento Minimo (Safety-First)**:
    ```text
-   Se S == 3 AND (R == 2 OR A == 2) ===> Required_AL(P_i) = AL-3
+   Se S == 3:
+       Se (R == 2 OR A == 2) ===> Required_AL(P_i) = AL-3
+       Altrimenti            ===> Required_AL(P_i) = max(AL-2, Mappatura_Ordinaria(Score_AL))
+   Se S == 2:
+       Required_AL(P_i) = max(AL-1, Mappatura_Ordinaria(Score_AL))
    ```
 4. **Mappatura Ordinaria**:
    - `Score_AL <= 2` $\implies$ **AL-0**
@@ -685,7 +693,7 @@ Quando l'LLM opera come agente dotato di facoltà di shell o modifica workspace 
   2. *Ghost Code*: Righe mutabili aggiunte da `LLM A` non richieste dalla specifica (Azione: rimozione del codice).
   3. *Lacuna di Test*: Caso limite di specifica non coperto (Azione: aggiunta del test derivato unicamente dalla specifica con Template 3-ter).
 
-#### HArness Property-Based Testing (PBT) con Invarianti di Dominio (Capitolo 18) `[EXPLICIT]`
+#### Harness Property-Based Testing (PBT) con Invarianti di Dominio (Capitolo 18) `[EXPLICIT]`
 *Codice di Test Property-Based (`test_accounting_pbt.py`)*:
 ```python
 # test_accounting_pbt.py
@@ -993,6 +1001,22 @@ ISTRUZIONI TASSATIVE:
 4. Per ogni test, inserisci il commento: [RAZIONALE DELL'ORACOLO]: che giustifica il valore atteso rispetto alla specifica.
 ```
 
+#### Template 3-ter (Cap. 16): Analisi Spec-Anchored di un Mutante Sopravvissuto
+```text
+RUOLO: Analista di Assurance per il triage dei mutanti sopravvissuti.
+SPECIFICA APPROVATA (UNICA FONTE DI VERITÀ): [Incollare i requisiti e gli invarianti dei Capitoli 4 e 6]
+MUTANTE SOPRAVVISSUTO DA CLASSIFICARE:
+- Descrizione della mutazione (es. "alla riga 24, `>=` è stato mutato in `>`"): [Incollare report sintetico del mutante]
+- Contesto pubblico della funzione (solo firma/Interface Stub): [Incollare lo stub]
+COMPITO:
+1. Confronta il comportamento alterato dalla mutazione con la Specifica approvata.
+2. Classifica il mutante in UNA delle tre categorie:
+   - [EQUIVALENTE]: la modifica non cambia alcun risultato osservabile ammesso dalla specifica;
+   - [GHOST_CODE]: la riga mutata implementa una condizione non richiesta dalla specifica (da segnalare per la rimozione);
+   - [LACUNA_TEST]: la mutazione viola un caso limite della specifica non ancora coperto dai test congelati.
+3. Solo se classifichi il caso come [LACUNA_TEST], scrivi il test `pytest` mancante derivando il valore atteso ESCLUSIVAMENTE dalla Specifica (con relativo `[RAZIONALE DELL'ORACOLO]`). Non copiare né dedurre comportamenti non scritti nella Specifica.
+```
+
 #### Template 4 (Cap. 20/21): Blind Code Review (Audit Indipendente a Stanza Cieca)
 ```text
 RUOLO: Revisore Indipendente di Sicurezza del Software (Modalità Blind Review).
@@ -1000,7 +1024,7 @@ CONTESTO: Devi verificare se il codice candidato soddisfa integralmente la speci
 SPECIFICA ATTESA: [Incollare la specifica approvata e gli invarianti critici]
 CODICE CANDIDATO SOTTO ESAME: [Incollare il codice sorgente da analizzare]
 ISTRUZIONI:
-1. Ispeziona attivamente: violazioni di postcondizioni/invarianti; race conditions; errori sui valori limite; eccezioni soppresse silenciosamente; assunzioni implicite non verificate.
+1. Ispeziona attivamente: violazioni di postcondizioni/invarianti; race conditions; errori sui valori limite; eccezioni soppresse silenziosamente; assunzioni implicite non verificate.
 2. FORMATO DELLA RISPOSTA (OBBLIGATORIO):
    - [VERDETTO]: (VIOLAZIONE DIMOSTRATA | NESSUNA VIOLAZIONE RILEVATA | INCONCLUDENTE)
    - [REQUISITO COINVOLTO]: (Clausola violata o "Nessuno")
@@ -1170,10 +1194,12 @@ run ScenarioSuccessfulDelegationAndPayment for 4 but exactly 3 User, 1 Payment
 check StrictSeparationOfDuties for 6 but exactly 4 User, 2 Payment
 ```
 
+*Nota di lettura formale (limiti del modello statico):* Il modello `payment_authorization_v2` analizza uno **snapshot statico** all'istante di validazione del pagamento. Poiché `fact ApplicationWorkflowRule` impone assiomaticamente `isAuthorizedApproval` su tutte le istanze ammissibili del solver (e `x.*delegatesTo` coincide con `x + x.^delegatesTo`), il comando `check StrictSeparationOfDuties` verifica esclusivamente che le clausole della guardia `isAuthorizedApproval` (insieme a `StructuralInvariants`) implichino logicamente `StrictSeparationOfDuties` entro lo scope analizzato, mentre `run ScenarioSuccessfulDelegationAndPayment` accerta la non-vacuità dei `fact` in tale scope. Il modello **non dimostra** in modo indipendente che un workflow dinamico o un'implementazione reale rispetti la guardia o non possa eluderla lungo una sequenza temporale di transizioni (verifica che richiederebbe la modellazione esplicita delle transizioni di stato senza imporre la proprietà obiettivo a priori tramite `fact`).
+
 ### 4.34 Baseline di Hardening per Runner di Codice Sintetico su Linux (Appendice ▣) `[EXPLICIT]`
 
 #### Comando Podman Rootless Conforme alla Baseline di Assurance:
-*(Nota sui segnaposto — KBC-50: il riferimento immagine `registry.internal.corp/testing-harness/python@sha256:7f83b1657ff1...` — con digest troncato — così come `/etc/containers/seccomp_runner_strict.json` e `/app/test_entrypoint.py` sono segnaposti illustrativi non eseguibili letteralmente e vanno sostituiti con un digest SHA-256 integrale e artefatti reali. Nota operativa — KBC-48: in Podman `--read-only` attiva di default `--read-only-tmpfs=true`, che secondo versione e configurazione può montare filesystem temporanei scrivibili su `/tmp`, `/var/tmp`, `/run`, `/dev` e `/dev/shm`; usare `--read-only-tmpfs=false` o mount espliciti `noexec,nosuid,nodev` se si richiede controllo stretto su tali path. Prerequisiti ambientali — KBC-49: in modalità rootless i flag `--pids-limit`, `--memory`, `--memory-swap` e `--cpus` richiedono sull'host Linux `cgroups v2`, delega `systemd` dei controller `cpu`, `memory` e `pids`, e supporto/compatibilità di `memory.swap.max`.)*
+*(Nota sui segnaposto: il riferimento immagine `registry.internal.corp/testing-harness/python@sha256:7f83b1657ff1...` — con digest troncato — così come `/etc/containers/seccomp_runner_strict.json` e `/app/test_entrypoint.py` sono segnaposti illustrativi non eseguibili letteralmente e vanno sostituiti con un digest SHA-256 integrale e artefatti reali. Nota operativa in Podman `--read-only` attiva di default `--read-only-tmpfs=true`, che secondo versione e configurazione può montare filesystem temporanei scrivibili su `/tmp`, `/var/tmp`, `/run`, `/dev` e `/dev/shm`; usare `--read-only-tmpfs=false` o mount espliciti `noexec,nosuid,nodev` se si richiede controllo stretto su tali path. Prerequisiti ambientali: in modalità rootless i flag `--pids-limit`, `--memory`, `--memory-swap` e `--cpus` richiedono sull'host Linux `cgroups v2`, delega `systemd` dei controller `cpu`, `memory` e `pids`, e supporto/compatibilità di `memory.swap.max`.)*
 ```bash
 podman run --rm \
   --name "runner-task-8f3a21" \
@@ -1326,9 +1352,9 @@ def test_pids_limit_prevents_forkbomb():
 - **Stato Epistemico**: `[EXPLICIT]` / `[UNRESOLVED]`.
 - **Trattamento**: Il manuale prescrive l'obbligo di fuzzing per AL-2 e AL-3 fino a "raggiungimento della convergenza della ricerca avversariale e assenza di crash", senza prescrivere durate temporali (ore/giorni) o quote numeriche fisse di esecuzioni valide per ogni architettura. L'oracolo deve attestare la convergenza statistica della copertura dei rami prima di autorizzare la chiusura della prova.
 
-### 6.3 Interazione tra CONDITIONAL_PASS e Divieto di Override su AL-3 (Capitolo 10 vs Capitolo 23)
+### 6.3 Interazione tra stato PARTIAL (azione HOLD) e Divieto di Override su AL-3 (Capitolo 10 vs Capitolo 23)
 - **Stato Epistemico**: `[EXPLICIT]` per le regole distinte / `[INFERRED]` per la sintesi operativa.
-- **Trattamento**: Il Capitolo 10 vieta tassativamente qualsiasi deroga, declassamento o forzatura per componenti AL-3. Il Capitolo 23 include lo stato `PARTIAL` (azione `HOLD`) tra le valutazioni gestibili con confinamento. La sintesi di assurance adotta la linea conservativa: per i moduli classificati **AL-3**, qualsiasi lacuna probatoria impone il **`NO-GO` categorico** senza possibilità di `HOLD` o transizione condizionata, confinando l'ammissibilità dell'azione `HOLD` ai soli livelli **AL-1** ed **AL-2**.
+- **Trattamento**: Il Capitolo 10 vieta tassativamente qualsiasi deroga o override per componenti AL-3. Il Capitolo 23 distingue lo **stato probatorio** `PARTIAL` (copertura parziale gestibile con contenimento) dalla connessa **azione del Decision Gate** `HOLD` (sospensione temporanea in attesa di verifica e confinamento, evolvibile in ammissione con confinamento). La sintesi di assurance adotta la linea conservativa: per i moduli classificati **AL-3**, qualsiasi lacuna probatoria impone lo stato **`NO-GO`** (azione `ESCALATE`), precludendo `PARTIAL`/`HOLD` e confinando l'ammissibilità dello stato `PARTIAL` e dell'azione `HOLD` ai soli livelli **AL-1** ed **AL-2**.
 
 ### 6.4 Integrazione Operativa dell'Escalation a CODEOWNERS
 - **Stato Epistemico**: `[INFERRED]`.
@@ -1402,10 +1428,10 @@ Alloy traduce specifiche logiche relazionali in formule proposizionali booleane 
 - *Separation of Duties Dinamica (DSoD)*: Il modello formale risolve falle di delega mediante navigazione a grafo con chiusura transitiva (`^delegatesTo`) e guardie simmetriche bidirezionali.
 
 ### 7.8 Appendice ◫ — Matrice di Raccordo Normativo e Standard di Settore
-Il corpus del manuale fornisce l'infrastruttura tecnica e probatoria a supporto della conformità normativa europea ed internazionale. *(Nota di applicabilità — KBC-58d: il raccordo ha valore di orientamento tecnico, non sostituisce analisi giuridica e si applica in funzione del ruolo soggettivo ricoperto — es. provider vs deployer, fabbricante/operatore economico, entità essenziale/importante, titolare/responsabile — della classificazione del sistema/prodotto e del contesto operativo di immissione sul mercato o trattamento dati.)*
-- **EU AI Act (Reg. UE 2024/1689, come modificato dal Reg. UE 2026/1744, GUUE L 24.07.2026)** *(KBC-58a — ambito: principalmente provider e deployer secondo ruolo; decorrenza obblighi high-risk Capo III Sez. 1–3 differita al **2 dicembre 2027** per All. III e al **2 agosto 2028** per All. I ex Art. 6(1), con adeguamenti mirati per PMI/small mid-caps e coordinamento cyber Art. 15–CRA)*: Sistema Gestione Rischi (Art. 9, mod. Art. 9(10): Cap. 2, 10, 30), Data Governance (Art. 10: Cap. 5, 12, 26), Documentazione Tecnica (Art. 11 mod. Art. 11(1)/All. IV: Cap. 4, 7, 13, 33 con ACP), Registrazione Eventi (Art. 12: Cap. 14, 26, 29), Trasparenza e Informazioni ai Deployer da parte del Provider (Art. 13; distinti dagli obblighi diretti dei deployer ex Art. 26 e Art. 50: Cap. 1, 5, 27), Sorveglianza Umana (Art. 14: Cap. 3, 8, 24, 28), Cibersicurezza e Robustezza (Art. 15 coordinato col CRA: Cap. 14, 16, 17, 18, 19 e App. ▣), Sistema Gestione Qualità (Art. 17 mod. Art. 17(3)–(4) / EN 18286), Monitoraggio Post-Commercializzazione (Art. 72 mod.: Cap. 25, 29, 31, 32).
-- **Cyber Resilience Act (CRA - Reg. UE 2024/2847)** *(KBC-59 — ambito: fabbricanti di prodotti con elementi digitali immessi sul mercato; obblighi principali dall'**11 dicembre 2027**, obblighi di notifica Art. 14 applicabili dall'**11 settembre 2026** ex Art. 71(2))*: Security-by-design, riduzione superficie d'attacco e mitigazione exploit (Art. 13/All. I Parte I: Cap. 13, 14, 17, 18, 19), Gestione delle vulnerabilità e distinta base SBOM machine-readable (Art. 13/All. I Parte II: Cap. 17, 22, 30, 31), Notifica di vulnerabilità attivamente sfruttate e incidenti gravi (Art. 14: preallerta entro **24h**, notifica entro **72h**, relazione finale entro **14 giorni** dalla disponibilità di misura correttiva/mitigativa per vulnerabilità attivamente sfruttate ex Art. 14(2) o entro **1 mese** dalla notifica per incidenti gravi ex Art. 14(4); raccordo operativo Cap. 22, 29).
-- **Direttiva Prodotti Difettosi (PLD - Dir. UE 2024/2853)** *(KBC-60 — ambito: operatori economici responsabili per prodotti, inclusi software e sistemi AI, immessi sul mercato o messi in servizio dopo il **9 dicembre 2026** ex Art. 22)*: Ambito, definizioni, diritto al risarcimento, danno risarcibile inclusa perdita/corruzione di dati, difettosità e operatori responsabili (Artt. 2, 4, 5, 6, 7, 8), Esibizione delle prove su ordine giudiziale (Art. 9) e Onere della prova e presunzioni legali (Art. 10) (Cap. 3, 7, 11, 21, 23, 24, 33 con hash crittografico).
-- **Direttiva NIS 2 (Dir. UE 2022/2555)** *(KBC-61 — ambito: entità essenziali e importanti nei settori disciplinati)*: Sicurezza della catena di approvvigionamento (`Art. 21(2)(d)`), sicurezza nell'acquisizione, nello sviluppo e nella manutenzione dei sistemi inclusa gestione e divulgazione delle vulnerabilità (`Art. 21(2)(e)`), politiche e procedure per valutare l'efficacia delle misure di gestione dei rischi di cibersicurezza (`Art. 21(2)(f)`) (Cap. 14, 17, 18, 19, 30, 32).
+Il corpus del manuale fornisce l'infrastruttura tecnica e probatoria a supporto della conformità normativa europea ed internazionale. *(Nota di applicabilità: il raccordo ha valore di orientamento tecnico, non sostituisce analisi giuridica e si applica in funzione del ruolo soggettivo ricoperto — es. provider vs deployer, fabbricante/operatore economico, entità essenziale/importante, titolare/responsabile — della classificazione del sistema/prodotto e del contesto operativo di immissione sul mercato o trattamento dati.)*
+- **EU AI Act (Reg. UE 2024/1689, come modificato dal Reg. UE 2026/1744, GUUE L 24.07.2026)** *(ambito: principalmente provider e deployer secondo ruolo; decorrenza obblighi high-risk Capo III Sez. 1–3 differita al **2 dicembre 2027** per All. III e al **2 agosto 2028** per All. I ex Art. 6(1), con adeguamenti mirati per PMI/small mid-caps e coordinamento cyber Art. 15–CRA)*: Sistema Gestione Rischi (Art. 9, mod. Art. 9(10): Cap. 2, 10, 30), Data Governance (Art. 10: Cap. 5, 12, 26), Documentazione Tecnica (Art. 11 mod. Art. 11(1)/All. IV: Cap. 4, 7, 13, 33 con ACP), Registrazione Eventi (Art. 12: Cap. 14, 26, 29), Trasparenza e Informazioni ai Deployer da parte del Provider (Art. 13; distinti dagli obblighi diretti dei deployer ex Art. 26 e Art. 50: Cap. 1, 5, 27), Sorveglianza Umana (Art. 14: Cap. 3, 8, 24, 28), Cibersicurezza e Robustezza (Art. 15 coordinato col CRA: Cap. 14, 16, 17, 18, 19 e App. ▣), Sistema Gestione Qualità (Art. 17 mod. Art. 17(3)–(4) / EN 18286), Monitoraggio Post-Commercializzazione (Art. 72 mod.: Cap. 25, 29, 31, 32).
+- **Cyber Resilience Act (CRA - Reg. UE 2024/2847)** *(ambito: fabbricanti di prodotti con elementi digitali immessi sul mercato; obblighi principali dall'**11 dicembre 2027**, obblighi di notifica Art. 14 applicabili dall'**11 settembre 2026** ex Art. 71(2))*: Security-by-design, riduzione superficie d'attacco e mitigazione exploit (Art. 13/All. I Parte I: Cap. 13, 14, 17, 18, 19), Gestione delle vulnerabilità e distinta base SBOM machine-readable (Art. 13/All. I Parte II: Cap. 17, 22, 30, 31), Notifica di vulnerabilità attivamente sfruttate e incidenti gravi (Art. 14: preallerta entro **24h**, notifica entro **72h**, relazione finale entro **14 giorni** dalla disponibilità di misura correttiva/mitigativa per vulnerabilità attivamente sfruttate ex Art. 14(2) o entro **1 mese** dalla notifica per incidenti gravi ex Art. 14(4); raccordo operativo Cap. 22, 29).
+- **Direttiva Prodotti Difettosi (PLD - Dir. UE 2024/2853)** *(ambito: operatori economici responsabili per prodotti, inclusi software e sistemi AI, immessi sul mercato o messi in servizio dopo il **9 dicembre 2026** ex Art. 22)*: Ambito, definizioni, diritto al risarcimento, danno risarcibile inclusa perdita/corruzione di dati, difettosità e operatori responsabili (Artt. 2, 4, 5, 6, 7, 8), Esibizione delle prove su ordine giudiziale (Art. 9) e Onere della prova e presunzioni legali (Art. 10) (Cap. 3, 7, 11, 21, 23, 24, 33 con hash crittografico).
+- **Direttiva NIS 2 (Dir. UE 2022/2555)** *(ambito: entità essenziali e importanti nei settori disciplinati)*: Sicurezza della catena di approvvigionamento (`Art. 21(2)(d)`), sicurezza nell'acquisizione, nello sviluppo e nella manutenzione dei sistemi inclusa gestione e divulgazione delle vulnerabilità (`Art. 21(2)(e)`), politiche e procedure per valutare l'efficacia delle misure di gestione dei rischi di cibersicurezza (`Art. 21(2)(f)`) (Cap. 14, 17, 18, 19, 30, 32).
 - **GDPR (Reg. UE 2016/679)** *(ambito: titolari e responsabili in presenza di trattamento di dati personali)*: Data Protection by Design and by Default (Art. 25: Cap. 1, 4, 13, 14, 26), Sicurezza del Trattamento (Art. 32: Cap. 2, 10, 14, 17, 18, 26, 28, 32 e App. ▣), Valutazione d'Impatto DPIA (Art. 35: Cap. 1, 2, 5, 10, 19, 30).
-- **Standard Internazionali**: ISO/IEC 42001 (AIMS - Clausole 6, 8, All. A/B), ISO/IEC 27001 (Controlli 8.25, 8.28, 8.29, 8.30, 8.31), NIST AI RMF 1.0 (Govern, Map, Measure, Manage), NIST SSDF v1.1 (SP 800-218 / SP 800-218A), OWASP Top 10 for LLM Applications **2026** *(ed. agosto 2026: riordino categorie `LLM01–LLM10` e `LLM08 Hidden Context Exposure`; distinta dalla storica ed. 2025 per mappatura codici)* e, per architetture agentiche autonome, OWASP Top 10 for Agentic Applications **2026** (`ASI01–ASI10`) *(KBC-58c)*, OWASP ASVS 5.0 (Capitoli V1–V17).
+- **Standard Internazionali**: ISO/IEC 42001 (AIMS - Clausole 6, 8, All. A/B), ISO/IEC 27001 (Controlli 8.25, 8.28, 8.29, 8.30, 8.31), NIST AI RMF 1.0 (Govern, Map, Measure, Manage), NIST SSDF v1.1 (SP 800-218 / SP 800-218A), OWASP Top 10 for LLM Applications **2026** *(ed. agosto 2026: riordino categorie `LLM01–LLM10` e `LLM08 Hidden Context Exposure`; distinta dalla storica ed. 2025 per mappatura codici)* e, per architetture agentiche autonome, OWASP Top 10 for Agentic Applications **2026** (`ASI01–ASI10`), OWASP ASVS 5.0 (Capitoli V1–V17).
