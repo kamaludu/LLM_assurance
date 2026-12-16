@@ -13,8 +13,8 @@ project_states_l2: ["FACT", "ASSUMPTION", "HYPOTHESIS", "RECOMMENDATION", "UNKNO
 external_artifact_tags: ["EXT_COOKBOOK", "NOT_VERIFIABLE"]
 ---
 
-## KNOWLEDGE BASE V5 — INFORMATIONAL KNOWLEDGE BASE
-### Sistema Integrato di Governance, Architettura ed Assurance del Software Assistito da LLM
+# KNOWLEDGE BASE V5 — INFORMATIONAL KNOWLEDGE BASE
+***Sistema Integrato di Governance, Architettura ed Assurance del Software Assistito da LLM***
 
 *Corpus Tecnico-Epistemico di Sintesi Operativa Derivato dal Manuale Primario*  
 **Autore di Riferimento della Fonte Primaria:** Cristian Evangelisti  
@@ -70,7 +70,7 @@ Distinti dai tag epistemici del Livello 1 e dagli stati di progetto del Livello 
   - `_|_` oppure `BOT` (contraddizione logica / falso assoluto `⊥`).
 - **Convenzione dei Grafi di Dipendenza (DAG)**:
   - L'arco diretto `A -> B` (oppure `A → B`) indica convenzionalmente che **B dipende da A** e che **A precede e abilita B** nell'ordinamento topologico di esecuzione e validazione.
-- **Varianti Notazionali e Uso Contestuale di `->`**: nei blocchi formali e nelle formule inline possono comparire gli equivalenti ASCII/LaTeX dei connettivi sopra elencati (`==>` / `\implies` per implicazione deduttiva; `<==>` / `\iff` per equivalenza; `\land`, `\lor`, `\models`, `\not\models`, `\forall`, `\exists`). Al di fuori delle espressioni proposizionali e dei DAG, la freccia `->` in elenchi e tabelle (es. §§ 3.4, 4.10, 4.29) indica progressione di flusso o mappatura operativa.
+- **Varianti Notazionali e Uso Contestuale di `->`**: nei blocchi formali e nelle formule inline possono comparire gli equivalenti ASCII/LaTeX dei connettivi sopra elencati (`==>` / `\implies` per implicazione deduttiva; `<==>` / `\iff` per equivalenza; `\land`, `\lor`, `\models`, `\not\models`, `\forall`, `\exists`). Al di fuori delle espressioni proposizionali e dei DAG, la freccia `->` in elenchi e tabelle (es. §§ 3.4, 4.29) indica progressione di flusso o mappatura operativa.
 
 ---
 
@@ -100,7 +100,7 @@ AssuranceCase = < Claim, Argument, Evidence, Assumptions >
 - **Assumptions (ASM)**: Condizioni sul contesto o sull'ambiente esterno date per valide per sostenere il ragionamento, la cui rottura invalida l'argomentazione.
 
 ### 2.3 Il Modello Mondo-Macchina (Jackson & Zave)
-Il software non opera nel vuoto; il danno (*Harm*) si manifesta sempre e soltanto nel Mondo fisico ($W$), mentre il codice manipola registri nella Macchina ($M$ o $I$).
+Il software non opera nel vuoto; il danno (*Harm*) si manifesta sempre e soltanto nel Mondo fisico ($W$), mentre il codice manipola registri nella Macchina ($M$; nelle formule dei §§ 4.6, 4.8 e 4.9 l'implementazione candidata è indicata con $I$ o $I_{cand}$).
 - **$W$ (World / Mondo)**: L'ambiente esterno che non controlliamo direttamente (utenti, reti fisiche, sensori, leggi della fisica, normative). Rappresenta le proprietà e le assunzioni ambientali.
 - **$M$ (Machine / Macchina)**: L'hardware, il codice e i modelli computazionali che sviluppiamo e controlliamo direttamente.
 - **$S$ (Specification / Specifica)**: Il contratto rigoroso alla frontiera dei fenomeni condivisi (*Shared Phenomena*) tra Mondo e Macchina. Fa riferimento solo a variabili che la macchina può leggere o scrivere direttamente.
@@ -163,23 +163,23 @@ Qualora invece la specifica stessa sia inadeguata o invalida ($(W_{assunto} \lan
 La garanzia di affidabilità è strutturata secondo una gerarchia unidirezionale:
 ```text
 DOMINIO DEL MONDO (W)
-        │
-        ▼
+        |
+        v
 REQUISITI DI SISTEMA (R)
-        │
-        ▼
+        |
+        v
 SPECIFICA SOFTWARE (S)
-        │
-        ▼
-IMPLEMENTAZIONE CANDIDATA (I)
-        │
-        ▼
+        |
+        v
+MACCHINA / IMPLEMENTAZIONE (M)
+        |
+        v
 EVIDENZA INDIPENDENTE (E)
-        │
-        ▼
+        |
+        v
 STATO DI ASSURANCE & DECISION GATE
 ```
-*Teorema di Jackson & Zave:* La verifica dell'implementazione rispetto alla specifica ($I \models S$) è una condizione necessaria ma non sufficiente per l'assurance. Se le assunzioni sul contesto ($W$) sono false o incomplete, il soddisfacimento dei requisiti nel mondo reale fallisce:
+*Teorema di Jackson & Zave:* La verifica della macchina/implementazione rispetto alla specifica ($M \models S$) è una condizione necessaria ma non sufficiente per l'assurance. Se le assunzioni sul contesto ($W$) sono false o incomplete, il soddisfacimento dei requisiti nel mondo reale fallisce:
 ```text
 (M |= S) AND ((W_reale NOT |= W_assunto) OR ((W_assunto AND S) NOT |= R)) ===> R NON È GARANTITO (la garanzia di assurance decade; R può fallire nel mondo reale)
 ```
@@ -189,42 +189,44 @@ STATO DI ASSURANCE & DECISION GATE
 Le 14 Unità Metodologiche definiscono un Grafo Aciclico Diretto (DAG) vincolante. Ciascuna unità eredita obbligatoriamente i vincoli delle unità a monte:
 
 ```text
-           [UE-01: Epistemologia & Bias]
-                        │
-                        ▼
-           [UE-02: Logica & Grafi]
-                        │
-                        ▼
-     [UE-03: Problem Definition & STAMP/STPA]
-            │                      │
-            │                      ▼
-            │         [UE-04: Spec S & Alloy 6]
-            │                      │
-            ▼                      ▼
-     [UE-05: Assumptions, Traceability & AL] ──────────────┐
-            │                      │                         │
-            │                      ▼                        │
-            │         [UE-06: Independent Oracles]           │
-            ▼                      │                        │
-[UE-07: Sandboxing Host OS]        │                         │
-            │                      ▼                        │
-            └───────────────> [UE-08: LLM Dev]            │
-                                   │          │              │
-                                   ▼          ▼             │
-      [UE-10: SAST/SCA/STRIDE]   [UE-09: Testing/Fuzzing]    │
-                 │                        │                  │
-                 └──────────┬──────────┘                 │
-                              ▼                             │
-              [UE-11: Multi-Model Audit & IV&V]              │
-                              │                              │
-                              ▼                             │
-            [UE-12: Decision Gates & Dual Sign-off] <───────┘
-                              │
-                              ▼
-              [UE-13: Staging & Circuit Breakers]
-                              │
-                              ▼
-                [UE-14: Change Impact & CI/CD]
+            [UE-01: Epistemologia & Bias]
+                          |
+                          v
+               [UE-02: Logica & Grafi]
+                          |
+                          v
+       [UE-03: Problem Definition & STAMP/STPA]
+             |                       |
+             |                       v
+             |           [UE-04: Spec S & Alloy 6]
+             |                       |
+             v                       v
+     [UE-05: Assumptions, Traceability & AL] -------------------+
+             |                            |                     |
+             |                            v                     |
+[UE-07: Sandboxing Host OS]   [UE-06: Independent Oracles]      |
+             |                    |                             |
+             |                    v                             |
+             +-------> [UE-08: LLM Dev]                         |
+                              |                                 |
+                +-------------+-------------+                   |
+                |                           |                   |
+                v                           v                   |
+   [UE-10: SAST/SCA/STRIDE]      [UE-09: Testing/Fuzzing]       |
+                |                           |                   |
+                +-------------+-------------+                   |
+                              |                                 |
+                              v                                 |
+              [UE-11: Multi-Model Audit & IV&V]                 |
+                              |                                 |
+                              v                                 |
+           [UE-12: Decision Gates & Dual Sign-off] <------------+
+                              |
+                              v
+             [UE-13: Staging & Circuit Breakers]
+                              |
+                              v
+               [UE-14: Change Impact & CI/CD]
 ```
 *Nota sul diagramma:* Il grafo ASCII offre una vista schematica dei flussi principali (inclusa la dipendenza diretta `UE-05 -> UE-12`); l'elenco completo delle 27 dipendenze a monte — comprensivo degli archi diretti omessi dal grafico per leggibilità (es. `UE-01 -> UE-03`, `UE-02 -> UE-04/05`, `UE-03 -> UE-07`, `UE-06 -> UE-09`, `UE-07 -> UE-10`, `UE-06 -> UE-11`, `UE-07 -> UE-13`, `UE-12 -> UE-14`) — è definito dalla lista numerata sottostante.
 
@@ -252,7 +254,7 @@ Le 14 Unità Metodologiche definiscono un Grafo Aciclico Diretto (DAG) vincolant
 20. `UE-09 -> UE-11`: Audit e verificatori consumano i controesempi estratti da PBT/Fuzzing `[FORMALIZED]`.
 21. `UE-10 -> UE-11`: Audit e verificatori consumano i report di Taint e Filiera `[FORMALIZED]`.
 22. `UE-05 -> UE-12`: Decision Gates applicano le regole di prova prescritte dal livello AL `[FORMALIZED]`.
-23. `UE-11 -> UE-12`: Decision Gates consumano i verdetti dell'audit cieco e dell'IVR `[FORMALIZED]`.
+23. `UE-11 -> UE-12`: Decision Gates consumano i verdetti dell'audit cieco e dell'IV&V `[FORMALIZED]`.
 24. `UE-07 -> UE-13`: Staging e Circuit Breakers derivano dalle barriere architetturali di confino `[FORMALIZED]`.
 25. `UE-12 -> UE-13`: Transizione a Canary e Staging richiede verdetto favorevole del Gate `[FORMALIZED]`.
 26. `UE-12 -> UE-14`: Change Impact Analysis consuma lo storico delle decisioni e dei verbali di gate `[FORMALIZED]`.
@@ -316,6 +318,8 @@ S = < I, O, Sigma, Init, Pre, Post, Inv, Delta >
 
 *Condizione di Buona Formazione (Base e Passo Induttivo):* Gli stati iniziali soddisfano gli invarianti $Inv$, e l'applicazione della relazione $\Delta$ a partire da qualsiasi stato che soddisfi $Inv$, sotto ingressi che soddisfano $Pre$, preserva $Inv$ e garantisce $Post$ lungo tutte le transizioni raggiungibili (in coerenza con § 4.4):
 ```text
+Convenzione: Inv(s) <==> forall inv_i in Inv : inv_i(s).
+
 1. Base dell'induzione:
    forall s in Sigma : Init(s) ==> Inv(s)
 
@@ -474,10 +478,10 @@ Risk_Profile(P_i) = (S, E, A, R, D, C, gamma)
 ### 4.7 Principio della Minima Autorità (POLA) e Blast Radius
 Per qualsiasi componente o agente $C$, l'autorità reale è formalizzata come:
 ```text
-Authority(C) = Permissions(C) + AccessibleResources(C) + ExecutableActions(C) + ReachableComponents(C) + DataAccessScope(C)
+Authority(C) = Permissions(C) union AccessibleResources(C) union ExecutableActions(C) union ReachableComponents(C) union DataAccessScope(C)
 ExcessAuthority(C) = Authority(C) \ Authority_needed(Spec)
 ```
-- **Condizione di Validità POLA**: `ExcessAuthority(C) == vuoto` (differenza insiemistica nulla).
+- **Condizione di Validità POLA**: `ExcessAuthority(C) == {}` (differenza insiemistica nulla).
 - **Blast Radius Operativo**: `BlastRadius(Failure(C)) = { asset in Assets | asset è alterabile o accessibile via Authority(C) }`.
 - L'introduzione di una sandbox impone: `Authority(Containment(C)) <= Authority_needed(Spec)`.
 
@@ -521,7 +525,7 @@ Il modello decisionale di gate del manuale si struttura su due livelli distinti 
 
 #### Regola di Precedenza Non-Compensativa (Precedence Order):
 ```text
-NO-GO  ->  FAIL  ->  UNKNOWN  ->  PARTIAL  ->  PASS
+NO-GO  >  FAIL  >  UNKNOWN  >  PARTIAL  >  PASS
 ```
 *Principio di Non-Compensazione e Gestione di `NOT APPLICABLE`:* L'assurance non è una media a punti. Cento verifiche positive su moduli secondari non compensano un singolo `FAIL` o `UNKNOWN` su una proprietà critica. Lo stato `NOT APPLICABLE` è escluso dalla precedenza ordinaria, ma su un claim critico può essere ammesso **solo previa motivazione formale tracciata e verificabile** (in assenza di giustificazione approvata, degrada a `UNKNOWN`):
 ```text
@@ -620,7 +624,7 @@ Il contesto operativo è un vettore a 5 dimensioni: $C_t = (Env_t, Dep_t, LLM_t,
   P(Inadeguata(E_i) | D) = 1 - exp(-alpha_i * D(C_0, C_t))
   ```
 - **Condizione di Triggering dell'Audit Periodico**:  
-  `D(C_0, C_t) >= Tau_divergenza OR P(Inadeguata(E_critica)) >= Soglia OR (t - t_0) >= T_max(AL)`
+  `D(C_0, C_t) >= Tau_divergenza OR P(Inadeguata(E_critica) | D) >= Soglia OR (t - t_0) >= T_max(AL)`
 
 *(Nota sulla natura del modello: i pesi `w_*`, le distanze `d_*`, i tassi di decadimento `alpha_i` e le soglie costituiscono un modello concettuale interno di governo del decadimento probatorio, privo di taratura empirica universale predefinita.)*
 
@@ -656,7 +660,7 @@ Il fascicolo di chiusura è composto da 15 elementi canonici:
    - Exit Codes: `0` = PASS; `1` = UNKNOWN (rete/indisponibilità registri); `2` = NO-GO (pacchetto allucinato o in quarantena).
 
 ### 4.19 Protocollo di Controllo per Coding Agent (CLI/IDE) `[EXPLICIT]`
-Quando l'LLM opera come agente dotato di facoltà di shell o modifica workspace (Aider, Cursor, Claude Code, Windsurf), si applicano tre linee di controllo architetturali:
+Quando l'LLM opera come agente dotato di facoltà di shell o modifica workspace (Aider, Cursor, Claude Code, Windsurf), si applicano quattro linee di controllo architetturali:
 1. **Allowlist Rigida dei Comandi Shell**:
    - *Safe Tier (Sola Lettura — subordinato al threat model)*: `git diff`, `git status`, `grep`, `cat`, linter statici (`mypy`, `ruff`) sono ammissibili come sola lettura **solo** in repository fidati o neutralizzando eventuali esecuzioni innescate da file di configurazione/plugin (es. in Git `-c diff.external= -c core.fsmonitor=false -c core.pager=cat`; per `mypy` su codice non fidato disabilitare i plugin esterni) e applicando filtri sui path per impedire a `cat`/`grep` l'esposizione di file contenenti credenziali (es. `.env`).
    - *Approval Required (Conferma Umana)*: comandi di scrittura filesystem esterno, modifiche storiche Git (`git reset`), installazione pacchetti (`pip`, `npm`).
@@ -918,6 +922,40 @@ IsObservable(I, Y, [t_0, t_1]) <==>
 ```
 
 ### 4.27 Runbook a Sette Dimensioni e Isteresi degli Allarmi (Capitolo 27) `[EXPLICIT]`
+
+#### Architettura del ciclo di vita dell'allarme
+
+Il ciclo di vita dell'allarme è articolato in cinque fasi distinte, che impediscono il collegamento diretto tra la rilevazione di una condizione anomala e l'esecuzione di un'azione di modifica del sistema:
+
+1. **Rilevazione (Detection)**: il motore di monitoraggio campiona la telemetria ed esegue il predicato logico. L'output è uno stato grezzo (`FIRING` o `OK`).
+2. **Classificazione (Classification)**: il segnale viene qualificato rispetto al servizio interessato, al raggio d'impatto e alla natura dell'evento (degradazione percepibile dall'utente, *Symptom-based*, oppure fenomeno interno non impattante, *Cause-based*). Viene assegnata la classe di severità (P1/Critico, P2/Alto, P3/Medio, P4/Basso).
+3. **Notifica ed Escalation (Notification & Escalation)**: il segnale viene instradato verso il destinatario appropriato tramite il canale previsto dalla severità. Se il primo destinatario non prende in carico la notifica entro il tempo `T_ack`, il sistema instrada automaticamente la notifica verso un ruolo superiore.
+4. **Associazione al Runbook (Runbook Mapping)**: la notifica include un puntatore univoco e immutabile alla procedura operativa certificata per lo specifico sintomo.
+5. **Risposta verificata (Response)**: l'operatore designato esegue le procedure documentate, verifica empiricamente la mutazione dello stato del sistema e determina se procedere alla chiusura o attivare meccanismi di contenimento secondari.
+
+#### Anatomia formale della regola di allarme
+
+Una regola di allarme verificabile deve specificare sette parametri obbligatori:
+
+1. **Espressione o Query Logica**: predicato matematico o logico calcolato sulle serie temporali, ad esempio mediante aggregazioni su tassi di eventi o percentili.
+2. **Finestra Temporale di Campionamento (Window)**: intervallo temporale sul quale viene aggregata la metrica (ad esempio 5 minuti o 1 ora).
+3. **Periodo di Persistenza (Hold Duration / For)**: durata minima durante la quale la violazione della soglia deve permanere ininterrottamente prima della transizione dello stato da `PENDING` a `FIRING`. Introduce isteresi temporale ed evita il flapping causato da picchi isolati.
+4. **Livello di Severità Formale**: determinazione dell'urgenza e dell'impatto sul business, vincolata alle politiche di reperibilità.
+5. **Metadati e Contesto Diagnostico**: informazioni contestuali allegate alla notifica, quali cluster, namespace, versione del deployment e URL della dashboard telemetrica.
+6. **Puntatore al Runbook Verificato**: collegamento esplicito alla procedura operativa formalmente revisionata e testata.
+7. **Criterio di De-attivazione (Clear Condition)**: regola che stabilisce quando la condizione anomala si considera estinta; può includere una soglia di rientro distinta da quella di attivazione per evitare oscillazioni.
+
+#### Isteresi degli allarmi e prevenzione del flapping
+
+L'isteresi è la proprietà per cui lo stato di un sistema dipende non soltanto dalle condizioni presenti, ma anche dalla storia delle sollecitazioni precedenti. Nelle regole di allarme software opera su due livelli:
+
+1. **Isteresi temporale (Hold Duration)**: la metrica deve rimanere oltre la soglia critica per un intervallo continuativo (ad esempio 2 o 5 minuti) prima che l'allarme venga emesso. In questo modo vengono scartati i picchi isolati e transitori.
+2. **Isteresi di valore (Clear Threshold)**: la soglia di disattivazione è distinta da quella di attivazione. Ad esempio, l'allarme può attivarsi quando il tasso di errore supera il 2.0% e risultare risolto soltanto quando il tasso scende stabilmente sotto lo 0.5%. La separazione delle soglie evita notifiche alternate di apertura e chiusura (*flapping*).
+
+La sola isteresi temporale non sostituisce necessariamente quella di valore: le due modalità affrontano rispettivamente le oscillazioni transitorie nel tempo e quelle attorno alla soglia.
+
+#### Il Runbook a Sette Dimensioni
+
 Ogni procedura operativa associata a un allarme deve formalizzare tassativamente:
 1. **Trigger**: allarme associato e condizione logica esatta.
 2. **Precondizioni**: cluster, namespace e stato richiesto all'ambiente.
